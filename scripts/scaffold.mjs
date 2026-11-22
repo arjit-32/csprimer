@@ -2043,8 +2043,11 @@ export function scanSourceFolder(inputFolder) {
 export async function convertFolderImages({
   inputFolder,
   outputFolder = CONVERTED_IMAGES_DIR,
-  quality = 82,
+  quality = 85,
   lossless = false,
+  convertToRGB = true,
+  smartSubsample = true,
+  effort = 6,
   overwrite = true
 }) {
   if (!inputFolder || !fs.existsSync(inputFolder)) {
@@ -2054,9 +2057,9 @@ export async function convertFolderImages({
     fs.mkdirSync(outputFolder, { recursive: true });
   }
 
-  const files = fs.readdirSync(inputFolder).filter(f => /\.(png|jpe?g|bmp|tiff)$/i.test(f));
+  const files = fs.readdirSync(inputFolder).filter(f => /\.(png|jpe?g|bmp|tiff|webp)$/i.test(f));
   if (files.length === 0) {
-    return { success: true, count: 0, items: [], message: 'No eligible PNG/JPG images found in source folder.' };
+    return { success: true, count: 0, items: [], message: 'No eligible PNG/JPG/WebP images found in source folder.' };
   }
 
   const results = [];
@@ -2068,6 +2071,11 @@ export async function convertFolderImages({
     const parsed = path.parse(file);
     const targetName = `${parsed.name}.webp`;
     const destPath = path.join(outputFolder, targetName);
+
+    // Skip self-overwrite if source is already the webp in destination and overwrite is false
+    if (path.resolve(srcPath) === path.resolve(destPath) && !overwrite) {
+      continue;
+    }
 
     if (!overwrite && fs.existsSync(destPath)) {
       results.push({
@@ -2083,15 +2091,29 @@ export async function convertFolderImages({
       const origStat = fs.statSync(srcPath);
       totalOrig += origStat.size;
 
-      await sharp(srcPath)
-        .webp({ quality: Number(quality) || 82, lossless: Boolean(lossless) })
-        .toFile(destPath);
+      const fileBuffer = fs.readFileSync(srcPath);
+      let pipeline = sharp(fileBuffer);
+      if (convertToRGB) {
+        // Matches Python PIL's img.convert("RGB") from commit cd509ea:
+        // Strips unwanted screenshot alpha channel, prevents dark border artifacts and avoids huge lossless alpha planes
+        pipeline = pipeline.flatten({ background: '#ffffff' }).toColorspace('srgb');
+      }
 
-      const webpStat = fs.statSync(destPath);
-      totalWebp += webpStat.size;
+      const webpBuffer = await pipeline
+        .webp({
+          quality: Math.min(100, Math.max(1, Number(quality) || 85)),
+          lossless: Boolean(lossless),
+          smartSubsample: Boolean(smartSubsample !== false),
+          effort: Math.min(6, Math.max(0, Number(effort) || 6))
+        })
+        .toBuffer();
+
+      fs.writeFileSync(destPath, webpBuffer);
+      const webpSize = webpBuffer.length;
+      totalWebp += webpSize;
 
       const savings = origStat.size > 0
-        ? Math.round(((origStat.size - webpStat.size) / origStat.size) * 100)
+        ? Math.round(((origStat.size - webpSize) / origStat.size) * 100)
         : 0;
 
       results.push({
@@ -2099,9 +2121,9 @@ export async function convertFolderImages({
         targetName,
         status: 'converted',
         origSizeBytes: origStat.size,
-        webpSizeBytes: webpStat.size,
+        webpSizeBytes: webpSize,
         origSizeFormatted: (origStat.size / 1024).toFixed(1) + ' KB',
-        webpSizeFormatted: (webpStat.size / 1024).toFixed(1) + ' KB',
+        webpSizeFormatted: (webpSize / 1024).toFixed(1) + ' KB',
         savingsPercent: savings,
         url: `/converted-images/${encodeURIComponent(targetName)}`
       });
@@ -2135,8 +2157,11 @@ export async function convertUploadedImage({
   filename,
   dataBase64,
   outputFolder = CONVERTED_IMAGES_DIR,
-  quality = 82,
-  lossless = false
+  quality = 85,
+  lossless = false,
+  convertToRGB = true,
+  smartSubsample = true,
+  effort = 6
 }) {
   if (!filename || !dataBase64) {
     throw new Error('Filename and image data are required.');
@@ -2151,8 +2176,20 @@ export async function convertUploadedImage({
   const targetName = `${parsed.name}.webp`;
   const destPath = path.join(outputFolder, targetName);
 
-  await sharp(buffer)
-    .webp({ quality: Number(quality) || 82, lossless: Boolean(lossless) })
+  let pipeline = sharp(buffer);
+  if (convertToRGB) {
+    // Matches Python PIL's img.convert("RGB"):
+    // Strips unused alpha from screenshots, flattens over white, avoids dark halos and huge lossless alpha planes
+    pipeline = pipeline.flatten({ background: '#ffffff' }).toColorspace('srgb');
+  }
+
+  await pipeline
+    .webp({
+      quality: Math.min(100, Math.max(1, Number(quality) || 85)),
+      lossless: Boolean(lossless),
+      smartSubsample: Boolean(smartSubsample !== false),
+      effort: Math.min(6, Math.max(0, Number(effort) || 6))
+    })
     .toFile(destPath);
 
   const stat = fs.statSync(destPath);
@@ -2168,6 +2205,56 @@ export async function convertUploadedImage({
     webpSizeFormatted: (stat.size / 1024).toFixed(1) + ' KB',
     savingsPercent: savings,
     url: `/converted-images/${encodeURIComponent(targetName)}`
+  };
+}
+
+export async function reoptimizeImage({
+  filename,
+  folderPath = CONVERTED_IMAGES_DIR,
+  quality = 85,
+  convertToRGB = true,
+  smartSubsample = true,
+  effort = 6
+}) {
+  if (!filename) throw new Error('Filename is required.');
+  const safeName = path.basename(filename);
+  const filePath = path.join(folderPath, safeName);
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`File does not exist: "${safeName}"`);
+  }
+
+  const origStat = fs.statSync(filePath);
+  const origSize = origStat.size;
+
+  const fileBuffer = fs.readFileSync(filePath);
+
+  let pipeline = sharp(fileBuffer);
+  if (convertToRGB) {
+    pipeline = pipeline.flatten({ background: '#ffffff' }).toColorspace('srgb');
+  }
+
+  const optimizedBuffer = await pipeline
+    .webp({
+      quality: Math.min(100, Math.max(1, Number(quality) || 85)),
+      lossless: false,
+      smartSubsample: Boolean(smartSubsample !== false),
+      effort: Math.min(6, Math.max(0, Number(effort) || 6))
+    })
+    .toBuffer();
+
+  fs.writeFileSync(filePath, optimizedBuffer);
+
+  const savings = origSize > 0 ? Math.round(((origSize - optimizedBuffer.length) / origSize) * 100) : 0;
+
+  return {
+    success: true,
+    filename: safeName,
+    originalSizeBytes: origSize,
+    originalSizeFormatted: (origSize / 1024).toFixed(1) + ' KB',
+    webpSizeBytes: optimizedBuffer.length,
+    webpSizeFormatted: (optimizedBuffer.length / 1024).toFixed(1) + ' KB',
+    savingsPercent: savings,
+    url: `/converted-images/${encodeURIComponent(safeName)}`
   };
 }
 

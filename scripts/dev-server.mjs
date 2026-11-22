@@ -36,6 +36,7 @@ import {
   scanSourceFolder,
   convertFolderImages,
   convertUploadedImage,
+  reoptimizeImage,
   deleteConvertedImage,
   uploadToCloudinary,
   bulkUploadToCloudinary,
@@ -927,6 +928,74 @@ const HTML_DASHBOARD = `
       padding: 1.25rem;
       margin-bottom: 1.5rem;
     }
+    /* Image Conversion Guide Styles */
+    .image-guide-details {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.2s ease;
+    }
+    .image-guide-details[open] {
+      border-color: var(--accent);
+      background: rgba(17, 24, 39, 0.95);
+    }
+    .image-guide-summary {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      outline: none;
+    }
+    .image-guide-summary:hover {
+      color: var(--accent-hover);
+    }
+    .image-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+    .image-guide-card {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .image-guide-card-title {
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .image-guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+    }
+    .image-guide-table th, .image-guide-table td {
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .image-guide-table th {
+      background: #090d16;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .image-guide-table td {
+      background: rgba(17, 24, 39, 0.5);
+    }
     .progress-bar-container {
       width: 100%;
       height: 8px;
@@ -1326,7 +1395,7 @@ const HTML_DASHBOARD = `
 
     <!-- 9. Image Studio & Cloudinary Hub -->
     <div id="panel-images" class="tab-panel">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
         <div>
           <h3 style="font-size: 1.25rem; font-weight: 800;">🖼️ Image Studio & Cloudinary Hub</h3>
           <p class="hint">Convert PNG/JPG screenshots to WebP, inspect converted files, and bulk upload directly to Cloudinary.</p>
@@ -1336,6 +1405,105 @@ const HTML_DASHBOARD = `
           <button class="btn-secondary" onclick="loadImagesStudio()">🔄 Refresh Gallery</button>
         </div>
       </div>
+
+      <!-- Interactive WebP Conversion Guide (Clean & Collapsible) -->
+      <details class="image-guide-details">
+        <summary class="image-guide-summary">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span>💡</span>
+            <span>WebP Conversion Guide: When to use which settings?</span>
+            <span class="badge-local" style="font-size: 0.7rem; padding: 0.15rem 0.5rem; text-transform: uppercase;">Click to expand</span>
+          </div>
+          <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: normal;">Best practices for screenshots, code & diagrams</span>
+        </summary>
+
+        <div style="margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--border);">
+          <div class="image-guide-grid">
+            <div class="image-guide-card">
+              <div class="image-guide-card-title">
+                <span style="color: #38bdf8;">🎨</span> Clean RGB (No Alpha)
+              </div>
+              <p style="color: var(--text-muted); margin-bottom: 0.4rem;">
+                Strips invisible transparency and flattens onto white (matching Python PIL's <code style="color: #38bdf8;">convert("RGB")</code>). Eliminates 3x–10x lossless alpha bloat and dark window halos.
+              </p>
+              <div style="font-size: 0.76rem; color: #34d399; font-weight: 600;">
+                ✔ Keep ON for all screenshots, terminal captures, and code snippets.
+              </div>
+              <div style="font-size: 0.76rem; color: #f87171; font-weight: 600; margin-top: 0.2rem;">
+                ✖ Turn OFF only for transparent cut-out logos or icons.
+              </div>
+            </div>
+
+            <div class="image-guide-card">
+              <div class="image-guide-card-title">
+                <span style="color: #a855f7;">🔍</span> Smart Subsample (Crisp Text)
+              </div>
+              <p style="color: var(--text-muted); margin-bottom: 0.4rem;">
+                Uses edge-aware chroma subsampling to prevent color bleed and fuzziness around syntax keywords (red, blue, yellow code) and diagram lines.
+              </p>
+              <div style="font-size: 0.76rem; color: #34d399; font-weight: 600;">
+                ✔ Keep ON for coding tutorials, text, and architecture diagrams.
+              </div>
+              <div style="font-size: 0.76rem; color: #94a3b8; font-weight: 600; margin-top: 0.2rem;">
+                ✖ Turn OFF only for natural photos without text.
+              </div>
+            </div>
+
+            <div class="image-guide-card">
+              <div class="image-guide-card-title">
+                <span style="color: #ef4444;">⚠️</span> Lossless Mode (Huge files)
+              </div>
+              <p style="color: var(--text-muted); margin-bottom: 0.4rem;">
+                Pure uncompressed WebP. For screenshots, it creates bloated <strong>1.5MB – 3MB</strong> files that slow down your web pages and consume Cloudinary limits.
+              </p>
+              <div style="font-size: 0.76rem; color: #34d399; font-weight: 600;">
+                ✔ Keep OFF! Lossy (85%–92%) looks 100% identical and saves 95% space.
+              </div>
+              <div style="font-size: 0.76rem; color: #fbbf24; font-weight: 600; margin-top: 0.2rem;">
+                ℹ Use only for pixel-art or 1-bit icons.
+              </div>
+            </div>
+          </div>
+
+          <table class="image-guide-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">Quality Preset</th>
+                <th style="width: 15%;">Quality</th>
+                <th style="width: 20%;">Typical File Size</th>
+                <th>When to Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color: #38bdf8;">🌟 Crisp Screenshots</strong></td>
+                <td><span class="badge-local">85%</span></td>
+                <td><strong>~60 – 85 KB</strong> (95% saved)</td>
+                <td><strong>Default choice.</strong> Crystal-clear text, code syntax, and clean borders with tiny file size. Matches original Python script output.</td>
+              </tr>
+              <tr>
+                <td><strong style="color: #c084fc;">🎨 High Fidelity</strong></td>
+                <td><span class="badge-local">92%</span></td>
+                <td>~110 – 140 KB</td>
+                <td>Hero banners, landing pages, high-resolution architectural infographics, and detailed artworks.</td>
+              </tr>
+              <tr>
+                <td><strong style="color: #34d399;">📦 Compact Web</strong></td>
+                <td><span class="badge-local">75%</span></td>
+                <td>~35 – 50 KB</td>
+                <td>Long articles with 20+ images or mobile-first lessons to guarantee instant loading.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 0.8rem; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.8rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <strong style="color: #38bdf8;">⚡ Pro Tip for Daily Use:</strong> Select <em>🌟 Crisp Screenshots (85%)</em> + <em>Clean RGB</em> + <em>Smart Subsample</em>.
+            </div>
+            <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.25rem 0.7rem;" onclick="applyQualityPreset(85, true, true, false)">Apply Recommended Settings</button>
+          </div>
+        </div>
+      </details>
 
       <div class="grid-2" style="margin-bottom: 1.5rem;">
         <!-- Batch Folder-to-Folder Converter -->
@@ -1358,14 +1526,33 @@ const HTML_DASHBOARD = `
             <div class="hint">Where WebP files will be saved. Default is the project's converted_images folder.</div>
           </div>
 
-          <div class="grid-2">
-            <div class="form-group">
-              <label>WebP Quality (<span id="quality-val">82</span>%)</label>
-              <input type="range" id="img-quality" min="50" max="100" value="82" oninput="document.getElementById('quality-val').textContent = this.value">
+          <div style="margin-bottom: 0.6rem;">
+            <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem; display: block;">⚡ Quality Presets</label>
+            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+              <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.25rem 0.6rem;" onclick="applyQualityPreset(85, true, true, false)">🌟 Crisp Screenshots (85%)</button>
+              <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.25rem 0.6rem;" onclick="applyQualityPreset(92, true, true, false)">🎨 High Fidelity (92%)</button>
+              <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.25rem 0.6rem;" onclick="applyQualityPreset(75, true, true, false)">📦 Compact Web (75%)</button>
             </div>
-            <div class="checkbox-group" style="margin-top: 1.6rem;">
-              <input type="checkbox" id="img-lossless">
-              <label for="img-lossless" style="margin: 0; cursor: pointer;">Lossless Mode</label>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom: 0.5rem;">
+              <label>WebP Quality (<span id="quality-val">85</span>%)</label>
+              <input type="range" id="img-quality" min="50" max="100" value="85" oninput="document.getElementById('quality-val').textContent = this.value">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.5rem;">
+              <div class="checkbox-group" style="margin: 0;">
+                <input type="checkbox" id="img-rgb" checked>
+                <label for="img-rgb" style="margin: 0; cursor: pointer; font-size: 0.8rem;" title="Converts to RGB like older Python PIL script: strips unused alpha from screenshots, prevents dirty border artifacts and eliminates 10x size inflation">Clean RGB (Screenshots / No Alpha)</label>
+              </div>
+              <div class="checkbox-group" style="margin: 0;">
+                <input type="checkbox" id="img-smart-subsample" checked>
+                <label for="img-smart-subsample" style="margin: 0; cursor: pointer; font-size: 0.8rem;" title="Sharp chroma subsampling eliminates color bleed around text, code, and diagram borders">Smart Subsample (Crisp Text)</label>
+              </div>
+              <div class="checkbox-group" style="margin: 0;">
+                <input type="checkbox" id="img-lossless" onchange="if(this.checked){alert('⚠️ Notice: Lossless mode creates 10x-25x larger files (often 2MB+ per screenshot). Recommended to use Clean RGB with 85-92% quality instead.');}">
+                <label for="img-lossless" style="margin: 0; cursor: pointer; font-size: 0.8rem; color: var(--text-muted);" title="Pure uncompressed WebP. Produces large files">Lossless Mode (Huge files)</label>
+              </div>
             </div>
           </div>
 
@@ -1452,7 +1639,10 @@ const HTML_DASHBOARD = `
             <h4 style="font-size: 1.1rem; font-weight: 800; color: #fff;">Converted WebP Gallery</h4>
             <span class="hint" id="gallery-count-label">0 images</span>
           </div>
-          <input type="text" id="gallery-search" class="search-input" style="width: 280px; margin-bottom: 0;" placeholder="🔍 Filter images by name..." oninput="filterGallery()">
+          <div style="display: flex; gap: 0.6rem; align-items: center;">
+            <button class="btn-secondary" style="font-size: 0.78rem; padding: 0.45rem 0.8rem;" onclick="handleReoptimizeAll()" title="Re-optimize all gallery images using current Clean RGB and Quality settings">⚡ Re-optimize All</button>
+            <input type="text" id="gallery-search" class="search-input" style="width: 240px; margin-bottom: 0;" placeholder="🔍 Filter images by name..." oninput="filterGallery()">
+          </div>
         </div>
 
         <div class="image-grid" id="converted-images-container"></div>
@@ -5152,6 +5342,7 @@ const HTML_DASHBOARD = `
               \` : ''}
 
               <div class="image-card-actions">
+                <button class="btn-secondary" title="Re-optimize with Clean RGB & current quality" onclick="handleReoptimizeImage('\${img.filename}')">⚡ Optimize</button>
                 \${cldData ? \`
                   <button class="btn-secondary" onclick="copyToClipboard('\${cldData.markdownTag}')">📋 Copy MD</button>
                   <button class="btn-secondary" onclick="copyToClipboard('\${cldData.secure_url}')">🔗 Copy URL</button>
@@ -5205,10 +5396,20 @@ const HTML_DASHBOARD = `
       }
     }
 
+    function applyQualityPreset(q, rgb, smart, lossless) {
+      document.getElementById('img-quality').value = q;
+      document.getElementById('quality-val').textContent = q;
+      document.getElementById('img-rgb').checked = rgb;
+      document.getElementById('img-smart-subsample').checked = smart;
+      document.getElementById('img-lossless').checked = lossless;
+    }
+
     async function convertInputFolder() {
       const inputFolder = document.getElementById('img-source-folder').value.trim();
       const outputFolder = document.getElementById('img-dest-folder').value.trim();
-      const quality = parseInt(document.getElementById('img-quality').value, 10);
+      const quality = parseInt(document.getElementById('img-quality').value, 10) || 85;
+      const convertToRGB = document.getElementById('img-rgb').checked;
+      const smartSubsample = document.getElementById('img-smart-subsample').checked;
       const lossless = document.getElementById('img-lossless').checked;
       const statusBox = document.getElementById('scan-results-box');
 
@@ -5222,7 +5423,15 @@ const HTML_DASHBOARD = `
         const res = await fetch('/api/images/convert-folder', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ inputFolder, outputFolder: outputFolder || undefined, quality, lossless })
+          body: JSON.stringify({
+            inputFolder,
+            outputFolder: outputFolder || undefined,
+            quality,
+            lossless,
+            convertToRGB,
+            smartSubsample,
+            effort: 6
+          })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
@@ -5269,7 +5478,9 @@ const HTML_DASHBOARD = `
 
     async function processUploadedFiles(files) {
       const statusBox = document.getElementById('drop-status-box');
-      const quality = parseInt(document.getElementById('img-quality').value, 10);
+      const quality = parseInt(document.getElementById('img-quality').value, 10) || 85;
+      const convertToRGB = document.getElementById('img-rgb').checked;
+      const smartSubsample = document.getElementById('img-smart-subsample').checked;
       const lossless = document.getElementById('img-lossless').checked;
       const outputFolder = document.getElementById('img-dest-folder').value.trim();
 
@@ -5287,7 +5498,10 @@ const HTML_DASHBOARD = `
               dataBase64: base64,
               outputFolder: outputFolder || undefined,
               quality,
-              lossless
+              lossless,
+              convertToRGB,
+              smartSubsample,
+              effort: 6
             })
           });
           const data = await res.json();
@@ -5299,6 +5513,72 @@ const HTML_DASHBOARD = `
 
       statusBox.innerHTML = '✅ Successfully converted and saved <strong>' + convertedCount + '</strong> WebP file(s).';
       showToast('✅ Converted ' + convertedCount + ' WebP files!');
+      loadImagesStudio();
+    }
+
+    async function handleReoptimizeImage(filename) {
+      const quality = parseInt(document.getElementById('img-quality').value, 10) || 85;
+      const convertToRGB = document.getElementById('img-rgb').checked;
+      const smartSubsample = document.getElementById('img-smart-subsample').checked;
+      const destFolder = document.getElementById('img-dest-folder').value.trim();
+
+      try {
+        const res = await fetch('/api/images/reoptimize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename,
+            folderPath: destFolder || undefined,
+            quality,
+            convertToRGB,
+            smartSubsample,
+            effort: 6
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        showToast('⚡ Optimized "' + filename + '" (' + data.originalSizeFormatted + ' → ' + data.webpSizeFormatted + ', ' + data.savingsPercent + '% saved)');
+        loadImagesStudio();
+      } catch (err) {
+        showToast('❌ Re-optimization failed: ' + err.message, true);
+      }
+    }
+
+    async function handleReoptimizeAll() {
+      if (!allConvertedImages || allConvertedImages.length === 0) {
+        alert('No converted images in gallery to optimize.');
+        return;
+      }
+      if (!confirm('Re-optimize all ' + allConvertedImages.length + ' image(s) using current quality and Clean RGB settings?')) return;
+
+      const quality = parseInt(document.getElementById('img-quality').value, 10) || 85;
+      const convertToRGB = document.getElementById('img-rgb').checked;
+      const smartSubsample = document.getElementById('img-smart-subsample').checked;
+      const destFolder = document.getElementById('img-dest-folder').value.trim();
+
+      showToast('⏳ Re-optimizing ' + allConvertedImages.length + ' images...');
+      let count = 0;
+      for (const img of allConvertedImages) {
+        try {
+          const res = await fetch('/api/images/reoptimize', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              filename: img.filename,
+              folderPath: destFolder || undefined,
+              quality,
+              convertToRGB,
+              smartSubsample,
+              effort: 6
+            })
+          });
+          if (res.ok) count++;
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      showToast('🎉 Re-optimized ' + count + ' image(s)!');
       loadImagesStudio();
     }
 
@@ -7486,6 +7766,11 @@ export async function handleRequest(req, res) {
 
       if (url.pathname === '/api/images/convert-upload') {
         const result = await convertUploadedImage(payload);
+        return sendJSON(res, 200, result);
+      }
+
+      if (url.pathname === '/api/images/reoptimize') {
+        const result = await reoptimizeImage(payload);
         return sendJSON(res, 200, result);
       }
 
