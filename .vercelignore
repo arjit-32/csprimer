@@ -1,0 +1,5 @@
+# Vercel deployment ignore file
+# Excludes local developer tooling, offline CMS, and temporary converted assets from Vercel deployments.
+scripts/
+converted_images/
+*.bak

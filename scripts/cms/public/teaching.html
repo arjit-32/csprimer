@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Primer 🎨 Teaching Canvas & OBS Studio</title>
+  
+  <!-- Excalidraw Production CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/prod/index.css">
+  <link rel="stylesheet" href="/teaching.css?v=6">
+
+  <!-- React 18 & Excalidraw UMD Dependencies -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw.production.min.js"></script>
+</head>
+<body class="teaching-body theme-dark">
+
+  <!-- EXCALIDRAW MOUNT CONTAINER -->
+  <div id="excalidraw-root" class="excalidraw-container"></div>
+
+  <!-- FLOATING TOP BAR -->
+  <header class="canvas-top-bar">
+    <div class="bar-group left">
+      <div class="brand">
+        <span class="brand-icon">🎨</span>
+        <span class="brand-name">CS Primer <span class="brand-sub">Teaching Studio</span></span>
+      </div>
+      <div class="studio-switcher">
+        <a href="/" class="switcher-btn">📚 Content Studio</a>
+        <a href="/teaching" class="switcher-btn active">🎨 Teaching Canvas</a>
+      </div>
+    </div>
+
+    <!-- Framing Guides for OBS Studio & Shorts -->
+    <div class="bar-group center">
+      <div class="framing-group">
+        <button id="btn-frame-shorts" class="btn-toggle active" onclick="toggleFramingGuide('shorts')" title="Toggle 9:16 Shorts Framing Guide (1080×1920) for OBS vertical capture">
+          <span>📱 9:16 Shorts</span>
+        </button>
+        <button id="btn-frame-wide" class="btn-toggle" onclick="toggleFramingGuide('wide')" title="Toggle 16:9 OBS Widescreen Guide">
+          <span>🖥️ 16:9 OBS</span>
+        </button>
+        <button id="btn-toggle-webcam" class="btn-toggle active" onclick="toggleWebcamZone()" title="Toggle Webcam Safe Zone overlay">
+          <span>🎥 Webcam Safe Zone</span>
+        </button>
+        <button id="btn-toggle-dim" class="btn-toggle" onclick="toggleDimMask()" title="Toggle surrounding area dimming on/off (keep off for bright open canvas)">
+          <span>🕶️ Mask Dim</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bar-group right">
+      <!-- Canvas Background Palette (White, Paper, Slate, Navy, Chalkboard, Purple) -->
+      <div class="canvas-color-palette" title="Canvas Background Color">
+        <button class="color-dot bg-white" onclick="setCanvasBackground('#ffffff', 'light')" title="Pure Clean White"></button>
+        <button class="color-dot bg-paper" onclick="setCanvasBackground('#fbf9f5', 'light')" title="Warm Sketch Paper"></button>
+        <button class="color-dot bg-light-slate" onclick="setCanvasBackground('#e2e8f0', 'light')" title="Light Tech Slate"></button>
+        <button class="color-dot bg-slate active" onclick="setCanvasBackground('#1e293b', 'dark')" title="Modern Dark Slate"></button>
+        <button class="color-dot bg-navy" onclick="setCanvasBackground('#0f172a', 'dark')" title="Deep Navy Blueprint"></button>
+        <button class="color-dot bg-chalkboard" onclick="setCanvasBackground('#132a21', 'dark')" title="Dark Chalkboard Green"></button>
+        <button class="color-dot bg-purple" onclick="setCanvasBackground('#1a102f', 'dark')" title="Midnight Studio Purple"></button>
+      </div>
+
+      <!-- Quick Theme Mode Toggle -->
+      <button id="btn-theme-toggle" class="btn-top btn-secondary" onclick="toggleCanvasTheme()" title="Toggle Light / Dark Mode">
+        <span id="theme-icon">☀️ Light</span>
+      </button>
+
+      <div class="dock-sep"></div>
+
+      <!-- Dedicated Dynamic Data Structures Generator -->
+      <button class="btn-top btn-dynamic" onclick="openDynamicModal()" title="Dynamic Data Structure Generator (Arrays, Grids, Trees, Graphs, Lists, Stacks)">
+        <span>⚡ Dynamic DSA</span>
+      </button>
+      
+      <!-- General & Architectural Stencils Library -->
+      <button class="btn-top btn-accent" onclick="toggleDrawer('stencils')" title="Open Stencils Library (General Figures, System Design, Core CS, AI)">
+        <span>📦 Stencils</span>
+      </button>
+
+      <div class="dock-sep"></div>
+
+      <button class="btn-top btn-secondary" onclick="exportBoardWebP()" title="Export Canvas as WebP image">
+        <span>🖼️ WebP</span>
+      </button>
+      <button class="btn-top btn-secondary" onclick="toggleFullscreen()" title="Fullscreen (F)">
+        <span>🖥️ Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FLOATING FRAMING & WEBCAM OVERLAYS (POINTER-EVENTS: NONE FOR DRAWING) -->
+  <div class="framing-overlay-layer" id="framing-overlay-layer">
+    <!-- 9:16 Shorts Guide (Clean Viewfinder with pure borders, zero text clutter) -->
+    <div class="shorts-guide-box" id="shorts-guide-box">
+      <!-- Viewfinder corner markers -->
+      <div class="corner-marker tl"></div>
+      <div class="corner-marker tr"></div>
+      <div class="corner-marker bl"></div>
+      <div class="corner-marker br"></div>
+
+      <!-- Pure dashed section borders without text clutter -->
+      <div class="guide-border-top"></div>
+      <div class="guide-border-bottom"></div>
+    </div>
+
+    <!-- 16:9 Widescreen Guide -->
+    <div class="wide-guide-box" id="wide-guide-box" style="display: none;">
+      <!-- Viewfinder corner markers -->
+      <div class="corner-marker tl"></div>
+      <div class="corner-marker tr"></div>
+      <div class="corner-marker bl"></div>
+      <div class="corner-marker br"></div>
+    </div>
+
+    <!-- Webcam Safe Zone (Draggable) -->
+    <div class="webcam-safe-zone" id="webcam-safe-zone">
+      <div class="webcam-circle">
+        <span style="font-size: 1.4rem;">🎥</span>
+        <span class="webcam-title">WEBCAM SAFE ZONE</span>
+        <span class="webcam-sub">(Drag to OBS camera position)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DYNAMIC DATA STRUCTURE GENERATOR (FOR ALL DSA) -->
+  <div class="dynamic-modal-overlay" id="dynamic-modal" style="display: none;">
+    <div class="dynamic-modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="font-size: 1.4rem;">⚡</span>
+          <div>
+            <h3 style="color: #fff; font-size: 1.05rem; font-weight: 800;">Dynamic Data Structure Generator</h3>
+            <p style="color: var(--text-muted); font-size: 0.74rem;">Generate any data structure dynamically with custom sizes, values, and pointers</p>
+          </div>
+        </div>
+        <button class="btn-icon-xs" onclick="closeDynamicModal()">✕</button>
+      </div>
+
+      <!-- Generator Tabs -->
+      <div class="dyn-tabs">
+        <button class="dyn-tab-btn active" onclick="switchDynTab('array')">📊 Array</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('matrix')">🔲 2D Matrix</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('linkedlist')">🔗 Linked List</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('tree')">🌲 Tree / BST</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('stackqueue')">🥞 Stack & Queue</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('hashmap')">🗝️ Hash Map</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('graph')">🕸️ Graph</button>
+      </div>
+
+      <!-- Tab Content: Array -->
+      <div id="dyn-panel-array" class="dyn-panel active">
+        <div class="form-row">
+          <label class="form-label">Array Size (Elements count)</label>
+          <div class="dyn-slider-row">
+            <input type="range" id="arr-size-slider" min="3" max="20" value="10" oninput="onArrSizeChange(this.value)">
+            <span id="arr-size-badge" class="badge-num">10 cells</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Values (Comma-separated or auto sequence)</label>
+          <input type="text" id="arr-values-input" class="text-input" value="2, 7, 11, 15, 20, 24, 30, 35, 42, 50" placeholder="e.g. 1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+          <div class="quick-presets">
+            <button class="btn-preset" onclick="setArrPreset('1-10')">1 to 10</button>
+            <button class="btn-preset" onclick="setArrPreset('sorted')">Sorted Primes</button>
+            <button class="btn-preset" onclick="setArrPreset('binary')">0 & 1 Bits</button>
+            <button class="btn-preset" onclick="setArrPreset('empty')">Empty Cells</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Attached Pointers</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="checkbox" id="arr-ptr-l" checked> Pointer <code>L</code> at start (index 0)</label>
+            <label class="check-label"><input type="checkbox" id="arr-ptr-mid" checked> Pointer <code>mid</code> in middle</label>
+            <label class="check-label"><input type="checkbox" id="arr-ptr-r" checked> Pointer <code>R</code> at end</label>
+            <label class="check-label"><input type="checkbox" id="arr-show-indices" checked> Show indices <code>[0]..[N-1]</code></label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicArray()">
+            <span>🚀 Insert Array on Canvas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: 2D Matrix -->
+      <div id="dyn-panel-matrix" class="dyn-panel" style="display: none;">
+        <div style="display: flex; gap: 1rem;" class="form-row">
+          <div style="flex: 1;">
+            <label class="form-label">Rows (M)</label>
+            <input type="number" id="mat-rows" class="text-input" min="2" max="8" value="4">
+          </div>
+          <div style="flex: 1;">
+            <label class="form-label">Columns (N)</label>
+            <input type="number" id="mat-cols" class="text-input" min="2" max="8" value="5">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Grid Style</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="checkbox" id="mat-indices" checked> Show Row & Column indices</label>
+            <label class="check-label"><input type="checkbox" id="mat-zeros" checked> Fill with <code>0</code> (DP table default)</label>
+            <label class="check-label"><input type="checkbox" id="mat-highlight" checked> Highlight start cell <code>[0][0]</code></label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicMatrix()">
+            <span>🚀 Insert 2D Grid on Canvas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Linked List -->
+      <div id="dyn-panel-linkedlist" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Node Values (Comma separated)</label>
+          <input type="text" id="ll-values-input" class="text-input" value="10, 20, 30, 40, 50" placeholder="e.g. 1, 2, 3, 4, 5">
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">List Type & Pointers</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="radio" name="ll-type" id="ll-singly" checked> Singly Linked (Next →)</label>
+            <label class="check-label"><input type="radio" name="ll-type" id="ll-doubly"> Doubly Linked (← Prev Next →)</label>
+            <label class="check-label"><input type="checkbox" id="ll-head-tail" checked> Show <code>HEAD</code> and <code>NULL</code></label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicLinkedList()">
+            <span>🚀 Insert Linked List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Binary Tree / BST -->
+      <div id="dyn-panel-tree" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Tree Root & Node Values</label>
+          <input type="text" id="tree-values-input" class="text-input" value="10, 5, 15, 2, 7, 12, 20" placeholder="e.g. 10, 5, 15, 2, 7">
+          <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">Values will populate Root, Left, and Right child nodes sequentially in level order.</p>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Tree Layout</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="checkbox" id="tree-show-null" checked> Show branch connecting lines</label>
+            <label class="check-label"><input type="checkbox" id="tree-color-root" checked> Highlight Root node in cyan</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicTree()">
+            <span>🚀 Insert Binary Tree</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Stack & Queue -->
+      <div id="dyn-panel-stackqueue" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Structure Type</label>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <label class="check-label"><input type="radio" name="sq-mode" id="sq-mode-stack" checked> Vertical Stack (LIFO)</label>
+            <label class="check-label"><input type="radio" name="sq-mode" id="sq-mode-queue"> Horizontal Queue (FIFO)</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Elements (Top to bottom, or Front to rear)</label>
+          <input type="text" id="sq-values" class="text-input" value="42, 19, 8, 3" placeholder="e.g. 42, 19, 8, 3">
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicStackQueue()">
+            <span>🚀 Insert Stack / Queue</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Hash Map -->
+      <div id="dyn-panel-hashmap" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Buckets Count</label>
+          <input type="number" id="hm-buckets" class="text-input" min="3" max="8" value="4">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Sample Key-Value Entries</label>
+          <input type="text" id="hm-entries" class="text-input" value="&quot;apple&quot;: 5, &quot;banana&quot;: 3, &quot;cherry&quot;: 9">
+        </div>
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicHashMap()">
+            <span>🚀 Insert Hash Map</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Graph -->
+      <div id="dyn-panel-graph" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Nodes Count</label>
+          <input type="number" id="graph-nodes-count" class="text-input" min="3" max="6" value="5">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Edge Style</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="radio" name="graph-edge-type" id="graph-undirected" checked> Undirected Edges (Lines)</label>
+            <label class="check-label"><input type="radio" name="graph-edge-type" id="graph-directed"> Directed Edges (Arrows)</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicGraph()">
+            <span>🚀 Insert Graph</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT STENCILS DRAWER (RIGHT) -->
+  <aside class="slideout-drawer drawer-right" id="drawer-stencils">
+    <div class="drawer-header">
+      <div>
+        <h3 class="drawer-title">📦 Vector Stencils Library</h3>
+        <p class="drawer-sub">Instant vector graphics for figures, architecture, and CS fundamentals</p>
+      </div>
+      <button class="btn-icon-xs" onclick="toggleDrawer('stencils')">✕</button>
+    </div>
+
+    <!-- Stencil Categories (General, System Design, Core CS, AI, Callouts) -->
+    <div class="stencil-category-tabs">
+      <button class="cat-tab active" onclick="switchCategory('general')">👤 General</button>
+      <button class="cat-tab" onclick="switchCategory('system')">⚡ Sys Des</button>
+      <button class="cat-tab" onclick="switchCategory('corecs')">💻 Core CS</button>
+      <button class="cat-tab" onclick="switchCategory('ai')">🤖 AI</button>
+      <button class="cat-tab" onclick="switchCategory('callouts')">📣 Callouts</button>
+    </div>
+
+    <!-- Quick action inside drawer -->
+    <div style="padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); background: rgba(56, 189, 248, 0.06);">
+      <button class="btn-top btn-dynamic" style="width: 100%; justify-content: center; font-size: 0.78rem;" onclick="openDynamicModal()">
+        <span>⚡ Open Dynamic DSA Generator (Arrays, Grids, Trees)</span>
+      </button>
+    </div>
+
+    <div class="stencils-list" id="stencils-list"></div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Excalidraw Bootstrapper & Stencils Logic -->
+  <script src="/teaching.js?v=6"></script>
+</body>
+</html>

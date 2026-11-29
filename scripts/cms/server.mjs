@@ -63,6 +63,12 @@ import {
   saveMenuConfig
 } from './site-config.mjs';
 
+import {
+  listTeachingArticles,
+  getArticleBlocks,
+  getArticleSlides
+} from './teaching-service.mjs';
+
 const ROOT_DIR = process.cwd();
 const PUBLIC_DIR = path.join(ROOT_DIR, 'scripts', 'cms', 'public');
 const DEFAULT_PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 4323;
@@ -134,6 +140,38 @@ export async function handleRequest(req, res) {
     }
     if (url.pathname === '/app.js') {
       return serveStatic(res, path.join(PUBLIC_DIR, 'app.js'), 'application/javascript');
+    }
+    if (url.pathname === '/teaching' || url.pathname === '/teaching.html') {
+      return serveStatic(res, path.join(PUBLIC_DIR, 'teaching.html'), 'text/html; charset=utf-8');
+    }
+    if (url.pathname === '/teaching.css') {
+      return serveStatic(res, path.join(PUBLIC_DIR, 'teaching.css'), 'text/css');
+    }
+    if (url.pathname === '/teaching.js') {
+      return serveStatic(res, path.join(PUBLIC_DIR, 'teaching.js'), 'application/javascript');
+    }
+    if (url.pathname === '/api/teaching/articles') {
+      return sendJSON(res, 200, listTeachingArticles());
+    }
+    if (url.pathname === '/api/teaching/article-blocks') {
+      const slug = url.searchParams.get('slug');
+      if (!slug) return sendJSON(res, 400, { error: 'slug query parameter required' });
+      try {
+        const blocksData = getArticleBlocks(slug);
+        return sendJSON(res, 200, blocksData);
+      } catch (err) {
+        return sendJSON(res, 404, { error: err.message });
+      }
+    }
+    if (url.pathname === '/api/teaching/article-to-slides') {
+      const slug = url.searchParams.get('slug');
+      if (!slug) return sendJSON(res, 400, { error: 'slug query parameter required' });
+      try {
+        const slidesData = getArticleSlides(slug);
+        return sendJSON(res, 200, slidesData);
+      } catch (err) {
+        return sendJSON(res, 404, { error: err.message });
+      }
     }
     if (url.pathname === '/vendor/marked.min.js') {
       const markedPath = path.join(ROOT_DIR, 'node_modules', 'marked', 'marked.min.js');
