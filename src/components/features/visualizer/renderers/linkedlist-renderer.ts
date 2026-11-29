@@ -1,6 +1,17 @@
 import type { LinkedListState, LinkedListNode } from '../../../../problems/algorithms/types';
 
-export function renderLinkedList(state: LinkedListState): string {
+export function renderLinkedList(state: LinkedListState | LinkedListState[]): string {
+  if (Array.isArray(state)) {
+    return `
+      <div class="flex flex-col gap-6 w-full">
+        ${state.map((s) => renderSingleLinkedList(s)).join('')}
+      </div>
+    `;
+  }
+  return renderSingleLinkedList(state);
+}
+
+function renderSingleLinkedList(state: LinkedListState): string {
   const { nodes = [], headId, pointers = [], label = 'Singly Linked List' } = state;
 
   const pointerColorMap: Record<string, string> = {

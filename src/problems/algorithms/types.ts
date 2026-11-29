@@ -163,9 +163,11 @@ export interface ExecutionStep {
   variables?: Record<string, any>;
   array?: ArrayState | ArrayState[];
   arrays?: ArrayState[]; // Explicit multiple arrays support
-  hashmap?: HashMapState;
+  hashmap?: HashMapState | HashMapState[];
+  hashmaps?: HashMapState[];
   set?: SetState;
-  linkedList?: LinkedListState;
+  linkedList?: LinkedListState | LinkedListState[];
+  linkedLists?: LinkedListState[];
   stack?: StackQueueState;
   queue?: StackQueueState;
   deque?: DequeState;

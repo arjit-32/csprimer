@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSPrimer Studio v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <script src="/vendor/marked.min.js"></script>
+</head>
+<body>
+  <!-- Global Top Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-logo" onclick="switchHub('courses')">
+        <span class="brand-icon">⚡</span>
+        <div class="brand-text">
+          <h1>CSPrimer Studio</h1>
+          <span class="brand-version">v2.0 Local</span>
+        </div>
+      </div>
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Quick search courses, lessons, topics... (Press /)" oninput="handleGlobalSearch(this.value)">
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="site-stats-summary" id="site-stats-pill">
+        <span class="stat-pill"><strong id="stat-courses-count">0</strong> Courses</span>
+        <span class="stat-pill"><strong id="stat-lessons-count">0</strong> Lessons</span>
+        <span class="stat-pill drafts" id="stat-drafts-pill"><strong id="stat-drafts-count">0</strong> Drafts</span>
+      </div>
+      <button class="btn-create-global" onclick="openCreateSeriesModal()">
+        <span>➕</span> New Course / Project
+      </button>
+      <a href="http://localhost:4321" target="_blank" class="btn-preview-site" title="Open live Astro site in new tab">
+        <span>🌐</span> Preview Site
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs / Hubs -->
+  <nav class="hub-nav">
+    <button class="hub-tab active" id="hub-tab-courses" onclick="switchHub('courses')">
+      <span class="tab-icon">📚</span>
+      <span class="tab-title">Courses & Projects</span>
+    </button>
+    <button class="hub-tab" id="hub-tab-roadmaps" onclick="switchHub('roadmaps')">
+      <span class="tab-icon">🗺️</span>
+      <span class="tab-title">Roadmaps & Tracks</span>
+    </button>
+    <button class="hub-tab" id="hub-tab-settings" onclick="switchHub('settings')">
+      <span class="tab-icon">⚙️</span>
+      <span class="tab-title">Site Settings & Banners</span>
+    </button>
+    <button class="hub-tab" id="hub-tab-auxiliary" onclick="switchHub('auxiliary')">
+      <span class="tab-icon">🧩</span>
+      <span class="tab-title">Auxiliary & Media</span>
+    </button>
+  </nav>
+
+  <!-- Workspace Container -->
+  <main class="app-main">
+
+    <!-- 1. HUB: Courses & Projects -->
+    <section id="hub-view-courses" class="hub-view active">
+      <!-- Course Gallery View (Default) -->
+      <div id="course-gallery-view">
+        <div class="view-header">
+          <div class="view-titles">
+            <h2>Courses & Projects</h2>
+            <p class="view-subtitle">Manage curriculum series, learning roadmaps, chapter modules, and markdown lessons.</p>
+          </div>
+          <div class="filter-controls">
+            <div class="filter-group">
+              <button class="pill-btn active" data-type="all" onclick="filterSeriesType('all', this)">All</button>
+              <button class="pill-btn" data-type="course" onclick="filterSeriesType('course', this)">📚 Courses</button>
+              <button class="pill-btn" data-type="project" onclick="filterSeriesType('project', this)">🛠️ Projects</button>
+            </div>
+            <select id="series-track-filter" onchange="renderSeriesGrid()" class="select-input">
+              <option value="all">All Tracks</option>
+              <option value="Core-CS">Core-CS</option>
+              <option value="DSA">DSA</option>
+              <option value="System-Design">System-Design</option>
+              <option value="Development">Development</option>
+              <option value="AI-Engineering">AI-Engineering</option>
+            </select>
+            <button class="btn-primary" onclick="openCreateSeriesModal()">
+              <span>➕</span> Add Course
+            </button>
+          </div>
+        </div>
+
+        <div id="series-cards-grid" class="cards-grid">
+          <div class="loading-state">Loading courses and projects...</div>
+        </div>
+      </div>
+
+      <!-- Course Syllabus & Lesson Workspace (Sub-view) -->
+      <div id="course-workspace-view" class="course-workspace" style="display: none;">
+        <div class="workspace-nav">
+          <button class="back-link" onclick="closeCourseWorkspace()">
+            <span>←</span> Back to All Courses
+          </button>
+          <div class="workspace-actions">
+            <button class="btn-secondary" onclick="openEditSeriesMetaModal()">
+              <span>⚙️</span> Course Settings
+            </button>
+            <button class="btn-secondary" id="btn-open-course-json" onclick="openCourseJsonInEditor()">
+              <span>💻</span> Open JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="course-banner-card" id="workspace-course-header"></div>
+
+        <!-- Syllabus Outline -->
+        <div class="syllabus-manager">
+          <div class="section-header-bar">
+            <div>
+              <h3>Syllabus & Chapter Modules</h3>
+              <p class="hint">Organize lessons into modules. Click "+ Add Lesson" to create and link markdown content directly.</p>
+            </div>
+            <div class="header-btns">
+              <button class="btn-secondary" onclick="addNewSectionToSyllabus()">
+                <span>➕</span> Add Module / Chapter
+              </button>
+              <button class="btn-accent" onclick="saveCurrentSyllabus()">
+                <span>💾</span> Save Syllabus
+              </button>
+            </div>
+          </div>
+
+          <div id="syllabus-modules-container" class="modules-container"></div>
+
+          <!-- Unassigned Articles Drawer -->
+          <div class="unassigned-drawer" id="unassigned-articles-box" style="display: none;">
+            <div class="unassigned-header">
+              <h4>📦 Unassigned Lessons for this Course</h4>
+              <span class="unassigned-count" id="unassigned-count">0 items</span>
+            </div>
+            <p class="hint">These articles have this series in their frontmatter but are not yet pinned to a module navbar.</p>
+            <div id="unassigned-list" class="unassigned-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HUB: Roadmaps & Tracks -->
+    <section id="hub-view-roadmaps" class="hub-view">
+      <div class="view-header">
+        <div class="view-titles">
+          <h2>Roadmaps & Learning Paths</h2>
+          <p class="view-subtitle">Sequence how courses and projects guide learners step-by-step through foundational and advanced tracks.</p>
+        </div>
+        <div class="filter-controls">
+          <select id="roadmap-track-select" onchange="renderRoadmapHub()" class="select-input" style="min-width: 190px;">
+            <option value="Core-CS">Core-CS Track</option>
+            <option value="DSA">DSA Track</option>
+            <option value="System-Design">System-Design Track</option>
+            <option value="Development">Development Track</option>
+            <option value="AI-Engineering">AI-Engineering Track</option>
+          </select>
+          <button class="btn-secondary" onclick="addNewRoadmapSection()">
+            <span>➕</span> Add Section
+          </button>
+          <button class="btn-accent" onclick="saveAndSyncRoadmapWeights()">
+            <span>⚡</span> Save & Sync Weights
+          </button>
+        </div>
+      </div>
+
+      <div class="roadmap-layout-container" id="roadmap-paths-container"></div>
+    </section>
+
+    <!-- 3. HUB: Site Settings & Banners -->
+    <section id="hub-view-settings" class="hub-view">
+      <div class="view-header">
+        <div class="view-titles">
+          <h2>Site Updates & Global Settings</h2>
+          <p class="view-subtitle">Configure announcement banners, social media profiles, newsletter CTAs, and footer navigation without editing raw JSON files.</p>
+        </div>
+        <div class="filter-controls">
+          <button class="btn-accent" onclick="saveAllSiteSettings()">
+            <span>💾</span> Save All Site Settings
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <!-- Card 1: Homepage & Revision Top Banner -->
+        <div class="settings-card">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span class="card-head-icon">📢</span>
+              <div>
+                <h3>Announcement & Revision Banner</h3>
+                <p class="hint">Updates the prominent banner headline, messaging, and call-to-action on the site.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Newsletter / Call To Action Headline</label>
+              <input type="text" id="cfg-cta-title" class="text-input" placeholder="e.g. Stay Ahead in Systems & Engineering">
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="cfg-cta-desc" class="textarea-input" rows="3" placeholder="Description of newsletter or milestone"></textarea>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Primary Button Label</label>
+                <input type="text" id="cfg-cta-btn1-label" class="text-input" placeholder="e.g. Subscribe on Substack">
+              </div>
+              <div class="form-group">
+                <label>Primary Button URL</label>
+                <input type="text" id="cfg-cta-btn1-link" class="text-input" placeholder="https://csprimer.substack.com">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Secondary Button Label</label>
+                <input type="text" id="cfg-cta-btn2-label" class="text-input" placeholder="e.g. Request a Topic on GitHub">
+              </div>
+              <div class="form-group">
+                <label>Secondary Button URL</label>
+                <input type="text" id="cfg-cta-btn2-link" class="text-input" placeholder="https://github.com/...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Social Media & Community -->
+        <div class="settings-card">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span class="card-head-icon">🌐</span>
+              <div>
+                <h3>Social & Community Profiles</h3>
+                <p class="hint">Links rendered across header, author badges, and footer.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>YouTube Channel URL</label>
+                <input type="text" id="social-youtube" class="text-input" placeholder="https://youtube.com/...">
+              </div>
+              <div class="form-group">
+                <label>GitHub Repository / Profile</label>
+                <input type="text" id="social-github" class="text-input" placeholder="https://github.com/...">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>LinkedIn URL</label>
+                <input type="text" id="social-linkedin" class="text-input" placeholder="https://linkedin.com/in/...">
+              </div>
+              <div class="form-group">
+                <label>Discord Server / Community</label>
+                <input type="text" id="social-discord" class="text-input" placeholder="https://discord.gg/...">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Twitter / X URL</label>
+                <input type="text" id="social-twitter" class="text-input" placeholder="https://twitter.com/...">
+              </div>
+              <div class="form-group">
+                <label>Contact Email</label>
+                <input type="text" id="social-email" class="text-input" placeholder="contact@csprimer.org">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Site Metadata & Branding -->
+        <div class="settings-card">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span class="card-head-icon">🏷️</span>
+              <div>
+                <h3>Site Identity & Footer</h3>
+                <p class="hint">Global title, base URL, and footer copyright.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Site Title</label>
+                <input type="text" id="cfg-site-title" class="text-input" placeholder="Master Full-Stack Development">
+              </div>
+              <div class="form-group">
+                <label>Base URL</label>
+                <input type="text" id="cfg-site-url" class="text-input" placeholder="https://csprimer.org">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Footer Description</label>
+              <textarea id="cfg-footer-desc" class="textarea-input" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Copyright Text</label>
+              <input type="text" id="cfg-copyright" class="text-input" placeholder="© 2026 All Rights Reserved.">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HUB: Auxiliary & Media -->
+    <section id="hub-view-auxiliary" class="hub-view">
+      <div class="sub-nav">
+        <button class="sub-tab active" id="subtab-btn-interviews" data-sub="interviews" onclick="switchAuxSubTab('interviews', this)">
+          💡 Interview Bytes
+        </button>
+        <button class="sub-tab" id="subtab-btn-problems" data-sub="problems" onclick="switchAuxSubTab('problems', this)">
+          🧩 Problems & Visualizers
+        </button>
+        <button class="sub-tab" id="subtab-btn-shorts" data-sub="shorts" onclick="switchAuxSubTab('shorts', this)">
+          🎬 Shorts Studio (Series-Based)
+        </button>
+        <button class="sub-tab" id="subtab-btn-images" data-sub="images" onclick="switchAuxSubTab('images', this)">
+          🖼️ WebP Images Studio
+        </button>
+      </div>
+
+      <!-- Aux 1: Interview Bytes -->
+      <div id="aux-pane-interviews" class="aux-pane active">
+        <div class="view-header">
+          <div class="view-titles">
+            <h3>Interview Questions by Topic</h3>
+            <p class="hint">Curate interview questions, bullet answers, code snippets and topic tags across YAML collections.</p>
+          </div>
+          <div class="filter-controls">
+            <select id="interview-topic-select" onchange="renderInterviewQuestions()" class="select-input" style="min-width: 180px;"></select>
+            <button class="btn-primary" onclick="openNewInterviewModal()">➕ Add Question</button>
+            <button class="btn-secondary" onclick="openNewTopicModal()">➕ New Topic File</button>
+          </div>
+        </div>
+        <div style="margin-bottom: 1.2rem;">
+          <input type="text" id="interview-search-input" class="text-input" style="width: 100%;" placeholder="🔍 Search questions, answers, code, or tags..." oninput="renderInterviewQuestions()">
+        </div>
+        <div id="interview-questions-list" class="questions-list"></div>
+      </div>
+
+      <!-- Aux 2: Problems & Visualizers -->
+      <div id="aux-pane-problems" class="aux-pane">
+        <div class="view-header">
+          <div class="view-titles">
+            <h3>Problems & Algorithm Visualizers</h3>
+            <p class="hint">Inspect, create, and visually build step animations for DSA algorithms and frontend TryCode exercises.</p>
+          </div>
+          <div class="filter-controls">
+            <button class="btn-secondary" onclick="loadProblemsStudio()">🔄 Refresh</button>
+            <button class="btn-primary" onclick="openNewProblemModal()">➕ Create Problem</button>
+          </div>
+        </div>
+
+        <div class="prob-sub-nav">
+          <button type="button" class="prob-sub-btn active" id="prob-subtab-algo" onclick="switchProblemSubTab('algo')">
+            📊 Algorithm Visualizers (DSA)
+          </button>
+          <button type="button" class="prob-sub-btn" id="prob-subtab-trycode" onclick="switchProblemSubTab('trycode')">
+            ⚡ TryCode Exercises (Frontend)
+          </button>
+        </div>
+
+        <div id="prob-pane-algo">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 0.8rem; flex-wrap: wrap;">
+            <input type="text" id="algo-search" class="text-input" style="max-width: 350px;" placeholder="🔍 Search algorithms by title or ID..." oninput="filterAlgoList()">
+            <span class="hint" id="algo-count-label">0 algorithms</span>
+          </div>
+          <div class="cards-grid" id="algo-cards-container"></div>
+        </div>
+
+        <div id="prob-pane-trycode" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 0.8rem; flex-wrap: wrap;">
+            <input type="text" id="trycode-search" class="text-input" style="max-width: 350px;" placeholder="🔍 Search TryCode exercises..." oninput="filterTryCodeList()">
+            <span class="hint" id="trycode-count-label">0 exercises</span>
+          </div>
+          <div class="cards-grid" id="trycode-cards-container"></div>
+        </div>
+      </div>
+
+      <!-- Aux 3: Series-Based Shorts Studio -->
+      <div id="aux-pane-shorts" class="aux-pane">
+        <div class="view-header">
+          <div class="view-titles">
+            <h3>🎬 Shorts Series Studio</h3>
+            <p class="hint">Manage video short collections organized into series (playlists) with ordered episodes.</p>
+          </div>
+          <div class="filter-controls">
+            <select id="shorts-series-select" onchange="renderShortsStudio()" class="select-input" style="min-width: 220px;"></select>
+            <button class="btn-primary" onclick="openNewShortModal()">➕ Add Episode to Series</button>
+            <button class="btn-secondary" onclick="openNewShortsSeriesModal()">➕ New Shorts Series</button>
+          </div>
+        </div>
+
+        <!-- Active Series Overview Banner -->
+        <div id="shorts-active-series-banner" class="course-banner-card" style="margin-bottom: 1.5rem;"></div>
+
+        <!-- Series Episodes Grid -->
+        <div id="shorts-episodes-grid" class="cards-grid"></div>
+      </div>
+
+      <!-- Aux 4: WebP Images & Optimizer Studio -->
+      <div id="aux-pane-images" class="aux-pane">
+        <div class="view-header">
+          <div class="view-titles">
+            <h3>WebP Image Converter & Optimizer</h3>
+            <p class="hint">Batch convert screenshots from disk, drag-and-drop into browser, or paste clipboard images directly to clean WebP.</p>
+          </div>
+          <button class="btn-secondary" onclick="openImageFolder()">📁 Open Converted Folder</button>
+        </div>
+
+        <!-- Converter Controls Split View -->
+        <div class="settings-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem;">
+          <!-- Left: Folder Batch Converter -->
+          <div class="settings-card">
+            <div class="card-head">
+              <div class="card-head-title">
+                <span class="card-head-icon">📁</span>
+                <div>
+                  <h4 style="color: #fff; font-size: 1rem; font-weight: 700;">Folder Batch Converter</h4>
+                  <p class="hint">Convert all PNG / JPG images in a directory into WebP.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Source Images Folder *</label>
+                <input type="text" id="img-source-folder" class="text-input" placeholder="e.g. C:\Users\Username\Pictures\Screenshots">
+              </div>
+              <div class="form-group">
+                <label>Destination WebP Folder</label>
+                <input type="text" id="img-dest-folder" class="text-input" placeholder="Default: project converted_images folder">
+              </div>
+              <div style="margin-bottom: 0.8rem;">
+                <label class="form-label">Quality Presets</label>
+                <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                  <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.25rem 0.6rem;" onclick="applyQualityPreset(85, true, true)">🌟 Crisp (85%)</button>
+                  <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.25rem 0.6rem;" onclick="applyQualityPreset(92, true, true)">🎨 High Fidelity (92%)</button>
+                  <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.25rem 0.6rem;" onclick="applyQualityPreset(75, true, true)">📦 Compact (75%)</button>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Quality (<span id="quality-val">85</span>%)</label>
+                  <input type="range" id="img-quality" min="50" max="100" value="85" oninput="document.getElementById('quality-val').textContent = this.value" style="width: 100%;">
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.4rem;">
+                  <label style="font-size: 0.78rem; display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+                    <input type="checkbox" id="img-rgb" checked> Clean RGB (No Alpha bloat)
+                  </label>
+                  <label style="font-size: 0.78rem; display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+                    <input type="checkbox" id="img-smart-subsample" checked> Smart Subsample (Crisp Text)
+                  </label>
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.8rem; margin-top: 0.8rem;">
+                <button type="button" class="btn-secondary" onclick="scanInputFolder()">🔍 Scan Folder</button>
+                <button type="button" class="btn-primary" onclick="convertInputFolder()">⚡ Convert All</button>
+              </div>
+              <div id="scan-results-box" style="margin-top: 0.8rem; font-size: 0.82rem; color: var(--text-muted);"></div>
+            </div>
+          </div>
+
+          <!-- Right: Browser Dropzone & Clipboard Paste -->
+          <div class="settings-card" style="display: flex; flex-direction: column;">
+            <div class="card-head">
+              <div class="card-head-title">
+                <span class="card-head-icon">📥</span>
+                <div>
+                  <h4 style="color: #fff; font-size: 1rem; font-weight: 700;">Direct Dropzone & Paste</h4>
+                  <p class="hint">Drag images here, click to browse, or press Ctrl+V to paste screenshot.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body" style="flex: 1; display: flex; flex-direction: column;">
+              <input type="file" id="file-picker-input" multiple accept="image/*" style="display: none;" onchange="handleFilePickerSelect(event)">
+              <div class="image-dropzone" id="imageDropzone" onclick="document.getElementById('file-picker-input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDropFiles(event)">
+                <div style="font-size: 2.2rem;">📷</div>
+                <strong style="color: #fff; font-size: 0.95rem;">Drag & drop images here</strong>
+                <p style="font-size: 0.78rem; color: var(--text-muted);">or click to browse from file system • Ctrl+V to paste from clipboard</p>
+              </div>
+              <div id="drop-status-box" style="margin-top: 0.8rem; font-size: 0.84rem; color: var(--text-muted); text-align: center;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Converted Images Gallery -->
+        <div class="view-header">
+          <div class="view-titles">
+            <h4>Converted WebP Library (<span id="images-count-label">0</span>)</h4>
+            <p class="hint">Optimized WebP assets saved in <code>converted_images/</code>.</p>
+          </div>
+          <button class="btn-secondary" onclick="loadConvertedImages()">🔄 Refresh Library</button>
+        </div>
+        <div id="images-gallery-grid" class="image-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Create Course or Project -->
+  <div class="modal-backdrop" id="modal-create-series">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Create New Learning Series</h3>
+        <button class="modal-close" onclick="closeModal('modal-create-series')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">What type of curriculum are you creating? *</label>
+        <div class="type-picker">
+          <div class="type-card active" id="type-opt-course" onclick="selectSeriesType('course')">
+            <span class="type-icon">📚</span>
+            <div>
+              <strong>Normal Course</strong>
+              <p>Theoretical and foundational topics with sequential modules.</p>
+            </div>
+          </div>
+          <div class="type-card" id="type-opt-project" onclick="selectSeriesType('project')">
+            <span class="type-icon">🛠️</span>
+            <div>
+              <strong>Hands-on Project</strong>
+              <p>End-to-end coding projects with milestone parts.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1.2rem;">
+          <label>Title *</label>
+          <input type="text" id="new-series-title" class="text-input" placeholder="e.g. Build an In-Memory Database" oninput="autoSuggestSeriesSlug(this.value)">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Track / Category *</label>
+            <select id="new-series-category" class="select-input">
+              <option value="Core-CS">Core-CS</option>
+              <option value="DSA">DSA</option>
+              <option value="System-Design">System-Design</option>
+              <option value="Development" selected>Development</option>
+              <option value="AI-Engineering">AI-Engineering</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Series ID / Slug *</label>
+            <input type="text" id="new-series-slug" class="text-input" placeholder="e.g. build-redis-clone">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Short Description *</label>
+          <textarea id="new-series-description" class="textarea-input" rows="2" placeholder="Brief summary of what learners will master..."></textarea>
+        </div>
+
+        <details class="advanced-details">
+          <summary>Advanced Options (Difficulty, Status, Estimated Time)</summary>
+          <div class="advanced-fields">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Status</label>
+                <select id="new-series-status" class="select-input">
+                  <option value="in-progress" selected>In Progress</option>
+                  <option value="planned">Planned</option>
+                  <option value="re-visiting">Re-visiting</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Estimated Time</label>
+                <input type="text" id="new-series-time" class="text-input" placeholder="e.g. 6 Hours">
+              </div>
+              <div class="form-group">
+                <label>On-going Status</label>
+                <select id="new-series-ongoing" class="select-input">
+                  <option value="true" selected>Yes (Active)</option>
+                  <option value="false">No (Completed)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modal-create-series')">Cancel</button>
+        <button class="btn-primary" onclick="submitCreateSeries()">
+          <span>🚀</span> Create & Open Syllabus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Edit Series Metadata Modal -->
+  <div class="modal-backdrop" id="modal-edit-series-meta">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>✏️ Edit Course Metadata</h3>
+        <button class="modal-close" onclick="closeModal('modal-edit-series-meta')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-series-id">
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="edit-series-title" class="text-input">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Track / Category</label>
+            <select id="edit-series-category" class="select-input">
+              <option value="Core-CS">Core-CS</option>
+              <option value="DSA">DSA</option>
+              <option value="System-Design">System-Design</option>
+              <option value="Development">Development</option>
+              <option value="AI-Engineering">AI-Engineering</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estimated Time</label>
+            <input type="text" id="edit-series-time" class="text-input" placeholder="e.g. 4 Hours">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subtitle / Tagline</label>
+          <input type="text" id="edit-series-subtitle" class="text-input">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="edit-series-desc" class="textarea-input" rows="3"></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Status</label>
+            <select id="edit-series-status" class="select-input">
+              <option value="live">🟢 Live / Ready</option>
+              <option value="in-progress">⏳ In Progress</option>
+              <option value="planned">🔒 Planned (Locked)</option>
+              <option value="re-visiting">🔁 Re-visiting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>On-going Status</label>
+            <select id="edit-series-ongoing" class="select-input">
+              <option value="true">Yes (Active)</option>
+              <option value="false">No (Completed)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modal-edit-series-meta')">Cancel</button>
+        <button class="btn-primary" onclick="submitEditSeriesMeta()">💾 Save Metadata</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Lesson to Section -->
+  <div class="modal-backdrop" id="modal-add-lesson">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-add-lesson-heading">Add Lesson to Module</h3>
+        <button class="modal-close" onclick="closeModal('modal-add-lesson')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="add-lesson-section-idx" value="0">
+        <div class="form-group">
+          <label>Lesson Title *</label>
+          <input type="text" id="add-lesson-title" class="text-input" placeholder="e.g. Memory Compaction and SSTables">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Format</label>
+            <select id="add-lesson-format" class="select-input">
+              <option value="md" selected>Markdown (.md)</option>
+              <option value="mdx">Interactive MDX (.mdx)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Initial Status</label>
+            <select id="add-lesson-status" class="select-input">
+              <option value="in-progress" selected>In Progress</option>
+              <option value="planned">Planned</option>
+              <option value="re-visiting">Re-visiting</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">The lesson file will be created in <code>src/content/articles/</code> and instantly linked to this module.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modal-add-lesson')">Cancel</button>
+        <button class="btn-primary" onclick="submitCreateLesson()">
+          <span>✍️</span> Create Lesson File
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Quick Article / Lesson Content Editor -->
+  <div class="modal-backdrop modal-backdrop-large" id="modal-lesson-editor">
+    <div class="modal-box modal-box-large">
+      <div class="modal-header">
+        <div class="editor-header-titles">
+          <h3 id="editor-article-title">Editing Lesson</h3>
+          <span class="editor-file-badge" id="editor-article-path"></span>
+        </div>
+        <div class="editor-header-actions">
+          <button class="btn-secondary" onclick="openActiveArticleInEditor()">
+            <span>💻</span> Open in VS Code
+          </button>
+          <button class="btn-primary" onclick="saveActiveArticleContent()">
+            <span>💾</span> Save Changes
+          </button>
+          <button class="modal-close" onclick="closeModal('modal-lesson-editor')">✕</button>
+        </div>
+      </div>
+      <div class="modal-body modal-body-editor">
+        <div class="editor-split">
+          <div class="editor-pane">
+            <div class="pane-title">Markdown Source</div>
+            <textarea id="editor-markdown-textarea" class="code-textarea" oninput="renderMarkdownPreview(this.value)"></textarea>
+          </div>
+          <div class="preview-pane">
+            <div class="pane-title">Live Preview</div>
+            <div id="editor-markdown-preview" class="markdown-preview"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Interview Question Modal -->
+  <div class="modal-backdrop" id="modal-interview-question">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="iq-modal-title">💡 Interview Question</h3>
+        <button class="modal-close" onclick="closeModal('modal-interview-question')">✕</button>
+      </div>
+      <form onsubmit="handleSaveInterviewQuestion(event)">
+        <div class="modal-body">
+          <input type="hidden" id="iq-field-topic">
+          <input type="hidden" id="iq-field-id">
+          <input type="hidden" id="iq-field-is-new" value="true">
+          
+          <div class="form-group">
+            <label>Topic *</label>
+            <select id="iq-field-topic-select" class="select-input" onchange="document.getElementById('iq-field-topic').value = this.value"></select>
+          </div>
+          <div class="form-group">
+            <label>Question Prompt *</label>
+            <input type="text" id="iq-field-question" class="text-input" placeholder="e.g. 🔍 What is the Event Loop in Node.js?" required>
+          </div>
+          <div class="form-group">
+            <label>Tags (comma separated)</label>
+            <input type="text" id="iq-field-tags" class="text-input" placeholder="e.g. nodejs, event-loop, asynchronous">
+          </div>
+          <div class="form-group">
+            <label>Answer Points (one bullet per line)</label>
+            <textarea id="iq-field-answer" class="textarea-input" rows="5" placeholder="Bullet 1&#10;Bullet 2&#10;Bullet 3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Code Snippet (Optional)</label>
+            <textarea id="iq-field-code" class="textarea-input" rows="4" style="font-family: monospace;" placeholder="// Optional code demonstration"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-interview-question')">Cancel</button>
+          <button type="submit" class="btn-primary">💾 Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: New Topic File Modal -->
+  <div class="modal-backdrop" id="modal-interview-topic">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>➕ Create New Interview Topic File</h3>
+        <button class="modal-close" onclick="closeModal('modal-interview-topic')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Topic Slug / Name *</label>
+          <input type="text" id="topic-new-name" class="text-input" placeholder="e.g. redis or docker" required>
+          <p class="hint">Will create <code>src/content/interview-questions/[topic].yaml</code>.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modal-interview-topic')">Cancel</button>
+        <button class="btn-primary" onclick="submitCreateTopicFile()">🚀 Create Topic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Problem Studio (Visual Step Builder + Code Mode) -->
+  <div class="modal-backdrop modal-backdrop-large" id="edit-problem-modal">
+    <div class="modal-box modal-box-large" style="display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+          <h3 id="epm-modal-title">✨ Problem Studio</h3>
+          <span id="epm-modal-badge" class="badge badge-track">Algorithm</span>
+          <span id="epm-usage-badge" class="badge" style="display: none;">0 usages</span>
+          <div id="epm-mode-switcher" style="display: inline-flex; gap: 0.2rem; background: var(--bg); padding: 0.2rem; border-radius: 6px; border: 1px solid var(--border);">
+            <button type="button" id="epm-btn-mode-visual" class="pill-btn active" onclick="switchVisualEditorMode('visual')">✨ Visual Builder</button>
+            <button type="button" id="epm-btn-mode-code" class="pill-btn" onclick="switchVisualEditorMode('code')">💻 Code Mode</button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button type="button" class="btn-secondary" onclick="copyCurrentProblemTag()">📋 Copy MDX Tag</button>
+          <button class="modal-close" onclick="closeEditProblemModal()">✕</button>
+        </div>
+      </div>
+
+      <input type="hidden" id="epm-prob-id">
+      <input type="hidden" id="epm-prob-type">
+
+      <div id="epm-visual-view" style="display: flex; gap: 1rem; flex: 1; min-height: 0; overflow: hidden; padding: 1rem 1.25rem;">
+        <div style="width: 250px; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; min-height: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+            <span style="font-weight: 800; font-size: 0.82rem; color: #fff;">Steps (<span id="vsb-steps-count">0</span>)</span>
+            <button type="button" class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.72rem;" onclick="addNewVisualStep()">+ Add Step</button>
+          </div>
+          <div id="vsb-steps-list" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.45rem;"></div>
+        </div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; overflow-y: auto; padding-right: 0.4rem;">
+          <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 0.9rem;">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">📋 Algorithm Overview</div>
+            <div class="form-row-3" style="gap: 0.6rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label style="font-size: 0.74rem;">Algorithm Title</label>
+                <input type="text" id="vsb-algo-title" class="text-input" placeholder="Algorithm Title" oninput="handleAlgoMetaChange()">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label style="font-size: 0.74rem;">Category</label>
+                <input type="text" id="vsb-algo-category" class="text-input" placeholder="e.g. Arrays, Prefix Sum" oninput="handleAlgoMetaChange()">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label style="font-size: 0.74rem;">Description</label>
+                <input type="text" id="vsb-algo-desc" class="text-input" placeholder="Brief summary" oninput="handleAlgoMetaChange()">
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+              <span id="vsb-active-step-badge" class="badge badge-track">Step 0</span>
+              <div style="display: flex; gap: 0.4rem;">
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.5rem;" title="Duplicate Step" onclick="duplicateCurrentVisualStep()">📋 Duplicate</button>
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.5rem; color: var(--error);" title="Delete Step" onclick="deleteCurrentVisualStep()">🗑️ Delete</button>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label style="font-size: 0.76rem;">Step Title (Optional)</label>
+                <input type="text" id="vsb-title" class="text-input" placeholder="e.g. Inspect nums[mid] == target" oninput="handleVisualFieldChange()">
+              </div>
+              <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label style="font-size: 0.76rem;">Java / Pseudo Code Line (Optional)</label>
+                <input type="text" id="vsb-codeline" class="text-input" placeholder="e.g. nums[i] = nums[i] + nums[i-1];" style="font-family: monospace;" oninput="handleVisualFieldChange()">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0.5rem;">
+              <label style="font-size: 0.76rem;">Step Description (Optional)</label>
+              <input type="text" id="vsb-desc" class="text-input" placeholder="e.g. Add previous running sum to current element" oninput="handleVisualFieldChange()">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <label style="font-size: 0.76rem; font-weight: 700;">Variables Bar</label>
+                <span class="hint" style="font-size: 0.68rem; color: var(--text-muted);">Displays runtime state pills above the step (e.g. low=10, high=55, mid=32)</span>
+              </div>
+              <div id="vsb-vars-badges" style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; min-height: 24px;"></div>
+              <div style="display: flex; gap: 0.4rem; align-items: center;">
+                <input type="text" id="vsb-var-key" class="text-input" placeholder="Variable (e.g. low)" style="font-family: monospace; font-size: 0.75rem; flex: 1;">
+                <span style="color: var(--text-dim); font-weight: bold;">=</span>
+                <input type="text" id="vsb-var-val" class="text-input" placeholder="Value (e.g. 10)" style="font-family: monospace; font-size: 0.75rem; flex: 1;">
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.35rem 0.6rem; color: var(--accent); white-space: nowrap;" onclick="addVisualVariableFromInputs()">+ Add Var</button>
+              </div>
+              <input type="text" id="vsb-vars" class="text-input" placeholder="Or edit raw string: low=0, high=9" style="font-family: monospace; font-size: 0.72rem; margin-top: 0.35rem; color: var(--text-muted);" oninput="handleVisualVarRawChange()">
+            </div>
+          </div>
+
+          <!-- Dynamic Visual Data Structures Panel -->
+          <div id="vsb-structures-panel" style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);">
+              <h4 style="font-size: 0.84rem; font-weight: 800; color: #fff; margin: 0; display: flex; align-items: center; gap: 0.4rem;">
+                <span>🧩</span> Step Data Structures
+              </h4>
+              <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.55rem; color: #38bdf8; border-color: rgba(56,189,248,0.4);" onclick="addVisualStructure('array')">+ Add Array</button>
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.55rem; color: #a78bfa; border-color: rgba(167,139,250,0.4);" onclick="addVisualStructure('hashmap')">+ Add Hash Map</button>
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.55rem; color: #3b82f6;" onclick="addVisualStructure('stack')">+ Add Stack</button>
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.55rem; color: #10b981;" onclick="addVisualStructure('queue')">+ Add Queue</button>
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.55rem; color: #f59e0b;" onclick="addVisualStructure('linkedlist')">+ Add Linked List</button>
+                <button type="button" class="btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.55rem; color: #06b6d4;" onclick="addVisualStructure('tree')">+ Add Tree</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Structures Container -->
+            <div id="vsb-structures-container" style="display: flex; flex-direction: column; gap: 0.8rem;"></div>
+          </div>
+
+          <div style="background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem;">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--accent); margin-bottom: 0.6rem;">
+              👁️ Live Step Visualization Preview
+            </div>
+            <div id="vsb-live-canvas" style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; min-height: 120px; display: flex; flex-direction: column; gap: 0.8rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="epm-code-view" style="display: none; flex-direction: column; gap: 0.8rem; flex: 1; min-height: 0; padding: 1rem 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);" id="epm-filepath-display">src/problems/...</div>
+        </div>
+        <textarea id="epm-code" class="code-textarea" style="flex: 1; min-height: 420px; border-radius: 8px;" spellcheck="false"></textarea>
+      </div>
+
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="btn-secondary" id="epm-delete-btn" onclick="handleDeleteAlgorithmFromModal()" style="color: var(--error); display: none;">🗑️ Delete Visualizer</button>
+        <div style="display: flex; gap: 0.8rem; margin-left: auto;">
+          <button type="button" class="btn-secondary" onclick="closeEditProblemModal()">Close</button>
+          <div id="epm-code-actions" style="display: none; gap: 0.6rem;">
+            <button type="button" class="btn-primary" onclick="handleSaveProblemCode()">💾 Save Problem Code</button>
+          </div>
+          <div id="epm-visual-actions" style="display: flex; gap: 0.6rem;">
+            <button type="button" class="btn-secondary" onclick="addNewVisualStep()">+ Add Next Step</button>
+            <button type="button" class="btn-primary" onclick="handleSaveVisualProblem()">💾 Save Visualizer Steps</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Create New Problem Modal -->
+  <div class="modal-backdrop" id="new-problem-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>➕ Create New Problem / Visualizer</h3>
+        <button class="modal-close" onclick="closeModal('new-problem-modal')">✕</button>
+      </div>
+      <form onsubmit="handleCreateProblemSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Problem Type *</label>
+            <select id="npm-type" class="select-input">
+              <option value="algo">📊 Algorithm Visualizer (DSA Engine)</option>
+              <option value="trycode">⚡ TryCode Exercise (Frontend Coding)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Problem Title *</label>
+            <input type="text" id="npm-title" class="text-input" placeholder="e.g. Find Pivot Index" required oninput="autoSlugNewProb()">
+          </div>
+          <div class="form-group">
+            <label>Identifier / Slug *</label>
+            <input type="text" id="npm-id" class="text-input" placeholder="e.g. find-pivot-index" pattern="[a-z0-9-]+" required>
+            <span class="hint" style="font-size: 0.68rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">Enforced URL slug format (e.g. <code>01-running-sum</code>, <code>two-sum</code>). Used in <code>&lt;AlgoVisualizer problemId="..." /&gt;</code></span>
+          </div>
+          <div class="form-group">
+            <label>Category (Optional)</label>
+            <input type="text" id="npm-category" class="text-input" placeholder="e.g. Arrays, Prefix Sum">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('new-problem-modal')">Cancel</button>
+          <button type="submit" class="btn-primary">🚀 Create Problem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 9: Add / Edit Short Episode Modal -->
+  <div class="modal-backdrop" id="modal-short">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-short-title">🎬 Add Short Episode</h3>
+        <button class="modal-close" onclick="closeModal('modal-short')">✕</button>
+      </div>
+      <form onsubmit="handleSaveShort(event)">
+        <div class="modal-body">
+          <input type="hidden" id="short-field-slug">
+          <div class="form-group">
+            <label>Shorts Series *</label>
+            <select id="short-field-series" class="select-input" required></select>
+          </div>
+          <div class="form-group">
+            <label>Episode Title *</label>
+            <input type="text" id="short-field-title" class="text-input" placeholder="e.g. How TCP Handshake Works in 60s" required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>YouTube ID or Shorts URL *</label>
+              <input type="text" id="short-field-ytid" class="text-input" placeholder="e.g. C2UPagJIf1U or youtube.com/shorts/..." required oninput="autoCleanYouTubeId(this)">
+            </div>
+            <div class="form-group">
+              <label>Episode Order</label>
+              <input type="number" id="short-field-order" class="text-input" value="1" min="1">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-short')">Cancel</button>
+          <button type="submit" class="btn-primary">💾 Save Episode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 10: Create New Shorts Series Modal -->
+  <div class="modal-backdrop" id="modal-shorts-series">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎬 Create New Shorts Series</h3>
+        <button class="modal-close" onclick="closeModal('modal-shorts-series')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Series Display Name *</label>
+          <input type="text" id="new-shorts-series-name" class="text-input" placeholder="e.g. System Design Bites" oninput="autoSuggestShortsSeriesSlug(this.value)" required>
+        </div>
+        <div class="form-group">
+          <label>Series ID / Folder Slug *</label>
+          <input type="text" id="new-shorts-series-slug" class="text-input" placeholder="e.g. system-design-shorts" required>
+          <p class="hint">Will create folder <code>src/content/shorts/[series-slug]/</code>.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modal-shorts-series')">Cancel</button>
+        <button class="btn-primary" onclick="submitCreateShortsSeries()">🚀 Create Series</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Client Script -->
+  <script src="/app.js?v=2"></script>
+</body>
+</html>

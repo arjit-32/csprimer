@@ -460,13 +460,17 @@ export class VisualizerController {
       } else if (step.array) {
         canvasHtml += renderArray(step.array);
       }
-      if (step.hashmap) {
+      if (step.hashmaps) {
+        canvasHtml += renderHashMap(step.hashmaps);
+      } else if (step.hashmap) {
         canvasHtml += renderHashMap(step.hashmap);
       }
       if (step.set) {
         canvasHtml += renderSet(step.set);
       }
-      if (step.linkedList) {
+      if (step.linkedLists) {
+        canvasHtml += renderLinkedList(step.linkedLists);
+      } else if (step.linkedList) {
         canvasHtml += renderLinkedList(step.linkedList);
       }
       if (step.stack) {

@@ -1908,6 +1908,7 @@ export function saveStructuredAlgorithmProblem({
     if (s.array) stepConfig.array = s.array;
     if (s.arrays) stepConfig.arrays = s.arrays;
     if (s.hashmap) stepConfig.hashmap = s.hashmap;
+    if (s.hashmaps) stepConfig.hashmaps = s.hashmaps;
     if (s.searchKey !== undefined && s.searchKey !== null && s.searchKey !== '') stepConfig.searchKey = s.searchKey;
     if (s.searchResult) stepConfig.searchResult = s.searchResult;
     if (s.set) stepConfig.set = s.set;
@@ -1917,6 +1918,7 @@ export function saveStructuredAlgorithmProblem({
     if (s.deque) stepConfig.deque = s.deque;
     if (s.tree) stepConfig.tree = s.tree;
     if (s.linkedList) stepConfig.linkedList = s.linkedList;
+    if (s.linkedLists) stepConfig.linkedLists = s.linkedLists;
     if (s.dpTable) stepConfig.dpTable = s.dpTable;
 
     return `    builder.step(${JSON.stringify(stepConfig, null, 6).trim()});`;

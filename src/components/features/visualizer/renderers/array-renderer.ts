@@ -43,6 +43,8 @@ function renderSingleArray(state: ArrayState, arrayIndex: number = 0): string {
         return 'bg-amber-100 dark:bg-amber-950/60 border-amber-500 text-amber-700 dark:text-amber-300 font-bold ring-2 ring-amber-400/50 z-10';
       case 'visited':
         return 'bg-gray-100 dark:bg-[#2d2d2d] border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400';
+      case 'window':
+        return 'bg-indigo-100 dark:bg-indigo-950/60 border-indigo-500 text-indigo-700 dark:text-indigo-300 font-bold ring-2 ring-indigo-400/50 z-10';
       default:
         return '';
     }
@@ -124,7 +126,7 @@ function renderSingleArray(state: ArrayState, arrayIndex: number = 0): string {
             </div>`
           : ''
       }
-      <div class="flex items-start justify-center gap-1.5 overflow-x-auto py-2 px-3 custom-scrollbar min-h-[105px]">
+      <div class="flex items-start justify-start sm:justify-center gap-1.5 overflow-x-auto py-2 px-3 custom-scrollbar min-h-[105px]">
         ${cellsHtml}
       </div>
       ${windowBracketHtml}

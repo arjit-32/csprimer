@@ -67,12 +67,14 @@ export interface StepConfig {
   variables?: Record<string, any>;
   array?: ArrayInputShorthand | SimpleArrayConfig[];
   arrays?: ArrayInputShorthand[]; // Explicit multi-array support
-  hashmap?: HashMapInputShorthand;
+  hashmap?: HashMapInputShorthand | HashMapInputShorthand[];
+  hashmaps?: HashMapInputShorthand[]; // Explicit multi-hashmap support
   searchKey?: string | number | null;
   searchResult?: 'found' | 'not-found' | 'searching' | null;
   set?: SetState | (string | number)[] | Set<string | number>;
   searchElement?: string | number | null;
-  linkedList?: LinkedListState | LinkedListNode[];
+  linkedList?: LinkedListState | LinkedListNode[] | (LinkedListState | LinkedListNode[])[];
+  linkedLists?: (LinkedListState | LinkedListNode[])[]; // Explicit multi-linked-list support
   stack?: StackQueueInputShorthand;
   queue?: StackQueueInputShorthand;
   deque?: DequeState | any[];
@@ -136,16 +138,28 @@ export class StepBuilder {
       }
     }
 
-    if (config.hashmap) {
-      step.hashmap = this.normalizeHashMap(config.hashmap, config.searchKey, config.searchResult);
+    if (config.hashmaps) {
+      step.hashmaps = config.hashmaps.map((h) => this.normalizeHashMap(h, config.searchKey, config.searchResult));
+    } else if (config.hashmap) {
+      if (Array.isArray(config.hashmap) && config.hashmap.length > 0 && typeof config.hashmap[0] === 'object' && ('entries' in (config.hashmap[0] as any) || config.hashmap[0] instanceof Map)) {
+        step.hashmaps = (config.hashmap as any[]).map((h) => this.normalizeHashMap(h, config.searchKey, config.searchResult));
+      } else {
+        step.hashmap = this.normalizeHashMap(config.hashmap as HashMapInputShorthand, config.searchKey, config.searchResult);
+      }
     }
 
     if (config.set) {
       step.set = this.normalizeSet(config.set, config.searchElement, config.searchResult);
     }
 
-    if (config.linkedList) {
-      step.linkedList = this.normalizeLinkedList(config.linkedList);
+    if (config.linkedLists) {
+      step.linkedLists = config.linkedLists.map((l) => this.normalizeLinkedList(l));
+    } else if (config.linkedList) {
+      if (Array.isArray(config.linkedList) && config.linkedList.length > 0 && typeof config.linkedList[0] === 'object' && 'nodes' in (config.linkedList[0] as any)) {
+        step.linkedLists = (config.linkedList as any[]).map((l) => this.normalizeLinkedList(l));
+      } else {
+        step.linkedList = this.normalizeLinkedList(config.linkedList as LinkedListState | LinkedListNode[]);
+      }
     }
 
     if (config.stack) {

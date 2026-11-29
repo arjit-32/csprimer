@@ -1,6 +1,17 @@
 import type { HashMapState, SetState, SetElement } from '../../../../problems/algorithms/types';
 
-export function renderHashMap(state: HashMapState): string {
+export function renderHashMap(state: HashMapState | HashMapState[]): string {
+  if (Array.isArray(state)) {
+    return `
+      <div class="flex flex-col gap-4 w-full">
+        ${state.map((s) => renderSingleHashMap(s)).join('')}
+      </div>
+    `;
+  }
+  return renderSingleHashMap(state);
+}
+
+function renderSingleHashMap(state: HashMapState): string {
   const { entries = [], searchKey, searchResult, label = 'HashMap<Key, Value>' } = state;
 
   let queryBanner = '';
