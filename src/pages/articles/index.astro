@@ -97,17 +97,13 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/
       <!-- TOP SECTION: FEATURED SHOWCASE (Standalone Project or Series) -->
       {featuredItems.length > 0 && (
         <section class="featured-section mb-14" id="section-featured-projects">
-          <div class="flex items-center justify-between mb-6 pb-2 border-b border-gray-200/80">
-            <div class="flex items-center gap-2">
-              <span class="flex h-2.5 w-2.5 relative">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FE6019] opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FE6019]"></span>
-              </span>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#FE6019] bg-orange-50 border border-orange-200/80 px-3 py-1 rounded-full">
-                ⭐ Featured Projects
-              </span>
+          <div class="flex items-end justify-between mb-6 pb-3 border-b border-gray-200/80">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold font-secondary text-zinc-900 tracking-tight">
+                Featured Projects
+              </h2>
             </div>
-            <span class="text-xs text-gray-500 font-mono hidden sm:inline-block">
+            <span class="text-xs text-zinc-500 font-mono hidden sm:inline-block">
               Flagship Hands-on Builds
             </span>
           </div>
