@@ -1,6 +1,5 @@
 ---
 title: Find K beauty of number
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

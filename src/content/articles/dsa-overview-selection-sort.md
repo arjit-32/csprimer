@@ -4,7 +4,6 @@ meta_title: 'Arrays, Linked Lists & Selection Sort Explained | DSA'
 description: >-
   A quick introduction to arrays, linked lists, and Selection Sort with simple
   examples in JavaScript.
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

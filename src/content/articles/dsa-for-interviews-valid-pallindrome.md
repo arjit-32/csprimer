@@ -1,6 +1,5 @@
 ---
 title: Valid Pallindrome
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

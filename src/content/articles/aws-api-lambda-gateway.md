@@ -2,7 +2,6 @@
 title: Build an API with Lambda and API Gateway
 meta_title: Build an API with Lambda and API Gateway | CSPrimer
 description: Learn how to build a API using Lambda and API Gateway
-author: Arjit Sharma
 series: aws
 categories: ["System-Design"]
 draft: false

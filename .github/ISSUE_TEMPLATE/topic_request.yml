@@ -1,5 +1,5 @@
-name: "💬 General Discussion & Content Requests"
-description: "Request a new article, course, project series, or share a general idea."
+name: "💬 General Request / Discussion"
+description: "Request a course/topic, propose a project series, or open a general discussion."
 title: "[Discussion]: "
 labels: ["request", "discussion"]
 body:
@@ -8,24 +8,23 @@ body:
     attributes:
       label: What is this discussion about?
       options:
-        - "Request new article"
-        - "Request new course"
-        - "Request new Project / Project Series"
-        - "General Idea"
+        - "Request course/topic"
+        - "Request project series"
+        - "General Request/Discussion"
     validations:
       required: true
   - type: input
     id: title
     attributes:
       label: Subject or Title
-      placeholder: "e.g., Raft Consensus Algorithm, Distributed Tracing, or Go Project Series"
+      placeholder: "e.g., Raft Consensus Algorithm, Distributed Tracing, or Build Your Own Redis"
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: Details & Discussion Points
-      description: "Explain what should be covered or your proposed ideas, and why it benefits learners."
+      description: "Explain the proposal or discussion topic, and why it benefits learners."
       placeholder: "Share your thoughts or proposal..."
     validations:
       required: true

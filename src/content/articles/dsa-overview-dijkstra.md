@@ -5,7 +5,6 @@ description: >-
   Learn Dijkstra's Algorithm with intuitive examples, weighted graphs, and
   JavaScript. Understand how Dijkstra finds the shortest path and why it works
   with non-negative edge weights.
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

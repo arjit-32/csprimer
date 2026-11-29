@@ -1,6 +1,5 @@
 ---
 title: Introduction to DBMS
-author: Arjit Sharma
 meta_title: Introduction to DBMS | Core CS Series
 description: Discover what a Database Management System (DBMS) is, how it evolved from flat files, its core architecture, and the different types of databases.
 series: dbms

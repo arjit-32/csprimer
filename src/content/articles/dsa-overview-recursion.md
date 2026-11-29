@@ -5,7 +5,6 @@ description: >-
   Discover recursion through intuitive analogies and real-world examples. Learn
   how call stacks work in programming with Java code samples, perfect for
   grasping DSA fundamentals
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

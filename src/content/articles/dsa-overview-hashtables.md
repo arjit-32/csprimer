@@ -4,7 +4,6 @@ meta_title: Hash Tables & Hash Functions Explained | DSA
 description: >-
   Understand hash functions, hash tables, collisions, and their performance with
   simple examples in JavaScript.
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

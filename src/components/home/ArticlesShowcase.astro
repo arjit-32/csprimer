@@ -85,8 +85,8 @@ const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/images/
                     </span>
                   ))}
                   {article.data.year && (
-                    <span class="text-[10px] font-mono text-zinc-400">
-                      {article.data.year}
+                    <span class="text-[10px] font-mono text-zinc-400" title={`Year Updated: ${article.data.year}`}>
+                      Updated {article.data.year}
                     </span>
                   )}
                 </div>
@@ -113,12 +113,6 @@ const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/images/
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                   </svg>
                 </a>
-
-                {article.data.author && (
-                  <span class="text-[11px] font-medium text-zinc-400">
-                    By {article.data.author}
-                  </span>
-                )}
               </div>
             </div>
           </div>

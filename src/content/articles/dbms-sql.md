@@ -1,6 +1,5 @@
 ---
 title: SQL (Structured Query Language)
-author: Arjit Sharma
 meta_title: ss
 description: ss
 series: dbms

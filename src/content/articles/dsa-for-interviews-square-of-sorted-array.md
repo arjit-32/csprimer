@@ -1,6 +1,5 @@
 ---
 title: Square of Sorted Array
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

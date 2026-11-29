@@ -1,6 +1,5 @@
 ---
 title: Testing-4
-author: Arjit Sharma
 series: build-http-server
 categories:
   - Core-CS

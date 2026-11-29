@@ -4811,7 +4811,7 @@ const HTML_DASHBOARD = `
           title: document.getElementById('ed-title').value,
           subtitle: document.getElementById('ed-subtitle').value,
           description: document.getElementById('ed-desc').value,
-          author: currentArticleData ? currentArticleData.frontmatter.author : 'Arjit Sharma',
+          ...(currentArticleData?.frontmatter?.authors ? { authors: currentArticleData.frontmatter.authors } : { author: currentArticleData ? currentArticleData.frontmatter.author : 'Arjit Sharma' }),
           series: seriesVal,
           categories,
           draft: document.getElementById('ed-draft').checked,

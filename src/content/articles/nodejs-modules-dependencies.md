@@ -2,7 +2,6 @@
 title: Modules and Dependencies in Node.js
 meta_title: Node.js Modules and Dependencies | CS Primer
 description: Learn Node.js 2 types of moduling systems and npm dependencies.
-author: Arjit Sharma
 series: nodejs
 categories: ["Development"]
 draft: false

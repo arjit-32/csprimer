@@ -1,6 +1,5 @@
 ---
 title: Two Sum (2)
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

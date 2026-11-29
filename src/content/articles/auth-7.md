@@ -2,7 +2,6 @@
 title: Token-Based Authentication (Stateless)
 meta_title: js
 description: js
-author: Arjit Sharma
 series: auth
 categories: ["Development"]
 draft: false

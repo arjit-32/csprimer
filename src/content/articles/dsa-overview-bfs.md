@@ -5,7 +5,6 @@ description: >-
   Understand Breadth-First Search with intuitive examples, graphs, queues, and
   JavaScript. Learn how BFS explores nodes level by level and finds shortest
   paths in unweighted graphs.
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

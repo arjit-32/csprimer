@@ -1,6 +1,5 @@
 ---
 title: Maximum Length Substring With 2 Occurrences
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

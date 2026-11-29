@@ -1,6 +1,5 @@
 ---
 title: Merge Sorted Array
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

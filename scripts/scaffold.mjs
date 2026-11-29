@@ -909,7 +909,11 @@ export function createArticle({
 
   if (subtitle) frontmatterLines.push(`subtitle: "${subtitle}"`);
   if (description) frontmatterLines.push(`description: "${description}"`);
-  frontmatterLines.push(`author: "${author}"`);
+  if (Array.isArray(author)) {
+    frontmatterLines.push(`authors: ${JSON.stringify(author)}`);
+  } else {
+    frontmatterLines.push(`author: "${author}"`);
+  }
   if (seriesId) frontmatterLines.push(`series: "${seriesId}"`);
   frontmatterLines.push(`categories: ${JSON.stringify(finalCategories)}`);
   frontmatterLines.push(`draft: ${draft}`);
@@ -1084,7 +1088,11 @@ export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx,
   };
   if (frontmatter.subtitle) cleanFrontmatter.subtitle = frontmatter.subtitle;
   if (frontmatter.description) cleanFrontmatter.description = frontmatter.description;
-  cleanFrontmatter.author = frontmatter.author || 'Arjit Sharma';
+  if (frontmatter.authors) {
+    cleanFrontmatter.authors = Array.isArray(frontmatter.authors) ? frontmatter.authors : [frontmatter.authors];
+  } else {
+    cleanFrontmatter.author = frontmatter.author || 'Arjit Sharma';
+  }
   if (frontmatter.series) cleanFrontmatter.series = frontmatter.series;
   cleanFrontmatter.categories = Array.isArray(frontmatter.categories) && frontmatter.categories.length > 0
     ? frontmatter.categories

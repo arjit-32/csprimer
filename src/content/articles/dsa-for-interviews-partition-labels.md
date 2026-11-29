@@ -1,6 +1,5 @@
 ---
 title: Partition Labels
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

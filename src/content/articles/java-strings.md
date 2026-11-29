@@ -2,7 +2,6 @@
 title: Working with Strings in Java
 meta_title: Java Strings- Programming Guide | CS Primer
 description: Master Java strings. Learn string operations and methods for effective text processing in programming
-author: Arjit Sharma
 series: java
 categories: ["DSA"]
 featured: false

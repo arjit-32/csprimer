@@ -2,7 +2,6 @@
 title: Introduction to AuthN and AuthZ
 meta_title: js
 description: js
-author: Arjit Sharma
 series: auth
 categories: ["Development"]
 draft: false

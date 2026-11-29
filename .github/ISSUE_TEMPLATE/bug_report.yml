@@ -1,22 +1,26 @@
 name: "🐛 Bug Report (Site or CMS)"
-description: "Report a bug in the public site or in the CMS / admin dev server."
+description: "Report a bug with the public site (UI/navigation/editor) or CMS dev tools."
 title: "[Bug]: "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        *Note: If you found a typo, broken code snippet, or technical inaccuracy in an article or lesson, please use the **Content Typo or Inaccuracy** issue template instead.*
   - type: dropdown
     id: bug_area
     attributes:
       label: Where did you find the bug?
       options:
-        - "Public Site (UI, Navigation, Mobile, Monaco Editor)"
-        - "CMS / Dev Tools (scripts/dev-server.mjs, admin panel, scripter)"
+        - "Public Site (UI, Navigation, Mobile, Monaco Editor, Visualizers)"
+        - "CMS / Tooling (scripts/dev-server.mjs, scripter, admin panel)"
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: Describe the Bug
-      placeholder: "Clear description of what went wrong..."
+      placeholder: "Clear description of the technical issue..."
     validations:
       required: true
   - type: textarea

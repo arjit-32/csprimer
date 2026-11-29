@@ -1,7 +1,6 @@
 ---
 title: Analysis of Algorithm
 description: dsa
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

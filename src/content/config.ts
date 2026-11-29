@@ -12,11 +12,12 @@ const blogCollection = defineCollection({
     meta_title: z.string().optional(),         
     description: z.string().optional(),        
     image: z.string().optional(),
-    author: z.string().optional(),
+    author: z.union([z.string(), z.array(z.string())]).optional(),
+    authors: z.array(z.string()).optional(),
     series: z.string().optional(),
     categories: z.array(z.string()).default(["others"]),
     draft: z.boolean().optional(),
-    year: z.number().optional(),
+    year: z.number().optional(), // Represents Year Updated
     featured: z.boolean().optional(),
     status: articleStatusEnum,
     project: z.boolean().optional(),
@@ -96,9 +97,29 @@ const shortsCollection = defineCollection({
 
 
 
+// Authors & Contributors collection schema
+const authorsCollection = defineCollection({
+  schema: z.object({
+    name: z.string(),
+    role: z.string().default('Community Contributor'),
+    bio: z.string().default(''),
+    avatar: z.string().optional(),
+    github_username: z.string().optional(),
+    social: z.object({
+      github: z.string().optional(),
+      discord: z.string().optional(),
+      twitter: z.string().optional(),
+      linkedin: z.string().optional(),
+      website: z.string().optional(),
+      email: z.string().optional(),
+    }).optional(),
+  }),
+});
+
 // Export collections
 export const collections = {
   articles: blogCollection,
+  authors: authorsCollection,
   pages: pagesCollection,
   series: seriesCollection,
   'interview-questions': interviewQuestionsCollection,

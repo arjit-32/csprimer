@@ -2,7 +2,6 @@
 title: Identity Lifecycle in a System
 meta_title: js
 description: js
-author: Arjit Sharma
 series: auth
 categories: ["Development"]
 draft: false

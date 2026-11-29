@@ -5,7 +5,6 @@ description: >-
   Master the Quicksort algorithm using Divide and Conquer strategy. Learn
   through examples, code, and recursion-based logic—ideal for beginners in Data
   Structures and Algorithms.
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

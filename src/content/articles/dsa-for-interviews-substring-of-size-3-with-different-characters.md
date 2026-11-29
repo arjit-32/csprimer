@@ -1,6 +1,5 @@
 ---
 title: Substring of size 3 with different characters
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

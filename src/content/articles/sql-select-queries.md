@@ -2,7 +2,6 @@
 title: SELECT Queries in MySQL
 meta_title: MySQL SELECT Queries Explained | CS Primer
 description: Master MySQL SELECT statements, filtering, sorting, limiting, and retrieving data efficiently from tables.
-author: Arjit Sharma
 series: sql
 categories: ["Development"]
 draft: false

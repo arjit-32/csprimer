@@ -5,7 +5,6 @@ description: >-
   Explore the foundations of Data Structures and Algorithms with clear
   explanations of Binary Search and Big-O Notation. Perfect for beginners diving
   into DSA concepts.
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

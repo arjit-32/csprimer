@@ -1,6 +1,5 @@
 ---
 title: Maximum Average Subarray
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

@@ -2,7 +2,6 @@
 title: Nested, Local and Anonymous Classes
 meta_title: Java Nested & Anonymous Classes | CS Primer
 description: Master Java nested and anonymous classes. Learn their use for advanced programming in CS.
-author: Arjit Sharma
 series: java
 categories: ["DSA"]
 featured: false

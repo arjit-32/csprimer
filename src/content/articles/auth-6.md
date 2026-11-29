@@ -2,7 +2,6 @@
 title: Session-Based Authentication (Server Stateful)
 meta_title: js
 description: js
-author: Arjit Sharma
 series: auth
 categories: ["Development"]
 draft: false

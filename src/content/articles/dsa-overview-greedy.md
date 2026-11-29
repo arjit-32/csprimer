@@ -5,7 +5,6 @@ description: >-
   Learn how greedy algorithms solve real-world problems efficiently—like class
   scheduling, knapsack optimization, and set covering. Explore strengths,
   pitfalls, and Java implementation in this DSA guide.
-author: Arjit Sharma
 series: dsa-overview
 categories:
   - DSA

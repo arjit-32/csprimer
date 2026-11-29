@@ -1,6 +1,5 @@
 ---
 title: Transaction & Concurrency Control 
-author: Arjit Sharma
 meta_title: ss
 description: ss
 series: dbms

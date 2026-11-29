@@ -9,9 +9,22 @@ Thank you for contributing to **CSPrimer**! We keep contributions simple and acc
 | What you want to do | How to do it |
 | :--- | :--- |
 | **Fix a Typo or Inaccuracy** | Click "Report Issue" on any lesson or open a [Content Issue](https://github.com/arjit-32/csprimer/issues/new?template=content_issue.yml) (`content`). |
-| **Request Article, Course, or Discuss Ideas** | Open a [General Discussion / Request](https://github.com/arjit-32/csprimer/issues/new?template=topic_request.yml) (`request` / `discussion`). |
-| **Report a Bug** | Open a [Bug Report](https://github.com/arjit-32/csprimer/issues/new?template=bug_report.yml) (`bug`). |
+| **Request Course/Topic, Project Series, or Discuss** | Open a [General Request / Discussion](https://github.com/arjit-32/csprimer/issues/new?template=topic_request.yml) (`request` / `discussion`). |
+| **Report a Bug (Site or CMS)** | Open a [Bug Report](https://github.com/arjit-32/csprimer/issues/new?template=bug_report.yml) (`bug`). |
 | **Other Questions or Tasks** | Open an issue or discussion tagged with `others`. |
+
+---
+
+## 🎯 Curriculum Vision & Philosophy
+
+CSPrimer is an open-source, free computer science syllabus and learning resource created, curated, and maintained by **Arjit Sharma** (Lead Curriculum Designer).
+
+To maintain high pedagogical quality, coherent architectural narratives, and clean first-principles explanations, the curriculum roadmap and structural design are unified under the lead maintainer. 
+
+We enthusiastically welcome community participation through:
+- **Precision Errata & Corrections**: Fixing typos, clarifying confusing wording, and correcting code or technical errors.
+- **Test Cases & Edge Cases**: Improving algorithm walkthroughs and interactive visualizers.
+- **Topic & Project Proposals**: Submitting constructive requests for new topics, courses, or project series via [GitHub Discussions / Requests](https://github.com/arjit-32/csprimer/issues/new?template=topic_request.yml).
 
 ---
 

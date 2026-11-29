@@ -1,6 +1,5 @@
 ---
 title: testing-6
-author: Arjit Sharma
 series: build-http-server
 categories:
   - Core-CS

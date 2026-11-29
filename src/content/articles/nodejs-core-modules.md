@@ -2,7 +2,6 @@
 title: Mastering Essential Node.js Core Modules
 meta_title: Node.js Core Modules Explained | CS Primer
 description: Explore essential Node.js core modules including fs, path, http, os, events, and stream with practical examples.
-author: Arjit Sharma
 series: nodejs
 categories: ["Development"]
 draft: false

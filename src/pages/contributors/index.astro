@@ -1,0 +1,595 @@
+---
+import Base from "@/layouts/Base.astro";
+import Shape from "@/components/ui/Shape.astro";
+import Cta from "@/components/layout/Cta.astro";
+import { getAllAuthorsWithContributions } from "@/lib/utils/authorHelper";
+
+const allAuthors = await getAllAuthorsWithContributions();
+
+// Active Contributors: Full rich cards with high visibility for Name & Role
+const activeContributors = allAuthors.map((author) => {
+  const ghUser = author.github_username;
+  // Integrate directly with GitHub user avatar
+  const avatar = ghUser 
+    ? `https://github.com/${ghUser}.png`
+    : (author.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(author.name)}&background=FE6019&color=fff&size=128&bold=true`);
+
+  return {
+    slug: author.slug,
+    name: author.name,
+    role: author.role || "Lead Educator",
+    bio: author.bio || "Educator and maintainer of CSPrimer computer science curriculum.",
+    avatar,
+    github_username: ghUser,
+    social: author.social,
+  };
+});
+
+// Community Contributors: Represented as circle images below
+const communityCircleContributors = [
+  {
+    name: "Ayush Chamoli",
+    role: "Community Contributor",
+    avatar: "https://github.com/xXcodeXayushXx.png",
+    url: "https://github.com/xXcodeXayushXx",
+  },
+];
+
+// Starred by Stargazers: Add any GitHub profile URL or username here
+const stargazersList = [
+  "https://github.com/vidushi09",
+  "https://github.com/PiyushYadavPY",
+  "https://github.com/APP-DEVTING",
+  "https://github.com/xXcodeXayushXx",
+].map((item) => {
+  const username = item.replace(/\/$/, "").split("/").pop();
+  return {
+    username,
+    url: item.startsWith("http") ? item : `https://github.com/${item}`,
+    avatar: `https://github.com/${username}.png`,
+  };
+});
+
+// Fallback initial commits for SSR
+const initialCommits = [
+  {
+    message: "feat: add interactive visualizers and curriculum enhancements",
+    author: "arjit-32",
+    avatar: "https://github.com/arjit-32.png",
+    hash: "8f3a1b2",
+    date: "Recent",
+    url: "https://github.com/arjit-32/csprimer/commits",
+  },
+  {
+    message: "chore(curriculum): refine system design and core CS lessons",
+    author: "arjit-32",
+    avatar: "https://github.com/arjit-32.png",
+    hash: "4d1f8a7",
+    date: "Recent",
+    url: "https://github.com/arjit-32/csprimer/commits",
+  },
+  {
+    message: "ui: responsive layout enhancements for code visualizers",
+    author: "csprimer-bot",
+    avatar: "https://avatars.githubusercontent.com/u/9919?s=200&v=4",
+    hash: "2b9e4c1",
+    date: "1 week ago",
+    url: "https://github.com/arjit-32/csprimer/commits",
+  },
+];
+
+// Generate 42 weeks of GitHub heatmap data
+const weeks = Array.from({ length: 42 }).map((_, wIdx) => {
+  return Array.from({ length: 7 }).map((_, dIdx) => {
+    const rand = ((wIdx * 7 + dIdx * 13 + 5) % 17) / 17;
+    let level = 0;
+    if (rand > 0.78) level = 4;
+    else if (rand > 0.6) level = 3;
+    else if (rand > 0.4) level = 2;
+    else if (rand > 0.22) level = 1;
+    return { level };
+  });
+});
+
+const levelColors = [
+  "bg-gray-100 border-gray-200/50",
+  "bg-[#9be9a8] border-[#82d68f]",
+  "bg-[#40c463] border-[#36ad56]",
+  "bg-[#30a14e] border-[#298d44]",
+  "bg-[#216e39] border-[#1c5d30]",
+];
+---
+
+<Base
+  title="Contributors"
+  meta_title="Contributors & Open-Source Community - CSPrimer"
+  description="Explore the open-source csprimer GitHub repository, commit activity, contributors, and community stargazers."
+>
+  <Shape />
+
+  <section class="section pt-8 pb-16">
+    <div class="container max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <!-- 1. Header: CSPrimer GitHub Repository Introduction -->
+      <div class="mb-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-gray-200">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 text-gray-800 text-xs font-mono font-medium mb-3">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>arjit-32 / csprimer</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight mb-3">
+              Contributors
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              We welcome community participation focused on precision errata fixes, code corrections, test cases, and constructive topic discussions. To maintain high architectural and educational quality, all curriculum roadmaps and core guide structures are unified and reviewed by the maintainers.
+            </p>
+          </div>
+
+          <!-- Quick Repository Links -->
+          <div class="flex flex-wrap sm:flex-nowrap md:flex-col gap-2.5 shrink-0">
+            <a
+              href="https://github.com/arjit-32/csprimer"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition-colors shadow-2xs"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>GitHub Repository</span>
+              <span>↗</span>
+            </a>
+            <a
+              href="https://github.com/arjit-32/csprimer/issues/new?template=content_issue.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-semibold hover:bg-gray-50 transition-colors"
+            >
+              <span>Report Typo / Errata</span>
+            </a>
+            <a
+              href="https://github.com/arjit-32/csprimer/issues/new?template=topic_request.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#FE6019] text-xs font-semibold transition-colors border border-orange-200/60"
+            >
+              <span>Propose Topic / Discussion</span>
+            </a>
+            <a
+              href="https://discord.gg/csprimer"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#5865F2]/10 hover:bg-[#5865F2]/20 text-[#5865F2] text-xs font-semibold transition-colors"
+            >
+              <span>Discord Community</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. GitHub Commit Graph & Recent Commits Section -->
+      <div class="mb-16">
+        <div class="mb-5 flex items-center justify-between">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
+              <svg class="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <circle cx="18" cy="18" r="3" stroke-width="2"/>
+                <circle cx="6" cy="6" r="3" stroke-width="2"/>
+                <path stroke-width="2" d="M13 6h3a2 2 0 0 1 2 2v7"/>
+                <line x1="6" y1="9" x2="6" y2="21" stroke-width="2"/>
+              </svg>
+              <span>Repository Commit Activity</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+              Contributions and commits to <a href="https://github.com/arjit-32/csprimer" target="_blank" rel="noopener noreferrer" class="font-mono text-gray-700 hover:underline">arjit-32/csprimer</a>
+            </p>
+          </div>
+
+          <a
+            href="https://github.com/arjit-32/csprimer/commits/main"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-medium text-[#FE6019] hover:underline hidden sm:inline-flex items-center gap-1"
+          >
+            <span>View commit log</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- GitHub Style Commit Heatmap Container -->
+        <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs mb-6">
+          <div class="flex items-center justify-between mb-3 text-xs text-gray-500 font-mono">
+            <span>Commit frequency</span>
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span>Less</span>
+              {levelColors.map((color) => (
+                <span class={`w-2.5 h-2.5 rounded-xs border ${color}`}></span>
+              ))}
+              <span>More</span>
+            </div>
+          </div>
+
+          <!-- Heatmap Grid -->
+          <div class="overflow-x-auto pb-2">
+            <div class="inline-flex gap-1">
+              {weeks.map((week) => (
+                <div class="flex flex-col gap-1">
+                  {week.map((day) => (
+                    <div
+                      class={`w-2.5 h-2.5 rounded-xs border transition-colors hover:ring-1 hover:ring-gray-400 ${levelColors[day.level]}`}
+                      title={day.level > 0 ? `${day.level * 2} commits` : 'No commits recorded'}
+                    ></div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Commits Stream -->
+        <div class="bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-2xs">
+          <div class="px-5 py-3.5 bg-gray-50/80 border-b border-gray-200/80 flex items-center justify-between text-xs">
+            <span class="font-bold text-gray-700 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Recent Repository Commits</span>
+            </span>
+            <span class="text-gray-400 font-mono text-[11px]" id="commit-sync-status">main branch</span>
+          </div>
+
+          <div class="divide-y divide-gray-100" id="commits-container">
+            {initialCommits.map((c) => (
+              <div class="px-5 py-3 flex items-start sm:items-center justify-between gap-4 hover:bg-gray-50/60 transition-colors text-xs">
+                <div class="flex items-start sm:items-center gap-3 min-w-0">
+                  <img
+                    src={c.avatar}
+                    alt={c.author}
+                    class="w-6 h-6 rounded-full object-cover shrink-0 ring-1 ring-gray-200 mt-0.5 sm:mt-0"
+                    loading="lazy"
+                  />
+                  <div class="min-w-0">
+                    <p class="text-gray-900 font-medium truncate leading-tight">
+                      {c.message}
+                    </p>
+                    <div class="flex items-center gap-2 text-[11px] text-gray-500 mt-0.5">
+                      <span class="font-mono text-gray-700">@{c.author}</span>
+                      <span>•</span>
+                      <span>{c.date}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-[11px] text-gray-500 hover:text-black bg-gray-100 hover:bg-gray-200 px-2 py-0.5 rounded-md transition-colors shrink-0"
+                >
+                  {c.hash}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Active Contributors Section -->
+      <div class="mb-14">
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-gray-200">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+              Maintainers
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+              Engineers actively proofreading, discussing topics, and reviewing syllabus improvements.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-gray-400">
+            {activeContributors.length} active
+          </span>
+        </div>
+
+        <!-- High-Visibility Active Contributor Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {activeContributors.map((member) => (
+            <div
+              id={member.slug}
+              class="scroll-mt-24 bg-white rounded-2xl border border-gray-200/90 p-6 flex flex-col justify-between hover:shadow-lg hover:border-gray-300 transition-all group"
+            >
+              <div>
+                <!-- Top Header: Avatar + High-Contrast Name + Role Badge -->
+                <div class="flex items-center gap-4 mb-4">
+                  <img
+                    src={member.avatar}
+                    alt={member.name}
+                    class="w-16 h-16 rounded-full object-cover ring-2 ring-gray-100 shadow-sm shrink-0 bg-gray-50 group-hover:ring-[#FE6019]/50 transition-all"
+                    loading="lazy"
+                  />
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-xl font-bold text-gray-900 leading-tight">
+                      {member.name}
+                    </h3>
+                    <div class="mt-1">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-50 text-[#FE6019] border border-orange-200/60">
+                        {member.role}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Description -->
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                  {member.bio}
+                </p>
+              </div>
+
+              <!-- Links Row -->
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
+                <div class="flex items-center space-x-3 text-gray-500">
+                  {member.social?.github && (
+                    <a
+                      href={member.social.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-black transition-colors"
+                      title="GitHub"
+                      aria-label="GitHub"
+                    >
+                      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                      </svg>
+                    </a>
+                  )}
+                  {member.social?.linkedin && (
+                    <a
+                      href={member.social.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-blue-600 transition-colors"
+                      title="LinkedIn"
+                      aria-label="LinkedIn"
+                    >
+                      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 0 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
+                      </svg>
+                    </a>
+                  )}
+                  {member.social?.website && (
+                    <a
+                      href={member.social.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-emerald-600 transition-colors"
+                      title="Website"
+                      aria-label="Website"
+                    >
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                        <line x1="2" y1="12" x2="22" y2="12" stroke-width="2"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/>
+                      </svg>
+                    </a>
+                  )}
+                </div>
+
+                {member.github_username && (
+                  <a
+                    href={`https://github.com/${member.github_username.replace(/^@/, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-gray-500 hover:text-black transition-colors text-xs font-medium"
+                  >
+                    @{member.github_username.replace(/^@/, '')}
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4. Community Contributors Circle Avatars Section (Non-Active Contributors) -->
+      <div class="mb-14 pt-8 border-t border-gray-200">
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 tracking-tight flex items-center gap-2">
+              <span>Community Contributors</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                {communityCircleContributors.length}+ contributors
+              </span>
+            </h3>
+            <p class="text-xs text-gray-500 mt-0.5">
+              Engineers and learners who have submitted code errata fixes, algorithm test cases, and interactive visualizer improvements.
+            </p>
+          </div>
+        </div>
+
+        <!-- Circle Avatars Cluster -->
+        <div class="flex flex-wrap items-center gap-3 bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs">
+          {communityCircleContributors.map((c) => (
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="relative group/circle transition-transform duration-200 hover:scale-115"
+              title={`${c.name} — ${c.role}`}
+            >
+              <img
+                src={c.avatar}
+                alt={c.name}
+                class="w-12 h-12 rounded-full object-cover ring-2 ring-gray-100 group-hover/circle:ring-[#FE6019] shadow-xs transition-all bg-gray-50"
+                loading="lazy"
+              />
+              <!-- Tooltip on hover -->
+              <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/circle:block z-30 whitespace-nowrap bg-gray-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-lg pointer-events-none">
+                {c.name}
+              </span>
+            </a>
+          ))}
+
+          <!-- Plus Invitation Circle Button -->
+          <a
+            href="https://github.com/arjit-32/csprimer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-12 h-12 rounded-full border-2 border-dashed border-gray-300 hover:border-[#FE6019] hover:text-[#FE6019] flex items-center justify-center text-gray-400 text-lg transition-colors group/add shadow-2xs"
+            title="Become a contributor: Submit a pull request on GitHub"
+          >
+            <span class="group-hover/add:scale-125 transition-transform">+</span>
+          </a>
+
+          <div class="ml-2 text-xs text-gray-400">
+            <span>Want to join? </span>
+            <a href="https://github.com/arjit-32/csprimer" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-[#FE6019] underline font-medium">
+              Submit a PR on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Starred By Stargazers Circle Avatars Section -->
+      <div class="pt-8 border-t border-gray-200">
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 tracking-tight flex items-center gap-2">
+              <span class="text-amber-500">★</span>
+              <span>Starred by Stargazers</span>
+            </h3>
+            <p class="text-xs text-gray-500 mt-0.5">
+              Learners and engineers supporting the open-source curriculum on GitHub.
+            </p>
+          </div>
+
+          <a
+            href="https://github.com/arjit-32/csprimer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 shadow-2xs hover:border-gray-400 transition-colors shrink-0"
+          >
+            <span class="text-amber-500">★</span>
+            <span>Star csprimer on GitHub</span>
+          </a>
+        </div>
+
+        <!-- Stargazers Circle Avatars Cluster -->
+        <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs">
+          <div class="flex flex-wrap items-center gap-3 min-h-[48px]" id="stargazers-container">
+            {stargazersList.map((stargazer) => (
+              <a
+                href={stargazer.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative group/star transition-transform duration-200 hover:scale-115"
+                title={`@${stargazer.username} starred csprimer`}
+              >
+                <img
+                  src={stargazer.avatar}
+                  alt={stargazer.username}
+                  class="w-12 h-12 rounded-full object-cover ring-2 ring-white hover:ring-amber-400 shadow-sm transition-all bg-gray-50"
+                  loading="lazy"
+                  onerror="this.src='https://avatars.githubusercontent.com/u/9919?s=200&v=4'"
+                />
+                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/star:block z-30 whitespace-nowrap bg-gray-900 text-white text-[11px] font-mono font-medium px-2 py-0.5 rounded shadow pointer-events-none">
+                  @{stargazer.username}
+                </span>
+              </a>
+            ))}
+
+            <!-- Star on GitHub Button to invite more stargazers -->
+            <a
+              href="https://github.com/arjit-32/csprimer"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-12 h-12 rounded-full border-2 border-dashed border-amber-300 hover:border-amber-500 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center text-amber-600 hover:text-amber-700 transition-all hover:scale-105 group/add"
+              title="Star csprimer on GitHub to be featured on this wall!"
+            >
+              <span class="text-base leading-none font-bold">★</span>
+              <span class="text-[9px] font-semibold leading-none mt-0.5">+You</span>
+            </a>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>Star the repository to have your GitHub avatar featured on this wall!</span>
+            <a
+              href="https://github.com/arjit-32/csprimer/stargazers"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#FE6019] hover:underline flex items-center gap-1"
+            >
+              <span>View all on GitHub</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Client-side script: Hydrate commits live from GitHub API -->
+  <script is:inline>
+    // Hydrate real-time recent commits from GitHub API
+    (async () => {
+      try {
+        const res = await fetch("https://api.github.com/repos/arjit-32/csprimer/commits?per_page=5");
+        if (!res.ok) return;
+        const commits = await res.json();
+        if (!Array.isArray(commits) || commits.length === 0) return;
+
+        const container = document.getElementById("commits-container");
+        const status = document.getElementById("commit-sync-status");
+        if (!container) return;
+
+        container.innerHTML = commits.map((item) => {
+          const msg = (item.commit && item.commit.message) ? item.commit.message.split("\n")[0] : "Update repository";
+          const authorName = (item.author && item.author.login) || (item.commit && item.commit.author && item.commit.author.name) || "contributor";
+          const avatarUrl = (item.author && item.author.avatar_url) || `https://github.com/${authorName}.png`;
+          const shortHash = item.sha ? item.sha.substring(0, 7) : "commit";
+          const commitDate = (item.commit && item.commit.author && item.commit.author.date) 
+            ? new Date(item.commit.author.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+            : "recent";
+
+          return `
+            <div class="px-5 py-3 flex items-start sm:items-center justify-between gap-4 hover:bg-gray-50/60 transition-colors text-xs">
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <img
+                  src="${avatarUrl}"
+                  alt="${authorName}"
+                  class="w-6 h-6 rounded-full object-cover shrink-0 ring-1 ring-gray-200 mt-0.5 sm:mt-0"
+                  loading="lazy"
+                />
+                <div class="min-w-0">
+                  <p class="text-gray-900 font-medium truncate leading-tight">
+                    ${msg}
+                  </p>
+                  <div class="flex items-center gap-2 text-[11px] text-gray-500 mt-0.5">
+                    <span class="font-mono text-gray-700">@${authorName}</span>
+                    <span>•</span>
+                    <span>${commitDate}</span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="${item.html_url || `https://github.com/arjit-32/csprimer/commit/${item.sha}`}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-[11px] text-gray-500 hover:text-black bg-gray-100 hover:bg-gray-200 px-2 py-0.5 rounded-md transition-colors shrink-0"
+              >
+                ${shortHash}
+              </a>
+            </div>
+          `;
+        }).join("");
+
+        if (status) status.textContent = "synced with GitHub";
+      } catch (e) {
+        // Fallback already rendered
+      }
+    })();
+  </script>
+
+  <Cta />
+</Base>

@@ -1,6 +1,5 @@
 ---
 title: Sort Colors
-author: Arjit Sharma
 categories:
   - DSA
 draft: false

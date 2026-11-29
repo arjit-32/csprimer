@@ -1,6 +1,5 @@
 ---
 title: Minimum Size Subarray Sum
-author: Arjit Sharma
 series: dsa-for-interviews
 categories:
   - DSA

@@ -83,8 +83,8 @@ const hasImage = imagePath && images[imagePath];
     </div>
 
     <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
-      <span class="text-xs text-gray-400 font-mono">
-        {post.data.year || (post.data.author ? humanize(post.data.author) : 'CSPrimer')}
+      <span class="text-xs text-gray-400 font-mono" title={post.data.year ? `Year Updated: ${post.data.year}` : undefined}>
+        {post.data.year ? `Updated ${post.data.year}` : (post.data.author ? humanize(post.data.author) : 'CSPrimer')}
       </span>
       <a
         href={`/articles/${post.slug}`}

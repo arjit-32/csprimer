@@ -1,6 +1,5 @@
 ---
 title: A Beginner’s Guide to HTTP and Web Pages
-author: Arjit Sharma
 meta_title: 'HTTP & Web Page Basics Explained  Request-Response, Caching & HTTPS'
 description: >-
   Explore how HTTP powers the modern web—from request-response cycles and

@@ -2,7 +2,6 @@
 title: Event-Driven Protocols for Asynchronous Updates
 meta_title: Event-Driven APIs- CS Guide | CS Primer
 description: Understand event-driven protocols. Learn asynchronous updates for scalable API design in web development.
-author: Arjit Sharma
 series: api
 categories: ["System-Design"]
 draft: false

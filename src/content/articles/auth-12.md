@@ -2,7 +2,6 @@
 title: RBAC vs ABAC Authorization
 meta_title: js
 description: js
-author: Arjit Sharma
 series: auth
 categories: ["Development"]
 draft: false
