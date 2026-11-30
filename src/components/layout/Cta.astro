@@ -8,40 +8,34 @@ const { className = "" } = Astro.props;
 const topicRequestUrl = "https://github.com/arjit-32/csprimer/issues/new?template=topic_request.yml";
 ---
 
-<section class={`px-4 sm:px-6 py-12 md:py-16 ${className}`}>
-  <div class="container max-w-5xl mx-auto">
-    <div class="rounded-3xl border border-gray-200/90 bg-white p-7 sm:p-10 lg:p-12 shadow-sm">
-      <div class="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
-        
-        <!-- Left: Broad Information & Topic Request -->
-        <div class="flex-1 text-center lg:text-left">
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 tracking-tight leading-tight mb-3">
-            Stay in the Loop
-          </h2>
+<section class={`px-4 sm:px-6 py-10 md:py-14 ${className}`}>
+  <div class="container max-w-xl mx-auto flex flex-col items-center">
+    <!-- Centered Substack Embed -->
+    <div class="w-full flex justify-center overflow-hidden rounded-2xl shadow-sm border border-zinc-200/80 bg-white">
+      <iframe
+        src="https://csprimer.substack.com/embed"
+        width="480"
+        height="320"
+        style="border: 0; background: white; max-width: 100%;"
+        frameborder="0"
+        scrolling="no"
+        title="Subscribe to CS Primer on Substack"
+      ></iframe>
+    </div>
 
-          <p class="text-zinc-600 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
-            Weekly-ish essays and podcast episodes unpacking how modern software, hardware, and tech businesses actually work under the hood.
-          </p>
-
-          <div class="flex items-center justify-center lg:justify-start gap-1.5 text-xs sm:text-sm text-zinc-500">
-            <span>Want a specific topic or interview breakdown?</span>
-            <a
-              href={topicRequestUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-semibold text-[#FE6019] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
-            >
-              <span>Request on GitHub</span>
-              <span>&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right: Substack Embed (Direct without nested border box) -->
-        <div class="w-full lg:w-[480px] shrink-0">
-        <iframe src="https://csprimer.substack.com/embed" width="480" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no"></iframe>
-        </div>
-      </div>
+    <!-- Community Topic Request -->
+    <div class="mt-4 flex items-center justify-center gap-1.5 text-xs sm:text-sm text-zinc-500">
+      <span>Want a specific topic or interview breakdown?</span>
+      <a
+        href={topicRequestUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-[#FE6019] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+      >
+        <span>Request on GitHub</span>
+        <span>&rarr;</span>
+      </a>
     </div>
   </div>
 </section>
+
