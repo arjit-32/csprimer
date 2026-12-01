@@ -1,0 +1,73 @@
+---
+title: "Happy Number"
+description: "Determine whether repeatedly replacing a number with the sum of squares of its digits eventually reaches 1."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/happy-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Write an algorithm to determine if a number `n` is happy.
+
+A happy number is a number defined by the following process:
+- Starting with any positive integer, replace the number by the sum of the squares of its digits.
+- Repeat the process until the number equals `1` (where it will stay), or it loops endlessly in a cycle which does not include `1`.
+- Those numbers for which this process ends in `1` are happy.
+
+Return `true` if `n` is a happy number, and `false` if not.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 19
+Output: true
+Explanation:
+1^2 + 9^2 = 82
+8^2 + 2^2 = 68
+6^2 + 8^2 = 100
+1^2 + 0^2 + 0^2 = 1
+```
+
+### Example 2
+
+```text
+Input:  n = 2
+Output: false
+Explanation: The sequence eventually enters a cycle (4 -> 16 -> 37 -> 58 -> 89 -> 145 -> 42 -> 20 -> 4) without ever reaching 1.
+```
+
+**Constraints:**
+- `1 <= n <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why Cannot It Grow Forever?">
+Even for large 10-digit numbers, the sum of squares of digits drops below `1000` after a single step (for example, `9,999,999,999` maps to `810`). Therefore the sequence must either reach `1` or repeat a previously visited number.
+</Accordion>
+
+<Accordion title="Hint 2 — Cycle Detection with a Hash Set">
+Write a helper function `nextNumber(x)` that sums the squares of the digits of `x`. Keep track of visited values in a `HashSet`: if `x == 1`, return `true`; if `x` is already in the set, return `false`.
+</Accordion>
+
+<Accordion title="Hint 3 — O(1) Space with Floyd's Tortoise and Hare">
+You can eliminate the `HashSet` by treating `nextNumber` as a linked list transition. Move `slow = nextNumber(slow)` and `fast = nextNumber(nextNumber(fast))` until `fast == 1` (happy) or `slow == fast` (cycle detected).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

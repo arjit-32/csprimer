@@ -1,0 +1,65 @@
+---
+title: "Encode and Decode Strings"
+description: "Design an algorithm to encode a list of strings to a single string and decode it back to the original list."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/encode-and-decode-strings/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design an algorithm to encode a list of strings to a single string. The encoded string is then sent over the network and is decoded back to the original list of strings.
+
+Implement `encode(strs)` and `decode(s)` so that `decode(encode(strs))` returns the exact original list `strs`, even when strings are empty or contain any ASCII characters (including delimiters like `#`, `/`, or digits).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  dummy_input = ["Hello","World"]
+Output: ["Hello","World"]
+Explanation: Encoder produces a single string, and decoder reconstructs ["Hello","World"].
+```
+
+### Example 2
+
+```text
+Input:  dummy_input = [""]
+Output: [""]
+```
+
+**Constraints:**
+- `1 <= strs.length <= 200`
+- `0 <= strs[i].length <= 200`
+- `strs[i]` contains any possible characters out of `256` valid ASCII characters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why Plain Delimiters Fail">
+Using a special separator like `","` or `"#"` alone fails because any character can appear inside the input strings themselves.
+</Accordion>
+
+<Accordion title="Hint 2 — Length-Prefix Framing">
+Prefix each string with its length followed by a fixed delimiter, such as `5#Hello` for `"Hello"`.
+</Accordion>
+
+<Accordion title="Hint 3 — Deterministic Decoding">
+During decoding, read digits until `#` to parse the length `len`, then slice the next `len` characters directly without inspecting their contents, and advance the pointer past them.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

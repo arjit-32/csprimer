@@ -1,0 +1,68 @@
+---
+title: "Number of Connected Components in Undirected Graph"
+description: "Count the number of connected components in an undirected graph given n vertices and an edge list."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You have a graph of `n` nodes. You are given an integer `n` and an array `edges` where `edges[i] = [ai, bi]` indicates that there is an edge between `ai` and `bi` in the graph.
+
+Return the number of connected components in the graph.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5, edges = [[0, 1], [1, 2], [3, 4]]
+Output: 2
+Explanation: Nodes {0, 1, 2} form one connected component and nodes {3, 4} form a second component.
+```
+
+### Example 2
+
+```text
+Input:  n = 5, edges = [[0, 1], [1, 2], [2, 3], [3, 4]]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= n <= 2000`
+- `1 <= edges.length <= 5000`
+- `edges[i].length == 2`
+- `0 <= ai <= bi < n`
+- `ai != bi`
+- There are no repeated edges.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Union-Find Decrementing Component Count">
+Initialize `components = n` with each node as its own parent. For every edge `[a, b]`, if `find(a) != find(b)`, union their sets and decrement `components` by `1`.
+</Accordion>
+
+<Accordion title="Hint 2 — Path Compression and Union by Rank">
+Adding path compression in `find` and union by rank/size keeps each union-find operation nearly `O(1)` amortized (`O(alpha(n))`), giving `O(V + E * alpha(V))` total time.
+</Accordion>
+
+<Accordion title="Hint 3 — DFS or BFS Alternative">
+You can also build an adjacency list and loop `i` from `0` to `n - 1`: whenever `!visited[i]`, increment the component counter and run DFS/BFS from `i` to mark its entire component visited in `O(V + E)` time and space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

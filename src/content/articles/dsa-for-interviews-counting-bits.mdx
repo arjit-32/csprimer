@@ -1,0 +1,71 @@
+---
+title: "Counting Bits"
+description: "Return an array containing the number of 1 bits for every integer from 0 to n."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/counting-bits/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, return an array `ans` of length `n + 1` such that for each `i` (`0 <= i <= n`), `ans[i]` is the number of `1`'s in the binary representation of `i`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 2
+Output: [0,1,1]
+Explanation:
+0 --> 0
+1 --> 1
+2 --> 10
+```
+
+### Example 2
+
+```text
+Input:  n = 5
+Output: [0,1,1,2,1,2]
+Explanation:
+0 --> 0
+1 --> 1
+2 --> 10
+3 --> 11
+4 --> 100
+5 --> 101
+```
+
+**Constraints:**
+- `0 <= n <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Reuse Previous Bit Counts">
+Instead of counting bits from scratch for every `i` in `O(n log n)` time, look for a relationship between `i` and a smaller number whose bit count is already computed.
+</Accordion>
+
+<Accordion title="Hint 2 — Right Shift Relation">
+Shifting `i` right by `1` bit gives `i >> 1`, which drops the least significant bit `i & 1`. Therefore, `ans[i] = ans[i >> 1] + (i & 1)`.
+</Accordion>
+
+<Accordion title="Hint 3 — Alternative Lowest-Set-Bit DP">
+You can also use `ans[i] = ans[i & (i - 1)] + 1`, because `i & (i - 1)` strips one `1` bit from `i` and produces a strictly smaller index. Both give `O(n)` time and `O(1)` extra space beyond the output array.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

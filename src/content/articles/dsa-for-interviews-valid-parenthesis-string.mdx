@@ -1,0 +1,69 @@
+---
+title: "Valid Parenthesis String"
+description: "Check whether a string containing '(', ')', and wildcard '*' characters can represent a valid parenthesis string."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/valid-parenthesis-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s` containing only three types of characters: `'('`, `')'` and `'*'`, return `true` if `s` is valid.
+
+The following rules define a valid string:
+- Any left parenthesis `'('` must have a corresponding right parenthesis `')'`.
+- Any right parenthesis `')'` must have a corresponding left parenthesis `'('`.
+- Left parenthesis `'('` must go before the corresponding right parenthesis `')'`.
+- `'*'` could be treated as a single right parenthesis `')'` or a single left parenthesis `'('` or an empty string `""`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "()"
+Output: true
+```
+
+### Example 2
+
+```text
+Input:  s = "(*)"
+Output: true
+```
+
+**Constraints:**
+- `1 <= s.length <= 100`
+- `s[i]` is `'('`, `')'` or `'*'`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Track a Range of Open Parentheses">
+Because each `'*'` can act as `'('` (`+1`), `')'` (`-1`), or `""` (`0`), the count of unmatched open `'('` characters at any prefix is not a single integer, but a contiguous range `[low, high]`.
+</Accordion>
+
+<Accordion title="Hint 2 — Updating [low, high]">
+- On `'('`: `low++`, `high++`
+- On `')'`: `low--`, `high--`
+- On `'*'`: `low--` (treat as `')'`), `high++` (treat as `'('`)
+</Accordion>
+
+<Accordion title="Hint 3 — Clamping and Validity Checks">
+If `high < 0` at any point, there are too many `')'` even in the best case, so return `false`. Otherwise clamp `low = Math.max(low, 0)` because negative unmatched opens are invalid branches we discard. At the end, return `low == 0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

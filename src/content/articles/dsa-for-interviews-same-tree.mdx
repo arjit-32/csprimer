@@ -1,0 +1,71 @@
+---
+title: "Same Tree"
+description: "Given the roots of two binary trees, determine whether they are structurally identical and have the same node values."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/same-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not.
+
+Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  p = [1, 2, 3], q = [1, 2, 3]
+Output: true
+Explanation: Both trees have identical structure and matching values at every position.
+```
+
+### Example 2
+
+```text
+Input:  p = [1, 2], q = [1, null, 2]
+Output: false
+```
+
+### Example 3
+
+```text
+Input:  p = [1, 2, 1], q = [1, 1, 2]
+Output: false
+```
+
+**Constraints:**
+- `The number of nodes in both trees is in the range [0, 100]`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Handle Null Base Cases First">
+Compare `p` and `q` simultaneously. If both are `null`, they match (`true`). If only one is `null`, their structures differ (`false`).
+</Accordion>
+
+<Accordion title="Hint 2 — Compare Values and Recurse">
+When both nodes are non-null, check `p.val == q.val` and recursively verify that `isSameTree(p.left, q.left)` and `isSameTree(p.right, q.right)` both return `true`.
+</Accordion>
+
+<Accordion title="Hint 3 — Iterative Queue Alternative">
+You can also push pairs `(p, q)` into a queue (or stack) and process them iteratively, checking null mismatches and value equality at each step in `O(n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

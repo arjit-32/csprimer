@@ -1,0 +1,67 @@
+---
+title: "Linked List Cycle"
+description: "Determine whether a singly linked list contains a cycle using constant extra space."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/linked-list-cycle/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `head`, the head of a linked list, determine if the linked list has a cycle in it.
+
+There is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the `next` pointer. Internally, `pos` is used to denote the index of the node that tail's `next` pointer is connected to, though `pos` is not passed as a parameter.
+
+Return `true` if there is a cycle in the linked list. Otherwise, return `false`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [3,2,0,-4], pos = 1
+Output: true
+Explanation: There is a cycle where the tail connects to the 1st node (0-indexed).
+```
+
+### Example 2
+
+```text
+Input:  head = [1], pos = -1
+Output: false
+```
+
+**Constraints:**
+- The number of the nodes in the list is in the range `[0, 10^4]`.
+- `-10^5 <= Node.val <= 10^5`
+- `pos` is `-1` or a valid index in the linked list.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Space vs. Pointer Trick">
+A hash set of visited node references solves this in `O(n)` space, but you can achieve `O(1)` space using two pointers moving at different speeds.
+</Accordion>
+
+<Accordion title="Hint 2 — Floyd's Tortoise and Hare">
+Initialize `slow = head` and `fast = head`. In each iteration, move `slow` by `1` step and `fast` by `2` steps.
+</Accordion>
+
+<Accordion title="Hint 3 — Meeting vs. Reaching Null">
+If there is a cycle, `fast` gains `1` step per iteration on `slow` inside the cycle and must eventually equal `slow`. If `fast` or `fast.next` reaches `null`, return `false`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

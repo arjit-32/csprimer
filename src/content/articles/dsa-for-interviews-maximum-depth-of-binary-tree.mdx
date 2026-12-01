@@ -1,0 +1,64 @@
+---
+title: "Maximum Depth of Binary Tree"
+description: "Given the root of a binary tree, return its maximum depth, defined as the number of nodes along the longest path from root to leaf."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return its maximum depth.
+
+A binary tree's **maximum depth** is the number of nodes along the longest path from the root node down to the farthest leaf node.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+Output: 3
+Explanation: The longest path from the root 3 goes through 20 to either 15 or 7, which contains 3 nodes.
+```
+
+### Example 2
+
+```text
+Input:  root = [1, null, 2]
+Output: 2
+```
+
+**Constraints:**
+- `The number of nodes in the tree is in the range [0, 10^4]`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Base Case and Subproblem">
+An empty tree (`root == null`) has depth `0`. For a non-empty node, how does its depth relate to the depths of its `left` and `right` subtrees?
+</Accordion>
+
+<Accordion title="Hint 2 — Recursive Relation">
+The maximum depth at any node is `1 + max(maxDepth(node.left), maxDepth(node.right))`. This naturally computes the height bottom-up in `O(n)` time.
+</Accordion>
+
+<Accordion title="Hint 3 — Iterative BFS Level Counting">
+Alternatively, perform a level-order traversal using a queue. Increment a `depth` counter once for each level processed until the queue becomes empty.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

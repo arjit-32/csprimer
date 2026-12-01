@@ -726,6 +726,59 @@
         </div>
       </div>
       <div class="modal-body modal-body-editor">
+        <details class="editor-meta-details" open>
+          <summary class="editor-meta-summary">
+            <span>Metadata &amp; Status</span>
+            <span id="editor-meta-badge-summary" style="font-weight: 500; color: var(--text-dim); text-transform: none;"></span>
+          </summary>
+          <div class="editor-meta-grid">
+            <div class="editor-meta-field editor-meta-field--span2">
+              <label for="editor-meta-title">Title</label>
+              <input type="text" id="editor-meta-title" class="text-input" placeholder="Article title">
+            </div>
+            <div class="editor-meta-field">
+              <label for="editor-meta-difficulty">Difficulty</label>
+              <select id="editor-meta-difficulty" class="select-input">
+                <option value="">None</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="editor-meta-field">
+              <label for="editor-meta-status">Syllabus Status</label>
+              <select id="editor-meta-status" class="select-input">
+                <option value="">Live (Published)</option>
+                <option value="in-progress">In Progress</option>
+                <option value="re-visiting">Re-visiting</option>
+                <option value="planned">Planned (Locked)</option>
+              </select>
+            </div>
+            <div class="editor-meta-field editor-meta-field--span2">
+              <label for="editor-meta-description">Description</label>
+              <input type="text" id="editor-meta-description" class="text-input" placeholder="Short description for SEO & summary">
+            </div>
+            <div class="editor-meta-field">
+              <label for="editor-meta-leetcode-url">Practice / LeetCode URL</label>
+              <input type="url" id="editor-meta-leetcode-url" class="text-input" placeholder="https://leetcode.com/problems/...">
+            </div>
+            <div class="editor-meta-field">
+              <div class="editor-meta-toggles">
+                <label class="editor-meta-checkbox">
+                  <input type="checkbox" id="editor-meta-draft">
+                  <span>Draft</span>
+                </label>
+                <label class="editor-meta-checkbox">
+                  <input type="checkbox" id="editor-meta-featured">
+                  <span>Featured</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </details>
         <div class="editor-split">
           <div class="editor-pane">
             <div class="pane-title">Markdown Source</div>

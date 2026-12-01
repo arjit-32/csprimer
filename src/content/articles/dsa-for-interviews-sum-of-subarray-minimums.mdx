@@ -1,0 +1,62 @@
+---
+title: "Sum of Subarray Minimums"
+description: "Compute the sum of the minimum value across every contiguous subarray modulo 10^9 + 7."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/sum-of-subarray-minimums/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `arr`, find the sum of `min(b)`, where `b` ranges over every contiguous subarray of `arr`. Since the answer may be large, return the answer modulo `10^9 + 7`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [3,1,2,4]
+Output: 17
+Explanation: Subarrays are [3], [1], [2], [4], [3,1], [1,2], [2,4], [3,1,2], [1,2,4], [3,1,2,4] with minimums summing to 17.
+```
+
+### Example 2
+
+```text
+Input:  arr = [11,81,94,43,3]
+Output: 444
+```
+
+**Constraints:**
+- `1 <= arr.length <= 3 * 10^4`
+- `1 <= arr[i] <= 3 * 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Contribution of Each Element">
+Instead of enumerating all `O(n^2)` subarrays, count for each index `i` how many subarrays have `arr[i]` as their minimum.
+</Accordion>
+
+<Accordion title="Hint 2 — Left and Right Boundaries">
+Find the distance `left[i]` to the previous smaller element and `right[i]` to the next smaller element using a monotonic increasing stack. The number of subarrays where `arr[i]` is minimum is `left[i] * right[i]`.
+</Accordion>
+
+<Accordion title="Hint 3 — Tie-Breaking for Equal Elements">
+To avoid double counting duplicate minimums, make one side strictly smaller (`<`) and the other side smaller or equal (`<=`) when finding boundaries.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

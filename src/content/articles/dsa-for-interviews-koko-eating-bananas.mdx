@@ -1,0 +1,67 @@
+---
+title: "Koko Eating Bananas"
+description: "Find the minimum integer eating speed k such that Koko can eat all banana piles within h hours."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/koko-eating-bananas/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Koko loves to eat bananas. There are `n` piles of bananas, where the `i`-th pile has `piles[i]` bananas. The guards have gone and will come back in `h` hours.
+
+Koko can decide her bananas-per-hour eating speed of `k`. Each hour, she chooses some pile of bananas and eats `k` bananas from that pile. If the pile has fewer than `k` bananas, she eats all of them instead and will not eat any more bananas during that hour.
+
+Koko likes to eat slowly but still wants to finish eating all the bananas before the guards return. Return the minimum integer `k` such that she can eat all the bananas within `h` hours.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  piles = [3,6,7,11], h = 8
+Output: 4
+Explanation: With k = 4, hours needed per pile are ceil(3/4) + ceil(6/4) + ceil(7/4) + ceil(11/4) = 1 + 2 + 2 + 3 = 8 hours.
+```
+
+### Example 2
+
+```text
+Input:  piles = [30,11,23,4,20], h = 5
+Output: 30
+```
+
+**Constraints:**
+- `1 <= piles.length <= 10^4`
+- `piles.length <= h <= 10^9`
+- `1 <= piles[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Monotonicity of Eating Speed">
+If Koko can finish all piles at speed `k`, she can also finish at any speed greater than `k`. Conversely, if she cannot finish at speed `k`, no slower speed will work.
+</Accordion>
+
+<Accordion title="Hint 2 — Search Space Bounds">
+The minimum possible eating speed is `1`, and the maximum speed ever needed is `max(piles)` (since eating faster than the largest pile still takes at least `1` hour per pile).
+</Accordion>
+
+<Accordion title="Hint 3 — Binary Search on the Answer">
+Binary search on `k` in `[1, max(piles)]`. For a candidate `mid`, compute total hours as the sum of `(pile + mid - 1) / mid` using 64-bit integers to avoid overflow, and narrow the search to find the smallest valid `k`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,86 @@
+---
+title: "Design Twitter"
+description: "Design a simplified Twitter system supporting posting tweets, following or unfollowing users, and retrieving the 10 most recent news feed tweets."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/design-twitter/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design a simplified version of Twitter where users can post tweets, follow/unfollow another user, and is able to see the `10` most recent tweets in the user's news feed.
+
+Implement the `Twitter` class:
+- `Twitter()` Initializes your twitter object.
+- `void postTweet(int userId, int tweetId)` Composes a new tweet with ID `tweetId` by the user `userId`. Each call to this function will be made with a unique `tweetId`.
+- `List<Integer> getNewsFeed(int userId)` Retrieves the `10` most recent tweet IDs in the user's news feed. Each item in the news feed must be posted by users who the user followed or by the user themself. Tweets must be **ordered from most recent to least recent**.
+- `void follow(int followerId, int followeeId)` The user with ID `followerId` started following the user with ID `followeeId`.
+- `void unfollow(int followerId, int followeeId)` The user with ID `followerId` started unfollowing the user with ID `followeeId`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["Twitter", "postTweet", "getNewsFeed", "follow", "postTweet", "getNewsFeed", "unfollow", "getNewsFeed"]
+[[], [1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]]
+Output:
+[null, null, [5], null, null, [6, 5], null, [5]]
+Explanation:
+Twitter twitter = new Twitter();
+twitter.postTweet(1, 5); // User 1 posts a new tweet (id = 5).
+twitter.getNewsFeed(1);  // User 1's news feed should return a list with 1 tweet id -> [5].
+twitter.follow(1, 2);    // User 1 follows user 2.
+twitter.postTweet(2, 6); // User 2 posts a new tweet (id = 6).
+twitter.getNewsFeed(1);  // User 1's news feed should return [6, 5].
+twitter.unfollow(1, 2);  // User 1 unfollows user 2.
+twitter.getNewsFeed(1);  // User 1's news feed should return [5].
+```
+
+### Example 2
+
+```text
+Input:
+["Twitter", "postTweet", "follow", "postTweet", "getNewsFeed"]
+[[], [1, 10], [1, 1], [1, 11], [1]]
+Output:
+[null, null, null, null, [11, 10]]
+Explanation: A user's own tweets appear once in their feed even if follow(1, 1) is called.
+```
+
+**Constraints:**
+- `1 <= userId, followerId, followeeId <= 500`
+- `0 <= tweetId <= 10^4`
+- `All the tweets have unique IDs`
+- `At most 3 * 10^4 calls will be made to postTweet, follow, unfollow, and getNewsFeed`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Assign a Global Monotonic Timestamp">
+`tweetId` values are not guaranteed to increase chronologically. Maintain a global incrementing `time` counter so every posted tweet records `(time++, tweetId)`.
+</Accordion>
+
+<Accordion title="Hint 2 — Store Follow Graph and Per-User Tweet Lists">
+Use a `Map` from `userId` to a `Set` of followees, and a `Map` from `userId` to their list (or linked list) of posted tweets ordered chronologically. Make sure a user always sees their own tweets without duplicating if they follow themselves.
+</Accordion>
+
+<Accordion title="Hint 3 — Merge K Sorted Lists with a Max-Heap">
+In `getNewsFeed(userId)`, gather the user and all their followees. Push the most recent tweet from each non-empty tweet list into a max-heap keyed by `time`. Pop up to `10` times, each time pushing the previous tweet from the popped user's list into the heap.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

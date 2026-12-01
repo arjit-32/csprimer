@@ -1,0 +1,69 @@
+---
+title: "Container With Most Water"
+description: "Find two vertical lines that together with the x-axis form a container holding the maximum amount of water."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/container-with-most-water/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `height` of length `n`. There are `n` vertical lines drawn such that the two endpoints of the `i`-th line are `(i, 0)` and `(i, height[i])`.
+
+Find two lines that together with the x-axis form a container, such that the container contains the most water.
+
+Return the maximum amount of water a container can store.
+
+Notice that you may not slant the container.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  height = [1,8,6,2,5,4,8,3,7]
+Output: 49
+Explanation: The vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water the container can contain is 49 (between index 1 with height 8 and index 8 with height 7).
+```
+
+### Example 2
+
+```text
+Input:  height = [1,1]
+Output: 1
+```
+
+**Constraints:**
+- `n == height.length`
+- `2 <= n <= 10^5`
+- `0 <= height[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Area Formula">
+For any two lines at indices `left` and `right` (`left < right`), the water held is `(right - left) * Math.min(height[left], height[right])`.
+</Accordion>
+
+<Accordion title="Hint 2 — Start With Maximum Width">
+Begin with `left = 0` and `right = n - 1` so the width is maximized. As you move inward, the width strictly decreases, so you can only get a larger area by finding a taller limiting line.
+</Accordion>
+
+<Accordion title="Hint 3 — Greedy Pointer Movement">
+Always move the pointer pointing to the shorter line inward (`if (height[left] < height[right]) left++; else right--;`). Keeping the shorter line and moving the taller one can never improve the area because the height remains capped by the shorter line while the width shrinks.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

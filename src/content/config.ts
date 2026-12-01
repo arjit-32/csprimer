@@ -22,7 +22,8 @@ const blogCollection = defineCollection({
     status: articleStatusEnum,
     project: z.boolean().optional(),
     part: z.number().optional(),
-    difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']).optional(),
+    difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced', 'Easy', 'Medium', 'Hard']).optional(),
+    leetcode_url: z.string().optional(),
     github_url: z.string().optional(),
     live_url: z.string().optional(),
   }),
@@ -58,6 +59,7 @@ const seriesCollection = defineCollection({
         url: z.string(),
         title: z.string(),
         status: articleStatusEnum,
+        difficulty: z.enum(['Easy', 'Medium', 'Hard']).optional(),
       })),
     })),
     resources: z.array(z.object({

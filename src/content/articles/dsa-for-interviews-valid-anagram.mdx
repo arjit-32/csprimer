@@ -1,0 +1,64 @@
+---
+title: "Valid Anagram"
+description: "Given two strings s and t, return true if t is an anagram of s, and false otherwise."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/valid-anagram/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.
+
+An **anagram** is a word or phrase formed by rearranging the letters of a different word or phrase, using all the original letters exactly once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "anagram", t = "nagaram"
+Output: true
+Explanation: Both strings contain the exact same characters with the same frequencies.
+```
+
+### Example 2
+
+```text
+Input:  s = "rat", t = "car"
+Output: false
+```
+
+**Constraints:**
+- `1 <= s.length, t.length <= 5 * 10^4`
+- `s` and `t` consist of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Quick Length Check">
+If `s` and `t` have different lengths, they cannot be anagrams. Return `false` immediately.
+</Accordion>
+
+<Accordion title="Hint 2 — Sorting vs. Frequency Counting">
+Sorting both strings takes `O(n log n)` time, whereas counting character frequencies in a fixed-size array of length `26` takes `O(n)` time and `O(1)` space.
+</Accordion>
+
+<Accordion title="Hint 3 — Single Counter Array">
+Increment the count for each character in `s` and decrement for each character in `t`. At the end, every entry in the `26`-element array should be `0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

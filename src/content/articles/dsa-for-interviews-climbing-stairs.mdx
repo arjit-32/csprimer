@@ -1,0 +1,64 @@
+---
+title: "Climbing Stairs"
+description: "Count the number of distinct ways to reach the top of an n-step staircase taking 1 or 2 steps at a time."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/climbing-stairs/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are climbing a staircase that takes `n` steps to reach the top.
+
+During each move, you may climb either `1` step or `2` steps. Compute the total number of distinct sequences of moves that bring you to step `n`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 2
+Output: 2
+Explanation: There are two ways to reach step 2: (1 + 1) or (2).
+```
+
+### Example 2
+
+```text
+Input:  n = 3
+Output: 3
+Explanation: There are three ways to reach step 3: (1 + 1 + 1), (1 + 2), or (2 + 1).
+```
+
+**Constraints:**
+- `1 <= n <= 45`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Last Step Breakdown">
+To arrive at step `i`, your final move must have been either a single step from `i - 1` or a double step from `i - 2`.
+</Accordion>
+
+<Accordion title="Hint 2 — Recurrence Relation">
+Let `ways(i)` be the number of distinct ways to reach step `i`. Then `ways(i) = ways(i - 1) + ways(i - 2)` with base cases `ways(1) = 1` and `ways(2) = 2`.
+</Accordion>
+
+<Accordion title="Hint 3 — Constant Space Optimization">
+Because each state depends only on the previous two states, you can compute the answer iteratively using just two variables in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

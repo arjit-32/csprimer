@@ -1,0 +1,65 @@
+---
+title: "Find the Duplicate Number"
+description: "Find the repeated integer in an array of n + 1 integers in [1, n] without modifying the array or using extra space."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/find-the-duplicate-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums` containing `n + 1` integers where each integer is in the range `[1, n]` inclusive, there is only one repeated number in `nums`. Return this repeated number.
+
+You must solve the problem without modifying the array `nums` and using only constant `O(1)` extra space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,3,4,2,2]
+Output: 2
+```
+
+### Example 2
+
+```text
+Input:  nums = [3,1,3,4,2]
+Output: 3
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `nums.length == n + 1`
+- `1 <= nums[i] <= n`
+- All the integers in `nums` appear only once except for precisely one integer which appears two or more times.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Model the Array as a Functional Graph">
+Treat index `i` as a node with a directed edge `i -> nums[i]`. Since values are in `[1, n]`, every index maps cleanly inside `[0, n]` and index `0` has no incoming edge.
+</Accordion>
+
+<Accordion title="Hint 2 — Duplicate Value Creates a Cycle Entrance">
+Because two different indices hold the duplicate value `d`, two paths point into node `d`, making `d` the entry point of a cycle reachable from index `0`.
+</Accordion>
+
+<Accordion title="Hint 3 — Floyd's Cycle Detection in Two Phases">
+Run `slow = nums[slow]` and `fast = nums[nums[fast]]` until they meet. Then reset `slow = 0` and advance both `slow = nums[slow]` and `fast = nums[fast]` one step at a time until they meet at the duplicate number.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

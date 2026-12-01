@@ -1,0 +1,64 @@
+---
+title: "Partition Equal Subset Sum"
+description: "Determine whether an array of positive integers can be split into two subsets with equal total sums."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/partition-equal-subset-sum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `nums` containing only positive integers.
+
+Return `true` if `nums` can be partitioned into two disjoint subsets whose element sums are identical, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,5,11,5]
+Output: true
+Explanation: The array can be split into [1, 5, 5] and [11], both summing to 11.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,2,3,5]
+Output: false
+```
+
+**Constraints:**
+- `1 <= nums.length <= 200`
+- `1 <= nums[i] <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Parity and Target Sum">
+Let `total` be the sum of all elements in `nums`. If `total` is odd, an equal two-way partition is impossible (`false`). Otherwise, the problem reduces to checking whether any subset sums to `target = total / 2`.
+</Accordion>
+
+<Accordion title="Hint 2 — 0/1 Knapsack Subset Sum">
+Maintain a boolean array `dp` of size `target + 1`, where `dp[s]` indicates whether sum `s` is achievable using a subset of processed elements, starting with `dp[0] = true`.
+</Accordion>
+
+<Accordion title="Hint 3 — Reverse Iteration Order">
+For each number `num` in `nums`, iterate `s` downward from `target` down to `num` and set `dp[s] = dp[s] || dp[s - num]`. Iterating backward prevents reusing the same element multiple times.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

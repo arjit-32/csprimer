@@ -491,3 +491,40 @@
     @apply mb-5 inline-block h-5 rounded px-1 py-0.5 text-xs text-white;
   }
 }
+
+// DSA difficulty pills (used in DSA course syllabus, sidebar navbar, and article header)
+.difficulty-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  line-height: 1.25;
+
+  &--sm {
+    font-size: 0.625rem;
+    padding: 2px 7px;
+  }
+
+  &--easy {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+  }
+
+  &--medium {
+    background: #fffbeb;
+    color: #b45309;
+    border-color: #fde68a;
+  }
+
+  &--hard {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3;
+  }
+}

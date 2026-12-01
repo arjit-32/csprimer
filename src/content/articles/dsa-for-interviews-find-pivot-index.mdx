@@ -1,0 +1,66 @@
+---
+title: "Find Pivot Index"
+description: "Given an array of integers nums, calculate the leftmost pivot index where the left sum equals the right sum."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/find-pivot-index/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums`, calculate the **pivot index** of this array.
+
+The **pivot index** is the index where the sum of all the numbers strictly to the left of the index is equal to the sum of all the numbers strictly to the index's right.
+
+If the index is on the left edge of the array, then the left sum is `0` because there are no elements to the left. This also applies to the right edge of the array. Return the **leftmost pivot index**, or `-1` if no such index exists.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,7,3,6,5,6]
+Output: 3
+Explanation: Left sum = nums[0] + nums[1] + nums[2] = 1 + 7 + 3 = 11; right sum = nums[4] + nums[5] = 5 + 6 = 11.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,2,3]
+Output: -1
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `-1000 <= nums[i] <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Total Sum Relationship">
+Let `totalSum` be the sum of all elements in `nums`. For any index `i`, `rightSum = totalSum - leftSum - nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 2 — Avoid Extra Arrays">
+You do not need prefix and suffix arrays; a single pass for `totalSum` followed by a running `leftSum` variable uses `O(1)` extra space.
+</Accordion>
+
+<Accordion title="Hint 3 — Return the First Match">
+Iterate `i` from `0` to `nums.length - 1`. If `leftSum == totalSum - leftSum - nums[i]`, return `i`; otherwise add `nums[i]` to `leftSum`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Generate Parentheses"
+description: "Given n pairs of parentheses, generate all combinations of well-formed parentheses."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/generate-parentheses/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `n` pairs of parentheses, write a function to generate all combinations of well-formed parentheses.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 3
+Output: ["((()))", "(()())", "(())()", "()(())", "()()()"]
+Explanation: All 5 strings of length 6 have balanced opening and closing parentheses.
+```
+
+### Example 2
+
+```text
+Input:  n = 1
+Output: ["()"]
+```
+
+**Constraints:**
+- `1 <= n <= 8`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Track Open and Close Counts">
+A partial string is valid as a prefix of a well-formed parentheses string if and only if at every point the number of `)` used does not exceed the number of `(` used, and neither exceeds `n`.
+</Accordion>
+
+<Accordion title="Hint 2 — Two Branching Rules">
+Maintain `open` and `close` counts with a `StringBuilder`:
+- You may append `(` whenever `open < n`.
+- You may append `)` whenever `close < open`.
+When `open == n && close == n`, record the built string.
+</Accordion>
+
+<Accordion title="Hint 3 — Catalan Number Growth">
+Because invalid prefixes are pruned immediately, every leaf reached is a valid combination. The number of valid strings is the `n`-th Catalan number, roughly `O(4^n / sqrt(n))`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

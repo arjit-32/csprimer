@@ -1,0 +1,67 @@
+---
+title: "Reconstruct Itinerary"
+description: "Reconstruct a valid flight itinerary starting at JFK that uses every airline ticket exactly once and is lexicographically smallest."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/reconstruct-itinerary/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a list of airline `tickets` where each entry `tickets[i] = [from_i, to_i]` represents a one-way flight departing from airport `from_i` and arriving at airport `to_i`.
+
+Reconstruct the complete travel itinerary starting from `"JFK"` such that every ticket in the input is used once and only once. You may assume at least one valid itinerary exists. If multiple valid itineraries exist, return the one that comes first in lexicographical order when comparing airport codes from left to right.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  tickets = [["MUC","LHR"],["JFK","MUC"],["SFO","SJC"],["LHR","SFO"]]
+Output: ["JFK","MUC","LHR","SFO","SJC"]
+```
+
+### Example 2
+
+```text
+Input:  tickets = [["JFK","SFO"],["JFK","ATL"],["SFO","ATL"],["ATL","JFK"],["ATL","SFO"]]
+Output: ["JFK","ATL","JFK","SFO","ATL","SFO"]
+Explanation: Another valid itinerary is ["JFK","SFO","ATL","JFK","ATL","SFO"], which is lexicographically larger at the second stop.
+```
+
+**Constraints:**
+- `1 <= tickets.length <= 300`
+- `tickets[i].length == 2`
+- `from_i.length == 3` and `to_i.length == 3`
+- `from_i` and `to_i` consist of uppercase English letters.
+- `from_i != to_i`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Eulerian Path Problem">
+Using every directed edge (ticket) exactly once corresponds to finding an Eulerian path in a directed multigraph starting from `"JFK"`.
+</Accordion>
+
+<Accordion title="Hint 2 — Hierholzer's Algorithm">
+Sort outgoing destinations for each airport in ascending order (or store them in a min-heap) so that you always attempt the lexicographically smallest destination first.
+</Accordion>
+
+<Accordion title="Hint 3 — Post-Order Recording">
+In Hierholzer's algorithm, recursively consume outgoing edges until stuck at a dead-end airport, then append that airport to the result (or prepend to a linked list). Reversing the post-order list yields the exact Eulerian itinerary.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

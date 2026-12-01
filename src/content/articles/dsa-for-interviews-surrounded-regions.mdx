@@ -1,0 +1,69 @@
+---
+title: "Surrounded Regions"
+description: "Capture all regions of Os that are completely surrounded by Xs in a 2D character board."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/surrounded-regions/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `m x n` matrix `board` containing `'X'` and `'O'`, capture regions that are surrounded:
+- **Connect**: A cell is connected to adjacent cells horizontally or vertically.
+- **Region**: To form a region, connect every `'O'` cell.
+- **Surround**: A region is surrounded if none of the `'O'` cells in that region are on the edge of the board.
+
+To capture a surrounded region, replace all `'O'`s with `'X'`s in-place within the input matrix `board`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  board = [["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],["X","O","X","X"]]
+Output: [["X","X","X","X"],["X","X","X","X"],["X","X","X","X"],["X","O","X","X"]]
+Explanation: The top-middle region of 'O's is completely surrounded by 'X's and becomes 'X's. The bottom 'O' at (3,1) is on the border, so it remains 'O'.
+```
+
+### Example 2
+
+```text
+Input:  board = [["X"]]
+Output: [["X"]]
+```
+
+**Constraints:**
+- `m == board.length`
+- `n == board[i].length`
+- `1 <= m, n <= 200`
+- `board[i][j]` is `'X'` or `'O'`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Which Os Cannot Be Captured?">
+An `'O'` cell survives if and only if it belongs to a connected component of `'O'`s that touches at least one border cell of `board`. Every other `'O'` is guaranteed to be completely surrounded by `'X'`s.
+</Accordion>
+
+<Accordion title="Hint 2 — Mark Border-Connected Os Temporarily">
+Run DFS or BFS starting from every `'O'` on the four borders (top row, bottom row, left column, right column) and mark all reachable `'O'`s with a temporary placeholder such as `'T'`.
+</Accordion>
+
+<Accordion title="Hint 3 — Two-Pass Final Transformation">
+After the border traversal, scan the entire board: turn any remaining `'O'` into `'X'` (captured), and restore every `'T'` back to `'O'` (safe). This takes `O(m * n)` time and `O(1)` extra grid space (aside from traversal stack/queue).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

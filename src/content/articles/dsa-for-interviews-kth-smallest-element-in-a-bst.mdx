@@ -1,0 +1,64 @@
+---
+title: "Kth Smallest Element in a BST"
+description: "Given the root of a binary search tree and an integer k, return the kth smallest 1-indexed value among all nodes in the tree."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary search tree, and an integer `k`, return the `kth` smallest value (**1-indexed**) of all the values of the nodes in the tree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 1, 4, null, 2], k = 1
+Output: 1
+Explanation: The sorted node values are [1, 2, 3, 4], and the 1st smallest value is 1.
+```
+
+### Example 2
+
+```text
+Input:  root = [5, 3, 6, 2, 4, null, null, 1], k = 3
+Output: 3
+Explanation: The sorted node values are [1, 2, 3, 4, 5, 6], and the 3rd smallest value is 3.
+```
+
+**Constraints:**
+- `The number of nodes in the tree is n`
+- `1 <= k <= n <= 10^4`
+- `0 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — In-Order Traversal Gives Sorted Order">
+An in-order traversal (left, root, right) of any binary search tree visits all nodes in ascending order of their values.
+</Accordion>
+
+<Accordion title="Hint 2 — Stop Early at the kth Node">
+Using an explicit stack for iterative in-order traversal lets you decrement `k` each time you pop a node and return immediately once `k == 0`, taking `O(h + k)` time instead of visiting the entire tree.
+</Accordion>
+
+<Accordion title="Hint 3 — Follow-Up for Frequent Modifications">
+If the BST is modified often with insertions and deletions and you need frequent `kth` smallest queries, augment each node with the `size` of its subtree so you can find the `kth` element in `O(h)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

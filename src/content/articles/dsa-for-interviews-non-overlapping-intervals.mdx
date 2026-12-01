@@ -1,0 +1,66 @@
+---
+title: "Non-overlapping Intervals"
+description: "Find the minimum number of intervals to remove so that the remaining intervals do not overlap."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/non-overlapping-intervals/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of intervals `intervals` where `intervals[i] = [start_i, end_i]`, return the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
+
+Note that intervals which only touch at a point are non-overlapping. For example, `[1, 2]` and `[2, 3]` are non-overlapping.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  intervals = [[1,2],[2,3],[3,4],[1,3]]
+Output: 1
+Explanation: [1,3] can be removed and the rest of the intervals are non-overlapping.
+```
+
+### Example 2
+
+```text
+Input:  intervals = [[1,2],[1,2],[1,2]]
+Output: 2
+Explanation: You need to remove two [1,2] to make the rest of the intervals non-overlapping.
+```
+
+**Constraints:**
+- `1 <= intervals.length <= 10^5`
+- `intervals[i].length == 2`
+- `-5 * 10^4 <= start_i < end_i <= 5 * 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Dual Problem: Activity Selection">
+Removing the minimum number of intervals is equivalent to keeping the maximum number of non-overlapping intervals.
+</Accordion>
+
+<Accordion title="Hint 2 — Greedy Choice on End Time">
+If two intervals overlap, which one should you keep? Keeping the interval with the smaller `end_i` leaves the most room for future intervals.
+</Accordion>
+
+<Accordion title="Hint 3 — Sort and Track Previous End">
+Sort `intervals` by `end_i` ascending (or by `start_i` and keep `min(prevEnd, currEnd)` on overlap). Whenever `currStart < prevEnd`, increment the removal count; otherwise update `prevEnd = currEnd`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

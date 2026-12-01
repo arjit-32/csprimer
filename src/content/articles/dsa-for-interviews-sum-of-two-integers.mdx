@@ -1,0 +1,60 @@
+---
+title: "Sum of Two Integers"
+description: "Calculate the sum of two integers without using the + or - arithmetic operators."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/sum-of-two-integers/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integers `a` and `b`, return the sum of the two integers without using the operators `+` and `-`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = 1, b = 2
+Output: 3
+```
+
+### Example 2
+
+```text
+Input:  a = 2, b = 3
+Output: 5
+```
+
+**Constraints:**
+- `-1000 <= a, b <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Separate Sum Without Carry from Carry">
+In binary addition, adding two bits without considering carry is bitwise XOR (`a ^ b`). A carry is generated only where both bits are `1`, which is `(a & b) << 1`.
+</Accordion>
+
+<Accordion title="Hint 2 — Iterative Bitwise Addition">
+Repeatedly replace `a` with `a ^ b` (partial sum) and `b` with `(a & b) << 1` (carry) until `b == 0`. At that point, no carries remain and `a` holds the final sum.
+</Accordion>
+
+<Accordion title="Hint 3 — Handling Negative Numbers">
+In Java, integers are fixed 32-bit two's complement values, so `(a & b) << 1` naturally handles negative numbers and terminates within at most 32 iterations. (In languages with arbitrary-precision ints like Python, mask intermediate results with `0xFFFFFFFF`.)
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

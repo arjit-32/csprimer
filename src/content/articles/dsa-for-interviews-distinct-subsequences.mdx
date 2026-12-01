@@ -1,0 +1,70 @@
+---
+title: "Distinct Subsequences"
+description: "Count the number of distinct subsequences of string s that equal string t."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/distinct-subsequences/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s` and `t`, return the number of distinct subsequences of `s` which equals `t`.
+
+The test cases are generated so that the answer fits on a 32-bit signed integer.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "rabbbit", t = "rabbit"
+Output: 3
+Explanation:
+As shown below, there are 3 ways you can generate "rabbit" from s.
+rabb[b]it -> skip the 3rd 'b'
+rab[b]bit -> skip the 2nd 'b'
+ra[b]bbit -> skip the 1st 'b'
+```
+
+### Example 2
+
+```text
+Input:  s = "babgbag", t = "bag"
+Output: 5
+Explanation:
+There are 5 subsequences of "babgbag" that form "bag".
+```
+
+**Constraints:**
+- `1 <= s.length, t.length <= 1000`
+- `s` and `t` consist of English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — DP State and Base Cases">
+Let `dp[i][j]` be the number of distinct subsequences of `s[0..i-1]` that equal `t[0..j-1]`. An empty `t` can always be formed in `1` way (`dp[i][0] = 1`), while an empty `s` cannot form a non-empty `t` (`dp[0][j] = 0` for `j > 0`).
+</Accordion>
+
+<Accordion title="Hint 2 — Choice When Characters Match">
+We can always choose to skip `s[i - 1]`, contributing `dp[i - 1][j]`. If `s[i - 1] == t[j - 1]`, we can also match them together, adding `dp[i - 1][j - 1]`.
+</Accordion>
+
+<Accordion title="Hint 3 — 1D Space Optimization">
+Update a 1D array `dp[j]` of size `t.length + 1` in reverse order (`j` from `t.length` down to `1`) so that `dp[j - 1]` still holds the value from the previous row `i - 1`. Use `long` or `unsigned` intermediate values if overflow during intermediate steps is possible.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

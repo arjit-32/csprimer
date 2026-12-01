@@ -1,0 +1,70 @@
+---
+title: "Regular Expression Matching"
+description: "Implement regular expression matching supporting '.' and '*' across the entire input string."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/regular-expression-matching/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an input string `s` and a pattern `p`, implement regular expression matching with support for `'.'` and `'*'` where:
+- `'.'` matches any single character.
+- `'*'` matches zero or more of the preceding element.
+
+The matching should cover the entire input string (not partial).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aa", p = "a"
+Output: false
+Explanation: "a" does not match the entire string "aa".
+```
+
+### Example 2
+
+```text
+Input:  s = "ab", p = ".*"
+Output: true
+Explanation: ".*" means "zero or more (*) of any character (.)".
+```
+
+**Constraints:**
+- `1 <= s.length <= 20`
+- `1 <= p.length <= 20`
+- `s` contains only lowercase English letters.
+- `p` contains only lowercase English letters, `'.'`, and `'*'`.
+- It is guaranteed for each appearance of the character `'*'`, there will be a previous valid character to match.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Handle '*' as a Two-Character Unit">
+A `'*'` never stands alone; it always modifies the character right before it (`x*`). When `p[j - 1] == '*'`, consider two possibilities: using `x*` zero times or using it at least once.
+</Accordion>
+
+<Accordion title="Hint 2 — DP State Definition">
+Let `dp[i][j]` be whether `s[0..i-1]` matches `p[0..j-1]`. Initialize `dp[0][0] = true`, and for `i = 0`, `dp[0][j] = dp[0][j - 2]` whenever `p[j - 1] == '*'` (matching zero occurrences).
+</Accordion>
+
+<Accordion title="Hint 3 — Transition Formulas">
+If `p[j - 1]` is a letter or `'.'`, `dp[i][j] = dp[i - 1][j - 1]` when `s[i - 1]` matches `p[j - 1]`. If `p[j - 1] == '*'`, `dp[i][j]` is `dp[i][j - 2]` (zero occurrences) OR (`dp[i - 1][j]` if `s[i - 1]` matches `p[j - 2]`, consuming one more matching character).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

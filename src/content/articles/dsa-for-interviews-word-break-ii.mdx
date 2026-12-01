@@ -1,0 +1,67 @@
+---
+title: "Word Break II"
+description: "Return all possible sentences formed by inserting spaces into string s using words from a dictionary."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/word-break-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s` and a dictionary of strings `wordDict`, add spaces in `s` to construct a sentence where each word is a valid dictionary word. Return all such possible sentences in any order.
+
+Note that the same word in the dictionary may be reused multiple times in the segmentation.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "catsanddog", wordDict = ["cat","cats","and","sand","dog"]
+Output: ["cats and dog","cat sand dog"]
+```
+
+### Example 2
+
+```text
+Input:  s = "pineapplepenapple", wordDict = ["apple","pen","applepen","pine","pineapple"]
+Output: ["pine apple pen apple","pineapple pen apple","pine applepen apple"]
+Explanation: Note that you are allowed to reuse a dictionary word.
+```
+
+**Constraints:**
+- `1 <= s.length <= 20`
+- `1 <= wordDict.length <= 1000`
+- `1 <= wordDict[i].length <= 10`
+- `s` and `wordDict[i]` consist of only lowercase English letters.
+- All the strings of `wordDict` are unique.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Backtracking on Suffixes">
+Put `wordDict` into a `HashSet` for `O(1)` lookups. Recursively try splitting at every index `end` from `start + 1` to `s.length()`: if `s.substring(start, end)` is in the dictionary, recursively solve for `end` and prepend the matched word.
+</Accordion>
+
+<Accordion title="Hint 2 — Memoization to Avoid Recomputing Suffixes">
+Many paths may arrive at the same starting index `start`. Cache a map `memo[start]` storing the list of all valid sentences for the suffix `s[start..]`.
+</Accordion>
+
+<Accordion title="Hint 3 — Base Case and Pruning">
+When `start == s.length()`, return a list containing an empty string `""` (so callers know a complete valid segmentation ended cleanly). You can also run a quick `O(n^2)` Word Break I DP check beforehand to skip impossible inputs or prune dead-end indices.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

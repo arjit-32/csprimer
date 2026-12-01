@@ -1,0 +1,65 @@
+---
+title: "Meeting Rooms II"
+description: "Compute the minimum number of conference rooms required to host all given meeting intervals."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/meeting-rooms-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of meeting time intervals `intervals` where `intervals[i] = [start_i, end_i]`, return the minimum number of conference rooms required.
+
+A room freed at time `t` can immediately be reused by a meeting starting at time `t`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  intervals = [[0,30],[5,10],[15,20]]
+Output: 2
+Explanation: One room hosts [0,30], while a second room hosts [5,10] and then [15,20].
+```
+
+### Example 2
+
+```text
+Input:  intervals = [[7,10],[2,4]]
+Output: 1
+Explanation: [2,4] ends before [7,10] starts, so a single room is sufficient.
+```
+
+**Constraints:**
+- `1 <= intervals.length <= 10^4`
+- `0 <= start_i < end_i <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Maximum Concurrent Meetings">
+The minimum number of rooms required equals the maximum number of meetings happening simultaneously at any point in time.
+</Accordion>
+
+<Accordion title="Hint 2 — Min-Heap of End Times">
+Sort the meetings by `start_i`. Maintain a min-heap storing the `end_i` times of meetings currently occupying rooms. When a new meeting starts at `s`, if the earliest ending meeting has `minEnd <= s`, pop it from the heap because that room is now free.
+</Accordion>
+
+<Accordion title="Hint 3 — Two-Pointer Sweep Alternative">
+Alternatively, separate all `start` times and `end` times into two sorted arrays. Walk through `start` times with pointer `i` and `end` times with pointer `j`: if `starts[i] < ends[j]`, allocate a room; otherwise reuse a freed room by advancing `j`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

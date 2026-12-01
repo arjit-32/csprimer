@@ -1,0 +1,76 @@
+---
+title: "Clone Graph"
+description: "Return a deep copy of a connected undirected graph given a reference to one of its nodes."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/clone-graph/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a reference of a node in a connected undirected graph, return a deep copy (clone) of the graph.
+
+Each node in the graph contains a value (`int`) and a list (`List[Node]`) of its neighbors:
+
+```text
+class Node {
+    public int val;
+    public List<Node> neighbors;
+}
+```
+
+Test case format: For simplicity, each node's value is the same as the node's index (1-indexed). For example, the first node has `val == 1`, the second node has `val == 2`, and so on. The graph is represented in the test case using an adjacency list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]
+Output: [[2,4],[1,3],[2,4],[1,3]]
+Explanation: There are 4 nodes in the graph: node 1 connects to 2 and 4; node 2 connects to 1 and 3; node 3 connects to 2 and 4; node 4 connects to 1 and 3.
+```
+
+### Example 2
+
+```text
+Input:  adjList = [[]]
+Output: [[]]
+```
+
+**Constraints:**
+- The number of nodes in the graph is in the range `[0, 100]`.
+- `1 <= Node.val <= 100`
+- `Node.val` is unique for each node.
+- There are no repeated edges and no self-loops in the graph.
+- The graph is connected and all nodes can be visited starting from the given node.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Handle Cycles with a Map">
+Because the graph is undirected and may contain cycles, naively cloning neighbors recursively causes infinite loops. Use a `Map<Node, Node>` mapping each original node to its cloned counterpart.
+</Accordion>
+
+<Accordion title="Hint 2 — DFS or BFS Traversal">
+Don't forget the null input edge case (`node == null` returns `null`). In DFS: if `map.containsKey(node)`, return `map.get(node)` immediately. Otherwise, create `clone = new Node(node.val)`, put `(node, clone)` into the map BEFORE recursing on neighbors, and add `dfs(neighbor)` to `clone.neighbors`.
+</Accordion>
+
+<Accordion title="Hint 3 — Why Put Into Map Before Recursing">
+Inserting `(node, clone)` into the map before visiting neighbors ensures that if a cycle leads back to `node`, the recursive call finds `clone` already in the map and wires the edge without creating a duplicate node or looping forever. Time and space are `O(V + E)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

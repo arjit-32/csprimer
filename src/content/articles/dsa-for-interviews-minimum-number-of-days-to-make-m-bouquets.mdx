@@ -1,0 +1,71 @@
+---
+title: "Minimum Number of Days to Make m Bouquets"
+description: "Find the minimum number of days to wait so that you can form m bouquets of k adjacent bloomed flowers."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `bloomDay`, an integer `m`, and an integer `k`.
+
+You want to make `m` bouquets. To make a bouquet, you need to use `k` adjacent flowers from the garden.
+
+The garden consists of `n` flowers, where the `i`-th flower will bloom in `bloomDay[i]` days and can be used in exactly one bouquet.
+
+Return the minimum number of days you need to wait to be able to make `m` bouquets from the garden. If it is impossible to make `m` bouquets, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  bloomDay = [1,10,3,10,2], m = 3, k = 1
+Output: 3
+Explanation: After 3 days, flowers at indices 0, 2, and 4 have bloomed, giving 3 bouquets of size 1.
+```
+
+### Example 2
+
+```text
+Input:  bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3
+Output: 12
+```
+
+**Constraints:**
+- `bloomDay.length == n`
+- `1 <= n <= 10^5`
+- `1 <= bloomDay[i] <= 10^9`
+- `1 <= m <= 10^6`
+- `1 <= k <= n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Impossible Case Check">
+Before searching, notice that if `m * k > n` (using 64-bit multiplication to avoid overflow), there are not enough flowers in total, so you can immediately return `-1`.
+</Accordion>
+
+<Accordion title="Hint 2 — Greedy Bouquet Counting for a Given Day">
+For a candidate day `d`, scan the array and count consecutive flowers with `bloomDay[i] <= d`. Whenever the consecutive count reaches `k`, increment the bouquet count and reset the streak to `0`.
+</Accordion>
+
+<Accordion title="Hint 3 — Binary Search on Days">
+Because waiting longer never decreases the number of bouquets you can form, binary search on `d` in `[min(bloomDay), max(bloomDay)]` for the smallest day that yields at least `m` bouquets.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

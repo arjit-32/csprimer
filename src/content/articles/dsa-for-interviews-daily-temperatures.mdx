@@ -1,0 +1,62 @@
+---
+title: "Daily Temperatures"
+description: "For each day, find how many days you must wait until a warmer temperature occurs."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/daily-temperatures/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `temperatures` representing the daily temperatures, return an array `answer` such that `answer[i]` is the number of days you have to wait after the `i`-th day to get a warmer temperature. If there is no future day for which this is possible, keep `answer[i] == 0` instead.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  temperatures = [73,74,75,71,69,72,76,73]
+Output: [1,1,4,2,1,1,0,0]
+Explanation: Day 0 (73) waits 1 day for 74; day 2 (75) waits 4 days for 76.
+```
+
+### Example 2
+
+```text
+Input:  temperatures = [30,40,50,60]
+Output: [1,1,1,0]
+```
+
+**Constraints:**
+- `1 <= temperatures.length <= 10^5`
+- `30 <= temperatures[i] <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Next Greater Element Pattern">
+For each index `i`, you are looking for the earliest index `j > i` such that `temperatures[j] > temperatures[i]`.
+</Accordion>
+
+<Accordion title="Hint 2 — Monotonic Decreasing Stack">
+Maintain a stack of indices whose temperatures are in decreasing order from bottom to top. These represent days still waiting for a warmer day.
+</Accordion>
+
+<Accordion title="Hint 3 — Resolve Waiting Days on Arrival">
+When visiting day `i`, while the stack is non-empty and `temperatures[i] > temperatures[stack.peek()]`, pop `prev = stack.pop()` and set `answer[prev] = i - prev`. Then push `i`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -9,43 +9,19 @@
   "image": "../../assets/images/thumbnails/dsa-for-interviews.webp",
   "navbar": [
     {
-      "subheading": "Prefix Sum",
+      "subheading": "Arrays & Hashing",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-for-interviews-running-sum-of-1d-array",
-          "title": "Running Sum of 1D Array",
-          "status": "in-progress"
+          "url": "dsa-for-interviews-contains-duplicate",
+          "title": "Contains Duplicate"
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-range-sum-query",
-          "title": "Range Sum Query",
+          "url": "dsa-for-interviews-valid-anagram",
+          "title": "Valid Anagram",
           "status": "planned"
         },
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-equilibrium-point",
-          "title": "Equilibrium Point",
-          "status": "planned"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-find-the-highest-altitude",
-          "title": "Find the Highest Altitde",
-          "status": "planned"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-flipping-game",
-          "title": "Flipping Game",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "subheading": "Hashing",
-      "link": [
         {
           "type": "articles",
           "url": "dsa-for-interviews-two-sum",
@@ -54,43 +30,1175 @@
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-count-elements-with-maximum-frequency",
-          "title": "Count Elements With Maximum Frequency",
+          "url": "dsa-for-interviews-group-anagrams",
+          "title": "Group Anagrams",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-find-players-with-zero-or-one-losses",
-          "title": "Find Players With Zero or One Losses",
+          "url": "dsa-for-interviews-top-k-frequent-elements",
+          "title": "Top K Frequent Elements",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-encode-and-decode-strings",
+          "title": "Encode and Decode Strings",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-product-of-array-except-self",
+          "title": "Product of Array Except Self",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-valid-sudoku",
+          "title": "Valid Sudoku",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-longest-consecutive-sequence",
+          "title": "Longest Consecutive Sequence",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-first-missing-positive",
+          "title": "First Missing Positive",
           "status": "planned"
         }
       ]
     },
     {
-      "subheading": "Two Pointer",
+      "subheading": "Prefix Sum & Subarray HashMap",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-for-interviews-valid-pallindrome",
-          "title": "Valid Pallindrome",
+          "url": "dsa-for-interviews-range-sum-query-immutable",
+          "title": "Range Sum Query - Immutable",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-two-sum-2",
-          "title": "Two Sum (2)",
+          "url": "dsa-for-interviews-find-pivot-index",
+          "title": "Find Pivot Index",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-square-of-sorted-array",
-          "title": "Square of Sorted Array",
+          "url": "dsa-for-interviews-subarray-sum-equals-k",
+          "title": "Subarray Sum Equals K",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-sort-colors",
-          "title": "Sort Colors",
+          "url": "dsa-for-interviews-contiguous-array",
+          "title": "Contiguous Array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-subarray-sums-divisible-by-k",
+          "title": "Subarray Sums Divisible by K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-count-number-of-nice-subarrays",
+          "title": "Count Number of Nice Subarrays",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-subarrays-with-xor-k",
+          "title": "Subarrays with XOR K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-continuous-subarray-sum",
+          "title": "Continuous Subarray Sum",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Difference Array & Sweep Line",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-maximum-population-year",
+          "title": "Maximum Population Year",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-range-addition",
+          "title": "Range Addition",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-corporate-flight-bookings",
+          "title": "Corporate Flight Bookings",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-car-pooling",
+          "title": "Car Pooling",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-my-calendar-ii",
+          "title": "My Calendar II",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Kadane's & Majority Vote",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-majority-element-i",
+          "title": "Majority Element-I",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-kadanes-algorithm-maximum-subarray",
+          "title": "Kadane's Algorithm (Maximum Subarray)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-majority-element-ii",
+          "title": "Majority Element-II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-maximum-product-subarray",
+          "title": "Maximum Product Subarray",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-maximum-sum-circular-subarray",
+          "title": "Maximum Sum Circular Subarray",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Two Pointers",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-valid-palindrome",
+          "title": "Valid Palindrome",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-move-zeroes",
+          "title": "Move Zeroes",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-two-sum-ii-input-array-is-sorted",
+          "title": "Two Sum II - Input Array Is Sorted",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-sort-colors-dutch-national-flag",
+          "title": "Sort Colors (Dutch National Flag)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-3sum",
+          "title": "3Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-4sum",
+          "title": "4Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-container-with-most-water",
+          "title": "Container With Most Water",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-trapping-rain-water",
+          "title": "Trapping Rain Water",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Sliding Window",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-best-time-to-buy-and-sell-stock",
+          "title": "Best Time to Buy and Sell Stock",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-longest-substring-without-repeating-characters",
+          "title": "Longest Substring Without Repeating Characters",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-longest-repeating-character-replacement",
+          "title": "Longest Repeating Character Replacement",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-permutation-in-string",
+          "title": "Permutation in String",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-max-consecutive-ones-iii",
+          "title": "Max Consecutive Ones III",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-fruit-into-baskets",
+          "title": "Fruit Into Baskets",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-minimum-window-substring",
+          "title": "Minimum Window Substring",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-sliding-window-maximum",
+          "title": "Sliding Window Maximum",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Intervals",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-meeting-rooms",
+          "title": "Meeting Rooms",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-insert-interval",
+          "title": "Insert Interval",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-merge-intervals",
+          "title": "Merge Intervals",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-non-overlapping-intervals",
+          "title": "Non-overlapping Intervals",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-meeting-rooms-ii",
+          "title": "Meeting Rooms II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-minimum-interval-to-include-each-query",
+          "title": "Minimum Interval to Include Each Query",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Matrix & Grid Simulation",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-happy-number",
+          "title": "Happy Number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-plus-one",
+          "title": "Plus One",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-rotate-image",
+          "title": "Rotate Image",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-spiral-matrix",
+          "title": "Spiral Matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-set-matrix-zeroes",
+          "title": "Set Matrix Zeroes",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-pow-x-n",
+          "title": "Pow(x, n)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-multiply-strings",
+          "title": "Multiply Strings",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-detect-squares",
+          "title": "Detect Squares",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Binary Search (1D, Rotated & 2D)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-binary-search",
+          "title": "Binary Search",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-search-a-2d-matrix",
+          "title": "Search a 2D Matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-find-minimum-in-rotated-sorted-array",
+          "title": "Find Minimum in Rotated Sorted Array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-search-in-rotated-sorted-array",
+          "title": "Search in Rotated Sorted Array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-find-peak-element",
+          "title": "Find Peak Element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-single-element-in-a-sorted-array",
+          "title": "Single Element in a Sorted Array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-time-based-key-value-store",
+          "title": "Time Based Key-Value Store",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-median-of-two-sorted-arrays",
+          "title": "Median of Two Sorted Arrays",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Binary Search on Answer",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-koko-eating-bananas",
+          "title": "Koko Eating Bananas",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-capacity-to-ship-packages-within-d-days",
+          "title": "Capacity To Ship Packages Within D Days",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-minimum-number-of-days-to-make-m-bouquets",
+          "title": "Minimum Number of Days to Make m Bouquets",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-aggressive-cows",
+          "title": "Aggressive Cows",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-book-allocation-split-array-largest-sum",
+          "title": "Book Allocation / Split Array Largest Sum",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Stack & Monotonic Stack / Deque",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-valid-parentheses",
+          "title": "Valid Parentheses",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-min-stack",
+          "title": "Min Stack",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-evaluate-reverse-polish-notation",
+          "title": "Evaluate Reverse Polish Notation",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-daily-temperatures",
+          "title": "Daily Temperatures",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-car-fleet",
+          "title": "Car Fleet",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-next-greater-element-ii",
+          "title": "Next Greater Element II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-sum-of-subarray-minimums",
+          "title": "Sum of Subarray Minimums",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-largest-rectangle-in-histogram",
+          "title": "Largest Rectangle in Histogram",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Linked List",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-reverse-linked-list",
+          "title": "Reverse Linked List",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-merge-two-sorted-lists",
+          "title": "Merge Two Sorted Lists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-linked-list-cycle",
+          "title": "Linked List Cycle",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-reorder-list",
+          "title": "Reorder List",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-remove-nth-node-from-end-of-list",
+          "title": "Remove Nth Node From End of List",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-copy-list-with-random-pointer",
+          "title": "Copy List with Random Pointer",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-add-two-numbers",
+          "title": "Add Two Numbers",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-find-the-duplicate-number",
+          "title": "Find the Duplicate Number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-lru-cache",
+          "title": "LRU Cache",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-merge-k-sorted-lists",
+          "title": "Merge K Sorted Lists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-reverse-nodes-in-k-group",
+          "title": "Reverse Nodes in k-Group",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Binary Trees & BST",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-invert-binary-tree",
+          "title": "Invert Binary Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-maximum-depth-of-binary-tree",
+          "title": "Maximum Depth of Binary Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-diameter-of-binary-tree",
+          "title": "Diameter of Binary Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-balanced-binary-tree",
+          "title": "Balanced Binary Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-same-tree",
+          "title": "Same Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-subtree-of-another-tree",
+          "title": "Subtree of Another Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-lowest-common-ancestor-of-a-bst",
+          "title": "Lowest Common Ancestor of a BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-binary-tree-level-order-traversal",
+          "title": "Binary Tree Level Order Traversal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-binary-tree-right-side-view",
+          "title": "Binary Tree Right Side View",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-count-good-nodes-in-binary-tree",
+          "title": "Count Good Nodes in Binary Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-validate-binary-search-tree",
+          "title": "Validate Binary Search Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-kth-smallest-element-in-a-bst",
+          "title": "Kth Smallest Element in a BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-construct-binary-tree-from-preorder-and-inorder",
+          "title": "Construct Binary Tree from Preorder and Inorder",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-binary-tree-maximum-path-sum",
+          "title": "Binary Tree Maximum Path Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-serialize-and-deserialize-binary-tree",
+          "title": "Serialize and Deserialize Binary Tree",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Heap / Priority Queue",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-kth-largest-element-in-a-stream",
+          "title": "Kth Largest Element in a Stream",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-last-stone-weight",
+          "title": "Last Stone Weight",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-k-closest-points-to-origin",
+          "title": "K Closest Points to Origin",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-kth-largest-element-in-an-array",
+          "title": "Kth Largest Element in an Array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-task-scheduler",
+          "title": "Task Scheduler",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-design-twitter",
+          "title": "Design Twitter",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-find-median-from-data-stream",
+          "title": "Find Median from Data Stream",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Tries (Prefix Trees)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-implement-trie-prefix-tree",
+          "title": "Implement Trie (Prefix Tree)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-design-add-and-search-words-data-structure",
+          "title": "Design Add and Search Words Data Structure",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-word-search-ii",
+          "title": "Word Search II",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Recursion & Backtracking",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-subsets",
+          "title": "Subsets",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-combination-sum",
+          "title": "Combination Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-permutations",
+          "title": "Permutations",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-subsets-ii",
+          "title": "Subsets II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-combination-sum-ii",
+          "title": "Combination Sum II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-generate-parentheses",
+          "title": "Generate Parentheses",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-word-search",
+          "title": "Word Search",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-palindrome-partitioning",
+          "title": "Palindrome Partitioning",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-letter-combinations-of-a-phone-number",
+          "title": "Letter Combinations of a Phone Number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-n-queens",
+          "title": "N-Queens",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Graphs (BFS, DFS & Topological Sort)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-number-of-islands",
+          "title": "Number of Islands",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-clone-graph",
+          "title": "Clone Graph",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-max-area-of-island",
+          "title": "Max Area of Island",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-pacific-atlantic-water-flow",
+          "title": "Pacific Atlantic Water Flow",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-surrounded-regions",
+          "title": "Surrounded Regions",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-rotting-oranges",
+          "title": "Rotting Oranges",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-walls-and-gates",
+          "title": "Walls and Gates",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-course-schedule",
+          "title": "Course Schedule",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-course-schedule-ii",
+          "title": "Course Schedule II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-graph-valid-tree",
+          "title": "Graph Valid Tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-number-of-connected-components-in-undirected-graph",
+          "title": "Number of Connected Components in Undirected Graph",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-word-ladder",
+          "title": "Word Ladder",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-alien-dictionary",
+          "title": "Alien Dictionary",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Graphs (DSU, Shortest Path & MST)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-redundant-connection",
+          "title": "Redundant Connection",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-accounts-merge",
+          "title": "Accounts Merge",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-network-delay-time",
+          "title": "Network Delay Time",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-cheapest-flights-within-k-stops",
+          "title": "Cheapest Flights Within K Stops",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-min-cost-to-connect-all-points",
+          "title": "Min Cost to Connect All Points",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-swim-in-rising-water",
+          "title": "Swim in Rising Water",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-reconstruct-itinerary",
+          "title": "Reconstruct Itinerary",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "1-D & State-Machine DP",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-climbing-stairs",
+          "title": "Climbing Stairs",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-min-cost-climbing-stairs",
+          "title": "Min Cost Climbing Stairs",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-house-robber",
+          "title": "House Robber",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-house-robber-ii",
+          "title": "House Robber II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-longest-palindromic-substring",
+          "title": "Longest Palindromic Substring",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-palindromic-substrings",
+          "title": "Palindromic Substrings",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-decode-ways",
+          "title": "Decode Ways",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-word-break",
+          "title": "Word Break",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-best-time-to-buy-and-sell-stock-with-cooldown",
+          "title": "Best Time to Buy and Sell Stock with Cooldown",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Knapsack, LIS & 2-D String/Grid DP",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-coin-change",
+          "title": "Coin Change",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-partition-equal-subset-sum",
+          "title": "Partition Equal Subset Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-longest-increasing-subsequence",
+          "title": "Longest Increasing Subsequence",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-unique-paths",
+          "title": "Unique Paths",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-longest-common-subsequence",
+          "title": "Longest Common Subsequence",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-coin-change-ii",
+          "title": "Coin Change II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-target-sum",
+          "title": "Target Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-interleaving-string",
+          "title": "Interleaving String",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-edit-distance",
+          "title": "Edit Distance",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-distinct-subsequences",
+          "title": "Distinct Subsequences",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-longest-increasing-path-in-a-matrix",
+          "title": "Longest Increasing Path in a Matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-regular-expression-matching",
+          "title": "Regular Expression Matching",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Interval / Partition & Two-Player DP",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-predict-the-winner-stone-game",
+          "title": "Predict the Winner / Stone Game",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-matrix-chain-multiplication",
+          "title": "Matrix Chain Multiplication",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-palindrome-partitioning-ii",
+          "title": "Palindrome Partitioning II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-word-break-ii",
+          "title": "Word Break II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-burst-balloons",
+          "title": "Burst Balloons",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Greedy & Bit Manipulation",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-single-number",
+          "title": "Single Number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-number-of-1-bits",
+          "title": "Number of 1 Bits",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-counting-bits",
+          "title": "Counting Bits",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-reverse-bits",
+          "title": "Reverse Bits",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-missing-number",
+          "title": "Missing Number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-jump-game",
+          "title": "Jump Game",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-jump-game-ii",
+          "title": "Jump Game II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-gas-station",
+          "title": "Gas Station",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-hand-of-straights",
+          "title": "Hand of Straights",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-for-interviews-merge-triplets-to-form-target-triplet",
+          "title": "Merge Triplets to Form Target Triplet",
           "status": "planned"
         },
         {
@@ -101,60 +1209,20 @@
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-merge-sorted-array",
-          "title": "Merge Sorted Array",
+          "url": "dsa-for-interviews-valid-parenthesis-string",
+          "title": "Valid Parenthesis String",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-3-sum-closest",
-          "title": "3 Sum Closest",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "subheading": "Sliding Window",
-      "link": [
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-max-sum-subarray-of-size-k",
-          "title": "Max Sum Subarray of Size K",
+          "url": "dsa-for-interviews-sum-of-two-integers",
+          "title": "Sum of Two Integers",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "dsa-for-interviews-maximum-average-subarray",
-          "title": "Maximum Average Subarray",
-          "status": "planned"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-substring-of-size-3-with-different-characters",
-          "title": "Substring of size 3 with different characters",
-          "status": "planned"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-find-k-beauty-of-number",
-          "title": "Find K beauty of number",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "subheading": "Variable Sized Sliding Window",
-      "link": [
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-minimum-size-subarray-sum",
-          "title": "Minimum Size Subarray Sum",
-          "status": "planned"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-for-interviews-maximum-length-substring-with-2-occurrences",
-          "title": "Maximum Length Substring With 2 Occurrences",
+          "url": "dsa-for-interviews-reverse-integer",
+          "title": "Reverse Integer",
           "status": "planned"
         }
       ]

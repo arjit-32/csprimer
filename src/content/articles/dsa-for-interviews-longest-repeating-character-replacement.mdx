@@ -1,0 +1,68 @@
+---
+title: "Longest Repeating Character Replacement"
+description: "Find the length of the longest substring containing the same letter after replacing at most k characters."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/longest-repeating-character-replacement/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a string `s` and an integer `k`. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most `k` times.
+
+Return the length of the longest substring containing the same letter you can get after performing the above operations.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "ABAB", k = 2
+Output: 4
+Explanation: Replace the two 'A's with two 'B's or vice versa.
+```
+
+### Example 2
+
+```text
+Input:  s = "AABABBA", k = 1
+Output: 4
+Explanation: Replace the one 'A' in the middle with 'B' and form "AABBBBA".
+The substring "BBBB" has the longest repeating letters, which is 4.
+There may exists other ways to achieve this answer too.
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^5`
+- `s` consists of only uppercase English letters.
+- `0 <= k <= s.length`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — When Is a Window Valid?">
+For a window `[left, right]` of length `len = right - left + 1`, the minimum number of replacements needed to make all characters identical is `len - maxFreq`, where `maxFreq` is the count of the most frequent character in the window.
+</Accordion>
+
+<Accordion title="Hint 2 — Sliding Window Shrink Condition">
+Whenever `(right - left + 1) - maxFreq > k`, the current window is invalid, so increment `left` and decrement `freq[s.charAt(left) - 'A']`.
+</Accordion>
+
+<Accordion title="Hint 3 — No Need to Recompute maxFreq on Shrink">
+Interestingly, you do not need to decrease `maxFreq` when shrinking `left`. A larger answer can only happen when a window achieves a strictly larger `maxFreq` later, so keeping the historical `maxFreq` still gives the exact optimal length in `O(n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

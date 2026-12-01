@@ -1,0 +1,69 @@
+---
+title: "Network Delay Time"
+description: "Compute the minimum time required for a signal sent from node k to reach every node in a weighted directed network."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/network-delay-time/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There is a directed weighted network with `n` nodes labeled `1` through `n`. You are given an array `times` of directed edges, where each entry `times[i] = (u_i, v_i, w_i)` indicates that a signal takes `w_i` units of time to travel from source node `u_i` to target node `v_i`.
+
+A signal originates at a starting node `k`. Return the minimum elapsed time until all `n` nodes have received the signal. If any node is unreachable from `k`, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2
+Output: 2
+Explanation: Signals reach nodes 1 and 3 at t = 1, and reach node 4 via 2 -> 3 -> 4 at t = 2.
+```
+
+### Example 2
+
+```text
+Input:  times = [[1,2,1]], n = 2, k = 1
+Output: 1
+```
+
+**Constraints:**
+- `1 <= k <= n <= 100`
+- `1 <= times.length <= 6000`
+- `times[i].length == 3`
+- `1 <= u_i, v_i <= n`
+- `u_i != v_i`
+- `0 <= w_i <= 100`
+- Every `(u_i, v_i)` pair is distinct (no parallel edges).
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Single-Source Shortest Paths">
+Because signal propagation happens simultaneously along outgoing edges, the earliest time a node receives the signal equals the shortest-path distance from `k` to that node.
+</Accordion>
+
+<Accordion title="Hint 2 — Dijkstra's Algorithm">
+Since all edge weights `w_i` are non-negative, Dijkstra's algorithm with a min-heap (priority queue) efficiently computes shortest paths from `k` to every reachable node.
+</Accordion>
+
+<Accordion title="Hint 3 — Aggregating the Answer">
+If fewer than `n` nodes are settled, return `-1`. Otherwise, the answer is the maximum shortest-path distance among all `n` nodes.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

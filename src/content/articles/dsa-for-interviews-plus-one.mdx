@@ -1,0 +1,66 @@
+---
+title: "Plus One"
+description: "Increment a large non-negative integer represented as an array of digits by one."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/plus-one/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a large integer represented as an integer array `digits`, where each `digits[i]` is the `i`-th digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading `0`'s.
+
+Increment the large integer by one and return the resulting array of digits.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  digits = [1,2,3]
+Output: [1,2,4]
+Explanation: The array represents the integer 123. Incrementing by one gives 123 + 1 = 124.
+```
+
+### Example 2
+
+```text
+Input:  digits = [9]
+Output: [1,0]
+Explanation: The array represents the integer 9. Incrementing by one gives 9 + 1 = 10.
+```
+
+**Constraints:**
+- `1 <= digits.length <= 100`
+- `0 <= digits[i] <= 9`
+- `digits` does not contain any leading `0`'s
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Simulate Grade-School Addition">
+Converting the array to an integer and adding `1` will overflow 64-bit integers when `digits.length` reaches `100`. Instead, simulate addition starting from the rightmost digit.
+</Accordion>
+
+<Accordion title="Hint 2 — Early Return When No Carry Propagates">
+Iterate from `i = digits.length - 1` down to `0`. If `digits[i] < 9`, simply increment `digits[i]` by `1` and return `digits` immediately. Otherwise, set `digits[i] = 0` and continue propagating the carry to the left.
+</Accordion>
+
+<Accordion title="Hint 3 — All Nines Edge Case">
+If the loop finishes without returning, every digit was `9` (such as `[9, 9, 9]`). Create a new array of length `digits.length + 1`, set index `0` to `1`, and leave all remaining positions as `0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,76 @@
+---
+title: "Number of Islands"
+description: "Count the number of connected islands of 1s surrounded by water 0s in a 2D binary grid."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/number-of-islands/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` 2D binary grid `grid` which represents a map of `'1'`s (land) and `'0'`s (water), return the number of islands.
+
+An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [
+  ["1","1","1","1","0"],
+  ["1","1","0","1","0"],
+  ["1","1","0","0","0"],
+  ["0","0","0","0","0"]
+]
+Output: 1
+Explanation: All '1' cells are connected horizontally or vertically into a single island.
+```
+
+### Example 2
+
+```text
+Input:  grid = [
+  ["1","1","0","0","0"],
+  ["1","1","0","0","0"],
+  ["0","0","1","0","0"],
+  ["0","0","0","1","1"]
+]
+Output: 3
+```
+
+**Constraints:**
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m, n <= 300`
+- `grid[i][j]` is `'0'` or `'1'`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Flood Fill Each Unvisited Land Cell">
+Iterate through every cell `(r, c)`. Whenever you encounter `'1'`, increment your island counter and immediately flood-fill the entire connected component so none of its cells are counted again.
+</Accordion>
+
+<Accordion title="Hint 2 — Mark Visited Cells">
+You can either maintain a `visited` boolean grid or overwrite visited `'1'` cells with `'0'` directly inside `grid` during DFS or BFS. If using BFS, mark a cell as visited when enqueueing it to avoid duplicate queue entries.
+</Accordion>
+
+<Accordion title="Hint 3 — Complexity and Stack Depth">
+Each cell is visited at most a constant number of times, giving `O(m * n)` time. Iterative BFS avoids recursion stack overflow on large grids (`300 x 300` snake-shaped islands), using `O(min(m, n))` to `O(m * n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

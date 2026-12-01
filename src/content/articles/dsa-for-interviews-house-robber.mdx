@@ -1,0 +1,67 @@
+---
+title: "House Robber"
+description: "Maximize the total amount robbed from a row of houses without robbing any two adjacent houses."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/house-robber/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A row of houses lines a street, where each house stores a non-negative amount of cash represented by the integer array `nums` (`nums[i]` is the cash in house `i`).
+
+Adjacent houses share interconnected security alarms that trigger if two neighboring houses are broken into on the same night.
+
+Return the maximum total cash you can collect without alerting the security system.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,2,3,1]
+Output: 4
+Explanation: Collect from house 0 (1) and house 2 (3) for a total of 4.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2,7,9,3,1]
+Output: 12
+Explanation: Collect from houses 0 (2), 2 (9), and 4 (1) for a total of 12.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 100`
+- `0 <= nums[i] <= 400`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Binary Choice at Each House">
+At house `i`, you have two options: skip house `i` (keeping the best total up to `i - 1`) or rob house `i` (adding `nums[i]` to the best total up to `i - 2`).
+</Accordion>
+
+<Accordion title="Hint 2 — Recurrence">
+Let `dp[i]` be the maximum loot using houses `0..i`. Then `dp[i] = max(dp[i - 1], dp[i - 2] + nums[i])`.
+</Accordion>
+
+<Accordion title="Hint 3 — Rolling Variables">
+Maintain just two variables `prev2` and `prev1` while scanning left to right to achieve `O(n)` time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

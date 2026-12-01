@@ -1,0 +1,71 @@
+---
+title: "Evaluate Reverse Polish Notation"
+description: "Evaluate the value of an arithmetic expression written in Reverse Polish Notation using a stack."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/evaluate-reverse-polish-notation/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of strings `tokens` that represents an arithmetic expression in Reverse Polish Notation (postfix notation).
+
+Evaluate the expression and return an integer that represents the value of the expression.
+
+Note that:
+- The valid operators are `'+'`, `'-'`, `'*'`, and `'/'`.
+- Each operand may be an integer or another expression.
+- The division between two integers always truncates toward zero.
+- There will not be any division by zero.
+- The input represents a valid arithmetic expression in Reverse Polish Notation.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  tokens = ["2","1","+","3","*"]
+Output: 9
+Explanation: ((2 + 1) * 3) = 9
+```
+
+### Example 2
+
+```text
+Input:  tokens = ["4","13","5","/","+"]
+Output: 6
+```
+
+**Constraints:**
+- `1 <= tokens.length <= 10^4`
+- `tokens[i]` is either an operator (`"+"`, `"-"`, `"*"`, `"/"`) or an integer in the range `[-200, 200]`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Operands Wait for Operators">
+In postfix notation, an operator always applies to the two most recent values produced so far.
+</Accordion>
+
+<Accordion title="Hint 2 — Order Matters for Subtraction and Division">
+When popping two operands from the stack, the first popped value is the right operand (`b`) and the second popped value is the left operand (`a`), so compute `a - b` and `a / b`.
+</Accordion>
+
+<Accordion title="Hint 3 — Single Pass Evaluation">
+Push parsed integers onto the stack, and whenever you see an operator, pop two values, compute the result, and push it back. The final remaining element is the answer.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

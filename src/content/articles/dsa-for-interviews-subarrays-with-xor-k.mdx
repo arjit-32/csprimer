@@ -1,0 +1,65 @@
+---
+title: "Subarrays with XOR K"
+description: "Given an array of integers arr and an integer k, count the number of subarrays whose bitwise XOR equals k."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `arr` and a number `k`, count the number of subarrays having bitwise XOR of their elements equal to `k`.
+
+A **subarray** is a contiguous non-empty sequence of elements within an array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [4, 2, 2, 6, 4], k = 6
+Output: 4
+Explanation: The subarrays having XOR of their elements as 6 are [4, 2], [4, 2, 2, 6, 4], [2, 2, 6], and [6].
+```
+
+### Example 2
+
+```text
+Input:  arr = [5, 6, 7, 8, 9], k = 5
+Output: 2
+```
+
+**Constraints:**
+- `1 <= arr.length <= 10^5`
+- `0 <= arr[i] <= 10^5`
+- `0 <= k <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Prefix XOR Property">
+Let `prefixXor[j]` be the XOR of `arr[0..j]`. Then the XOR of subarray `arr[i..j]` is `prefixXor[j] ^ prefixXor[i - 1]`.
+</Accordion>
+
+<Accordion title="Hint 2 — Solve for the Earlier Prefix">
+If `prefixXor[j] ^ prefixXor[i - 1] == k`, XORing both sides by `prefixXor[j] ^ k` gives `prefixXor[i - 1] == prefixXor[j] ^ k`.
+</Accordion>
+
+<Accordion title="Hint 3 — Prefix XOR Frequency Map">
+Maintain a `HashMap` of prefix XOR frequencies initialized with `{0: 1}`. For each element, update `xr ^= num`, add `map.getOrDefault(xr ^ k, 0)` to the count, and increment `map[xr]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

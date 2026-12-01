@@ -1,0 +1,65 @@
+---
+title: "Palindromic Substrings"
+description: "Count the total number of contiguous substrings in a given string that are palindromes."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/palindromic-substrings/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, count and return how many contiguous substrings of `s` are palindromes.
+
+Two substrings are considered distinct if they have different start or end indices, even if their character sequences match.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abc"
+Output: 3
+Explanation: The three palindromic substrings are "a", "b", and "c".
+```
+
+### Example 2
+
+```text
+Input:  s = "aaa"
+Output: 6
+Explanation: The six palindromic substrings are "a", "a", "a", "aa", "aa", and "aaa".
+```
+
+**Constraints:**
+- `1 <= s.length <= 1000`
+- `s` consists only of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Center Expansion Counting">
+Every palindrome grows symmetrically from either a single character (odd length) or a pair of adjacent characters (even length).
+</Accordion>
+
+<Accordion title="Hint 2 — Incrementing While Valid">
+For each index `i` from `0` to `n - 1`, run an expansion helper twice: once starting at `(i, i)` and once at `(i, i + 1)`. Every step where `s[left] == s[right]` reveals one new palindromic substring.
+</Accordion>
+
+<Accordion title="Hint 3 — Alternative 2D DP">
+You can also compute `isPal[i][j]` bottom-up where `isPal[i][j] = (s[i] == s[j]) && (j - i <= 2 || isPal[i + 1][j - 1])`, though center expansion achieves `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Subarray Sums Divisible by K"
+description: "Given an integer array nums and an integer k, return the number of non-empty subarrays that have a sum divisible by k."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/subarray-sums-divisible-by-k/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, return the number of non-empty **subarrays** that have a sum divisible by `k`.
+
+A **subarray** is a contiguous part of an array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4,5,0,-2,-3,1], k = 5
+Output: 7
+Explanation: There are 7 subarrays with a sum divisible by k = 5: [4, 5, 0, -2, -3, 1], [5], [5, 0], [5, 0, -2, -3], [0], [0, -2, -3], [-2, -3].
+```
+
+### Example 2
+
+```text
+Input:  nums = [5], k = 9
+Output: 0
+```
+
+**Constraints:**
+- `1 <= nums.length <= 3 * 10^4`
+- `-10^4 <= nums[i] <= 10^4`
+- `2 <= k <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Modular Arithmetic on Prefix Sums">
+A subarray `nums[i..j]` has a sum divisible by `k` if and only if `(prefix[j] - prefix[i - 1]) % k == 0`, which means `prefix[j]` and `prefix[i - 1]` have the same remainder modulo `k`.
+</Accordion>
+
+<Accordion title="Hint 2 — Normalize Negative Remainders">
+In Java, `%` can yield a negative remainder for negative prefix sums. Normalize it with `((sum % k) + k) % k` so the remainder always lies in `[0, k - 1]`.
+</Accordion>
+
+<Accordion title="Hint 3 — Remainder Frequency Array">
+Maintain an integer array `count` of size `k` initialized with `count[0] = 1`. At each element, compute the normalized remainder `r`, add `count[r]` to the answer, and increment `count[r]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

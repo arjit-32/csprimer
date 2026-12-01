@@ -1,0 +1,67 @@
+---
+title: "Word Break"
+description: "Determine whether a string can be segmented into a sequence of one or more words from a given dictionary."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/word-break/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a string `s` and a dictionary of strings `wordDict`. Return `true` if `s` can be partitioned into a space-separated sequence of one or more valid words from `wordDict`, and `false` otherwise.
+
+Any word in `wordDict` may be reused multiple times during segmentation.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "leetcode", wordDict = ["leet","code"]
+Output: true
+Explanation: "leetcode" splits into "leet" and "code", both present in wordDict.
+```
+
+### Example 2
+
+```text
+Input:  s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]
+Output: false
+```
+
+**Constraints:**
+- `1 <= s.length <= 300`
+- `1 <= wordDict.length <= 1000`
+- `1 <= wordDict[i].length <= 20`
+- `s` and every string in `wordDict` consist solely of lowercase English letters.
+- All entries in `wordDict` are unique.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Boolean Prefix DP">
+Define `dp[i]` as `true` if the prefix `s[0..i - 1]` can be segmented into dictionary words, with `dp[0] = true`.
+</Accordion>
+
+<Accordion title="Hint 2 — Transition Check">
+For each end index `i` from `1` to `s.length()`, `dp[i]` is `true` if there exists any split point `j < i` such that `dp[j]` is `true` and `s.substring(j, i)` is in the dictionary set.
+</Accordion>
+
+<Accordion title="Hint 3 — Pruning by Word Length">
+Put all dictionary words into a `HashSet` for `O(1)` average lookup, and only test split points `j` where `i - j` does not exceed the maximum word length in `wordDict`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

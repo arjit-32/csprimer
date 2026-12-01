@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from "@/layouts/Base.astro";
 import { STATUS_CONFIG , isLocked } from "@/lib/statusConfig";
+import { getDsaDifficultyConfig } from "@/lib/difficultyConfig";
 import { Image } from "astro:assets";
 
 // Dynamically import all images from the assets folder
@@ -37,6 +38,17 @@ if (!images[imagePath]) {
 }
 
 const courseStatusCfg = seriesData.status ? STATUS_CONFIG[seriesData.status] : null;
+const isDsaCourse = seriesData.category === 'DSA';
+
+const articleDifficultyMap = new Map<string, string>();
+if (isDsaCourse) {
+  const allArticles = await getCollection("articles");
+  for (const art of allArticles) {
+    if (art.data.series === course && art.data.difficulty) {
+      articleDifficultyMap.set(art.slug, art.data.difficulty);
+    }
+  }
+}
 
 // Filter syllabus sections for actual course lessons (excluding resources/further learnings)
 const courseSections = (seriesData.navbar || []).filter((section: any) => {
@@ -189,6 +201,9 @@ function getCourseLinkHref(link: any): string {
                   const articleStatusCfg = effectiveStatus ? STATUS_CONFIG[effectiveStatus] : null;
                   const locked = isCourseLocked || isLocked(link.status);
                   const isArticle = link.type === 'articles';
+                  const difficultyCfg = isDsaCourse
+                    ? getDsaDifficultyConfig(link.difficulty || (isArticle ? articleDifficultyMap.get(link.url) : undefined))
+                    : null;
                   const href = getCourseLinkHref(link);
                   const target = isArticle ? '_self' : '_blank';
                   const rel = isArticle ? undefined : 'noopener noreferrer';
@@ -209,6 +224,11 @@ function getCourseLinkHref(link: any): string {
                         {link.title}
                       </span>
                       <div class="flex items-center gap-2 ml-auto pr-2">
+                        {difficultyCfg && (
+                          <span class={`difficulty-pill ${difficultyCfg.cls}`}>
+                            {difficultyCfg.label}
+                          </span>
+                        )}
                         {articleStatusCfg && (
                           <span class={`status-pill ${articleStatusCfg.cls}`}>
                             {articleStatusCfg.label}

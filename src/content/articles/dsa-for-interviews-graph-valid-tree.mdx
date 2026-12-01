@@ -1,0 +1,69 @@
+---
+title: "Graph Valid Tree"
+description: "Determine whether an undirected graph of n nodes and a list of edges forms a valid tree."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/graph-valid-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You have a graph of `n` nodes labeled from `0` to `n - 1`. You are given an integer `n` and a list of `edges` where `edges[i] = [ai, bi]` indicates that there is an undirected edge between nodes `ai` and `bi` in the graph.
+
+Return `true` if the edges of the given graph make up a valid tree, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5, edges = [[0, 1], [0, 2], [0, 3], [1, 4]]
+Output: true
+Explanation: All 5 nodes are connected with 4 edges and contain no cycles, forming a valid tree.
+```
+
+### Example 2
+
+```text
+Input:  n = 5, edges = [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]
+Output: false
+Explanation: Nodes 1, 2, and 3 form a cycle, so the graph is not a valid tree.
+```
+
+**Constraints:**
+- `1 <= n <= 2000`
+- `0 <= edges.length <= 5000`
+- `edges[i].length == 2`
+- `0 <= ai, bi < n`
+- `ai != bi`
+- There are no self-loops or repeated edges.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Graph Theory Property of Trees">
+An undirected graph with `n` vertices is a valid tree if and only if it is fully connected and acyclic. Equivalently, it has **exactly `n - 1` edges** AND **no cycles** (or `n - 1` edges AND all `n` nodes are reachable from node `0`).
+</Accordion>
+
+<Accordion title="Hint 2 — Union-Find (Disjoint Set Union)">
+First check `if (edges.length != n - 1) return false;`. Then union every edge `[u, v]`: if `find(u) == find(v)`, a cycle exists so return `false`. If all `n - 1` unions succeed without merging two already-connected nodes, the graph must be connected and acyclic.
+</Accordion>
+
+<Accordion title="Hint 3 — DFS or BFS Alternative">
+After verifying `edges.length == n - 1`, run DFS or BFS from node `0` using a `visited` set (ignoring the immediate parent edge in an undirected graph, or simply counting distinct visited nodes). Return `visited.size() == n`. Both approaches run in `O(n)` time once `edges.length == n - 1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

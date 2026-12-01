@@ -1,0 +1,64 @@
+---
+title: "Unique Paths"
+description: "Count the total number of distinct paths from the top-left to the bottom-right corner of a grid moving only right or down."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/unique-paths/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A robot starts at the top-left cell `(0, 0)` of an `m x n` grid and wants to reach the bottom-right cell `(m - 1, n - 1)`.
+
+At each step, the robot may move either one cell to the right or one cell downward. Return the total number of distinct paths the robot can take to reach `(m - 1, n - 1)`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  m = 3, n = 7
+Output: 28
+```
+
+### Example 2
+
+```text
+Input:  m = 3, n = 2
+Output: 3
+Explanation: From top-left to bottom-right in a 3 x 2 grid, the 3 paths are Right-Down-Down, Down-Down-Right, and Down-Right-Down.
+```
+
+**Constraints:**
+- `1 <= m, n <= 100`
+- The answer is guaranteed to be at most `2 * 10^9`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Grid DP Recurrence">
+A cell `(r, c)` can only be entered from `(r - 1, c)` (above) or `(r, c - 1)` (left), so `dp[r][c] = dp[r - 1][c] + dp[r][c - 1]`.
+</Accordion>
+
+<Accordion title="Hint 2 — 1D Space Optimization">
+Since computing row `r` only depends on row `r - 1` and the current row's previous column, you can maintain a single 1D array `dp` of length `n` initialized to `1`, updating `dp[c] += dp[c - 1]` across `m - 1` rows.
+</Accordion>
+
+<Accordion title="Hint 3 — Combinatorics Formula">
+Every path consists of exactly `m - 1` down moves and `n - 1` right moves, so the answer also equals the binomial coefficient `(m + n - 2)` choose `(m - 1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

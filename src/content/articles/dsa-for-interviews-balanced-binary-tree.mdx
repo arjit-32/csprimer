@@ -1,0 +1,72 @@
+---
+title: "Balanced Binary Tree"
+description: "Given a binary tree, determine if it is height-balanced so that no node's left and right subtrees differ in height by more than one."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/balanced-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a binary tree, determine if it is **height-balanced**.
+
+A **height-balanced** binary tree is a binary tree in which the depth of the two subtrees of every node never differs by more than one.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+Output: true
+Explanation: Every node's left and right subtrees differ in height by at most 1.
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 2, 3, 3, null, null, 4, 4]
+Output: false
+Explanation: The root's left subtree has height 3 while its right subtree has height 1, a difference of 2.
+```
+
+### Example 3
+
+```text
+Input:  root = []
+Output: true
+```
+
+**Constraints:**
+- `The number of nodes in the tree is in the range [0, 5000]`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Top-Down vs Bottom-Up">
+A naive top-down check computes the height of every node's left and right subtrees repeatedly, taking `O(n^2)` time in the worst case. Can you check balance and compute height in a single pass?
+</Accordion>
+
+<Accordion title="Hint 2 — Sentinel Value for Imbalance">
+Use a bottom-up post-order DFS that returns the height of the subtree if it is balanced, or `-1` as a sentinel value if an imbalance is detected anywhere inside it.
+</Accordion>
+
+<Accordion title="Hint 3 — Short-Circuiting Early">
+In the DFS helper, if `left == -1`, `right == -1`, or `abs(left - right) > 1`, immediately return `-1`. Otherwise return `1 + max(left, right)`. The tree is balanced iff the root call does not return `-1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

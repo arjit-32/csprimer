@@ -1,0 +1,76 @@
+---
+title: "Maximum Sum Circular Subarray"
+description: "Find the maximum possible sum of a non-empty contiguous subarray in a circular integer array."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/maximum-sum-circular-subarray/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a circular integer array `nums` of length `n`, return the maximum possible sum of a non-empty subarray of `nums`.
+
+A circular array means the end of the array connects to the beginning of the array. Formally, the next element of `nums[i]` is `nums[(i + 1) % n]` and the previous element of `nums[i]` is `nums[(i - 1 + n) % n]`.
+
+A subarray may only include each element of the fixed buffer `nums` at most once. Formally, for a subarray `nums[i], nums[i + 1], ..., nums[j]`, there does not exist `i <= k1, k2 <= j` with `k1 % n == k2 % n`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,-2,3,-2]
+Output: 3
+Explanation: Subarray [3] has maximum sum 3.
+```
+
+### Example 2
+
+```text
+Input:  nums = [5,-3,5]
+Output: 10
+Explanation: Subarray [5,5] has maximum sum 5 + 5 = 10.
+```
+
+### Example 3
+
+```text
+Input:  nums = [-3,-2,-3]
+Output: -2
+Explanation: Subarray [-2] has maximum sum -2.
+```
+
+**Constraints:**
+- `n == nums.length`
+- `1 <= n <= 3 * 10^4`
+- `-3 * 10^4 <= nums[i] <= 3 * 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Two Cases for a Circular Subarray">
+Any valid subarray either lies completely inside the non-circular array (Case 1) or wraps around from the end of the array to the beginning (Case 2).
+</Accordion>
+
+<Accordion title="Hint 2 — Complement of the Minimum Subarray">
+In Case 2, a wrap-around subarray is equivalent to taking the entire array and removing a contiguous non-wrap-around middle segment. Maximizing the wrap-around sum is therefore equivalent to computing `totalSum - minSubarraySum`.
+</Accordion>
+
+<Accordion title="Hint 3 — All-Negative Edge Case">
+If all numbers in `nums` are negative, `minSubarraySum` equals `totalSum`, making `totalSum - minSubarraySum` equal to `0` (representing an empty subarray, which is disallowed). Check `if (maxSum < 0) return maxSum;` before returning `Math.max(maxSum, totalSum - minSum)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

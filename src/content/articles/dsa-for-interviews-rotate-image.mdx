@@ -1,0 +1,65 @@
+---
+title: "Rotate Image"
+description: "Rotate an n by n 2D matrix 90 degrees clockwise in-place without allocating another matrix."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/rotate-image/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `n x n` 2D `matrix` representing an image, rotate the image by `90` degrees (clockwise).
+
+You have to rotate the image in-place, which means you have to modify the input 2D matrix directly. DO NOT allocate another 2D matrix and do the rotation.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[7,4,1],[8,5,2],[9,6,3]]
+Explanation: Each row becomes a column from right to left.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]
+Output: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
+```
+
+**Constraints:**
+- `n == matrix.length == matrix[i].length`
+- `1 <= n <= 20`
+- `-1000 <= matrix[i][j] <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Track Where Each Coordinate Moves">
+Under a 90-degree clockwise rotation, an element at `(r, c)` moves to `(c, n - 1 - r)`. Notice that every cell belongs to a cycle of four symmetric positions.
+</Accordion>
+
+<Accordion title="Hint 2 — Transpose and Reverse">
+Rotating 90 degrees clockwise is mathematically equivalent to two simpler in-place operations: first transpose the matrix (swap `matrix[r][c]` with `matrix[c][r]` for `r < c`), and then reverse every row.
+</Accordion>
+
+<Accordion title="Hint 3 — Layer-by-Layer Four-Way Swap Alternative">
+Alternatively, process the matrix from the outermost ring inward (`left` to `right`, `top` to `bottom`). For each offset `i` along the edge, rotate the four corresponding cells around the ring using a single temporary variable.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

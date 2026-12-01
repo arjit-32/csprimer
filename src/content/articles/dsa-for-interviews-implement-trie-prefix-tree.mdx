@@ -1,0 +1,82 @@
+---
+title: "Implement Trie (Prefix Tree)"
+description: "Implement a Trie data structure supporting word insertion, exact word search, and prefix matching over lowercase English strings."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/implement-trie-prefix-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A **trie** (pronounced as "try") or **prefix tree** is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. There are various applications of this data structure, such as autocomplete and spellchecker.
+
+Implement the `Trie` class:
+- `Trie()` Initializes the trie object.
+- `void insert(String word)` Inserts the string `word` into the trie.
+- `boolean search(String word)` Returns `true` if the string `word` is in the trie (i.e., was inserted before), and `false` otherwise.
+- `boolean startsWith(String prefix)` Returns `true` if there is a previously inserted string `word` that has the prefix `prefix`, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["Trie", "insert", "search", "search", "startsWith", "insert", "search"]
+[[], ["apple"], ["apple"], ["app"], ["app"], ["app"], ["app"]]
+Output:
+[null, null, true, false, true, null, true]
+Explanation:
+Trie trie = new Trie();
+trie.insert("apple");
+trie.search("apple");   // return True
+trie.search("app");     // return False
+trie.startsWith("app"); // return True
+trie.insert("app");
+trie.search("app");     // return True
+```
+
+### Example 2
+
+```text
+Input:
+["Trie", "insert", "startsWith", "search"]
+[[], ["cat"], ["ca"], ["ca"]]
+Output:
+[null, null, true, false]
+```
+
+**Constraints:**
+- `1 <= word.length, prefix.length <= 2000`
+- `word` and `prefix` consist only of lowercase English letters
+- `At most 3 * 10^4 calls in total will be made to insert, search, and startsWith`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Node Structure for 26 Lowercase Letters">
+Each `TrieNode` needs an array of `26` child pointers (`TrieNode[] children = new TrieNode[26]`) indexed by `ch - 'a'`, plus a boolean flag `isEndOfWord` indicating whether a complete inserted word ends at this node.
+</Accordion>
+
+<Accordion title="Hint 2 — Distinguishing search from startsWith">
+Both `search` and `startsWith` walk down the trie character by character, returning `false` as soon as a child link is `null`. After finishing the string, `startsWith` returns `true`, whereas `search` must also check `curr.isEndOfWord`.
+</Accordion>
+
+<Accordion title="Hint 3 — Shared Traversal Helper">
+Extract a private helper `TrieNode searchPrefix(String s)` that walks the trie and returns the final node (or `null` if any character is missing). Then `startsWith(prefix)` is `searchPrefix(prefix) != null`, and `search(word)` is `node != null && node.isEndOfWord`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

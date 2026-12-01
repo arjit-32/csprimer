@@ -1,0 +1,75 @@
+---
+title: "Lowest Common Ancestor of a BST"
+description: "Given a binary search tree and two nodes p and q, find their lowest common ancestor node in the tree."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST.
+
+According to the definition of LCA on Wikipedia: "The lowest common ancestor is defined between two nodes `p` and `q` as the lowest node in `T` that has both `p` and `q` as descendants (where we allow **a node to be a descendant of itself**)."
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 8
+Output: 6
+Explanation: The LCA of nodes 2 and 8 is 6.
+```
+
+### Example 2
+
+```text
+Input:  root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 4
+Output: 2
+Explanation: The LCA of nodes 2 and 4 is 2, since a node can be a descendant of itself according to the LCA definition.
+```
+
+### Example 3
+
+```text
+Input:  root = [2, 1], p = 2, q = 1
+Output: 2
+```
+
+**Constraints:**
+- `The number of nodes in the tree is in the range [2, 10^5]`
+- `-10^9 <= Node.val <= 10^9`
+- `All Node.val are unique`
+- `p != q`
+- `p and q will exist in the BST`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Use the BST Ordering Property">
+Unlike a general binary tree, every node in a BST partitions values cleanly: all values in `curr.left` are smaller than `curr.val`, and all values in `curr.right` are larger than `curr.val`.
+</Accordion>
+
+<Accordion title="Hint 2 — When Do Both Nodes Go the Same Way?">
+If both `p.val < curr.val` and `q.val < curr.val`, the LCA must lie in the left subtree. Similarly, if both `p.val > curr.val` and `q.val > curr.val`, the LCA must lie in the right subtree.
+</Accordion>
+
+<Accordion title="Hint 3 — The Split Point Is the Answer">
+The first node where `p` and `q` no longer lie on the same side (either they diverge into left and right subtrees, or `curr` equals `p` or `q`) is their lowest common ancestor. An iterative walk achieves `O(h)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

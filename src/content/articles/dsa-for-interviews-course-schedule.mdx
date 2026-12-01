@@ -1,0 +1,70 @@
+---
+title: "Course Schedule"
+description: "Determine whether it is possible to finish all courses given prerequisite pairs as a directed graph."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/course-schedule/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There are a total of `numCourses` courses you have to take, labeled from `0` to `numCourses - 1`. You are given an array `prerequisites` where `prerequisites[i] = [ai, bi]` indicates that you must take course `bi` first if you want to take course `ai`.
+
+For example, the pair `[0, 1]` indicates that to take course `0` you have to first take course `1`.
+
+Return `true` if you can finish all courses. Otherwise, return `false`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  numCourses = 2, prerequisites = [[1, 0]]
+Output: true
+Explanation: There are a total of 2 courses to take. To take course 1 you should have finished course 0. So it is possible.
+```
+
+### Example 2
+
+```text
+Input:  numCourses = 2, prerequisites = [[1, 0], [0, 1]]
+Output: false
+Explanation: To take course 1 you need course 0, and to take course 0 you need course 1, forming a cycle.
+```
+
+**Constraints:**
+- `1 <= numCourses <= 2000`
+- `0 <= prerequisites.length <= 5000`
+- `prerequisites[i].length == 2`
+- `0 <= ai, bi < numCourses`
+- All the pairs `prerequisites[i]` are unique.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Cycle Detection in a Directed Graph">
+Model each course as a vertex and each prerequisite `[a, b]` as a directed edge `b -> a`. You can finish all courses if and only if the directed graph is a DAG (contains no directed cycles).
+</Accordion>
+
+<Accordion title="Hint 2 — Kahn's Algorithm (BFS Topological Sort)">
+Compute `indegree[v]` for every course `0..numCourses - 1`. Push all courses with `indegree == 0` into a queue. Pop nodes one by one, increment `visitedCount`, and decrement the `indegree` of each neighbor—enqueuing it when its `indegree` reaches `0`. Return `visitedCount == numCourses`.
+</Accordion>
+
+<Accordion title="Hint 3 — Three-State DFS Alternative">
+Alternatively, run DFS with 3 states (`0 = unvisited`, `1 = visiting / on current recursion stack`, `2 = completely visited`). Encountering a state-`1` neighbor indicates a back-edge and therefore a cycle. Both approaches run in `O(V + E)` time and space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

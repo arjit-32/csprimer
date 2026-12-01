@@ -1,0 +1,66 @@
+---
+title: "Capacity To Ship Packages Within D Days"
+description: "Determine the minimum ship weight capacity needed to ship all packages in order within the given number of days."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A conveyor belt has packages that must be shipped from one port to another within `days` days.
+
+The `i`-th package on the conveyor belt has a weight of `weights[i]`. Each day, we load the ship with packages on the conveyor belt in the order given by `weights`. We may not load more weight than the maximum weight capacity of the ship.
+
+Return the least weight capacity of the ship that will result in all the packages on the conveyor belt being shipped within `days` days.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  weights = [1,2,3,4,5,6,7,8,9,10], days = 5
+Output: 15
+Explanation: A ship capacity of 15 ships all packages in 5 days: [1,2,3,4,5], [6,7], [8], [9], [10].
+```
+
+### Example 2
+
+```text
+Input:  weights = [3,2,2,4,1,4], days = 3
+Output: 6
+```
+
+**Constraints:**
+- `1 <= days <= weights.length <= 5 * 10^4`
+- `1 <= weights[i] <= 500`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Feasibility Check">
+Given a fixed ship capacity `C`, you can greedily load as many consecutive packages as possible each day without exceeding `C`, counting how many days are required.
+</Accordion>
+
+<Accordion title="Hint 2 — Search Range">
+The capacity must be at least `max(weights)` so the heaviest single package fits, and at most `sum(weights)` when everything ships in one day.
+</Accordion>
+
+<Accordion title="Hint 3 — Binary Search">
+Since feasibility is monotonic with capacity, run binary search on `[max(weights), sum(weights)]` to find the smallest capacity that requires at most `days` days.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

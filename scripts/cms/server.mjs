@@ -209,9 +209,13 @@ export async function handleRequest(req, res) {
     if (url.pathname === '/api/article') {
       const slug = url.searchParams.get('slug');
       if (!slug) return sendJSON(res, 400, { error: 'slug query param required' });
-      const details = getArticleDetails(slug);
-      if (!details) return sendJSON(res, 404, { error: 'Article not found' });
-      return sendJSON(res, 200, details);
+      try {
+        const details = getArticleDetails(slug);
+        if (!details) return sendJSON(res, 404, { error: 'Article not found' });
+        return sendJSON(res, 200, details);
+      } catch (err) {
+        return sendJSON(res, 404, { error: err.message });
+      }
     }
 
     if (url.pathname === '/api/roadmap') {

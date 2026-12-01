@@ -1,0 +1,65 @@
+---
+title: "Subsets"
+description: "Given an integer array of unique elements, return all possible subsets (the power set) without duplicates."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/subsets/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of unique elements, return all possible subsets (the power set).
+
+The solution set must not contain duplicate subsets. Return the solution in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3]
+Output: [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]
+Explanation: There are 2^3 = 8 subsets in total, ranging from the empty subset to the full array.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0]
+Output: [[], [0]]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10`
+- `-10 <= nums[i] <= 10`
+- All the numbers of `nums` are unique.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Include or Exclude Decision Tree">
+For each element at index `i`, you have two independent choices: include `nums[i]` in the current subset or skip it. Building this binary decision tree via DFS naturally generates all `2^n` subsets.
+</Accordion>
+
+<Accordion title="Hint 2 — Backtracking with Start Index">
+Alternatively, maintain a current path and iterate `j` from `start` to `nums.length - 1`. At each recursive call, record a copy of the current path, then append `nums[j]`, recurse with `j + 1`, and pop `nums[j]` on return.
+</Accordion>
+
+<Accordion title="Hint 3 — Iterative Cascading or Bitmasking">
+You can also start with `[[]]` and for each number `x` in `nums`, append `x` to a copy of every existing subset, or iterate over bitmasks from `0` to `(1 << n) - 1` where bit `i` indicates whether `nums[i]` is included. Time and space complexity are `O(n * 2^n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

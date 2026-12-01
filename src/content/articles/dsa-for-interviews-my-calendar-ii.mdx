@@ -1,0 +1,80 @@
+---
+title: "My Calendar II"
+description: "Implement MyCalendarTwo to allow double bookings while rejecting any event that causes a triple booking."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/my-calendar-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are implementing a program to use as your calendar. We can add a new event if adding the event will not cause a **triple booking**.
+
+A **triple booking** happens when three events have some non-empty intersection (i.e., some moment is common to all the three events).
+
+The event can be represented as a pair of integers `startTime` and `endTime` that represents a booking on the half-open interval `[startTime, endTime)`, the range of real numbers `x` such that `startTime <= x < endTime`.
+
+Implement the `MyCalendarTwo` class:
+
+- `MyCalendarTwo()` initializes the calendar object.
+- `boolean book(int startTime, int endTime)` returns `true` if the event can be added to the calendar successfully without causing a **triple booking**. Otherwise, return `false` and do not add the event to the calendar.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["MyCalendarTwo", "book", "book", "book", "book", "book", "book"]
+[[], [10, 20], [50, 60], [10, 40], [5, 15], [5, 10], [25, 55]]
+Output:
+[null, true, true, true, false, true, true]
+Explanation:
+[10, 20), [50, 60), [10, 40) can all be booked (at most 2 overlap on [10, 20)).
+[5, 15) overlaps with both [10, 20) and [10, 40) on [10, 15), so it returns false.
+[5, 10) and [25, 55) cause at most double bookings and succeed.
+```
+
+### Example 2
+
+```text
+Input:
+["MyCalendarTwo", "book", "book", "book"]
+[[], [10, 20], [15, 25], [18, 22]]
+Output:
+[null, true, true, false]
+```
+
+**Constraints:**
+- `0 <= startTime < endTime <= 10^9`
+- At most `1000` calls will be made to `book`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Track Single and Double Overlaps">
+Maintain two lists of intervals: `bookings` (all accepted events) and `overlaps` (all regions already covered by two events).
+</Accordion>
+
+<Accordion title="Hint 2 — Two-Step Check">
+When `book(start, end)` is called, first check if `[start, end)` intersects any interval in `overlaps`. If so, adding it would create a triple booking, so return `false`.
+</Accordion>
+
+<Accordion title="Hint 3 — Line Sweep Alternative with TreeMap">
+Alternatively, use a `TreeMap` storing boundary deltas (`+1` at `startTime`, `-1` at `endTime`). Tentatively add the new event's deltas and sweep in sorted order; if the running count ever reaches `3`, roll back the deltas and return `false`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

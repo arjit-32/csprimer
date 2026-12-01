@@ -1,0 +1,65 @@
+---
+title: "Missing Number"
+description: "Find the single missing number in the range [0, n] from an array of n distinct numbers."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/missing-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, return the only number in the range that is missing from the array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3,0,1]
+Output: 2
+Explanation: n = 3 since there are 3 numbers, so all numbers are in the range [0,3]. 2 is the missing number in the range since it does not appear in nums.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0,1]
+Output: 2
+Explanation: n = 2 since there are 2 numbers, so all numbers are in the range [0,2]. 2 is the missing number in the range since it does not appear in nums.
+```
+
+**Constraints:**
+- `n == nums.length`
+- `1 <= n <= 10^4`
+- `0 <= nums[i] <= n`
+- All the numbers of `nums` are unique.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Arithmetic Sum Formula">
+The sum of all integers from `0` to `n` is `n * (n + 1) / 2`. Subtracting the sum of elements in `nums` immediately reveals the missing number in `O(n)` time and `O(1)` space.
+</Accordion>
+
+<Accordion title="Hint 2 — Avoiding Integer Overflow with XOR">
+If `n` were very large, `n * (n + 1)` could overflow. Instead, XOR all indices `0..n` together with all values in `nums`.
+</Accordion>
+
+<Accordion title="Hint 3 — Step-by-Step XOR">
+Start with `ans = nums.length`. For each index `i` from `0` to `nums.length - 1`, compute `ans ^= i ^ nums[i]`. Every present number cancels with its matching index, leaving the missing number.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

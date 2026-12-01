@@ -1,0 +1,64 @@
+---
+title: "Longest Common Subsequence"
+description: "Find the length of the longest subsequence shared by two input strings."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/longest-common-subsequence/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `text1` and `text2`, return the length of their longest common subsequence. If they share no common characters, return `0`.
+
+A subsequence of a string is formed by deleting zero or more characters without changing the relative order of the remaining characters. A common subsequence is a subsequence present in both strings.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  text1 = "abcde", text2 = "ace"
+Output: 3
+Explanation: The longest common subsequence is "ace", which has length 3.
+```
+
+### Example 2
+
+```text
+Input:  text1 = "abc", text2 = "def"
+Output: 0
+```
+
+**Constraints:**
+- `1 <= text1.length, text2.length <= 1000`
+- `text1` and `text2` consist strictly of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — 2D Prefix DP State">
+Define `dp[i][j]` as the length of the longest common subsequence between prefixes `text1[0..i - 1]` and `text2[0..j - 1]`.
+</Accordion>
+
+<Accordion title="Hint 2 — Matching vs. Skipping Characters">
+If `text1[i - 1] == text2[j - 1]`, extend the subsequence by `1`: `dp[i][j] = 1 + dp[i - 1][j - 1]`. Otherwise, skip one character from either string: `dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])`.
+</Accordion>
+
+<Accordion title="Hint 3 — 1D Rolling Array">
+Because each row `i` only references row `i - 1`, you can reduce memory from `O(m * n)` to `O(min(m, n))` by keeping a 1D array and tracking the previous diagonal value.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,71 @@
+---
+title: "Redundant Connection"
+description: "Find the extra edge in an undirected graph that transforms a tree into a graph with a cycle."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/redundant-connection/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Consider an undirected graph that originally formed a tree with `n` vertices numbered from `1` to `n`. One additional edge was inserted between two distinct vertices that were not already connected, creating a cycle in the graph.
+
+The graph is provided as a 2D array `edges` of length `n`, where each entry `edges[i] = [u_i, v_i]` represents an undirected edge connecting vertices `u_i` and `v_i`.
+
+Return an edge that, when deleted, leaves a valid tree connecting all `n` vertices. If multiple edges qualify, return the one appearing last in `edges`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  edges = [[1,2],[1,3],[2,3]]
+Output: [2,3]
+Explanation: Removing [2,3] breaks the cycle 1-2-3-1 and leaves a valid tree.
+```
+
+### Example 2
+
+```text
+Input:  edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]
+Output: [1,4]
+```
+
+**Constraints:**
+- `n == edges.length`
+- `3 <= n <= 1000`
+- `edges[i].length == 2`
+- `1 <= u_i < v_i <= n`
+- `u_i != v_i`
+- There are no duplicate edges in the input.
+- The resulting graph is guaranteed to be connected.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Detecting the Cycle">
+A tree with `n` vertices has `n - 1` edges and zero cycles. Adding one more edge creates exactly one cycle, and removing any edge on that cycle restores a tree.
+</Accordion>
+
+<Accordion title="Hint 2 — Union-Find (Disjoint Set Union)">
+Process edges sequentially using a Disjoint Set Union (DSU) structure. Before uniting two endpoints, check if they already share the same root representative.
+</Accordion>
+
+<Accordion title="Hint 3 — Choosing the Last Edge">
+The very first edge encountered during a left-to-right scan whose endpoints already belong to the same connected component must close the cycle, and since there is only one cycle, it is also the last cycle edge in `edges`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

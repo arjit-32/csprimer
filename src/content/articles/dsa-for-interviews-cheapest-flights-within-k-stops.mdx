@@ -1,0 +1,69 @@
+---
+title: "Cheapest Flights Within K Stops"
+description: "Find the lowest-cost route between two cities using at most k intermediate stops."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/cheapest-flights-within-k-stops/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A flight network connects `n` cities numbered `0` through `n - 1`. You are given an array `flights` where `flights[i] = [from_i, to_i, price_i]` describes a one-way flight from city `from_i` to city `to_i` costing `price_i`.
+
+Given a starting city `src`, a destination city `dst`, and an integer `k`, determine the minimum total cost to fly from `src` to `dst` while making at most `k` intermediate stops (meaning at most `k + 1` flight legs). If no valid route exists, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1
+Output: 700
+Explanation: With at most 1 stop, the cheapest path is 0 -> 1 -> 3 costing 100 + 600 = 700. The path 0 -> 1 -> 2 -> 3 costs 400 but requires 2 stops.
+```
+
+### Example 2
+
+```text
+Input:  n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 1
+Output: 200
+```
+
+**Constraints:**
+- `1 <= n <= 100`
+- `0 <= flights.length <= (n * (n - 1) / 2)`
+- `flights[i].length == 3`
+- `0 <= from_i, to_i < n` and `from_i != to_i`
+- `1 <= price_i <= 10^4`
+- No duplicate flights exist between the same ordered pair of cities.
+- `0 <= src, dst, k < n` and `src != dst`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why Standard Dijkstra Needs Care">
+Standard Dijkstra tracks only the cheapest cost to a node, which can prune a slightly costlier path that uses fewer stops and would actually reach `dst` within the `k`-stop limit.
+</Accordion>
+
+<Accordion title="Hint 2 — Bellman-Ford / Level-by-Level BFS">
+Running `k + 1` iterations of Bellman-Ford edge relaxation (using a copy of the distance array from the previous iteration so paths do not chain within the same round) directly finds the cheapest cost using at most `k + 1` edges.
+</Accordion>
+
+<Accordion title="Hint 3 — Alternative BFS with Pruning">
+You can also perform a breadth-first search layer by layer up to `k + 1` levels, updating a node's best cost only when a cheaper cost is found at the current layer.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

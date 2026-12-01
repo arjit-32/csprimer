@@ -1,0 +1,67 @@
+---
+title: "Word Search"
+description: "Determine whether a given word exists in a 2D character grid by moving horizontally or vertically without reusing cells."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/word-search/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` grid of characters `board` and a string `word`, return `true` if `word` exists in the grid.
+
+The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
+Output: true
+Explanation: Starting at (0,0) 'A' -> (0,1) 'B' -> (0,2) 'C' -> (1,2) 'C' -> (2,2) 'E' -> (2,1) 'D' forms "ABCCED".
+```
+
+### Example 2
+
+```text
+Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCB"
+Output: false
+```
+
+**Constraints:**
+- `m == board.length`
+- `n = board[i].length`
+- `1 <= m, n <= 6`
+- `1 <= word.length <= 15`
+- `board` and `word` consists of only lowercase and uppercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Start DFS from Every Matching Cell">
+Scan every cell `(r, c)` in the board. Whenever `board[r][c] == word.charAt(0)`, launch a DFS trying to match `word` starting at index `0`.
+</Accordion>
+
+<Accordion title="Hint 2 — Mark Visited Cells In-Place and Backtrack">
+To avoid revisiting a cell in the current path without allocating a separate `visited` matrix, temporarily overwrite `board[r][c]` with a sentinel like `'#'` before recursing to its 4 neighbors, then restore the original character afterward.
+</Accordion>
+
+<Accordion title="Hint 3 — Pruning Tricks for Speed">
+Before starting DFS, check that the board actually contains at least as many occurrences of every character as `word` requires. If `word` starts with a character that appears more frequently on the board than `word`'s last character, reversing `word` can dramatically shrink the search tree.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

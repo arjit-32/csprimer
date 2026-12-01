@@ -1,0 +1,65 @@
+---
+title: "Count Number of Nice Subarrays"
+description: "Given an array of integers nums and an integer k, return the number of contiguous subarrays containing exactly k odd numbers."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/count-number-of-nice-subarrays/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums` and an integer `k`. A continuous subarray is called **nice** if there are `k` odd numbers on it.
+
+Return the number of **nice** subarrays.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,1,2,1,1], k = 3
+Output: 2
+Explanation: The only subarrays with 3 odd numbers are [1,1,2,1] and [1,2,1,1].
+```
+
+### Example 2
+
+```text
+Input:  nums = [2,4,6], k = 1
+Output: 0
+```
+
+**Constraints:**
+- `1 <= nums.length <= 50000`
+- `1 <= nums[i] <= 10^5`
+- `1 <= k <= nums.length`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Reduce to Binary Array">
+Replace each number with `nums[i] % 2` (`1` if odd, `0` if even). Now the problem asks for the number of subarrays with sum equal to `k`.
+</Accordion>
+
+<Accordion title="Hint 2 — Prefix Odd Count">
+Track `oddCount` as you scan the array and record how many times each `oddCount` value has appeared. Add `freq[oddCount - k]` to the result at each index.
+</Accordion>
+
+<Accordion title="Hint 3 — Alternative O(1) Space Sliding Window">
+Because transformed values are non-negative (`0` or `1`), you can also compute `atMost(k) - atMost(k - 1)` with a sliding window in `O(n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

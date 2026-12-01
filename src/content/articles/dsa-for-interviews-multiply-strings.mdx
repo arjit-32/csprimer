@@ -1,0 +1,64 @@
+---
+title: "Multiply Strings"
+description: "Compute the product of two non-negative integers represented as strings without big-integer libraries."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/multiply-strings/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two non-negative integers `num1` and `num2` represented as strings, return the product of `num1` and `num2`, also represented as a string.
+
+Note: You must not use any built-in BigInteger library or convert the inputs to integer directly.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  num1 = "2", num2 = "3"
+Output: "6"
+```
+
+### Example 2
+
+```text
+Input:  num1 = "123", num2 = "456"
+Output: "56088"
+```
+
+**Constraints:**
+- `1 <= num1.length, num2.length <= 200`
+- `num1` and `num2` consist of digits only
+- Both `num1` and `num2` do not contain any leading zero, except the number `0` itself
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Maximum Length of the Product">
+Multiplying an `m`-digit number by an `n`-digit number produces a result with at most `m + n` digits. Allocate an integer array `pos` of size `m + n` to store intermediate digit sums.
+</Accordion>
+
+<Accordion title="Hint 2 — Index Mapping for Digit Pairs">
+When multiplying `num1[i]` (from right to left) and `num2[j]`, their product contributes to indices `p1 = i + j` (carry/tens place) and `p2 = i + j + 1` (ones place) in the `pos` array.
+</Accordion>
+
+<Accordion title="Hint 3 — Accumulate Carries and Trim Leading Zeroes">
+For each pair `(i, j)` from `m - 1` down to `0` and `n - 1` down to `0`, compute `sum = (num1[i] - '0') * (num2[j] - '0') + pos[p2]`, set `pos[p2] = sum % 10`, and add `sum / 10` into `pos[p1]`. Finally build the string while skipping leading zeroes (returning `"0"` if either input is `"0"`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

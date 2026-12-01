@@ -1,0 +1,67 @@
+---
+title: "Merge K Sorted Lists"
+description: "Merge k sorted singly linked lists into a single sorted linked list efficiently."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/merge-k-sorted-lists/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of `k` linked lists `lists`, each linked list is sorted in ascending order.
+
+Merge all the linked lists into one sorted linked list and return it.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  lists = [[1,4,5],[1,3,4],[2,6]]
+Output: [1,1,2,3,4,4,5,6]
+```
+
+### Example 2
+
+```text
+Input:  lists = []
+Output: []
+```
+
+**Constraints:**
+- `k == lists.length`
+- `0 <= k <= 10^4`
+- `0 <= lists[i].length <= 500`
+- `-10^4 <= lists[i][j] <= 10^4`
+- `lists[i]` is sorted in ascending order.
+- The sum of `lists[i].length` will not exceed `10^4`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Compare Only the k Active Heads">
+At any moment, the next smallest node overall must be one of the current head nodes of the `k` non-empty lists.
+</Accordion>
+
+<Accordion title="Hint 2 — Min-Heap Approach">
+Push the head of each non-empty list into a min-heap ordered by `node.val`. Repeatedly poll the smallest node, append it to the result, and push `node.next` if non-null for `O(N log k)` time.
+</Accordion>
+
+<Accordion title="Hint 3 — Divide and Conquer Alternative">
+Pairwise merge lists in rounds (just like merge sort) to merge all `k` lists in `O(N log k)` time and `O(1)` extra heap space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

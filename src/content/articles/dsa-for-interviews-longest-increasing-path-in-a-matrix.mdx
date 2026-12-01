@@ -1,0 +1,67 @@
+---
+title: "Longest Increasing Path in a Matrix"
+description: "Find the length of the longest strictly increasing path in an m x n integer matrix."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/longest-increasing-path-in-a-matrix/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integers `matrix`, return the length of the longest increasing path in `matrix`.
+
+From each cell, you can either move in four directions: left, right, up, or down. You may not move diagonally or move outside the boundary (i.e., wrap-around is not allowed).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[9,9,4],[6,6,8],[2,1,1]]
+Output: 4
+Explanation: The longest increasing path is [1, 2, 6, 9].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[3,4,5],[3,2,6],[2,2,1]]
+Output: 4
+Explanation: The longest increasing path is [3, 4, 5, 6]. Moving diagonally is not allowed.
+```
+
+**Constraints:**
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= m, n <= 200`
+- `0 <= matrix[i][j] <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why No Cycles Can Exist">
+Because paths must be strictly increasing, you can never revisit a cell along any valid path. This means the matrix forms a Directed Acyclic Graph (DAG), so you do not need a `visited` set to prevent infinite loops.
+</Accordion>
+
+<Accordion title="Hint 2 — DFS with Memoization">
+Define `dfs(r, c)` as the longest increasing path starting at cell `(r, c)`. Explore all four neighbors `(nr, nc)` where `matrix[nr][nc] > matrix[r][c]`, and store the best `1 + dfs(nr, nc)` in a `memo[r][c]` table.
+</Accordion>
+
+<Accordion title="Hint 3 — Alternative Topological Sort">
+You can also model this using Kahn's algorithm (BFS topological sort) by computing each cell's in-degree from smaller neighbors and peeling layers from smallest to largest values. Both approaches run in `O(m * n)` time and space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

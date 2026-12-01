@@ -1,0 +1,69 @@
+---
+title: "Accounts Merge"
+description: "Combine user accounts that share at least one common email address and sort each merged account's emails."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/accounts-merge/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a list `accounts` where each entry `accounts[i]` is a list of strings: the first element `accounts[i][0]` is a user's name, and the remaining elements are email addresses belonging to that account.
+
+Two accounts belong to the same individual if they share at least one common email address. Note that two different individuals might share the same name, so name equality alone does not imply they are the same person. However, any two accounts belonging to the same person always have the same name.
+
+Merge all accounts belonging to the same person. Return the merged accounts in any order, where each account starts with the user's name followed by all of their distinct email addresses sorted in lexicographical order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  accounts = [["John","johnsmith@mail.com","john_newyork@mail.com"],["John","johnsmith@mail.com","john00@mail.com"],["Mary","mary@mail.com"],["John","johnnybravo@mail.com"]]
+Output: [["John","john00@mail.com","john_newyork@mail.com","johnsmith@mail.com"],["Mary","mary@mail.com"],["John","johnnybravo@mail.com"]]
+Explanation: The first two accounts share "johnsmith@mail.com", so they belong to the same person. The third John account shares no emails with the others.
+```
+
+### Example 2
+
+```text
+Input:  accounts = [["Gabe","Gabe0@m.co","Gabe3@m.co","Gabe1@m.co"],["Kevin","Kevin3@m.co","Kevin5@m.co","Kevin0@m.co"],["Ethan","Ethan5@m.co","Ethan4@m.co","Ethan0@m.co"],["Hanzo","Hanzo3@m.co","Hanzo1@m.co","Hanzo0@m.co"],["Fern","Fern5@m.co","Fern1@m.co","Fern0@m.co"]]
+Output: [["Ethan","Ethan0@m.co","Ethan4@m.co","Ethan5@m.co"],["Gabe","Gabe0@m.co","Gabe1@m.co","Gabe3@m.co"],["Hanzo","Hanzo0@m.co","Hanzo1@m.co","Hanzo3@m.co"],["Kevin","Kevin0@m.co","Kevin3@m.co","Kevin5@m.co"],["Fern","Fern0@m.co","Fern1@m.co","Fern5@m.co"]]
+```
+
+**Constraints:**
+- `1 <= accounts.length <= 1000`
+- `2 <= accounts[i].length <= 10`
+- `1 <= accounts[i][j].length <= 30`
+- `accounts[i][0]` consists of English letters.
+- `accounts[i][j]` for `j > 0` is a valid email address.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Graph / Equivalence Classes">
+Treat each email address (or each account index) as a node in an undirected graph. Two nodes are connected if they appear together in the same account record.
+</Accordion>
+
+<Accordion title="Hint 2 — Union-Find by Account or Email">
+Maintain a map from each email to the first account index where it appeared. Whenever an email appears again in account `i`, union account `i` with that earlier account index.
+</Accordion>
+
+<Accordion title="Hint 3 — Grouping and Sorting">
+After uniting connected accounts, group every unique email under the root representative of its account component, sort each group's emails, and prepend the account owner's name.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,62 @@
+---
+title: "Longest Palindromic Substring"
+description: "Find the longest contiguous substring within a string s that reads the same forwards and backwards."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/longest-palindromic-substring/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, return the longest contiguous substring of `s` that is a palindrome (reads identically forward and backward). If multiple substrings tie for the longest length, returning any one of them is valid.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "babad"
+Output: "bab"
+Explanation: "aba" is also a valid longest palindromic substring.
+```
+
+### Example 2
+
+```text
+Input:  s = "cbbd"
+Output: "bb"
+```
+
+**Constraints:**
+- `1 <= s.length <= 1000`
+- `s` consists strictly of digits and English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Expanding Around Centers">
+Every palindrome is symmetric around its center. For a string of length `n`, there are `2n - 1` possible centers: `n` single-character centers (odd-length palindromes) and `n - 1` between-character centers (even-length palindromes).
+</Accordion>
+
+<Accordion title="Hint 2 — Two-Pointer Expansion">
+Write a helper `expand(left, right)` that expands outward while `left >= 0`, `right < n`, and `s[left] == s[right]`, returning the maximal palindrome bounds for that center.
+</Accordion>
+
+<Accordion title="Hint 3 — Complexity">
+Iterating over all `2n - 1` centers and expanding takes `O(n^2)` worst-case time and only `O(1)` extra space, avoiding the `O(n^2)` memory table of 2D DP.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,67 @@
+---
+title: "Subtree of Another Tree"
+description: "Given two binary trees root and subRoot, return true if root contains a subtree identical in structure and node values to subRoot."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/subtree-of-another-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the roots of two binary trees `root` and `subRoot`, return `true` if there is a subtree of `root` with the same structure and node values of `subRoot` and `false` otherwise.
+
+A subtree of a binary tree `tree` is a tree that consists of a node in `tree` and all of this node's descendants. The tree `tree` could also be considered as a subtree of itself.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]
+Output: true
+Explanation: The subtree rooted at node 4 in root matches subRoot in both structure and values.
+```
+
+### Example 2
+
+```text
+Input:  root = [3, 4, 5, 1, 2, null, null, null, null, 0], subRoot = [4, 1, 2]
+Output: false
+Explanation: Node 2 has a child 0 in root, so the subtree rooted at 4 does not match subRoot.
+```
+
+**Constraints:**
+- `The number of nodes in the root tree is in the range [1, 2000]`
+- `The number of nodes in the subRoot tree is in the range [1, 1000]`
+- `-10^4 <= root.val <= 10^4`
+- `-10^4 <= subRoot.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Reuse Same Tree Check">
+At every node in `root`, you can check whether the subtree rooted at that node is identical to `subRoot` using an `isSameTree(p, q)` helper.
+</Accordion>
+
+<Accordion title="Hint 2 — Recursive Traversal">
+If `root == null`, return `false` (since `subRoot` has at least one node). Otherwise, return `true` if `isSameTree(root, subRoot)` is true, or if `isSubtree(root.left, subRoot)` or `isSubtree(root.right, subRoot)` is true.
+</Accordion>
+
+<Accordion title="Hint 3 — Linear-Time Serialization Alternative">
+While the recursive comparison takes `O(m * n)` in the worst case, you can serialize both trees with explicit null markers and delimiters (e.g., `#`) and run KMP substring matching to achieve `O(m + n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

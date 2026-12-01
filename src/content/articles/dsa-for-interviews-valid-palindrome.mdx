@@ -1,0 +1,74 @@
+---
+title: "Valid Palindrome"
+description: "Check whether a string reads the same forward and backward after converting uppercase letters to lowercase and ignoring non-alphanumeric characters."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/valid-palindrome/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+
+Given a string `s`, return `true` if it is a palindrome, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "A man, a plan, a canal: Panama"
+Output: true
+Explanation: "amanaplanacanalpanama" is a palindrome.
+```
+
+### Example 2
+
+```text
+Input:  s = "race a car"
+Output: false
+Explanation: "raceacar" is not a palindrome.
+```
+
+### Example 3
+
+```text
+Input:  s = " "
+Output: true
+Explanation: s is an empty string "" after removing non-alphanumeric characters.
+Since an empty string reads the same forward and backward, it is a palindrome.
+```
+
+**Constraints:**
+- `1 <= s.length <= 2 * 10^5`
+- `s` consists only of printable ASCII characters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Two Pointers In-Place">
+Instead of building a filtered string in extra memory, place one pointer `left` at `0` and another pointer `right` at `s.length() - 1`.
+</Accordion>
+
+<Accordion title="Hint 2 — Skip Non-Alphanumeric Characters">
+Inside your loop, advance `left` while `!Character.isLetterOrDigit(s.charAt(left))` (keeping `left < right`) and decrement `right` similarly.
+</Accordion>
+
+<Accordion title="Hint 3 — Case-Insensitive Comparison">
+Compare `Character.toLowerCase(s.charAt(left))` with `Character.toLowerCase(s.charAt(right))`. If they differ, return `false` immediately.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

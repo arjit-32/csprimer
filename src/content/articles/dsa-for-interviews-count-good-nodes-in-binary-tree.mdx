@@ -1,0 +1,75 @@
+---
+title: "Count Good Nodes in Binary Tree"
+description: "Given a binary tree root, count the number of good nodes where no node along the path from the root has a strictly greater value."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/count-good-nodes-in-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a binary tree `root`, a node `X` in the tree is named **good** if in the path from `root` to `X` there are no nodes with a value *greater than* `X`.
+
+Return the number of **good** nodes in the binary tree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 1, 4, 3, null, 1, 5]
+Output: 4
+Explanation: Root Node (3) is always a good node.
+Node 4 -> (3, 4) is the maximum value in the path starting from the root.
+Node 5 -> (3, 4, 5) is the maximum value in the path.
+Node 3 -> (3, 1, 3) is the maximum value in the path.
+```
+
+### Example 2
+
+```text
+Input:  root = [3, 3, null, 4, 2]
+Output: 3
+Explanation: Node 2 -> (3, 3, 2) is not good because 3 is higher than it.
+```
+
+### Example 3
+
+```text
+Input:  root = [1]
+Output: 1
+```
+
+**Constraints:**
+- `The number of nodes in the binary tree is in the range [1, 10^5]`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Track the Path Maximum">
+To decide whether a node `X` is good, you do not need the entire list of ancestors on the path from `root`—you only need the maximum value seen on that path so far.
+</Accordion>
+
+<Accordion title="Hint 2 — Pre-Order DFS">
+Pass `maxSoFar` down in a pre-order DFS starting with `root.val` (or `-infinity`). At each node, if `node.val >= maxSoFar`, count `1` for this node and update `newMax = node.val`.
+</Accordion>
+
+<Accordion title="Hint 3 — Combine Subtree Counts">
+Return `(node.val >= maxSoFar ? 1 : 0) + dfs(node.left, newMax) + dfs(node.right, newMax)`. Every node is visited once in `O(n)` time and `O(h)` recursion stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

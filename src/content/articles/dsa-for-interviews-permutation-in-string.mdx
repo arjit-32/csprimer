@@ -1,0 +1,64 @@
+---
+title: "Permutation in String"
+description: "Determine whether one string contains any permutation of another string as a contiguous substring."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/permutation-in-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s1` and `s2`, return `true` if `s2` contains a permutation of `s1`, or `false` otherwise.
+
+In other words, return `true` if one of `s1`'s permutations is the substring of `s2`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s1 = "ab", s2 = "eidbaooo"
+Output: true
+Explanation: s2 contains one permutation of s1 ("ba").
+```
+
+### Example 2
+
+```text
+Input:  s1 = "ab", s2 = "eidboaoo"
+Output: false
+```
+
+**Constraints:**
+- `1 <= s1.length, s2.length <= 10^4`
+- `s1` and `s2` consist of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Permutation Equivalence">
+Two strings are permutations of each other if and only if they have the exact same length and the exact same character frequency counts.
+</Accordion>
+
+<Accordion title="Hint 2 — Fixed-Size Sliding Window">
+Slide a window of fixed size `s1.length()` across `s2`, maintaining a `26`-element frequency array for the current window and comparing it against `s1`'s frequency array.
+</Accordion>
+
+<Accordion title="Hint 3 — O(1) Window Comparison">
+Instead of scanning all `26` letters at every step, track a `matches` counter representing how many of the `26` letters currently have identical counts in both arrays. Return `true` as soon as `matches == 26`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

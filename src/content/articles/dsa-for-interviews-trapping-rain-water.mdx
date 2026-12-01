@@ -1,0 +1,63 @@
+---
+title: "Trapping Rain Water"
+description: "Compute how much rainwater can be trapped between elevation bars after raining."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/trapping-rain-water/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `n` non-negative integers representing an elevation map where the width of each bar is `1`, compute how much water it can trap after raining.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  height = [0,1,0,2,1,0,1,3,2,1,2,1]
+Output: 6
+Explanation: The elevation map [0,1,0,2,1,0,1,3,2,1,2,1] traps 6 units of rain water.
+```
+
+### Example 2
+
+```text
+Input:  height = [4,2,0,3,2,5]
+Output: 9
+```
+
+**Constraints:**
+- `n == height.length`
+- `1 <= n <= 2 * 10^4`
+- `0 <= height[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Water Above Each Bar">
+The amount of water trapped directly above index `i` is `Math.max(0, Math.min(maxLeft[i], maxRight[i]) - height[i])`, where `maxLeft[i]` is the tallest bar to the left of `i` and `maxRight[i]` is the tallest bar to the right of `i`.
+</Accordion>
+
+<Accordion title="Hint 2 — Prefix and Suffix Maximums">
+Precomputing `maxLeft` and `maxRight` arrays gives an `O(n)` time and `O(n)` space solution. Can you optimize space to `O(1)`?
+</Accordion>
+
+<Accordion title="Hint 3 — Two Pointers with Running Maximums">
+Use `left = 0`, `right = n - 1`, `leftMax = 0`, and `rightMax = 0`. Whenever `height[left] <= height[right]`, we know the right side has a wall at least as tall as `height[left]`, so the water at `left` depends solely on `leftMax` (`leftMax - height[left]`). Update `leftMax` and advance `left`; otherwise handle `right` symmetrically.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

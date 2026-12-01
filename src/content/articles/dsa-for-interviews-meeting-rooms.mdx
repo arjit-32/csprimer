@@ -1,0 +1,66 @@
+---
+title: "Meeting Rooms"
+description: "Determine whether a person can attend all meetings given an array of meeting time intervals."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/meeting-rooms/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of meeting time intervals `intervals` where `intervals[i] = [start_i, end_i]`, determine if a person could attend all meetings.
+
+Two meetings conflict if their intervals overlap strictly; a meeting ending at time `t` does not conflict with another meeting starting at time `t`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  intervals = [[0,30],[5,10],[15,20]]
+Output: false
+Explanation: The meeting [0,30] overlaps with both [5,10] and [15,20], so a single person cannot attend all meetings.
+```
+
+### Example 2
+
+```text
+Input:  intervals = [[7,10],[2,4]]
+Output: true
+Explanation: After sorting, [2,4] finishes before [7,10] begins, so there is no overlap.
+```
+
+**Constraints:**
+- `0 <= intervals.length <= 10^4`
+- `intervals[i].length == 2`
+- `0 <= start_i < end_i <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Brute Force Comparison">
+You could compare every pair of intervals `(i, j)` to check if they overlap, i.e., `max(start_i, start_j) < min(end_i, end_j)`. That takes `O(n^2)` time. Can we avoid comparing every pair?
+</Accordion>
+
+<Accordion title="Hint 2 — Sorting by Start Time">
+If you sort the intervals by their start time in ascending order, any overlapping meetings must appear adjacent to each other.
+</Accordion>
+
+<Accordion title="Hint 3 — Single Linear Scan">
+After sorting by `start_i`, iterate through consecutive pairs `intervals[i - 1]` and `intervals[i]`. If `intervals[i][0] < intervals[i - 1][1]`, return `false`. If the loop finishes without conflicts, return `true`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

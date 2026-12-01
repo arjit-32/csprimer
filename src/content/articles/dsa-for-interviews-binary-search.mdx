@@ -1,0 +1,67 @@
+---
+title: "Binary Search"
+description: "Search for a target integer in an ascending sorted array in logarithmic time."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/binary-search/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums` which is sorted in ascending order, and an integer `target`, write a function to search `target` in `nums`. If `target` exists, then return its index. Otherwise, return `-1`.
+
+You must write an algorithm with `O(log n)` runtime complexity.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [-1,0,3,5,9,12], target = 9
+Output: 4
+Explanation: 9 exists in nums and its index is 4.
+```
+
+### Example 2
+
+```text
+Input:  nums = [-1,0,3,5,9,12], target = 2
+Output: -1
+Explanation: 2 does not exist in nums so return -1.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `-10^4 < nums[i], target < 10^4`
+- All the integers in `nums` are unique
+- `nums` is sorted in ascending order
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Halving the Search Space">
+Maintain two inclusive pointers `left = 0` and `right = nums.length - 1`. At each step, inspect the middle index `mid` to eliminate half of the remaining elements.
+</Accordion>
+
+<Accordion title="Hint 2 — Avoid Midpoint Integer Overflow">
+Compute `mid = left + (right - left) / 2` instead of `(left + right) / 2` so that large indices cannot overflow a 32-bit signed integer.
+</Accordion>
+
+<Accordion title="Hint 3 — Three-Way Comparison">
+While `left <= right`: if `nums[mid] == target`, return `mid`; if `nums[mid] < target`, move `left = mid + 1`; otherwise move `right = mid - 1`. Return `-1` if the loop terminates.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

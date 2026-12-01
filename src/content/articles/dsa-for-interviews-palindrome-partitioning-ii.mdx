@@ -1,0 +1,64 @@
+---
+title: "Palindrome Partitioning II"
+description: "Find the minimum number of cuts needed to partition a string so that every substring is a palindrome."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/palindrome-partitioning-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, partition `s` such that every substring of the partition is a palindrome.
+
+Return the minimum cuts needed for a palindrome partitioning of `s`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aab"
+Output: 1
+Explanation: The palindrome partitioning ["aa","b"] could be produced using 1 cut.
+```
+
+### Example 2
+
+```text
+Input:  s = "a"
+Output: 0
+```
+
+**Constraints:**
+- `1 <= s.length <= 2000`
+- `s` consists of lowercase English letters only.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Precompute Palindrome Substrings">
+If you check whether `s[j..i]` is a palindrome repeatedly inside the DP loop, it becomes `O(n^3)`. Precompute a 2D boolean table `isPal[j][i]` in `O(n^2)` time, where `isPal[j][i]` is true if `s[j] == s[i]` and either `i - j <= 2` or `isPal[j + 1][i - 1]` is true.
+</Accordion>
+
+<Accordion title="Hint 2 — 1D Minimum Cuts DP">
+Define `cuts[i]` as the minimum cuts needed for the prefix `s[0..i]`. If `isPal[0][i]` is true, then `cuts[i] = 0`. Otherwise, initialize `cuts[i] = i` and update `cuts[i] = min(cuts[i], cuts[j - 1] + 1)` for all `1 <= j <= i` where `isPal[j][i]` is true.
+</Accordion>
+
+<Accordion title="Hint 3 — Expand Around Center Optimization">
+You can avoid the `O(n^2)` space `isPal` table altogether by expanding around each center `(left, right)` and updating `cuts[right] = min(cuts[right], left == 0 ? 0 : cuts[left - 1] + 1)` whenever `s[left] == s[right]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

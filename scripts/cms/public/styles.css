@@ -761,9 +761,12 @@ body {
 
 .modal-body-editor {
   flex: 1;
+  min-height: 0;
   padding: 0;
   overflow: hidden;
   max-height: none;
+  display: flex;
+  flex-direction: column;
 }
 
 .modal-footer {
@@ -970,17 +973,125 @@ body {
   flex-shrink: 0;
 }
 
-/* Editor Split View */
+/* Editor Metadata Drawer & Split View */
+.editor-meta-details {
+  border-bottom: 1px solid var(--border);
+  background: var(--card-inner);
+  flex-shrink: 0;
+}
+
+.editor-meta-summary {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editor-meta-grid {
+  padding: 0.5rem 1.25rem 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.editor-meta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editor-meta-field--span2 {
+  grid-column: span 2;
+}
+
+.editor-meta-field label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.editor-meta-field .text-input,
+.editor-meta-field .select-input {
+  padding: 0.38rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.editor-meta-toggles {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.15rem;
+}
+
+.editor-meta-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lesson-status-select {
+  background: var(--card-inner);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.22rem 0.45rem;
+  cursor: pointer;
+}
+
+.lesson-status-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.badge-diff-easy {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.badge-diff-medium {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.badge-diff-hard {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
 .editor-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .editor-pane, .preview-pane {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .editor-pane {
@@ -995,10 +1106,12 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   color: var(--text-dim);
+  flex-shrink: 0;
 }
 
 .code-textarea {
   flex: 1;
+  min-height: 0;
   background: var(--bg);
   color: var(--text);
   border: none;
@@ -1008,10 +1121,12 @@ body {
   line-height: 1.6;
   resize: none;
   outline: none;
+  overflow-y: auto;
 }
 
 .markdown-preview {
   flex: 1;
+  min-height: 0;
   background: var(--bg-subtle);
   padding: 1.25rem;
   overflow-y: auto;

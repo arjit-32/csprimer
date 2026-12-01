@@ -1,0 +1,73 @@
+---
+title: "Sliding Window Maximum"
+description: "Return the maximum element in each contiguous sliding window of size k across an integer array."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/sliding-window-maximum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of integers `nums`, there is a sliding window of size `k` which is moving from the very left of the array to the very right. You can only see the `k` numbers in the window. Each time the sliding window moves right by one position.
+
+Return the max sliding window.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,3,-1,-3,5,3,6,7], k = 3
+Output: [3,3,5,5,6,7]
+Explanation:
+Window position                Max
+---------------               -----
+[1  3  -1] -3  5  3  6  7       3
+ 1 [3  -1  -3] 5  3  6  7       3
+ 1  3 [-1  -3  5] 3  6  7       5
+ 1  3  -1 [-3  5  3] 6  7       5
+ 1  3  -1  -3 [5  3  6] 7       6
+ 1  3  -1  -3  5 [3  6  7]      7
+```
+
+### Example 2
+
+```text
+Input:  nums = [1], k = 1
+Output: [1]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+- `1 <= k <= nums.length`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why Older Smaller Elements Never Matter">
+If index `j < i` and `nums[j] <= nums[i]`, then `nums[j]` can never be the maximum of any window that includes both `j` and `i`, and `j` will leave the window sooner than `i`.
+</Accordion>
+
+<Accordion title="Hint 2 — Monotonic Decreasing Deque">
+Maintain a double-ended queue (`Deque` of indices) whose corresponding `nums` values are strictly decreasing from front to back. Before pushing `i` to the back, pop all indices `j` from the back where `nums[j] <= nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 3 — Evicting Out-of-Bounds Indices">
+At each index `i`, remove the front index if `deque.peekFirst() <= i - k`. Once `i >= k - 1`, `nums[deque.peekFirst()]` is the maximum for the current window.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

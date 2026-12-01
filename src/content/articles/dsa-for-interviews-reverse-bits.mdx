@@ -1,0 +1,66 @@
+---
+title: "Reverse Bits"
+description: "Reverse the bits of a given 32-bit unsigned integer."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/reverse-bits/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Reverse bits of a given 32-bit unsigned integer.
+
+Note:
+- Note that in some languages, such as Java, there is no unsigned integer type. In this case, both input and output will be given as a signed integer type. They should not affect your implementation, as the integer's internal binary representation is the same, whether it is signed or unsigned.
+- In Java, the compiler represents the signed integers using 2's complement notation.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 43261596 (00000010100101000001111010011100)
+Output: 964176192 (00111001011110000010100101000000)
+Explanation: The input binary string 00000010100101000001111010011100 represents the unsigned integer 43261596, so return 964176192 which its binary representation is 00111001011110000010100101000000.
+```
+
+### Example 2
+
+```text
+Input:  n = 2147483644 (01111111111111111111111111111100)
+Output: 1073741822 (00111111111111111111111111111110)
+```
+
+**Constraints:**
+- `0 <= n <= 2^31 - 2` (or full 32-bit integer range depending on platform signature)
+- `n` is a 32-bit integer.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Bit-by-Bit Extraction">
+Initialize `res = 0`. Loop `32` times: shift `res` left by `1`, OR in the least significant bit of `n` (`n & 1`), and shift `n` right by `1`.
+</Accordion>
+
+<Accordion title="Hint 2 — Signed vs. Unsigned Right Shift in Java">
+In Java, always use the unsigned right shift `n >>>= 1` (not `>>`) so that sign extension does not fill upper bits with `1`s when `n` has its sign bit set.
+</Accordion>
+
+<Accordion title="Hint 3 — Divide-and-Conquer Bit Swapping">
+For follow-ups where the function is called many times, you can reverse 32 bits without a loop by swapping 16-bit halves, then 8-bit bytes, 4-bit nibbles, 2-bit pairs, and 1-bit pairs using bit masks, or by caching reversed 8-bit bytes in a 256-entry lookup table.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

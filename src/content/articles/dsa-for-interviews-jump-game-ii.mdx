@@ -1,0 +1,69 @@
+---
+title: "Jump Game II"
+description: "Find the minimum number of jumps required to reach the last index of the array."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/jump-game-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a 0-indexed array of integers `nums` of length `n`. You are initially positioned at `nums[0]`.
+
+Each element `nums[i]` represents the maximum length of a forward jump from index `i`. In other words, if you are at `nums[i]`, you can jump to any `nums[i + j]` where:
+- `0 <= j <= nums[i]` and
+- `i + j < n`
+
+Return the minimum number of jumps to reach `nums[n - 1]`. The test cases are generated such that you can reach `nums[n - 1]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2,3,1,1,4]
+Output: 2
+Explanation: The minimum number of jumps to reach the last index is 2. Jump 1 step from index 0 to 1, then 3 steps to the last index.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2,3,0,1,4]
+Output: 2
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `0 <= nums[i] <= 1000`
+- It is guaranteed that you can reach `nums[n - 1]`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — BFS Level Analogy">
+Think of each jump as expanding a BFS layer `[l, r]` of indices reachable with the current number of jumps. The next layer starts right after `r` and ends at the farthest index reachable from any position in `[l, r]`.
+</Accordion>
+
+<Accordion title="Hint 2 — Single-Pass Greedy Window">
+Maintain `currentEnd` (the end of the range for the current jump count) and `farthest` (the maximum `i + nums[i]` seen so far). Iterate `i` from `0` to `nums.length - 2`.
+</Accordion>
+
+<Accordion title="Hint 3 — When to Increment Jumps">
+Whenever `i == currentEnd`, you must take another jump: increment `jumps` and set `currentEnd = farthest`. Stop before `nums.length - 1` so you do not count an extra jump after already reaching the last index. This runs in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

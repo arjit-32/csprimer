@@ -1,0 +1,67 @@
+---
+title: "Book Allocation / Split Array Largest Sum"
+description: "Partition an array into k contiguous subarrays so that the largest subarray sum is minimized."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/split-array-largest-sum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, split `nums` into `k` non-empty contiguous subarrays such that the largest sum among these subarrays is minimized.
+
+This problem is also famously known as Book Allocation, where `nums[i]` represents the pages in the `i`-th book and `k` is the number of students receiving contiguous sequences of books.
+
+Return the minimized largest sum of the split.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [7,2,5,10,8], k = 2
+Output: 18
+Explanation: Split into [7,2,5] and [10,8], where the largest subarray sum is 18.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,2,3,4,5], k = 2
+Output: 9
+```
+
+**Constraints:**
+- `1 <= nums.length <= 1000`
+- `0 <= nums[i] <= 10^6`
+- `1 <= k <= min(50, nums.length)`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Flip the Question into a Decision Problem">
+Instead of directly optimizing the split, ask: given a maximum allowed subarray sum `limit`, can we partition `nums` into at most `k` contiguous subarrays?
+</Accordion>
+
+<Accordion title="Hint 2 — Greedy Partitioning">
+Scan left to right accumulating a running sum. Whenever adding `nums[i]` would exceed `limit`, start a new subarray and increment the subarray count.
+</Accordion>
+
+<Accordion title="Hint 3 — Binary Search Bounds">
+The minimum possible answer is `max(nums)` and the maximum is `sum(nums)`. Binary search this range to locate the smallest `limit` that needs at most `k` subarrays.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

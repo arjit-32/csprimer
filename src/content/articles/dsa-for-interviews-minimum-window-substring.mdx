@@ -1,0 +1,76 @@
+---
+title: "Minimum Window Substring"
+description: "Find the shortest contiguous substring of s that contains every character of t including multiplicities."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/minimum-window-substring/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s` and `t` of lengths `m` and `n` respectively, return the **minimum window substring** of `s` such that every character in `t` (including duplicates) is included in the window. If there is no such substring, return the empty string `""`.
+
+The testcases will be generated such that the answer is **unique**.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "ADOBECODEBANC", t = "ABC"
+Output: "BANC"
+Explanation: The minimum window substring "BANC" includes 'A', 'B', and 'C' from string t.
+```
+
+### Example 2
+
+```text
+Input:  s = "a", t = "a"
+Output: "a"
+Explanation: The entire string s is the minimum window.
+```
+
+### Example 3
+
+```text
+Input:  s = "a", t = "aa"
+Output: ""
+Explanation: Both 'a's from t must be included in the window.
+Since the largest window of s only has one 'a', return empty string.
+```
+
+**Constraints:**
+- `m == s.length`
+- `n == t.length`
+- `1 <= m, n <= 10^5`
+- `s` and `t` consist of uppercase and lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Expand to Satisfy, Shrink to Minimize">
+Use two pointers `left` and `right`. Expand `right` until the window `[left, right]` contains all required characters of `t`, then contract `left` as much as possible while keeping the window valid.
+</Accordion>
+
+<Accordion title="Hint 2 — Counting Required Characters in O(1)">
+Build a frequency table `need[128]` for `t` and track `required = t.length()` (or the number of unique characters yet to be satisfied). When including `s.charAt(right)` satisfies a needed occurrence (`need[c] > 0`), decrement `required`.
+</Accordion>
+
+<Accordion title="Hint 3 — Recording the Best Window">
+While `required == 0`, update the best window length and starting index `(minLen, bestStart)`, then remove `s.charAt(left)` from the window (`need[leftChar]++`; if `need[leftChar] > 0`, increment `required`) and advance `left`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

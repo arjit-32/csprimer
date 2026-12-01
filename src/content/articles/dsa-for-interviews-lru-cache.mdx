@@ -1,0 +1,77 @@
+---
+title: "LRU Cache"
+description: "Design a Least Recently Used cache supporting O(1) get and put operations with capacity eviction."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/lru-cache/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design a data structure that follows the constraints of a Least Recently Used (LRU) cache.
+
+Implement the `LRUCache` class:
+- `LRUCache(int capacity)` initializes the LRU cache with positive size `capacity`.
+- `int get(int key)` returns the value of the `key` if the key exists, otherwise returns `-1`.
+- `void put(int key, int value)` updates the value of the `key` if the `key` exists. Otherwise, adds the `key-value` pair to the cache. If the number of keys exceeds the `capacity` from this operation, evicts the least recently used key.
+
+The functions `get` and `put` must each run in `O(1)` average time complexity.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["LRUCache","put","put","get","put","get","put","get","get","get"]
+[[2],[1,1],[2,2],[1],[3,3],[2],[4,4],[1],[3],[4]]
+Output:
+[null,null,null,1,null,-1,null,-1,3,4]
+Explanation: Key 2 is evicted when key 3 is inserted; key 1 is evicted when key 4 is inserted.
+```
+
+### Example 2
+
+```text
+Input:
+["LRUCache","put","get","put","get","get"]
+[[1],[2,1],[2],[3,2],[2],[3]]
+Output:
+[null,null,1,null,-1,2]
+```
+
+**Constraints:**
+- `1 <= capacity <= 3000`
+- `0 <= key <= 10^4`
+- `0 <= value <= 10^5`
+- At most `2 * 10^5` calls will be made to `get` and `put`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Combine Hash Map and Doubly Linked List">
+A hash map gives `O(1)` key lookup, while a doubly linked list allows `O(1)` removal from the middle and `O(1)` insertion at the front or back.
+</Accordion>
+
+<Accordion title="Hint 2 — Dummy Head and Tail Sentinels">
+Use dummy `head` and `tail` nodes in the doubly linked list so adding to the most-recently-used end and removing any node never require null checks.
+</Accordion>
+
+<Accordion title="Hint 3 — Keep Key Inside Each List Node">
+Store both `key` and `value` in each list node. When evicting the least recently used node next to `tail` (or `head`), you can remove `evicted.key` from the hash map in `O(1)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

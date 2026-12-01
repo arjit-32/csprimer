@@ -1,0 +1,65 @@
+---
+title: "Single Element in a Sorted Array"
+description: "Find the unique non-duplicate element in a sorted array of pairs using binary search."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/single-element-in-a-sorted-array/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a sorted array consisting of only integers where every element appears exactly twice, except for one element which appears exactly once.
+
+Return the single element that appears only once.
+
+Your solution must run in `O(log n)` time and `O(1)` space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,1,2,3,3,4,4,8,8]
+Output: 2
+```
+
+### Example 2
+
+```text
+Input:  nums = [3,3,7,7,10,11,11]
+Output: 10
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `0 <= nums[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Parity of Pair Indices">
+Before the single element appears, every pair starts at an even index and ends at an odd index (`(0,1), (2,3), ...`). After the single element, every pair shifts to start at an odd index and end at an even index.
+</Accordion>
+
+<Accordion title="Hint 2 — Force mid to Be Even">
+Keep `left = 0` and `right = nums.length - 1`. At each step, compute `mid = left + (right - left) / 2`, and if `mid` is odd, decrement `mid` by `1` so `mid` is always even.
+</Accordion>
+
+<Accordion title="Hint 3 — Decide Which Side Holds the Single Element">
+With an even `mid`, compare `nums[mid]` and `nums[mid + 1]`. If they are equal, the pairing is intact up through `mid + 1`, so the single element is to the right (`left = mid + 2`). Otherwise, the single element is at or before `mid` (`right = mid`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

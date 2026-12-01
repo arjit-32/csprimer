@@ -1,0 +1,66 @@
+---
+title: "Valid Parentheses"
+description: "Determine whether a string containing brackets is properly matched and closed in the correct order."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/valid-parentheses/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s` containing just the characters `'('`, `')'`, `'{'`, `'}'`, `'['`, and `']'`, determine if the input string is valid.
+
+An input string is valid if:
+1. Open brackets must be closed by the same type of brackets.
+2. Open brackets must be closed in the correct order.
+3. Every close bracket has a corresponding open bracket of the same type.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "()[]{}"
+Output: true
+```
+
+### Example 2
+
+```text
+Input:  s = "(]"
+Output: false
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^4`
+- `s` consists of parentheses only: `'()[]{}'`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Last Opened Must Close First">
+The most recently opened bracket must be the first one closed. This Last-In, First-Out behavior matches a stack.
+</Accordion>
+
+<Accordion title="Hint 2 — Push Expected Closing Brackets">
+When seeing an opening bracket, you can push either the opening bracket or its matching closing bracket onto the stack to simplify comparison.
+</Accordion>
+
+<Accordion title="Hint 3 — Check for Empty Stack">
+If you encounter a closing bracket when the stack is empty, or if the stack is still non-empty after processing the entire string, return `false`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

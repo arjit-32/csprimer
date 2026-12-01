@@ -1,0 +1,81 @@
+---
+title: "Range Sum Query - Immutable"
+description: "Implement a NumArray class to handle multiple sumRange(left, right) queries over an immutable integer array."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/range-sum-query-immutable/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums`, handle multiple queries of the following type:
+
+- Calculate the **sum** of the elements of `nums` between indices `left` and `right` inclusive where `left <= right`.
+
+Implement the `NumArray` class:
+
+- `NumArray(int[] nums)` initializes the object with the integer array `nums`.
+- `int sumRange(int left, int right)` returns the sum of the elements of `nums` between indices `left` and `right` inclusive.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["NumArray", "sumRange", "sumRange", "sumRange"]
+[[[-2, 0, 3, -5, 2, -1]], [0, 2], [2, 5], [0, 5]]
+Output:
+[null, 1, -1, -3]
+Explanation:
+NumArray numArray = new NumArray([-2, 0, 3, -5, 2, -1]);
+numArray.sumRange(0, 2); // return (-2) + 0 + 3 = 1
+numArray.sumRange(2, 5); // return 3 + (-5) + 2 + (-1) = -1
+numArray.sumRange(0, 5); // return (-2) + 0 + 3 + (-5) + 2 + (-1) = -3
+```
+
+### Example 2
+
+```text
+Input:
+["NumArray", "sumRange", "sumRange"]
+[[[5, -3, 2]], [0, 0], [1, 2]]
+Output:
+[null, 5, -1]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `-10^5 <= nums[i] <= 10^5`
+- `0 <= left <= right < nums.length`
+- At most `10^4` calls will be made to `sumRange`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why Recomputing Fails">
+Summing elements from `left` to `right` on every query takes `O(n)` per query, which is `O(n * q)` overall.
+</Accordion>
+
+<Accordion title="Hint 2 — Precompute Prefix Sums">
+Build an array `prefix` of length `n + 1` where `prefix[0] = 0` and `prefix[i + 1] = prefix[i] + nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 3 — O(1) Query Formula">
+Using the `n + 1` prefix array avoids special-casing `left == 0`: simply return `prefix[right + 1] - prefix[left]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

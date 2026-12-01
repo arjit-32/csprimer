@@ -1,0 +1,64 @@
+---
+title: "Single Number"
+description: "Find the only element that appears once in an array where every other element appears twice."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/single-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a non-empty array of integers `nums`, every element appears twice except for one. Find that single one.
+
+You must implement a solution with a linear runtime complexity and use only constant extra space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2,2,1]
+Output: 1
+```
+
+### Example 2
+
+```text
+Input:  nums = [4,1,2,1,2]
+Output: 4
+```
+
+**Constraints:**
+- `1 <= nums.length <= 3 * 10^4`
+- `-3 * 10^4 <= nums[i] <= 3 * 10^4`
+- Each element in the array appears twice except for one element which appears only once.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why Hashing Fails the Space Constraint">
+A frequency `HashMap` or `HashSet` finds the unique number in `O(n)` time, but requires `O(n)` extra space. Look for a bitwise operation that cancels out duplicates.
+</Accordion>
+
+<Accordion title="Hint 2 — Properties of XOR">
+Bitwise XOR (`^`) satisfies two key properties: `a ^ a = 0` and `a ^ 0 = a`, and it is both commutative and associative.
+</Accordion>
+
+<Accordion title="Hint 3 — Linear XOR Fold">
+XOR every element in `nums` together into an accumulator initialized to `0`. Every paired element cancels out to `0`, leaving only the single unique number in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

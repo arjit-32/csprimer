@@ -1,0 +1,76 @@
+---
+title: "Task Scheduler"
+description: "Given a list of CPU tasks and a cooldown interval n, find the minimum number of intervals needed to complete all tasks."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/task-scheduler/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of CPU `tasks`, each labeled with a letter from `A` to `Z`, and a number `n`. Each CPU interval can be idle or allow the completion of one task. Tasks can be completed in any order, but there's a constraint: there has to be a gap of **at least** `n` intervals between two tasks with the same label.
+
+Return the **minimum** number of CPU intervals required to complete all tasks.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  tasks = ["A", "A", "A", "B", "B", "B"], n = 2
+Output: 8
+Explanation: A possible sequence is: A -> B -> idle -> A -> B -> idle -> A -> B.
+After completing task A, you must wait two intervals before doing A again.
+```
+
+### Example 2
+
+```text
+Input:  tasks = ["A", "C", "A", "B", "D", "B"], n = 1
+Output: 6
+Explanation: A possible sequence is: A -> B -> C -> D -> A -> B.
+With a cooling interval of 1, you can repeat a task after just one other task.
+```
+
+### Example 3
+
+```text
+Input:  tasks = ["A", "A", "A", "B", "B", "B"], n = 3
+Output: 10
+Explanation: A possible sequence is: A -> B -> idle -> idle -> A -> B -> idle -> idle -> A -> B.
+```
+
+**Constraints:**
+- `1 <= tasks.length <= 10^4`
+- `tasks[i]` is an uppercase English letter
+- `0 <= n <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Prioritize Most Frequent Remaining Tasks">
+Always scheduling the available task with the highest remaining count minimizes forced idle slots at the end. You can simulate this with a max-heap of counts plus a cooldown queue storing `[remainingCount, readyTime]`.
+</Accordion>
+
+<Accordion title="Hint 2 — Frame-Based Counting Formula">
+Suppose the highest task frequency is `maxFreq`, and `countMax` distinct tasks appear `maxFreq` times. Arrange the `maxFreq - 1` occurrences of the most frequent task as frame anchors spaced `n + 1` intervals apart, then append the `countMax` final occurrences at the end.
+</Accordion>
+
+<Accordion title="Hint 3 — Handle Overflow Beyond Idle Slots">
+The frame length formula gives `(maxFreq - 1) * (n + 1) + countMax`. However, if there are enough distinct tasks to fill every idle slot and more, no idle time is needed—so the answer is `max(tasks.length, (maxFreq - 1) * (n + 1) + countMax)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

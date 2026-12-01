@@ -95,14 +95,16 @@ export function listAllArticles() {
         title: parsed.data.title || slug,
         subtitle: parsed.data.subtitle || '',
         description: parsed.data.description || '',
-        author: parsed.data.author || 'Arjit Sharma',
+        author: parsed.data.author || '',
         series: parsed.data.series || null,
         categories: Array.isArray(parsed.data.categories) ? parsed.data.categories : ['Development'],
         draft: Boolean(parsed.data.draft),
         featured: Boolean(parsed.data.featured),
         year: parsed.data.year || null,
         project: Boolean(parsed.data.project),
-        part: parsed.data.part || null
+        part: parsed.data.part || null,
+        difficulty: parsed.data.difficulty || '',
+        leetcode_url: parsed.data.leetcode_url || ''
       });
     } catch {}
   }
@@ -1025,15 +1027,23 @@ export function getArticleDetails(slug) {
       title: parsed.data.title || slug,
       subtitle: parsed.data.subtitle || '',
       description: parsed.data.description || '',
-      author: parsed.data.author || 'Arjit Sharma',
+      author: parsed.data.author || '',
+      ...(Array.isArray(parsed.data.authors) ? { authors: parsed.data.authors } : {}),
       series: parsed.data.series || '',
       categories: Array.isArray(parsed.data.categories) ? parsed.data.categories : ['Development'],
       draft: Boolean(parsed.data.draft),
       featured: Boolean(parsed.data.featured),
       year: parsed.data.year || null,
-      image: parsed.data.image || ''
+      image: parsed.data.image || '',
+      ...(parsed.data.project !== undefined ? { project: Boolean(parsed.data.project) } : {}),
+      ...(parsed.data.part !== undefined ? { part: parsed.data.part } : {}),
+      ...(parsed.data.difficulty ? { difficulty: parsed.data.difficulty } : {}),
+      ...(parsed.data.leetcode_url ? { leetcode_url: parsed.data.leetcode_url } : {}),
+      ...(parsed.data.github_url ? { github_url: parsed.data.github_url } : {}),
+      ...(parsed.data.live_url ? { live_url: parsed.data.live_url } : {})
     },
-    content: parsed.content
+    content: parsed.content,
+    rawContent: parsed.content
   };
 }
 
@@ -1065,7 +1075,7 @@ export function updateSeriesLinkSlug(oldSlug, newSlug, newTitle) {
   }
 }
 
-export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx, targetChapterIdx }) {
+export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx, targetChapterIdx, syllabusStatus }) {
   if (!slug) throw new Error('Article slug is required.');
   const newSlug = slugify(slug);
   const targetOldSlug = oldSlug ? slugify(oldSlug) : newSlug;
@@ -1076,6 +1086,17 @@ export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx,
   ];
   const existingOldFile = oldFiles.find(f => fs.existsSync(f));
 
+  let existingOldData = {};
+  if (existingOldFile) {
+    try {
+      const oldRaw = fs.readFileSync(existingOldFile, 'utf8');
+      const oldParsed = matter(oldRaw);
+      existingOldData = oldParsed.data || {};
+    } catch {}
+  }
+
+  const fm = frontmatter && typeof frontmatter === 'object' ? frontmatter : existingOldData;
+
   // Auto-detect components that require MDX support
   const MDX_FEATURE_REGEX = /<(AlgoVisualizer|TryCode|Button|Accordion|Notice|Video|Youtube|Badge|Changelog|Tab|Tabs)\b/i;
   const shouldBeMdx = Boolean(isMdx) || MDX_FEATURE_REGEX.test(content || '');
@@ -1084,37 +1105,31 @@ export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx,
   const newFilePath = path.join(ARTICLES_DIR, `${newSlug}.${ext}`);
 
   const cleanFrontmatter = {
-    title: frontmatter.title || newSlug
+    title: fm.title || newSlug
   };
-  if (frontmatter.subtitle) cleanFrontmatter.subtitle = frontmatter.subtitle;
-  if (frontmatter.description) cleanFrontmatter.description = frontmatter.description;
-  if (frontmatter.authors) {
-    cleanFrontmatter.authors = Array.isArray(frontmatter.authors) ? frontmatter.authors : [frontmatter.authors];
-  } else {
-    cleanFrontmatter.author = frontmatter.author || 'Arjit Sharma';
+  if (fm.subtitle) cleanFrontmatter.subtitle = fm.subtitle;
+  if (fm.description) cleanFrontmatter.description = fm.description;
+  if (fm.authors) {
+    cleanFrontmatter.authors = Array.isArray(fm.authors) ? fm.authors : [fm.authors];
+  } else if (fm.author || existingOldData.author) {
+    cleanFrontmatter.author = fm.author || existingOldData.author;
   }
-  if (frontmatter.series) cleanFrontmatter.series = frontmatter.series;
-  cleanFrontmatter.categories = Array.isArray(frontmatter.categories) && frontmatter.categories.length > 0
-    ? frontmatter.categories
+  if (fm.series) cleanFrontmatter.series = fm.series;
+  cleanFrontmatter.categories = Array.isArray(fm.categories) && fm.categories.length > 0
+    ? fm.categories
     : ['Development'];
-  if (frontmatter.draft !== undefined) cleanFrontmatter.draft = Boolean(frontmatter.draft);
-  if (frontmatter.featured !== undefined) cleanFrontmatter.featured = Boolean(frontmatter.featured);
-  if (frontmatter.year) cleanFrontmatter.year = Number(frontmatter.year);
-  if (frontmatter.image) cleanFrontmatter.image = frontmatter.image;
-  if (frontmatter.project !== undefined) cleanFrontmatter.project = Boolean(frontmatter.project);
-  if (frontmatter.part !== undefined && frontmatter.part !== '') cleanFrontmatter.part = Number(frontmatter.part);
-  if (frontmatter.difficulty) cleanFrontmatter.difficulty = frontmatter.difficulty;
-  if (frontmatter.github_url) cleanFrontmatter.github_url = frontmatter.github_url;
-  if (frontmatter.live_url) cleanFrontmatter.live_url = frontmatter.live_url;
+  if (fm.draft !== undefined) cleanFrontmatter.draft = Boolean(fm.draft);
+  if (fm.featured !== undefined) cleanFrontmatter.featured = Boolean(fm.featured);
+  if (fm.year) cleanFrontmatter.year = Number(fm.year);
+  if (fm.image) cleanFrontmatter.image = fm.image;
+  if (fm.project !== undefined) cleanFrontmatter.project = Boolean(fm.project);
+  if (fm.part !== undefined && fm.part !== '') cleanFrontmatter.part = Number(fm.part);
+  if (fm.difficulty) cleanFrontmatter.difficulty = fm.difficulty;
+  if (fm.leetcode_url) cleanFrontmatter.leetcode_url = fm.leetcode_url;
+  if (fm.github_url) cleanFrontmatter.github_url = fm.github_url;
+  if (fm.live_url) cleanFrontmatter.live_url = fm.live_url;
 
-  let oldSeriesId = null;
-  if (existingOldFile) {
-    try {
-      const oldRaw = fs.readFileSync(existingOldFile, 'utf8');
-      const oldParsed = matter(oldRaw);
-      oldSeriesId = oldParsed.data ? oldParsed.data.series : null;
-    } catch {}
-  }
+  const oldSeriesId = existingOldData.series || null;
 
   if (cleanFrontmatter.series) {
     const sPath = path.join(SERIES_DIR, `${cleanFrontmatter.series}.json`);
@@ -1130,7 +1145,7 @@ export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx,
 
         // Determine destination chapter
         let destChapterIdx = 0;
-        let existingStatus = 'in-progress';
+        let existingStatus;
 
         // Check if article already exists in navbar and grab its status & index
         let foundChapterIdx = -1;
@@ -1140,7 +1155,7 @@ export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx,
           if (Array.isArray(sec.link)) {
             const idx = sec.link.findIndex(l => l.type === 'articles' && (l.url === newSlug || l.url === targetOldSlug));
             if (idx !== -1) {
-              existingStatus = sec.link[idx].status || existingStatus;
+              existingStatus = sec.link[idx].status;
               foundChapterIdx = i;
               foundLinkIdx = idx;
               break;
@@ -1154,21 +1169,36 @@ export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx,
           destChapterIdx = foundChapterIdx;
         }
 
-        // If it was in navbar, remove from old location if moving or updating
-        if (foundChapterIdx !== -1) {
-          sData.navbar[foundChapterIdx].link.splice(foundLinkIdx, 1);
-        }
+        const resolvedStatus = syllabusStatus !== undefined
+          ? (syllabusStatus || undefined)
+          : (existingStatus || (foundChapterIdx === -1 ? 'in-progress' : undefined));
 
-        if (!Array.isArray(sData.navbar[destChapterIdx].link)) {
-          sData.navbar[destChapterIdx].link = [];
-        }
-
-        sData.navbar[destChapterIdx].link.push({
+        const updatedLinkEntry = {
           type: 'articles',
           url: newSlug,
-          title: cleanFrontmatter.title,
-          status: existingStatus
-        });
+          title: cleanFrontmatter.title
+        };
+        if (resolvedStatus) {
+          updatedLinkEntry.status = resolvedStatus;
+        }
+
+        if (foundChapterIdx !== -1 && destChapterIdx === foundChapterIdx) {
+          // Update in place so existing lesson order is preserved
+          const nextEntry = {
+            ...sData.navbar[foundChapterIdx].link[foundLinkIdx],
+            ...updatedLinkEntry
+          };
+          if (!resolvedStatus) delete nextEntry.status;
+          sData.navbar[foundChapterIdx].link[foundLinkIdx] = nextEntry;
+        } else {
+          if (foundChapterIdx !== -1) {
+            sData.navbar[foundChapterIdx].link.splice(foundLinkIdx, 1);
+          }
+          if (!Array.isArray(sData.navbar[destChapterIdx].link)) {
+            sData.navbar[destChapterIdx].link = [];
+          }
+          sData.navbar[destChapterIdx].link.push(updatedLinkEntry);
+        }
 
         fs.writeFileSync(sPath, JSON.stringify(sData, null, 2) + '\n', 'utf8');
       } catch (err) {

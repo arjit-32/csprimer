@@ -1,0 +1,88 @@
+---
+title: "Valid Sudoku"
+description: "Determine if a partially filled 9x9 Sudoku board is valid according to row, column, and 3x3 sub-box rules."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/valid-sudoku/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Determine if a `9 x 9` Sudoku board is valid. Only the filled cells need to be validated according to the following rules:
+
+1. Each row must contain the digits `1-9` without repetition.
+2. Each column must contain the digits `1-9` without repetition.
+3. Each of the nine `3 x 3` sub-boxes of the grid must contain the digits `1-9` without repetition.
+
+Note that a Sudoku board (partially filled) could be valid even if it is not necessarily solvable. Empty cells are denoted by `'.'`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  board = 
+[["5","3",".",".","7",".",".",".","."]
+,["6",".",".","1","9","5",".",".","."]
+,[".","9","8",".",".",".",".","6","."]
+,["8",".",".",".","6",".",".",".","3"]
+,["4",".",".","8",".","3",".",".","1"]
+,["7",".",".",".","2",".",".",".","6"]
+,[".","6",".",".",".",".","2","8","."]
+,[".",".",".","4","1","9",".",".","5"]
+,[".",".",".",".","8",".",".","7","9"]]
+Output: true
+Explanation: No digit repeats in any row, column, or 3x3 sub-box.
+```
+
+### Example 2
+
+```text
+Input:  board = 
+[["8","3",".",".","7",".",".",".","."]
+,["6",".",".","1","9","5",".",".","."]
+,[".","9","8",".",".",".",".","6","."]
+,["8",".",".",".","6",".",".",".","3"]
+,["4",".",".","8",".","3",".",".","1"]
+,["7",".",".",".","2",".",".",".","6"]
+,[".","6",".",".",".",".","2","8","."]
+,[".",".",".","4","1","9",".",".","5"]
+,[".",".",".",".","8",".",".","7","9"]]
+Output: false
+Explanation: Two 8s appear in the first column and in the top-left 3x3 sub-box.
+```
+
+**Constraints:**
+- `board.length == 9`
+- `board[i].length == 9`
+- `board[i][j]` is a digit `1-9` or `'.'`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Track Seen Digits Per Group">
+Maintain separate tracking structures for the `9` rows, `9` columns, and `9` sub-boxes.
+</Accordion>
+
+<Accordion title="Hint 2 — Indexing the 3x3 Sub-Boxes">
+A cell at `(r, c)` belongs to sub-box index `(r / 3) * 3 + (c / 3)` (or keyed by `(r / 3, c / 3)`).
+</Accordion>
+
+<Accordion title="Hint 3 — Bitmasks or Boolean Arrays">
+Use `boolean[9][9]` arrays (or `9` integer bitmasks) for rows, columns, and boxes so every cell check takes `O(1)` time in a single pass.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

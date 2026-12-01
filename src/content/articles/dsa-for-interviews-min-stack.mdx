@@ -1,0 +1,78 @@
+---
+title: "Min Stack"
+description: "Design a stack supporting push, pop, top, and retrieving the minimum element in constant time."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/min-stack/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design a stack that supports `push`, `pop`, `top`, and retrieving the minimum element in constant `O(1)` time.
+
+Implement the `MinStack` class:
+- `MinStack()` initializes the stack object.
+- `void push(int val)` pushes the element `val` onto the stack.
+- `void pop()` removes the element on the top of the stack.
+- `int top()` gets the top element of the stack.
+- `int getMin()` retrieves the minimum element in the stack.
+
+You must implement a solution with `O(1)` time complexity for each function.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["MinStack","push","push","push","getMin","pop","top","getMin"]
+[[],[-2],[0],[-3],[],[],[],[]]
+Output:
+[null,null,null,null,-3,null,0,-2]
+Explanation: After pushing -2, 0, -3, getMin returns -3; after pop, top is 0 and getMin returns -2.
+```
+
+### Example 2
+
+```text
+Input:
+["MinStack","push","push","getMin","pop","getMin"]
+[[],[5],[2],[],[],[]]
+Output:
+[null,null,null,2,null,5]
+```
+
+**Constraints:**
+- `-2^31 <= val <= 2^31 - 1`
+- Methods `pop`, `top`, and `getMin` will always be called on non-empty stacks.
+- At most `3 * 10^4` calls will be made to `push`, `pop`, `top`, and `getMin`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Track the Minimum at Each State">
+When an element is popped, the minimum could revert to an earlier value. Each stack state needs to remember the minimum up to that depth.
+</Accordion>
+
+<Accordion title="Hint 2 — Auxiliary Stack or Pair">
+Store pairs `(val, currentMin)` on a single stack, or maintain a second stack that stores the running minimum alongside the main stack.
+</Accordion>
+
+<Accordion title="Hint 3 — Handle Duplicates Carefully">
+If using a secondary stack that only pushes on new minimums, make sure to push when `val <= minStack.peek()` so duplicate minimums are not lost on `pop`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

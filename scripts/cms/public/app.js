@@ -289,6 +289,7 @@ function renderCourseWorkspace() {
   // Render Modules & Lessons
   const modulesContainer = document.getElementById('syllabus-modules-container');
   const navbar = Array.isArray(data.navbar) ? data.navbar : [];
+  const articleBySlug = new Map(state.allArticles.map(a => [a.slug, a]));
 
   if (navbar.length === 0) {
     modulesContainer.innerHTML = `
@@ -319,17 +320,28 @@ function renderCourseWorkspace() {
           <div class="lessons-list" id="lessons-list-${secIdx}">
             ${lessons.map((lesson, lIdx) => {
               const slug = lesson.url ? lesson.url.replace(/^\/?(articles\/)?/, '') : '';
+              const artMeta = articleBySlug.get(slug);
+              const difficulty = lesson.difficulty || artMeta?.difficulty || '';
+              const diffCls = difficulty === 'Easy' ? 'badge-diff-easy' : (difficulty === 'Medium' ? 'badge-diff-medium' : (difficulty === 'Hard' ? 'badge-diff-hard' : ''));
+              const curStatus = lesson.status || '';
               return `
                 <div class="lesson-row" data-lesson-idx="${lIdx}">
                   <div class="lesson-row-left">
                     <span class="drag-handle">⋮⋮</span>
                     <span style="font-size: 0.8rem; color: var(--text-dim);">${lIdx + 1}.</span>
-                    <span class="lesson-title-link" onclick="openLessonEditor('${slug}', '${escapeHtml(lesson.title)}')">${escapeHtml(lesson.title)}</span>
-                    ${lesson.status ? `<span class="badge ${lesson.status === 'in-progress' ? 'badge-status-progress' : 'badge-status-live'}">${lesson.status}</span>` : ''}
+                    <span class="lesson-title-link" onclick="openLessonEditor('${slug}')">${escapeHtml(lesson.title)}</span>
+                    ${difficulty ? `<span class="badge ${diffCls}">${escapeHtml(difficulty)}</span>` : ''}
+                    ${artMeta?.draft ? `<span class="badge badge-status-progress">Draft</span>` : ''}
                   </div>
                   <div class="lesson-row-actions">
+                    <select class="lesson-status-select" onchange="changeLessonStatus(${secIdx}, ${lIdx}, this.value)" title="Change lesson status">
+                      <option value="" ${curStatus === '' ? 'selected' : ''}>✅ Live</option>
+                      <option value="in-progress" ${curStatus === 'in-progress' ? 'selected' : ''}>🔄 In Progress</option>
+                      <option value="re-visiting" ${curStatus === 're-visiting' ? 'selected' : ''}>🔁 Re-visiting</option>
+                      <option value="planned" ${curStatus === 'planned' ? 'selected' : ''}>🕐 Planned</option>
+                    </select>
                     <button class="btn-icon-xs" onclick="openLessonInVSCode('${slug}')" title="Open in VS Code">💻</button>
-                    <button class="btn-icon-xs" onclick="openLessonEditor('${slug}', '${escapeHtml(lesson.title)}')" title="Edit in Studio">✍️</button>
+                    <button class="btn-icon-xs" onclick="openLessonEditor('${slug}')" title="Edit in Studio">✍️</button>
                     <button class="btn-icon-xs" onclick="moveLessonWithinModule(${secIdx}, ${lIdx}, -1)" title="Move Up">▲</button>
                     <button class="btn-icon-xs" onclick="moveLessonWithinModule(${secIdx}, ${lIdx}, 1)" title="Move Down">▼</button>
                     <button class="btn-icon-xs" onclick="removeLessonFromModule(${secIdx}, ${lIdx})" title="Remove from section" style="color: var(--error);">✕</button>
@@ -437,6 +449,35 @@ function moveLessonWithinModule(secIdx, lessonIdx, direction) {
 function removeLessonFromModule(secIdx, lessonIdx) {
   state.activeSeriesData.navbar[secIdx].link.splice(lessonIdx, 1);
   renderCourseWorkspace();
+}
+
+async function changeLessonStatus(secIdx, lIdx, newStatus) {
+  const lesson = state.activeSeriesData?.navbar?.[secIdx]?.link?.[lIdx];
+  if (!lesson) return;
+  if (newStatus) {
+    lesson.status = newStatus;
+  } else {
+    delete lesson.status;
+  }
+  try {
+    const res = await fetch('/api/series/save-syllabus', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        seriesId: state.activeSeriesId,
+        navbar: state.activeSeriesData.navbar,
+        resources: state.activeSeriesData.resources || []
+      })
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      showToast(`Updated "${lesson.title}" status to ${newStatus || 'Live'}`);
+    } else {
+      showToast(data.error || 'Failed to update status', 'error');
+    }
+  } catch (err) {
+    showToast('Failed to update status: ' + err.message, 'error');
+  }
 }
 
 async function attachExistingArticleToSection(slug, secIdxStr) {
@@ -651,17 +692,57 @@ async function submitCreateLesson() {
   }
 }
 
+function findLessonInActiveSeries(slug) {
+  const navbar = state.activeSeriesData?.navbar || [];
+  for (let secIdx = 0; secIdx < navbar.length; secIdx++) {
+    const links = navbar[secIdx].link || [];
+    for (let lIdx = 0; lIdx < links.length; lIdx++) {
+      const lSlug = links[lIdx].url ? links[lIdx].url.replace(/^\/?(articles\/)?/, '') : '';
+      if (lSlug === slug) {
+        return { secIdx, lIdx, link: links[lIdx] };
+      }
+    }
+  }
+  return null;
+}
+
 async function openLessonEditor(slug, title) {
   try {
-    const res = await fetch(`/api/article?slug=${slug}`);
+    const res = await fetch(`/api/article?slug=${encodeURIComponent(slug)}`);
     const art = await res.json();
+    if (!res.ok || art.error) {
+      showToast(art.error || 'Failed to load article content', 'error');
+      return;
+    }
     state.activeArticle = art;
 
-    document.getElementById('editor-article-title').textContent = title || art.title;
+    const fm = art.frontmatter || {};
+    const navMatch = findLessonInActiveSeries(art.slug);
+    const syllabusStatus = navMatch?.link?.status || '';
+
+    document.getElementById('editor-article-title').textContent = title || fm.title || art.title || slug;
     document.getElementById('editor-article-path').textContent = `src/content/articles/${art.filename}`;
+
+    document.getElementById('editor-meta-title').value = fm.title || '';
+    document.getElementById('editor-meta-difficulty').value = fm.difficulty || '';
+    document.getElementById('editor-meta-status').value = syllabusStatus;
+    document.getElementById('editor-meta-description').value = fm.description || '';
+    document.getElementById('editor-meta-leetcode-url').value = fm.leetcode_url || '';
+    document.getElementById('editor-meta-draft').checked = Boolean(fm.draft);
+    document.getElementById('editor-meta-featured').checked = Boolean(fm.featured);
+
+    const summaryParts = [
+      fm.series ? `series: ${fm.series}` : '',
+      Array.isArray(fm.categories) && fm.categories.length ? fm.categories.join(', ') : '',
+      fm.difficulty || '',
+      syllabusStatus ? `status: ${syllabusStatus}` : 'status: live'
+    ].filter(Boolean);
+    document.getElementById('editor-meta-badge-summary').textContent = summaryParts.join(' · ');
+
+    const body = art.rawContent ?? art.content ?? '';
     const textarea = document.getElementById('editor-markdown-textarea');
-    textarea.value = art.rawContent || '';
-    renderMarkdownPreview(art.rawContent || '');
+    textarea.value = body;
+    renderMarkdownPreview(body);
 
     openModal('modal-lesson-editor');
   } catch (err) {
@@ -680,18 +761,56 @@ function renderMarkdownPreview(markdown) {
 async function saveActiveArticleContent() {
   if (!state.activeArticle) return;
   const rawContent = document.getElementById('editor-markdown-textarea').value;
+  const syllabusStatus = document.getElementById('editor-meta-status').value;
+
+  const updatedFrontmatter = {
+    ...(state.activeArticle.frontmatter || {}),
+    title: document.getElementById('editor-meta-title').value.trim() || state.activeArticle.frontmatter?.title || state.activeArticle.slug,
+    difficulty: document.getElementById('editor-meta-difficulty').value || '',
+    description: document.getElementById('editor-meta-description').value.trim(),
+    leetcode_url: document.getElementById('editor-meta-leetcode-url').value.trim(),
+    draft: document.getElementById('editor-meta-draft').checked,
+    featured: document.getElementById('editor-meta-featured').checked
+  };
+
   try {
     const res = await fetch('/api/article/save', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         slug: state.activeArticle.slug,
-        content: rawContent
+        content: rawContent,
+        frontmatter: updatedFrontmatter,
+        isMdx: state.activeArticle.isMdx,
+        syllabusStatus
       })
     });
     const result = await res.json();
-    if (result.success) {
-      showToast('Article content saved!');
+    if (res.ok && result.success) {
+      state.activeArticle.frontmatter = updatedFrontmatter;
+      state.activeArticle.rawContent = rawContent;
+      document.getElementById('editor-article-title').textContent = updatedFrontmatter.title;
+
+      // Sync local active series navbar & article cache so workspace reflects edits right away
+      const navMatch = findLessonInActiveSeries(state.activeArticle.slug);
+      if (navMatch) {
+        navMatch.link.title = updatedFrontmatter.title;
+        if (syllabusStatus) navMatch.link.status = syllabusStatus;
+        else delete navMatch.link.status;
+      }
+      const cachedArt = state.allArticles.find(a => a.slug === state.activeArticle.slug);
+      if (cachedArt) {
+        cachedArt.title = updatedFrontmatter.title;
+        cachedArt.difficulty = updatedFrontmatter.difficulty;
+        cachedArt.draft = updatedFrontmatter.draft;
+      }
+      if (state.activeSeriesData) {
+        renderCourseWorkspace();
+      }
+
+      showToast('Article & metadata saved!');
+    } else {
+      showToast(result.error || 'Failed to save article content', 'error');
     }
   } catch (err) {
     showToast('Failed to save article content', 'error');

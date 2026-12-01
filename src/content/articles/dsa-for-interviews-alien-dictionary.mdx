@@ -1,0 +1,70 @@
+---
+title: "Alien Dictionary"
+description: "Recover a valid character ordering of an alien language from a lexicographically sorted list of words."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/alien-dictionary/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There is a new alien language that uses the English alphabet. However, the order of the letters is unknown to you.
+
+You are given a list of strings `words` from the alien language's dictionary. Now it is claimed that the strings in `words` are sorted lexicographically by the rules of this new language.
+
+If this claim is incorrect, and the given arrangement of string in `words` cannot correspond to any order of letters, return `""`.
+
+Otherwise, return a string of the unique letters in the new alien language sorted in lexicographically increasing order by the new language's rules. If there are multiple solutions, return any of them.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  words = ["wrt","wrf","er","ett","rftt"]
+Output: "wertf"
+Explanation: Comparing adjacent words gives t -> f, w -> e, r -> t, e -> r, producing the unique topological order "wertf".
+```
+
+### Example 2
+
+```text
+Input:  words = ["z","x","z"]
+Output: ""
+Explanation: "z" < "x" and "x" < "z" is a contradiction (cycle), so no valid ordering exists.
+```
+
+**Constraints:**
+- `1 <= words.length <= 100`
+- `1 <= words[i].length <= 100`
+- `words[i]` consists of only lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Extract Constraints from Adjacent Words">
+Compare every adjacent pair `(words[i], words[i + 1])`. Find the first index `j` where `words[i].charAt(j) != words[i + 1].charAt(j)`: that gives a single directed edge `c1 -> c2`, and you must `break` immediately because later characters do not constrain the order.
+</Accordion>
+
+<Accordion title="Hint 2 — Watch the Invalid Prefix Edge Case">
+What if `words[i]` is longer than `words[i + 1]` and `words[i + 1]` is a prefix of `words[i]` (for example, `["abc", "ab"]`)? That violates lexicographical ordering regardless of alphabet, so return `""` immediately! Also ensure every unique character across all words is registered as a vertex, even if it has no edges.
+</Accordion>
+
+<Accordion title="Hint 3 — Topological Sort">
+Avoid adding duplicate edges (use a `Set` per adjacency entry so `indegree` counts stay accurate), then run Kahn's BFS topological sort (or 3-color DFS). If the output length equals the number of unique characters, return it; otherwise a cycle exists, so return `""`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

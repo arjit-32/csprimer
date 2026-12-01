@@ -1,0 +1,79 @@
+---
+title: "Walls and Gates"
+description: "Fill each empty room in a 2D grid with the shortest distance to its nearest gate while avoiding walls."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/walls-and-gates/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `m x n` grid `rooms` initialized with these three possible values:
+- `-1` A wall or an obstacle.
+- `0` A gate.
+- `INF` Infinity means an empty room. We use the value `2^31 - 1 = 2147483647` to represent `INF` as you may assume that the distance to a gate is less than `2147483647`.
+
+Fill each empty room with the distance to its nearest gate. If it is impossible to reach a gate, it should be filled with `INF`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  rooms = [
+  [2147483647, -1, 0, 2147483647],
+  [2147483647, 2147483647, 2147483647, -1],
+  [2147483647, -1, 2147483647, -1],
+  [0, -1, 2147483647, 2147483647]
+]
+Output: [
+  [3, -1, 0, 1],
+  [2, 2, 1, -1],
+  [1, -1, 2, -1],
+  [0, -1, 3, 4]
+]
+Explanation: Each INF cell is updated in-place to the shortest path length to any 0 (gate) without crossing -1 (walls).
+```
+
+### Example 2
+
+```text
+Input:  rooms = [[-1]]
+Output: [[-1]]
+```
+
+**Constraints:**
+- `m == rooms.length`
+- `n == rooms[i].length`
+- `1 <= m, n <= 250`
+- `rooms[i][j]` is `-1`, `0`, or `2^31 - 1`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Start BFS from All Gates Simultaneously">
+Running a separate BFS from every empty room wastes work. Instead, enqueue all gate cells (`rooms[r][c] == 0`) at distance `0` and run a single multi-source BFS outward.
+</Accordion>
+
+<Accordion title="Hint 2 — First Visit Guarantees Shortest Distance">
+Because BFS explores cells in strictly non-decreasing order of distance, the first time an empty room (`rooms[nr][nc] == Integer.MAX_VALUE`) is reached from `(r, c)`, its shortest distance is guaranteed to be `rooms[r][c] + 1`.
+</Accordion>
+
+<Accordion title="Hint 3 — No Extra Visited Matrix Needed">
+Updating `rooms[nr][nc] = rooms[r][c] + 1` before enqueueing both records the answer and marks the room visited (so walls `-1`, gates `0`, and already-updated rooms are automatically skipped). Time and space complexity are `O(m * n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

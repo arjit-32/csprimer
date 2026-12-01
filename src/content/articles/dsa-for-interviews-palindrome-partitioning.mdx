@@ -1,0 +1,62 @@
+---
+title: "Palindrome Partitioning"
+description: "Partition a string into all possible lists of substrings such that every substring in each partition is a palindrome."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/palindrome-partitioning/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, partition `s` such that every substring of the partition is a palindrome. Return all possible palindrome partitioning of `s`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aab"
+Output: [["a", "a", "b"], ["aa", "b"]]
+Explanation: Both ["a", "a", "b"] and ["aa", "b"] split "aab" completely into palindromic substrings.
+```
+
+### Example 2
+
+```text
+Input:  s = "a"
+Output: [["a"]]
+```
+
+**Constraints:**
+- `1 <= s.length <= 16`
+- `s` contains only lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Choose Prefix Cuts Recursively">
+At a starting index `start`, try every ending index `end` from `start` to `s.length() - 1`. If `s[start..end]` is a palindrome, add it to the current list and recurse from `end + 1`.
+</Accordion>
+
+<Accordion title="Hint 2 — Base Case">
+When `start == s.length()`, the entire string has been validly partitioned, so append a copy of the current list to the answer.
+</Accordion>
+
+<Accordion title="Hint 3 — Precompute Palindromes with DP">
+You can check `isPalindrome(start, end)` with two pointers in `O(n)`, or precompute a boolean table `dp[l][r]` in `O(n^2)` so every substring palindrome query during backtracking takes `O(1)` time. Overall worst-case complexity is `O(n * 2^n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

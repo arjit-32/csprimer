@@ -1,0 +1,66 @@
+---
+title: "Copy List with Random Pointer"
+description: "Construct a deep copy of a linked list where each node also has an arbitrary random pointer."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/copy-list-with-random-pointer/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A linked list of length `n` is given such that each node contains an additional random pointer, which could point to any node in the list, or `null`.
+
+Construct a deep copy of the list. The deep copy should consist of exactly `n` brand new nodes, where each new node has its value set to the value of its corresponding original node. Both the `next` and `random` pointer of the new nodes should point to new nodes in the copied list such that the pointers in the original list and copied list represent the same list state. None of the pointers in the new list should point to nodes in the original list.
+
+Return the head of the copied linked list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
+Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]
+```
+
+### Example 2
+
+```text
+Input:  head = [[1,1],[2,1]]
+Output: [[1,1],[2,1]]
+```
+
+**Constraints:**
+- `0 <= n <= 1000`
+- `-10^4 <= Node.val <= 10^4`
+- `Node.random` is `null` or points to some node in the linked list.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Hash Map from Original to Copy">
+In a first pass, create a copy of every node and store `map.put(orig, copy)`. In a second pass, wire `copy.next = map.get(orig.next)` and `copy.random = map.get(orig.random)`.
+</Accordion>
+
+<Accordion title="Hint 2 — O(1) Space via Interweaving">
+To avoid extra hash map space, insert each copied node immediately after its original node: `A -> A' -> B -> B' -> ...`.
+</Accordion>
+
+<Accordion title="Hint 3 — Assign Random Pointers Then Unweave">
+With interwoven nodes, `curr.next.random = curr.random.next` (when `curr.random != null`). Finally, separate the original and copied lists into two independent chains.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,69 @@
+---
+title: "Median of Two Sorted Arrays"
+description: "Find the median of two sorted arrays in logarithmic time using binary search on partitions."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Hard
+leetcode_url: https://leetcode.com/problems/median-of-two-sorted-arrays/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two sorted arrays `nums1` and `nums2` of size `m` and `n` respectively, return the median of the two sorted arrays.
+
+The overall run time complexity should be `O(log (m+n))`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums1 = [1,3], nums2 = [2]
+Output: 2.00000
+Explanation: merged array = [1,2,3] and median is 2.
+```
+
+### Example 2
+
+```text
+Input:  nums1 = [1,2], nums2 = [3,4]
+Output: 2.50000
+Explanation: merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5.
+```
+
+**Constraints:**
+- `nums1.length == m`
+- `nums2.length == n`
+- `0 <= m <= 1000`
+- `0 <= n <= 1000`
+- `1 <= m + n <= 2000`
+- `-10^6 <= nums1[i], nums2[i] <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Partitioning Both Arrays into Equal Halves">
+Finding the median is equivalent to partitioning the combined `m + n` elements into a left half of size `(m + n + 1) / 2` and a right half such that every element in the left half is less than or equal to every element in the right half.
+</Accordion>
+
+<Accordion title="Hint 2 — Binary Search on the Smaller Array">
+Ensure `nums1` is the smaller array (`m <= n`) so the search range is `O(log(min(m, n)))` and indices never go out of bounds. Choose a cut `i` in `nums1` (`0 <= i <= m`), which immediately determines the cut `j = (m + n + 1) / 2 - i` in `nums2`.
+</Accordion>
+
+<Accordion title="Hint 3 — Validating and Adjusting the Partition">
+Let `Aleft`, `Aright` be the elements around cut `i` (using `-infinity` / `+infinity` at boundaries) and `Bleft`, `Bright` around cut `j`. A partition is valid when `Aleft <= Bright` and `Bleft <= Aright`. If `Aleft > Bright`, decrease `i`; if `Bleft > Aright`, increase `i`. Once valid, return `max(Aleft, Bleft)` if `m + n` is odd, or `(max(Aleft, Bleft) + min(Aright, Bright)) / 2.0` if even.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

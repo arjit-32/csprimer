@@ -1,0 +1,66 @@
+---
+title: "Maximum Population Year"
+description: "Given birth and death years for each person, return the earliest year with the maximum living population."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/maximum-population-year/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a 2D integer array `logs` where each `logs[i] = [birth_i, death_i]` indicates the birth and death years of the `i`-th person.
+
+The **population** of some year `x` is the number of people alive during that year. The `i`-th person is counted in year `x`'s population if `x` is in the inclusive range `[birth_i, death_i - 1]`. Note that the person is **not** counted in the year that they die.
+
+Return the **earliest** year with the maximum population.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  logs = [[1993,1999],[2000,2010]]
+Output: 1993
+Explanation: The maximum population is 1, and 1993 is the earliest year with this population.
+```
+
+### Example 2
+
+```text
+Input:  logs = [[1950,1961],[1960,1971],[1970,1981]]
+Output: 1960
+```
+
+**Constraints:**
+- `1 <= logs.length <= 100`
+- `1950 <= birth_i < death_i <= 2050`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Difference Array Over Fixed Year Range">
+Since all years lie between `1950` and `2050`, you can allocate an array `delta` of size `101` (indexed by `year - 1950`).
+</Accordion>
+
+<Accordion title="Hint 2 — Increment at Birth, Decrement at Death">
+For each `[birth, death]`, do `delta[birth - 1950]++` and `delta[death - 1950]--` because the person is no longer alive in `death`.
+</Accordion>
+
+<Accordion title="Hint 3 — Prefix Sum Sweep">
+Sweep from `1950` to `2050`, maintaining `currentPop += delta[y - 1950]`. Only update `bestYear` when `currentPop` is strictly greater than `maxPop` so ties keep the earliest year.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

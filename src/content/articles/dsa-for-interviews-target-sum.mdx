@@ -1,0 +1,68 @@
+---
+title: "Target Sum"
+description: "Count the number of ways to assign + and - signs to array elements so that their evaluated expression equals target."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/target-sum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `nums` and an integer `target`.
+
+Build an arithmetic expression by placing either a `'+'` or a `'-'` sign before every integer in `nums` and summing the resulting signed values.
+
+Return the total number of distinct sign assignments whose sum equals `target`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,1,1,1,1], target = 3
+Output: 5
+Explanation: There are 5 ways to assign signs to five 1s to obtain a sum of 3 (each uses four '+' signs and one '-' sign).
+```
+
+### Example 2
+
+```text
+Input:  nums = [1], target = 1
+Output: 1
+```
+
+**Constraints:**
+- `1 <= nums.length <= 20`
+- `0 <= nums[i] <= 1000`
+- `0 <= sum(nums[i]) <= 1000`
+- `-1000 <= target <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Algebraic Subset Reduction">
+Split `nums` into the subset `P` assigned `'+'` and the subset `N` assigned `'-'`. Then `sum(P) - sum(N) = target`, and since `sum(P) + sum(N) = totalSum`, adding both equations gives `2 * sum(P) = target + totalSum`.
+</Accordion>
+
+<Accordion title="Hint 2 — Validity Check">
+If `abs(target) > totalSum` or `(target + totalSum)` is odd, no valid sign assignment exists, so return `0`. Otherwise, count subsets of `nums` summing to `subsetTarget = (target + totalSum) / 2`.
+</Accordion>
+
+<Accordion title="Hint 3 — 0/1 Knapsack Counting DP">
+Initialize `dp[0] = 1` of size `subsetTarget + 1`. For each `num` in `nums`, iterate `s` backward from `subsetTarget` down to `num` and add `dp[s] += dp[s - num]`. Note that `0` elements naturally double the count when processed backward (`dp[s] += dp[s]`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

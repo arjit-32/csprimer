@@ -1,0 +1,65 @@
+---
+title: "Min Cost Climbing Stairs"
+description: "Find the minimum total cost to climb past the top of a staircase where stepping on each stair incurs a given cost."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/min-cost-climbing-stairs/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `cost` where `cost[i]` is the fee associated with stepping on the `i`-th stair of a staircase (`0`-indexed). Once you pay `cost[i]`, you can advance either `1` step or `2` steps upward.
+
+You may start your climb from either index `0` or index `1`. Return the minimum total cost required to reach the top of the staircase (just beyond index `cost.length - 1`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  cost = [10,15,20]
+Output: 15
+Explanation: Start at index 1, pay 15, and jump two steps directly to the top.
+```
+
+### Example 2
+
+```text
+Input:  cost = [1,100,1,1,1,100,1,1,100,1]
+Output: 6
+Explanation: Pay at indices 0, 2, 4, 6, 7, and 9 for a total cost of 6.
+```
+
+**Constraints:**
+- `2 <= cost.length <= 1000`
+- `0 <= cost[i] <= 999`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Defining the DP State">
+Define `dp[i]` as the minimum cost needed to reach index `i` (before paying `cost[i]` to leave it), where the target top is index `n = cost.length`.
+</Accordion>
+
+<Accordion title="Hint 2 — Transition Formula">
+With base cases `dp[0] = 0` and `dp[1] = 0`, reaching index `i` comes from either `i - 1` or `i - 2`, giving `dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])`.
+</Accordion>
+
+<Accordion title="Hint 3 — O(1) Space Optimization">
+Just like Fibonacci, you only need two rolling variables (`prev2` and `prev1`) to track the last two minimum costs as you iterate from `2` to `n`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

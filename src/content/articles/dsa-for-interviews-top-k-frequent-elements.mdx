@@ -1,0 +1,66 @@
+---
+title: "Top K Frequent Elements"
+description: "Given an integer array nums and an integer k, return the k most frequent elements."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/top-k-frequent-elements/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, return the `k` most frequent elements. You may return the answer in **any order**.
+
+Your algorithm's time complexity must be better than `O(n log n)`, where `n` is the array's size.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,1,1,2,2,3], k = 2
+Output: [1,2]
+Explanation: 1 appears 3 times and 2 appears 2 times, which are the two highest frequencies.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1], k = 1
+Output: [1]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+- `k` is in the range `[1, the number of unique elements in the array]`.
+- It is guaranteed that the answer is unique.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Count Frequencies First">
+Start by building a hash map from each distinct number to its frequency in `O(n)` time.
+</Accordion>
+
+<Accordion title="Hint 2 — Min-Heap of Size k">
+Push `(frequency, value)` pairs into a min-heap, popping whenever the heap size exceeds `k`. This runs in `O(n log k)` time.
+</Accordion>
+
+<Accordion title="Hint 3 — Bucket Sort for Linear Time">
+Since every frequency is between `1` and `n`, create an array of `n + 1` buckets where `bucket[f]` stores numbers appearing `f` times, then scan from `n` down to `1` until you collect `k` elements in `O(n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Pow(x, n)"
+description: "Implement floating-point exponentiation pow(x, n) efficiently using binary exponentiation."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/powx-n/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement `pow(x, n)`, which calculates `x` raised to the power `n` (i.e., `x^n`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  x = 2.00000, n = 10
+Output: 1024.00000
+Explanation: 2.0 raised to the 10th power equals 1024.0.
+```
+
+### Example 2
+
+```text
+Input:  x = 2.00000, n = -2
+Output: 0.25000
+Explanation: 2^-2 = 1 / 2^2 = 1 / 4 = 0.25.
+```
+
+**Constraints:**
+- `-100.0 < x < 100.0`
+- `-2^31 <= n <= 2^31 - 1`
+- `n` is an integer
+- Either `x` is not zero or `n > 0`
+- `-10^4 <= x^n <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Repeated Squaring (Binary Exponentiation)">
+Multiplying `x` by itself `n` times takes `O(n)` time and will time out when `n` is up to `2^31 - 1`. Notice that `x^n = (x^2)^(n/2)` when `n` is even, and `x * (x^2)^((n-1)/2)` when `n` is odd.
+</Accordion>
+
+<Accordion title="Hint 2 — Watch Out for Integer Overflow on Negative n">
+If `n < 0`, we want `(1 / x)^(-n)`. However, negating `n = -2^31` in a 32-bit signed `int` overflows! Cast `n` to a 64-bit `long` before taking `-n`.
+</Accordion>
+
+<Accordion title="Hint 3 — Iterative Loop in O(log |n|) Time and O(1) Space">
+Convert `exp = (long) n`; if `exp < 0`, set `x = 1 / x` and `exp = -exp`. Initialize `ans = 1.0`. While `exp > 0`: if `(exp & 1) == 1`, multiply `ans *= x`; then square `x *= x` and shift `exp >>= 1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Subarray Sum Equals K"
+description: "Given an array of integers nums and an integer k, return the total number of subarrays whose sum equals k."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/subarray-sum-equals-k/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums` and an integer `k`, return the total number of subarrays whose sum equals `k`.
+
+A **subarray** is a contiguous non-empty sequence of elements within an array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,1,1], k = 2
+Output: 2
+Explanation: The subarrays [1,1] (indices 0..1) and [1,1] (indices 1..2) both sum to 2.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,2,3], k = 3
+Output: 2
+```
+
+**Constraints:**
+- `1 <= nums.length <= 2 * 10^4`
+- `-1000 <= nums[i] <= 1000`
+- `-10^7 <= k <= 10^7`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Why Sliding Window Does Not Work">
+Because `nums` can contain negative numbers and zeros, expanding or shrinking a window does not monotonically increase or decrease the subarray sum.
+</Accordion>
+
+<Accordion title="Hint 2 — Prefix Sum Difference">
+A subarray `nums[i..j]` has sum `k` if and only if `prefix[j] - prefix[i - 1] == k`, meaning `prefix[i - 1] == prefix[j] - k`.
+</Accordion>
+
+<Accordion title="Hint 3 — Frequency Map of Prefix Sums">
+Maintain a `HashMap` counting how many times each prefix sum has occurred so far, initialized with `{0: 1}`. At each step, add `map.getOrDefault(currentSum - k, 0)` to the answer, then increment the count of `currentSum`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

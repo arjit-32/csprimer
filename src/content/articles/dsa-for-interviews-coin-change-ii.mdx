@@ -1,0 +1,66 @@
+---
+title: "Coin Change II"
+description: "Count the total number of distinct coin combinations that sum up to a target amount."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/coin-change-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `coins` containing distinct coin denominations and an integer `amount` representing a target sum.
+
+Return the number of distinct combinations of coins that sum to `amount`, assuming an unlimited quantity of each denomination. Combinations that differ only in the order of coins are considered the same. The result is guaranteed to fit in a 32-bit signed integer.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  amount = 5, coins = [1,2,5]
+Output: 4
+Explanation: The 4 combinations summing to 5 are (5), (2+2+1), (2+1+1+1), and (1+1+1+1+1).
+```
+
+### Example 2
+
+```text
+Input:  amount = 3, coins = [2]
+Output: 0
+```
+
+**Constraints:**
+- `1 <= coins.length <= 300`
+- `1 <= coins[i] <= 5000`
+- All values in `coins` are distinct.
+- `0 <= amount <= 5000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Combinations vs. Permutations">
+Iterating over `amount` in the outer loop and `coins` in the inner loop counts ordered permutations (treating `1 + 2` and `2 + 1` as separate). To count unordered combinations, process coins one by one in the outer loop.
+</Accordion>
+
+<Accordion title="Hint 2 — 1D DP Transition">
+Initialize `dp[0] = 1` and `dp[x] = 0` for `x > 0`. For each coin `c` in `coins`, iterate `x` forward from `c` to `amount` and update `dp[x] += dp[x - c]`.
+</Accordion>
+
+<Accordion title="Hint 3 — Why Forward Order Works">
+Iterating `x` from `c` up to `amount` allows each coin `c` to be used zero, one, or multiple times while ensuring coins are only ever added in a fixed canonical order.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Majority Element-I"
+description: "Find the element that appears strictly more than floor(n / 2) times in an integer array."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Easy
+leetcode_url: https://leetcode.com/problems/majority-element/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of size `n`, return the majority element.
+
+The majority element is the element that appears more than `⌊n / 2⌋` times. You may assume that the majority element always exists in the array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3,2,3]
+Output: 3
+```
+
+### Example 2
+
+```text
+Input:  nums = [2,2,1,1,1,2,2]
+Output: 2
+```
+
+**Constraints:**
+- `n == nums.length`
+- `1 <= n <= 5 * 10^4`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Counting with a Hash Map">
+A straightforward approach is to count the frequency of each element using a hash map and return the value whose count exceeds `n / 2`. Can you achieve `O(1)` extra space?
+</Accordion>
+
+<Accordion title="Hint 2 — Pairing Distinct Elements">
+If you pair up and remove two different elements from the array repeatedly, the majority element will still remain as the majority among the remaining elements.
+</Accordion>
+
+<Accordion title="Hint 3 — Boyer-Moore Voting Algorithm">
+Maintain a `candidate` and a `count`. When `count == 0`, pick the current element as `candidate`. Increment `count` if the current element equals `candidate`, otherwise decrement `count`. The final `candidate` is guaranteed to be the majority element.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

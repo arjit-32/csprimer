@@ -1,0 +1,67 @@
+---
+title: "House Robber II"
+description: "Maximize the total amount robbed from houses arranged in a circle without robbing two adjacent houses."
+series: dsa-for-interviews
+categories:
+  - DSA
+difficulty: Medium
+leetcode_url: https://leetcode.com/problems/house-robber-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+In this variation of the house robbery problem, all houses along the street are arranged in a circle, meaning the first house `nums[0]` and the last house `nums[n - 1]` are adjacent to each other.
+
+Each house contains a non-negative amount of money given by `nums[i]`, and robbing any two adjacent houses sets off the alarm.
+
+Return the maximum amount of money you can collect without triggering any alarm.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2,3,2]
+Output: 3
+Explanation: House 0 and house 2 are neighbors in the circle, so you cannot rob both. The best choice is house 1 with 3.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,2,3,1]
+Output: 4
+Explanation: Rob house 0 (1) and house 2 (3) for a total of 4.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 100`
+- `0 <= nums[i] <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1 — Breaking the Circle">
+Because house `0` and house `n - 1` cannot both be robbed, any valid selection either excludes house `n - 1` or excludes house `0`.
+</Accordion>
+
+<Accordion title="Hint 2 — Reduction to Linear House Robber">
+Solve the standard linear House Robber problem twice: once on subarray `nums[0..n - 2]` and once on subarray `nums[1..n - 1]`.
+</Accordion>
+
+<Accordion title="Hint 3 — Edge Case for Single House">
+Handle `n == 1` directly by returning `nums[0]`, and for `n >= 2` return the maximum of the two linear subproblems.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```
