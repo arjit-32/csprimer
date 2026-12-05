@@ -7,7 +7,7 @@
   
   <!-- Excalidraw Production CSS -->
   <link rel="stylesheet" href="https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/prod/index.css">
-  <link rel="stylesheet" href="/teaching.css?v=6">
+  <link rel="stylesheet" href="/teaching.css?v=7">
 
   <!-- React 18 & Excalidraw UMD Dependencies -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
@@ -51,23 +51,22 @@
     </div>
 
     <div class="bar-group right">
-      <!-- Canvas Background Palette (White, Paper, Slate, Navy, Chalkboard, Purple) -->
-      <div class="canvas-color-palette" title="Canvas Background Color">
-        <button class="color-dot bg-white" onclick="setCanvasBackground('#ffffff', 'light')" title="Pure Clean White"></button>
-        <button class="color-dot bg-paper" onclick="setCanvasBackground('#fbf9f5', 'light')" title="Warm Sketch Paper"></button>
-        <button class="color-dot bg-light-slate" onclick="setCanvasBackground('#e2e8f0', 'light')" title="Light Tech Slate"></button>
-        <button class="color-dot bg-slate active" onclick="setCanvasBackground('#1e293b', 'dark')" title="Modern Dark Slate"></button>
-        <button class="color-dot bg-navy" onclick="setCanvasBackground('#0f172a', 'dark')" title="Deep Navy Blueprint"></button>
-        <button class="color-dot bg-chalkboard" onclick="setCanvasBackground('#132a21', 'dark')" title="Dark Chalkboard Green"></button>
-        <button class="color-dot bg-purple" onclick="setCanvasBackground('#1a102f', 'dark')" title="Midnight Studio Purple"></button>
+      <!-- Single Clean Light / Dark Mode Switch -->
+      <div class="theme-segmented" role="group" aria-label="Canvas Theme">
+        <button id="btn-theme-light" class="theme-seg-btn" onclick="setThemeMode('light')" title="Warm Paper Light Mode (Easy on eyes)">
+          <span>☀️ Light</span>
+        </button>
+        <button id="btn-theme-dark" class="theme-seg-btn active" onclick="setThemeMode('dark')" title="Soft Charcoal Dark Mode (Easy on eyes)">
+          <span>🌙 Dark</span>
+        </button>
       </div>
 
-      <!-- Quick Theme Mode Toggle -->
-      <button id="btn-theme-toggle" class="btn-top btn-secondary" onclick="toggleCanvasTheme()" title="Toggle Light / Dark Mode">
-        <span id="theme-icon">☀️ Light</span>
-      </button>
-
       <div class="dock-sep"></div>
+
+      <!-- Markdown to Slides Importer -->
+      <button class="btn-top btn-accent" onclick="openMarkdownSlidesModal()" title="Import or paste Markdown to generate slides on the canvas (M)">
+        <span>📝 MD → Slides</span>
+      </button>
 
       <!-- Dedicated Dynamic Data Structures Generator -->
       <button class="btn-top btn-dynamic" onclick="openDynamicModal()" title="Dynamic Data Structure Generator (Arrays, Grids, Trees, Graphs, Lists, Stacks)">
@@ -75,7 +74,7 @@
       </button>
       
       <!-- General & Architectural Stencils Library -->
-      <button class="btn-top btn-accent" onclick="toggleDrawer('stencils')" title="Open Stencils Library (General Figures, System Design, Core CS, AI)">
+      <button class="btn-top btn-secondary" onclick="toggleDrawer('stencils')" title="Open Stencils Library (General Figures, System Design, Core CS, AI)">
         <span>📦 Stencils</span>
       </button>
 
@@ -328,6 +327,94 @@
     </div>
   </div>
 
+  <!-- MODAL: MARKDOWN TO SLIDES GENERATOR -->
+  <div class="dynamic-modal-overlay" id="markdown-slides-modal" style="display: none;">
+    <div class="dynamic-modal-card md-modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.55rem;">
+          <span style="font-size: 1.35rem;">📝</span>
+          <div>
+            <h3 style="font-size: 1.02rem; font-weight: 800;">Markdown to Slides Generator</h3>
+            <p style="color: var(--text-muted); font-size: 0.74rem;">Import a .md/.mdx file, load an existing article, or paste Markdown to auto-generate editable slides</p>
+          </div>
+        </div>
+        <button class="btn-icon-xs" onclick="closeMarkdownSlidesModal()">✕</button>
+      </div>
+
+      <div class="md-modal-body">
+        <div class="md-source-toolbar">
+          <div class="md-source-actions">
+            <input type="file" id="md-file-input" accept=".md,.mdx,.markdown,.txt" style="display: none;" onchange="handleMarkdownFileSelect(event)">
+            <button type="button" class="btn-top btn-secondary" onclick="document.getElementById('md-file-input').click()">
+              <span>📂 Import .md File</span>
+            </button>
+            <button type="button" class="btn-top btn-secondary" onclick="loadSampleMarkdownSlides()">
+              <span>✨ Sample</span>
+            </button>
+            <button type="button" class="btn-top btn-secondary" onclick="clearMarkdownSlidesInput()">
+              <span>🗑️ Clear</span>
+            </button>
+          </div>
+          <div class="md-article-picker">
+            <select id="md-article-select" class="md-select" title="Load an existing article from src/content/articles">
+              <option value="">Load course article...</option>
+            </select>
+            <button type="button" class="btn-top btn-secondary" onclick="loadSelectedArticleMarkdown()">Load</button>
+          </div>
+        </div>
+
+        <textarea
+          id="md-slides-input"
+          class="md-textarea"
+          placeholder="Paste Markdown here (or drag &amp; drop a .md file)...&#10;&#10;# Lesson Title&#10;Short intro or overview&#10;&#10;## 1. Key Concept&#10;- First bullet point&#10;- Second bullet point&#10;&#10;```js&#10;function solve(n) { return n * 2; }&#10;```&#10;&#10;> 💡 Tip: Use --- or ## headings to split into slides!"
+          oninput="updateMarkdownSlidesPreview()"
+          ondragover="handleMarkdownDragOver(event)"
+          ondragleave="handleMarkdownDragLeave(event)"
+          ondrop="handleMarkdownFileDrop(event)"
+        ></textarea>
+
+        <div class="md-options-row">
+          <div class="md-opt-group">
+            <label for="md-split-mode">Split by:</label>
+            <select id="md-split-mode" class="md-select" onchange="updateMarkdownSlidesPreview()">
+              <option value="auto" selected>Auto (--- or ##)</option>
+              <option value="headings">Headings (## / #)</option>
+              <option value="hr">Horizontal Rule (---)</option>
+            </select>
+          </div>
+          <div class="md-opt-group">
+            <label for="md-layout-mode">Slide Layout:</label>
+            <select id="md-layout-mode" class="md-select" onchange="updateMarkdownSlidesPreview()">
+              <option value="wide">16:9 Widescreen (1120×640)</option>
+              <option value="shorts">9:16 Vertical (480×850)</option>
+            </select>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="md-replace-canvas">
+            <span>Replace current canvas</span>
+          </label>
+        </div>
+
+        <div class="md-preview-box">
+          <div class="md-preview-head">
+            <span>Slide Outline Preview</span>
+            <span id="md-slides-count-label">0 slides detected</span>
+          </div>
+          <div id="md-slides-preview-chips" class="md-preview-chips">
+            <span style="font-size: 0.74rem; color: var(--text-dim);">Paste or import Markdown above to preview slides...</span>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="margin-top: 0;">
+          <button class="btn-top btn-secondary" onclick="closeMarkdownSlidesModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateMarkdownSlidesOnCanvas()">
+            <span>🚀 Generate Slides on Canvas</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- SLIDE-OUT STENCILS DRAWER (RIGHT) -->
   <aside class="slideout-drawer drawer-right" id="drawer-stencils">
     <div class="drawer-header">
@@ -361,6 +448,6 @@
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Excalidraw Bootstrapper & Stencils Logic -->
-  <script src="/teaching.js?v=6"></script>
+  <script src="/teaching.js?v=7"></script>
 </body>
 </html>

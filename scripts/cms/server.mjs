@@ -67,7 +67,8 @@ import {
 import {
   listTeachingArticles,
   getArticleBlocks,
-  getArticleSlides
+  getArticleSlides,
+  parseMarkdownToSlides
 } from './teaching-service.mjs';
 
 const ROOT_DIR = process.cwd();
@@ -559,6 +560,14 @@ export async function handleRequest(req, res) {
 
       if (url.pathname === '/api/images/bulk-upload-cloudinary') {
         const result = await bulkUploadToCloudinary(payload);
+        return sendJSON(res, 200, result);
+      }
+
+      if (url.pathname === '/api/teaching/markdown-to-slides') {
+        const result = parseMarkdownToSlides(payload.markdown || '', {
+          splitMode: payload.splitMode || 'auto',
+          defaultTitle: payload.title || 'Untitled Presentation'
+        });
         return sendJSON(res, 200, result);
       }
 
