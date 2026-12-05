@@ -188,5 +188,6 @@
     }
   ],
   "resources": [],
-  "ongoing": false
+  "ongoing": false,
+  "status": "planned"
 }

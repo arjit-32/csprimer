@@ -1,0 +1,1087 @@
+---
+import Base from "@/layouts/Base.astro";
+import Cta from "@/components/layout/Cta.astro";
+import { getDsaMapData } from "@/lib/dsaMapData";
+
+const dsaMap = await getDsaMapData();
+const { stats } = dsaMap;
+---
+
+<Base
+  title="DSA Map"
+  description="Browse, search, and filter all DSA problems across Interview Prep and Topic Courses, view cross-topic linked problems, and track your progress."
+>
+  <section class="py-8 md:py-12 bg-[#fafafa] min-h-screen text-zinc-900">
+    <div class="container mx-auto px-4 max-w-7xl">
+      <!-- Top Header & View Switcher -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 mb-6 border-b border-zinc-200">
+        <div>
+          <a
+            href="/courses?category=DSA"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#fb7299] hover:text-[#e1557e] mb-3 no-underline"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Back to DSA Courses</span>
+          </a>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-3xl md:text-4xl font-black text-zinc-900 font-secondary tracking-tight leading-none">
+              DSA Map
+            </h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#FE6019] border border-orange-200">
+              <span>{stats.totalProblems} Problems</span>
+              <span class="opacity-40">&middot;</span>
+              <span>{stats.totalCourses} Courses</span>
+            </span>
+          </div>
+          <p class="text-zinc-600 text-sm mt-2 max-w-2xl">
+            Complete DSA problem index. Switch between a simple LeetCode-style list and a course-grouped view, filter by difficulty or topic.
+          </p>
+        </div>
+
+        <!-- View Mode Toggle -->
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <div class="inline-flex p-1 rounded-xl bg-white border border-zinc-200 shadow-2xs" role="tablist" aria-label="DSA View Mode">
+            <button
+              type="button"
+              id="view-list-btn"
+              data-view="list"
+              class="view-toggle-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer bg-[#FE6019] text-white shadow-xs"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span>Problem List</span>
+            </button>
+            <button
+              type="button"
+              id="view-courses-btn"
+              data-view="courses"
+              class="view-toggle-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-zinc-600 hover:text-zinc-900"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>Course View</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Progress & Quick Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+        <div class="col-span-2 sm:col-span-2 bg-white rounded-xl border border-zinc-200/80 p-3.5 shadow-2xs flex items-center justify-between gap-4">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between text-xs font-semibold text-zinc-500 mb-1.5">
+              <span>Solved Progress</span>
+              <span id="solved-fraction" class="font-bold text-zinc-900">0 / {stats.totalProblems}</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+              <div id="solved-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="solved-percent" class="text-lg font-black text-emerald-600 leading-none">0%</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">{stats.availableCount} unlocked</div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="stat-diff-btn bg-white rounded-xl border border-zinc-200/80 p-3.5 shadow-2xs text-left hover:border-emerald-300 transition-colors cursor-pointer"
+          data-diff-shortcut="Easy"
+        >
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Easy</div>
+          <div class="text-xl font-black text-zinc-900 mt-0.5">{stats.easyCount}</div>
+        </button>
+
+        <button
+          type="button"
+          class="stat-diff-btn bg-white rounded-xl border border-zinc-200/80 p-3.5 shadow-2xs text-left hover:border-amber-300 transition-colors cursor-pointer"
+          data-diff-shortcut="Medium"
+        >
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Medium</div>
+          <div class="text-xl font-black text-zinc-900 mt-0.5">{stats.mediumCount}</div>
+        </button>
+
+        <button
+          type="button"
+          class="stat-diff-btn bg-white rounded-xl border border-zinc-200/80 p-3.5 shadow-2xs text-left hover:border-rose-300 transition-colors cursor-pointer"
+          data-diff-shortcut="Hard"
+        >
+          <div class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Hard</div>
+          <div class="text-xl font-black text-zinc-900 mt-0.5">{stats.hardCount}</div>
+        </button>
+      </div>
+
+      <!-- Search & Filters Card -->
+      <div class="bg-white rounded-2xl border border-zinc-200/90 p-4 shadow-2xs mb-5 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Search Box -->
+          <div class="md:col-span-5 relative">
+            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="dsa-search-input"
+              type="text"
+              placeholder="Search by #code, problem title, pattern, or course..."
+              class="w-full pl-10 pr-8 py-2 text-sm rounded-xl border border-zinc-200 bg-zinc-50/70 focus:bg-white focus:border-[#FE6019] focus:outline-none transition-colors"
+            />
+            <button
+              type="button"
+              id="dsa-search-clear"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 text-xs font-bold px-1 cursor-pointer"
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Course Select -->
+          <div class="md:col-span-4">
+            <select
+              id="dsa-course-filter"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-zinc-200 bg-zinc-50/70 focus:bg-white focus:border-[#FE6019] focus:outline-none text-zinc-800 cursor-pointer"
+              aria-label="Filter by DSA Course"
+            >
+              <option value="all">All DSA Courses ({stats.totalProblems})</option>
+              {dsaMap.courses.map((c) => (
+                <option value={c.id}>
+                  {c.title} ({c.totalCount})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <!-- Pattern / Section Select -->
+          <div class="md:col-span-3">
+            <select
+              id="dsa-section-filter"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-zinc-200 bg-zinc-50/70 focus:bg-white focus:border-[#FE6019] focus:outline-none text-zinc-800 cursor-pointer disabled:opacity-50"
+              aria-label="Filter by Pattern or Topic Section"
+            >
+              <option value="all">All Patterns / Topics</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pills Row: Difficulty, Status, Linked, Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Difficulty Filter -->
+            <div class="inline-flex items-center p-0.5 rounded-lg bg-zinc-100 border border-zinc-200/80" id="dsa-diff-group">
+              {['all', 'Easy', 'Medium', 'Hard'].map((diff) => (
+                <button
+                  type="button"
+                  data-diff={diff}
+                  class={`diff-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                    diff === 'all' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-600 hover:text-zinc-900'
+                  }`}
+                >
+                  {diff === 'all' ? 'All Levels' : diff}
+                </button>
+              ))}
+            </div>
+
+            <!-- Status Filter -->
+            <select
+              id="dsa-status-filter"
+              class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 focus:border-[#FE6019] focus:outline-none cursor-pointer"
+              aria-label="Filter by Status"
+            >
+              <option value="all">Status: All</option>
+              <option value="available">Available (Unlocked)</option>
+              <option value="solved">Solved</option>
+              <option value="unsolved">Unsolved (Unlocked)</option>
+              <option value="planned">Planned (Locked)</option>
+              <option value="starred">Starred</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-zinc-500">
+            <span id="dsa-result-count" class="font-medium">
+              Showing {stats.totalProblems} of {stats.totalProblems}
+            </span>
+            <button
+              type="button"
+              id="dsa-reset-filters"
+              class="hidden text-[#FE6019] hover:underline font-semibold cursor-pointer"
+            >
+              Reset filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Linked Group Banner (optional when user clicks "Group" on a linked problem) -->
+      <div id="dsa-linked-group-banner" class="hidden mb-4">
+        <div class="px-4 py-2.5 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between gap-3 text-xs text-orange-950">
+          <div class="flex items-center gap-2">
+            <span>🔗</span>
+            <span id="dsa-linked-group-label" class="font-semibold">Showing linked problems</span>
+          </div>
+          <button type="button" id="dsa-linked-group-clear" class="font-bold text-[#FE6019] hover:underline cursor-pointer">
+            Show all problems
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: PROBLEM LIST (Simpler LeetCode-style Table) -->
+      <div id="dsa-list-view" class="bg-white rounded-2xl border border-zinc-200/90 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-200 bg-zinc-50/80 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                <th class="py-3 pl-4 pr-2 w-12 text-center">Done</th>
+                <th class="py-3 px-3 w-20">
+                  <button type="button" class="sort-btn inline-flex items-center gap-1 hover:text-zinc-900 cursor-pointer" data-sort="code">
+                    <span>#</span>
+                    <span class="sort-indicator text-[#FE6019]">↑</span>
+                  </button>
+                </th>
+                <th class="py-3 px-3">
+                  <button type="button" class="sort-btn inline-flex items-center gap-1 hover:text-zinc-900 cursor-pointer" data-sort="title">
+                    <span>Problem</span>
+                    <span class="sort-indicator text-zinc-300">↕</span>
+                  </button>
+                </th>
+                <th class="py-3 px-3 hidden md:table-cell w-64">Course &amp; Pattern</th>
+                <th class="py-3 px-3 w-28">
+                  <button type="button" class="sort-btn inline-flex items-center gap-1 hover:text-zinc-900 cursor-pointer" data-sort="difficulty">
+                    <span>Difficulty</span>
+                    <span class="sort-indicator text-zinc-300">↕</span>
+                  </button>
+                </th>
+                <th class="py-3 pl-2 pr-4 w-24 text-right">Links</th>
+              </tr>
+            </thead>
+            <tbody id="dsa-table-body" class="divide-y divide-zinc-100 text-sm">
+              <!-- Populated client-side for instant sorting, filtering, and localStorage progress sync -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="dsa-list-empty" class="hidden py-14 px-4 text-center">
+          <p class="text-zinc-600 font-medium">No DSA problems match your current search or filters.</p>
+          <button
+            type="button"
+            class="empty-reset-btn mt-3 px-4 py-2 rounded-xl bg-[#FE6019] text-white text-xs font-bold hover:bg-orange-600 transition-colors cursor-pointer"
+          >
+            Reset All Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 2: COURSE VIEW (Grouped by Course & Pattern Sections) -->
+      <div id="dsa-course-view" class="hidden space-y-4">
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" id="expand-all-courses-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 cursor-pointer">
+            Expand All
+          </button>
+          <button type="button" id="collapse-all-courses-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 cursor-pointer">
+            Collapse All
+          </button>
+        </div>
+        <div id="dsa-courses-container" class="space-y-4">
+          <!-- Populated client-side -->
+        </div>
+        <div id="dsa-course-empty" class="hidden bg-white rounded-2xl border border-zinc-200 py-14 px-4 text-center">
+          <p class="text-zinc-600 font-medium">No DSA courses or problems match your current search or filters.</p>
+          <button
+            type="button"
+            class="empty-reset-btn mt-3 px-4 py-2 rounded-xl bg-[#FE6019] text-white text-xs font-bold hover:bg-orange-600 transition-colors cursor-pointer"
+          >
+            Reset All Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+
+  <script id="dsa-map-payload" type="application/json" set:html={JSON.stringify({ courses: dsaMap.courses, problems: dsaMap.problems })} />
+</Base>
+
+<script>
+  interface LinkedPeer {
+    code?: number | string;
+    slug: string;
+    title: string;
+    seriesId: string;
+    seriesTitle: string;
+    locked: boolean;
+  }
+
+  interface DsaProblem {
+    code: number;
+    slug: string;
+    title: string;
+    seriesId: string;
+    seriesTitle: string;
+    seriesWeight: number;
+    section: string;
+    difficulty: 'Easy' | 'Medium' | 'Hard' | '';
+    status: 'available' | 'in-progress' | 're-visiting' | 'planned';
+    locked: boolean;
+    leetcodeUrl?: string;
+    linkedPeers: LinkedPeer[];
+  }
+
+  interface DsaCourse {
+    id: string;
+    title: string;
+    subtitle?: string;
+    description: string;
+    weight: number;
+    status: string;
+    locked: boolean;
+    sections: Array<{ title: string; problemCodes: number[] }>;
+    totalCount: number;
+    unlockedCount: number;
+    easyCount: number;
+    mediumCount: number;
+    hardCount: number;
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getProgressMap(): Record<string, boolean> {
+    try {
+      return JSON.parse(localStorage.getItem('roadmap_progress') || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function getStarredList(): string[] {
+    try {
+      return JSON.parse(localStorage.getItem('ib_starred') || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function difficultyPillHtml(diff: string): string {
+    if (diff === 'Easy') return '<span class="difficulty-pill difficulty-pill--sm difficulty-pill--easy">Easy</span>';
+    if (diff === 'Medium') return '<span class="difficulty-pill difficulty-pill--sm difficulty-pill--medium">Medium</span>';
+    if (diff === 'Hard') return '<span class="difficulty-pill difficulty-pill--sm difficulty-pill--hard">Hard</span>';
+    return '<span class="text-xs text-zinc-300">-</span>';
+  }
+
+  function statusBadgeHtml(status: string): string {
+    if (status === 'in-progress') {
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">In Progress</span>';
+    }
+    if (status === 're-visiting') {
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Re-visiting</span>';
+    }
+    if (status === 'planned') {
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zinc-100 text-zinc-500 border border-zinc-200">Planned</span>';
+    }
+    return '';
+  }
+
+  function initDsaMap() {
+    const payloadEl = document.getElementById('dsa-map-payload');
+    const tableBody = document.getElementById('dsa-table-body');
+    const coursesContainer = document.getElementById('dsa-courses-container');
+    if (!payloadEl || !tableBody || !coursesContainer) return;
+
+    const parsed = JSON.parse(payloadEl.textContent || '{"courses":[],"problems":[]}') as {
+      courses: DsaCourse[];
+      problems: DsaProblem[];
+    };
+    const allCourses = parsed.courses;
+    const allProblems = parsed.problems;
+    const problemByCode = new Map<number, DsaProblem>(allProblems.map((p) => [p.code, p]));
+    const problemBySlug = new Map<string, DsaProblem>(allProblems.map((p) => [p.slug, p]));
+
+    const searchInput = document.getElementById('dsa-search-input') as HTMLInputElement;
+    const searchClearBtn = document.getElementById('dsa-search-clear') as HTMLButtonElement;
+    const courseSelect = document.getElementById('dsa-course-filter') as HTMLSelectElement;
+    const sectionSelect = document.getElementById('dsa-section-filter') as HTMLSelectElement;
+    const statusSelect = document.getElementById('dsa-status-filter') as HTMLSelectElement;
+    const resetBtn = document.getElementById('dsa-reset-filters') as HTMLButtonElement;
+    const resultCountEl = document.getElementById('dsa-result-count') as HTMLElement;
+    const listViewEl = document.getElementById('dsa-list-view') as HTMLElement;
+    const courseViewEl = document.getElementById('dsa-course-view') as HTMLElement;
+    const listEmptyEl = document.getElementById('dsa-list-empty') as HTMLElement;
+    const courseEmptyEl = document.getElementById('dsa-course-empty') as HTMLElement;
+    const viewListBtn = document.getElementById('view-list-btn') as HTMLButtonElement;
+    const viewCoursesBtn = document.getElementById('view-courses-btn') as HTMLButtonElement;
+    const linkedBanner = document.getElementById('dsa-linked-group-banner') as HTMLElement;
+    const linkedBannerLabel = document.getElementById('dsa-linked-group-label') as HTMLElement;
+    const linkedBannerClear = document.getElementById('dsa-linked-group-clear') as HTMLButtonElement;
+
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const state = {
+      view: (urlParams.get('view') === 'courses' ? 'courses' : 'list') as 'list' | 'courses',
+      search: urlParams.get('q') || '',
+      course: urlParams.get('course') || 'all',
+      section: urlParams.get('section') || 'all',
+      difficulty: urlParams.get('difficulty') || 'all',
+      status: urlParams.get('status') || 'all',
+      linkedGroupCodes: null as Set<number> | null,
+      linkedGroupLabel: '',
+      sortBy: 'code' as 'code' | 'title' | 'difficulty',
+      sortDir: 'asc' as 'asc' | 'desc',
+      expandedCourses: new Set<string>(['dsa-for-interviews', 'dsa-strings']),
+    };
+
+    searchInput.value = state.search;
+    if (courseSelect.querySelector(`option[value="${state.course}"]`)) {
+      courseSelect.value = state.course;
+    } else {
+      state.course = 'all';
+    }
+    if (statusSelect.querySelector(`option[value="${state.status}"]`)) {
+      statusSelect.value = state.status;
+    } else {
+      state.status = 'all';
+    }
+
+    function populateSectionOptions() {
+      const relevantProblems =
+        state.course === 'all'
+          ? allProblems
+          : allProblems.filter((p) => p.seriesId === state.course);
+
+      const seen = new Set<string>();
+      const sections: string[] = [];
+      for (const p of relevantProblems) {
+        if (!seen.has(p.section)) {
+          seen.add(p.section);
+          sections.push(p.section);
+        }
+      }
+
+      sectionSelect.innerHTML =
+        '<option value="all">All Patterns / Topics</option>' +
+        sections.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+      if (state.section !== 'all' && seen.has(state.section)) {
+        sectionSelect.value = state.section;
+      } else {
+        state.section = 'all';
+        sectionSelect.value = 'all';
+      }
+    }
+
+    function syncUrl() {
+      const url = new URL(window.location.href);
+      if (state.view === 'courses') url.searchParams.set('view', 'courses');
+      else url.searchParams.delete('view');
+
+      if (state.search) url.searchParams.set('q', state.search);
+      else url.searchParams.delete('q');
+
+      if (state.course !== 'all') url.searchParams.set('course', state.course);
+      else url.searchParams.delete('course');
+
+      if (state.section !== 'all') url.searchParams.set('section', state.section);
+      else url.searchParams.delete('section');
+
+      if (state.difficulty !== 'all') url.searchParams.set('difficulty', state.difficulty);
+      else url.searchParams.delete('difficulty');
+
+      if (state.status !== 'all') url.searchParams.set('status', state.status);
+      else url.searchParams.delete('status');
+
+      url.searchParams.delete('linked');
+
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function updateProgressSummary() {
+      const progress = getProgressMap();
+      let solved = 0;
+      for (const p of allProblems) {
+        if (progress[p.slug]) solved++;
+      }
+      const total = allProblems.length;
+      const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
+
+      const fracEl = document.getElementById('solved-fraction');
+      const pctEl = document.getElementById('solved-percent');
+      const barEl = document.getElementById('solved-progress-bar');
+      if (fracEl) fracEl.textContent = `${solved} / ${total}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function updateControlsUI() {
+      // View toggle buttons
+      if (state.view === 'list') {
+        viewListBtn.className =
+          'view-toggle-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer bg-[#FE6019] text-white shadow-xs';
+        viewCoursesBtn.className =
+          'view-toggle-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-zinc-600 hover:text-zinc-900';
+        listViewEl.classList.remove('hidden');
+        courseViewEl.classList.add('hidden');
+      } else {
+        viewCoursesBtn.className =
+          'view-toggle-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer bg-[#FE6019] text-white shadow-xs';
+        viewListBtn.className =
+          'view-toggle-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-zinc-600 hover:text-zinc-900';
+        courseViewEl.classList.remove('hidden');
+        listViewEl.classList.add('hidden');
+      }
+
+      searchClearBtn.classList.toggle('hidden', !state.search);
+
+      // Difficulty pills
+      document.querySelectorAll('.diff-filter-btn').forEach((btn) => {
+        const el = btn as HTMLElement;
+        const active = el.dataset.diff === state.difficulty;
+        el.className = active
+          ? 'diff-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer bg-white text-zinc-900 shadow-2xs'
+          : 'diff-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer text-zinc-600 hover:text-zinc-900';
+      });
+
+      // Linked group banner
+      if (state.linkedGroupCodes) {
+        linkedBanner.classList.remove('hidden');
+        linkedBannerLabel.textContent = state.linkedGroupLabel;
+      } else {
+        linkedBanner.classList.add('hidden');
+      }
+
+      // Reset button
+      const hasFilters =
+        Boolean(state.search) ||
+        state.course !== 'all' ||
+        state.section !== 'all' ||
+        state.difficulty !== 'all' ||
+        state.status !== 'all' ||
+        Boolean(state.linkedGroupCodes);
+      resetBtn.classList.toggle('hidden', !hasFilters);
+
+      // Sort indicators
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        const el = btn as HTMLElement;
+        const indicator = el.querySelector('.sort-indicator');
+        if (!indicator) return;
+        if (el.dataset.sort === state.sortBy) {
+          indicator.textContent = state.sortDir === 'asc' ? '↑' : '↓';
+          indicator.className = 'sort-indicator text-[#FE6019]';
+        } else {
+          indicator.textContent = '↕';
+          indicator.className = 'sort-indicator text-zinc-300';
+        }
+      });
+    }
+
+    function getFilteredProblems(): DsaProblem[] {
+      const progress = getProgressMap();
+      const starred = new Set(getStarredList());
+      const q = state.search.trim().toLowerCase();
+      const qCode = q.startsWith('#') ? q.slice(1) : q;
+
+      const filtered = allProblems.filter((p) => {
+        if (state.linkedGroupCodes && !state.linkedGroupCodes.has(p.code)) return false;
+        if (state.course !== 'all' && p.seriesId !== state.course) return false;
+        if (state.section !== 'all' && p.section !== state.section) return false;
+        if (state.difficulty !== 'all' && p.difficulty !== state.difficulty) return false;
+
+        if (state.status === 'available' && p.locked) return false;
+        if (state.status === 'planned' && !p.locked) return false;
+        if (state.status === 'solved' && !progress[p.slug]) return false;
+        if (state.status === 'unsolved' && (p.locked || progress[p.slug])) return false;
+        if (state.status === 'starred' && !starred.has(`article-${p.slug}`)) return false;
+
+        if (q) {
+          const codeStr = String(p.code);
+          const matchesCode = codeStr === qCode || codeStr.includes(qCode);
+          const matchesText =
+            p.title.toLowerCase().includes(q) ||
+            p.seriesTitle.toLowerCase().includes(q) ||
+            p.section.toLowerCase().includes(q);
+          if (!matchesCode && !matchesText) return false;
+        }
+
+        return true;
+      });
+
+      const diffRank: Record<string, number> = { Easy: 1, Medium: 2, Hard: 3, '': 9 };
+      const dir = state.sortDir === 'asc' ? 1 : -1;
+
+      filtered.sort((a, b) => {
+        if (state.sortBy === 'title') {
+          return a.title.localeCompare(b.title) * dir || a.code - b.code;
+        }
+        if (state.sortBy === 'difficulty') {
+          return ((diffRank[a.difficulty] || 9) - (diffRank[b.difficulty] || 9)) * dir || a.code - b.code;
+        }
+        return (a.code - b.code) * dir;
+      });
+
+      return filtered;
+    }
+
+    function renderLinkedChipsHtml(p: DsaProblem): string {
+      if (!p.linkedPeers || p.linkedPeers.length === 0) return '';
+
+      const chips = p.linkedPeers
+        .map((peer) => {
+          const codeLabel = peer.code ? ` #${peer.code}` : '';
+          const tip = escapeHtml(
+            `${peer.code ? `${peer.code}. ` : ''}${peer.title} in ${peer.seriesTitle}${peer.locked ? ' (Planned)' : ''}`
+          );
+          if (peer.locked) {
+            return `<button type="button" class="linked-group-trigger inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-500 border border-zinc-200 hover:border-[#FE6019] hover:text-[#FE6019] transition-colors cursor-pointer" data-root-code="${p.code}" title="${tip}">
+              <span>🔒</span>
+              <span>${escapeHtml(peer.seriesTitle)}${codeLabel}</span>
+            </button>`;
+          }
+          return `<a href="/articles/${escapeHtml(peer.slug)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50/70 text-[#FE6019] border border-orange-200/80 hover:bg-orange-100/80 transition-colors no-underline" title="${tip}">
+            <span>${escapeHtml(peer.seriesTitle)}${codeLabel}</span>
+            <span class="text-[10px]">→</span>
+          </a>`;
+        })
+        .join('');
+
+      return `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+        <button type="button" class="linked-group-trigger inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-[#FE6019] cursor-pointer" data-root-code="${p.code}" title="Filter table to this linked problem group">
+          <span>🔗 Linked:</span>
+        </button>
+        ${chips}
+      </div>`;
+    }
+
+    function renderDoneCellHtml(p: DsaProblem, isSolved: boolean): string {
+      if (p.locked) {
+        return `<span class="inline-flex items-center justify-center w-6 h-6 text-zinc-300" title="Planned article (locked)">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 11V7A5 5 0 0 0 7 7v4H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2zm-5 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-6H9V7a3 3 0 1 1 6 0v4z"/>
+          </svg>
+        </span>`;
+      }
+      return `<button
+        type="button"
+        class="toggle-solved-btn inline-flex items-center justify-center w-6 h-6 rounded-full border-2 transition-all cursor-pointer ${
+          isSolved
+            ? 'bg-emerald-500 border-emerald-500 text-white'
+            : 'border-zinc-300 text-transparent hover:border-emerald-400'
+        }"
+        data-slug="${escapeHtml(p.slug)}"
+        title="${isSolved ? 'Mark as unsolved' : 'Mark as solved'}"
+        aria-label="${isSolved ? 'Mark as unsolved' : 'Mark as solved'}"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </button>`;
+    }
+
+    function renderActionsHtml(p: DsaProblem, isStarred: boolean): string {
+      const lcHtml = p.leetcodeUrl
+        ? `<a
+            href="${escapeHtml(p.leetcodeUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-zinc-200 text-zinc-500 hover:border-[#FE6019] hover:text-[#FE6019] hover:bg-orange-50/50 transition-colors"
+            title="Practice problem externally"
+            aria-label="Open external practice link"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>`
+        : '';
+
+      const starHtml = `<button
+        type="button"
+        class="toggle-star-btn inline-flex items-center justify-center w-7 h-7 rounded-lg border transition-colors cursor-pointer ${
+          isStarred
+            ? 'border-amber-200 bg-amber-50 text-amber-400'
+            : 'border-zinc-200 text-zinc-300 hover:text-amber-400 hover:border-amber-200'
+        }"
+        data-slug="${escapeHtml(p.slug)}"
+        title="${isStarred ? 'Remove star' : 'Star problem'}"
+        aria-label="${isStarred ? 'Remove star' : 'Star problem'}"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isStarred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      </button>`;
+
+      return `<div class="inline-flex items-center justify-end gap-1.5">${lcHtml}${starHtml}</div>`;
+    }
+
+    function renderListView(filtered: DsaProblem[]) {
+      const progress = getProgressMap();
+      const starred = new Set(getStarredList());
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = '';
+        listEmptyEl.classList.remove('hidden');
+        return;
+      }
+
+      listEmptyEl.classList.add('hidden');
+      tableBody.innerHTML = filtered
+        .map((p) => {
+          const isSolved = Boolean(progress[p.slug]);
+          const isStarred = starred.has(`article-${p.slug}`);
+          const titleHtml = p.locked
+            ? `<span class="font-medium text-zinc-400 italic">${escapeHtml(p.title)}</span>`
+            : `<a href="/articles/${escapeHtml(p.slug)}" class="font-semibold text-zinc-900 hover:text-[#FE6019] transition-colors no-underline ${
+                isSolved ? 'line-through text-zinc-400' : ''
+              }">${escapeHtml(p.title)}</a>`;
+
+          return `<tr class="hover:bg-zinc-50/80 transition-colors align-top">
+            <td class="py-3 pl-4 pr-2 text-center">${renderDoneCellHtml(p, isSolved)}</td>
+            <td class="py-3 px-3 font-mono text-xs font-semibold text-zinc-400 whitespace-nowrap pt-3.5">${p.code}</td>
+            <td class="py-3 px-3">
+              <div class="flex flex-wrap items-center gap-2">
+                ${titleHtml}
+                ${p.locked ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-500">Planned</span>' : ''}
+              </div>
+              <div class="md:hidden text-[11px] text-zinc-500 mt-1">
+                <span class="font-medium text-zinc-600">${escapeHtml(p.seriesTitle)}</span> &middot; ${escapeHtml(p.section)}
+              </div>
+              ${renderLinkedChipsHtml(p)}
+            </td>
+            <td class="py-3 px-3 hidden md:table-cell">
+              <a href="/courses/${escapeHtml(p.seriesId)}" class="inline-block text-xs font-semibold text-zinc-700 hover:text-[#fb7299] no-underline">
+                ${escapeHtml(p.seriesTitle)}
+              </a>
+              <div class="text-[11px] text-zinc-400 truncate max-w-[240px]" title="${escapeHtml(p.section)}">
+                ${escapeHtml(p.section)}
+              </div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap pt-3">${difficultyPillHtml(p.difficulty)}</td>
+            <td class="py-3 pl-2 pr-4 text-right whitespace-nowrap">${renderActionsHtml(p, isStarred)}</td>
+          </tr>`;
+        })
+        .join('');
+    }
+
+    function renderCourseView(filtered: DsaProblem[]) {
+      const progress = getProgressMap();
+      const starred = new Set(getStarredList());
+      const filteredCodes = new Set(filtered.map((p) => p.code));
+      const hasNarrowFilter =
+        Boolean(state.search) ||
+        state.course !== 'all' ||
+        state.section !== 'all' ||
+        state.difficulty !== 'all' ||
+        state.status !== 'all' ||
+        Boolean(state.linkedGroupCodes);
+
+      const courseHtmlParts: string[] = [];
+
+      for (const c of allCourses) {
+        const matchingSections = c.sections
+          .map((sec) => ({
+            title: sec.title,
+            items: sec.problemCodes
+              .filter((code) => filteredCodes.has(code))
+              .map((code) => problemByCode.get(code)!)
+              .filter(Boolean),
+          }))
+          .filter((sec) => sec.items.length > 0);
+
+        if (matchingSections.length === 0) continue;
+
+        const matchingCount = matchingSections.reduce((acc, s) => acc + s.items.length, 0);
+        const solvedInCourse = c.sections
+          .flatMap((s) => s.problemCodes)
+          .filter((code) => {
+            const p = problemByCode.get(code);
+            return p && progress[p.slug];
+          }).length;
+        const pct = c.totalCount > 0 ? Math.round((solvedInCourse / c.totalCount) * 100) : 0;
+        const isExpanded = hasNarrowFilter || state.expandedCourses.has(c.id);
+
+        const sectionsHtml = matchingSections
+          .map((sec) => {
+            const rowsHtml = sec.items
+              .map((p) => {
+                const isSolved = Boolean(progress[p.slug]);
+                const isStarred = starred.has(`article-${p.slug}`);
+                const titleHtml = p.locked
+                  ? `<span class="text-sm font-medium text-zinc-400 italic">${escapeHtml(p.title)}</span>`
+                  : `<a href="/articles/${escapeHtml(p.slug)}" class="text-sm font-semibold text-zinc-800 hover:text-[#FE6019] no-underline ${
+                      isSolved ? 'line-through text-zinc-400' : ''
+                    }">${escapeHtml(p.title)}</a>`;
+
+                return `<div class="flex items-start justify-between gap-3 py-2.5 px-3 rounded-xl hover:bg-zinc-50 transition-colors">
+                  <div class="flex items-start gap-3 min-w-0 flex-1">
+                    <div class="pt-0.5 shrink-0">${renderDoneCellHtml(p, isSolved)}</div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-xs text-zinc-400">#${p.code}</span>
+                        ${titleHtml}
+                        ${p.locked ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-500">Planned</span>' : ''}
+                      </div>
+                      ${renderLinkedChipsHtml(p)}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    ${difficultyPillHtml(p.difficulty)}
+                    ${renderActionsHtml(p, isStarred)}
+                  </div>
+                </div>`;
+              })
+              .join('');
+
+            return `<div class="pt-3 first:pt-0">
+              <div class="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400 flex items-center justify-between">
+                <span>${escapeHtml(sec.title)}</span>
+                <span>${sec.items.length}</span>
+              </div>
+              <div class="divide-y divide-zinc-100/80">${rowsHtml}</div>
+            </div>`;
+          })
+          .join('');
+
+        courseHtmlParts.push(`<div class="bg-white rounded-2xl border border-zinc-200/90 shadow-2xs overflow-hidden">
+          <div class="course-accordion-header w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 hover:bg-zinc-50/70 transition-colors cursor-pointer" data-course-id="${escapeHtml(c.id)}">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold text-zinc-900 m-0">${escapeHtml(c.title)}</h2>
+                ${statusBadgeHtml(c.status)}
+                <span class="text-xs font-semibold text-zinc-400">${matchingCount} ${matchingCount === 1 ? 'problem' : 'problems'}</span>
+              </div>
+              ${c.subtitle ? `<p class="text-xs text-zinc-500 mt-0.5 mb-0">${escapeHtml(c.subtitle)}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">${c.easyCount}E</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">${c.mediumCount}M</span>
+                <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">${c.hardCount}H</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-16 h-1.5 bg-zinc-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
+                </div>
+                <span class="text-xs font-bold text-zinc-600 w-12 text-right">${solvedInCourse}/${c.totalCount}</span>
+              </div>
+              ${
+                !c.locked
+                  ? `<a href="/courses/${escapeHtml(c.id)}" class="course-open-link px-2.5 py-1 rounded-lg text-xs font-semibold border border-zinc-200 text-zinc-600 hover:border-[#fb7299] hover:text-[#fb7299] no-underline" title="Open full course syllabus">Course ↗</a>`
+                  : ''
+              }
+              <svg class="w-5 h-5 text-zinc-400 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+          <div class="border-t border-zinc-100 px-3 py-3 space-y-4 ${isExpanded ? '' : 'hidden'}">
+            ${sectionsHtml}
+          </div>
+        </div>`);
+      }
+
+      if (courseHtmlParts.length === 0) {
+        coursesContainer.innerHTML = '';
+        courseEmptyEl.classList.remove('hidden');
+      } else {
+        courseEmptyEl.classList.add('hidden');
+        coursesContainer.innerHTML = courseHtmlParts.join('');
+      }
+    }
+
+    function render() {
+      const filtered = getFilteredProblems();
+      resultCountEl.textContent = `Showing ${filtered.length} of ${allProblems.length}`;
+      updateProgressSummary();
+      updateControlsUI();
+      syncUrl();
+
+      if (state.view === 'list') {
+        renderListView(filtered);
+      } else {
+        renderCourseView(filtered);
+      }
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.course = 'all';
+      state.section = 'all';
+      state.difficulty = 'all';
+      state.status = 'all';
+      state.linkedGroupCodes = null;
+      state.linkedGroupLabel = '';
+      searchInput.value = '';
+      courseSelect.value = 'all';
+      statusSelect.value = 'all';
+      populateSectionOptions();
+      render();
+    }
+
+    populateSectionOptions();
+    render();
+
+    // Controls listeners
+    viewListBtn.addEventListener('click', () => {
+      state.view = 'list';
+      render();
+    });
+
+    viewCoursesBtn.addEventListener('click', () => {
+      state.view = 'courses';
+      render();
+    });
+
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      render();
+    });
+
+    searchClearBtn.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      render();
+    });
+
+    courseSelect.addEventListener('change', () => {
+      state.course = courseSelect.value;
+      state.section = 'all';
+      populateSectionOptions();
+      render();
+    });
+
+    sectionSelect.addEventListener('change', () => {
+      state.section = sectionSelect.value;
+      render();
+    });
+
+    statusSelect.addEventListener('change', () => {
+      state.status = statusSelect.value;
+      render();
+    });
+
+    document.getElementById('dsa-diff-group')?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.diff-filter-btn') as HTMLElement | null;
+      if (!btn) return;
+      state.difficulty = btn.dataset.diff || 'all';
+      render();
+    });
+
+    document.querySelectorAll('.stat-diff-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const diff = (btn as HTMLElement).dataset.diffShortcut || 'all';
+        state.difficulty = state.difficulty === diff ? 'all' : diff;
+        render();
+      });
+    });
+
+    resetBtn.addEventListener('click', resetAllFilters);
+    document.querySelectorAll('.empty-reset-btn').forEach((btn) => {
+      btn.addEventListener('click', resetAllFilters);
+    });
+
+    linkedBannerClear.addEventListener('click', () => {
+      state.linkedGroupCodes = null;
+      state.linkedGroupLabel = '';
+      render();
+    });
+
+    document.querySelectorAll('.sort-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = ((btn as HTMLElement).dataset.sort || 'code') as 'code' | 'title' | 'difficulty';
+        if (state.sortBy === key) {
+          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.sortBy = key;
+          state.sortDir = 'asc';
+        }
+        render();
+      });
+    });
+
+    document.getElementById('expand-all-courses-btn')?.addEventListener('click', () => {
+      allCourses.forEach((c) => state.expandedCourses.add(c.id));
+      render();
+    });
+
+    document.getElementById('collapse-all-courses-btn')?.addEventListener('click', () => {
+      state.expandedCourses.clear();
+      render();
+    });
+
+    // Delegated clicks inside List & Course views
+    function handleContentClick(e: Event) {
+      const target = e.target as HTMLElement;
+
+      const solvedBtn = target.closest('.toggle-solved-btn') as HTMLElement | null;
+      if (solvedBtn) {
+        const slug = solvedBtn.dataset.slug;
+        if (!slug) return;
+        const progress = getProgressMap();
+        progress[slug] = !progress[slug];
+        localStorage.setItem('roadmap_progress', JSON.stringify(progress));
+        window.dispatchEvent(
+          new CustomEvent('roadmapProgressUpdated', {
+            detail: { lessonId: slug, isChecked: progress[slug] },
+          })
+        );
+        render();
+        return;
+      }
+
+      const starBtn = target.closest('.toggle-star-btn') as HTMLElement | null;
+      if (starBtn) {
+        const slug = starBtn.dataset.slug;
+        if (!slug) return;
+        const starId = `article-${slug}`;
+        const list = getStarredList();
+        const idx = list.indexOf(starId);
+        if (idx === -1) list.push(starId);
+        else list.splice(idx, 1);
+        localStorage.setItem('ib_starred', JSON.stringify(list));
+        render();
+        return;
+      }
+
+      const groupBtn = target.closest('.linked-group-trigger') as HTMLElement | null;
+      if (groupBtn) {
+        const rootCode = Number(groupBtn.dataset.rootCode);
+        const root = problemByCode.get(rootCode);
+        if (!root) return;
+        const codes = new Set<number>([root.code]);
+        for (const peer of root.linkedPeers) {
+          const peerProb = problemBySlug.get(peer.slug);
+          if (peerProb) codes.add(peerProb.code);
+        }
+        state.linkedGroupCodes = codes;
+        state.linkedGroupLabel = `Showing linked instances of "${root.title}" (${codes.size} courses)`;
+        state.view = 'list';
+        render();
+        return;
+      }
+
+      // Allow clicking "Course ↗" link without toggling accordion
+      if (target.closest('.course-open-link')) return;
+
+      const courseHeader = target.closest('.course-accordion-header') as HTMLElement | null;
+      if (courseHeader) {
+        const cid = courseHeader.dataset.courseId;
+        if (!cid) return;
+        if (state.expandedCourses.has(cid)) state.expandedCourses.delete(cid);
+        else state.expandedCourses.add(cid);
+        render();
+      }
+    }
+
+    listViewEl.addEventListener('click', handleContentClick);
+    courseViewEl.addEventListener('click', handleContentClick);
+  }
+
+  document.addEventListener('astro:page-load', initDsaMap);
+</script>

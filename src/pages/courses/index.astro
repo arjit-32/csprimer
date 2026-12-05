@@ -4,6 +4,7 @@ import Base from "@/layouts/Base.astro";
 import CoursesBanner from "@/components/banners/CoursesBanner.astro";
 import Cta from "@/components/layout/Cta.astro";
 import { STATUS_CONFIG } from "@/lib/statusConfig";
+import { getDsaMapData } from "@/lib/dsaMapData";
 import { getCollection } from "astro:content";
 import { Image, getImage } from "astro:assets";
 
@@ -16,6 +17,8 @@ const seriesCollection = (await getCollection("series"))
     return a.data.title.localeCompare(b.data.title);
   });
 const activeCourses = seriesCollection.filter((s) => s.data.status !== 'planned');
+const dsaCourseCount = seriesCollection.filter((s) => s.data.category === 'DSA').length;
+const dsaMapStats = (await getDsaMapData()).stats;
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/thumbnails/*.webp');
 ---
@@ -79,10 +82,57 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/
               </div>
             </a>
           </div>
+
+          <div id="dsaMapSidebarCard" class="hidden">
+            <a href="/dsa-map" class="block p-5 bg-gradient-to-br from-rose-50/80 to-white rounded-2xl border border-rose-200 shadow-xs hover:shadow-md hover:border-[#fb7299] transition-all group no-underline text-left">
+              <div class="flex items-center gap-2 text-xs font-bold text-[#fb7299] uppercase tracking-wider mb-2">
+                <span>Problem Index</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-[#fb7299] text-[10px]">{dsaMapStats.totalProblems}</span>
+              </div>
+              <h4 class="text-base font-bold text-zinc-900 group-hover:text-[#fb7299] transition-colors leading-snug">
+                DSA Map
+              </h4>
+              <p class="text-xs text-zinc-500 mt-1 leading-relaxed">
+                Switch to a simpler LeetCode-style problem list to search, filter by difficulty.
+              </p>
+              <div class="mt-4 flex items-center gap-1.5 text-xs font-bold text-[#fb7299] group-hover:translate-x-1 transition-transform">
+                <span>Open DSA Map</span>
+                <span>→</span>
+              </div>
+            </a>
+          </div>
         </div>
 
   
       <div class="md:col-span-8">
+        <div id="dsaViewBar" class="hidden mb-6">
+          <div class="p-4 bg-white rounded-2xl border border-zinc-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-bold text-zinc-900 m-0">Data Structures &amp; Algorithms</h3>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#FE6019] border border-orange-200">
+                  {dsaMapStats.totalCourses} Courses &middot; {dsaMapStats.totalProblems} Problems
+                </span>
+              </div>
+              <p class="text-xs text-zinc-500 mt-1 mb-0">
+                Browse by course below, or switch to DSA Map for a searchable LeetCode-style list with linked problems.
+              </p>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-zinc-100 border border-zinc-200/80 shrink-0 self-start sm:self-auto">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-zinc-900 shadow-2xs">
+                Course View
+              </span>
+              <a
+                href="/dsa-map"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#FE6019] hover:bg-orange-50 transition-colors no-underline"
+              >
+                <span>DSA Map</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div id="courseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {seriesCollection.map((entry) => {
             const series = entry.data;
@@ -183,10 +233,24 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/
     const categoryButtons = document.getElementById("categoryButtons");
     const courseGrid = document.getElementById("courseGrid");
     const courseCards = document.querySelectorAll(".course-card");
+    const dsaViewBar = document.getElementById("dsaViewBar");
+    const dsaMapSidebarCard = document.getElementById("dsaMapSidebarCard");
 
     if (!categoryButtons || !courseGrid) return;
 
+    function updateDsaBanner(category: string) {
+      const isDsa = category === "DSA";
+      if (dsaViewBar) {
+        dsaViewBar.classList.toggle("hidden", !isDsa);
+      }
+      if (dsaMapSidebarCard) {
+        dsaMapSidebarCard.classList.toggle("hidden", !isDsa);
+        dsaMapSidebarCard.classList.toggle("md:block", isDsa);
+      }
+    }
+
     function filterSeries(category: string) {
+      updateDsaBanner(category);
       const existingNoResults = document.getElementById("no-results");
       if (existingNoResults) existingNoResults.remove();
 
