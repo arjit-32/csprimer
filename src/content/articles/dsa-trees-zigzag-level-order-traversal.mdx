@@ -1,0 +1,79 @@
+---
+title: "Zigzag level order traversal"
+description: "Traverse a binary tree level by level while alternating left-to-right and right-to-left directions."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 508
+leetcode_url: https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **zigzag level order traversal** of its nodes' values as a list of lists.
+
+Specifically:
+- Level `0` (the root) is traversed from **left to right**.
+- Level `1` is traversed from **right to left**.
+- Subsequent levels continue alternating direction (`left to right`, then `right to left`, and so on).
+
+If the tree is empty (`root == null`), return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+
+Output: [[3], [20, 9], [15, 7]]
+Explanation:
+- Level 0 (left to right): [3]
+- Level 1 (right to left): [20, 9]
+- Level 2 (left to right): [15, 7]
+```
+
+### Example 2
+
+```text
+Input:  root = [1]
+Output: [[1]]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 2000`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Start with standard BFS level order traversal">
+Use a queue to process nodes one level at a time (`size = queue.size()`), keeping children enqueued in normal left-then-right order so the underlying tree structure stays consistent across levels.
+</Accordion>
+
+<Accordion title="Hint 2: Toggle direction per level without reversing the queue">
+Maintain a boolean flag `leftToRight` (initially `true`) and flip it after each level. For the current level of size `k`, you can either pre-size an array/list of length `k` and write at index `i` (if `leftToRight`) or `k - 1 - i` (if `!leftToRight`), or use a deque (`addLast` vs `addFirst`).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity check">
+Every node is enqueued and dequeued once, and placing values at the front/back of a deque or pre-allocated array takes `O(1)` per node. Both time and space complexity are `O(n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

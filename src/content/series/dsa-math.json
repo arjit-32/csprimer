@@ -1,68 +1,61 @@
 {
-  "ongoing": "false",
-  "status": "planned",
   "weight": 4,
-  "title": "#1 DSA Math",
-  "image": "../../assets/images/thumbnails/dsa-math.webp",
-  "subtitle": "Starting with math concepts, building foundations for more advance topics.",
-  "description": "This series builds a strong foundation in DSA by focusing on essential math concepts.",
+  "title": "Math",
+  "subtitle": "Numbers, divisors and primes",
+  "description": "Practice core math problems on digits, GCD, primes and modular arithmetic.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-math.webp",
   "navbar": [
     {
-      "subheading": "Basic Theory",
+      "subheading": "Digits & Number Properties",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-math-foundations",
-          "title": "Introduction to Math for DSA"
-        }
-      ]
-    },
-    {
-      "subheading": "Digits & Number",
-      "link": [
-        {
-          "type": "articles",
-          "url": "dsa-math-problem-1-count-digits",
-          "title": "Count Digits"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-math-problem-2-reverse-number",
-          "title": "Reverse a Number"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-math-problem-3-pallindrome-number",
-          "title": "Pallindrome Number"
-        },
-        {
-          "type": "articles",
-          "url": "dsa-math-problem-4-armstrong-number",
-          "title": "Armstrong Number",
-          "status": "in-progress"
-        }
-      ]
-    },
-    {
-      "subheading": "Factorials & Combinatorics",
-      "link": [
-        {
-          "type": "articles",
-          "url": "..",
-          "title": "Factorial",
+          "url": "dsa-math-count-number-of-digits-in-an-integer",
+          "title": "Count number of digits in an integer",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
-          "title": "Factorial of large number",
+          "url": "dsa-math-reverse-a-number",
+          "title": "Reverse a number",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "dsa-math-trailing-zeros-in-factorial",
-          "title": "Trailing zeros in Factorial",
+          "url": "dsa-math-check-if-a-number-is-a-palindrome",
+          "title": "Check if a number is a palindrome",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-math-check-if-a-number-is-armstrong-number",
+          "title": "Check if a number is Armstrong number",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Factorials & Combinatorics Basics",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-math-compute-factorial-of-a-number",
+          "title": "Compute factorial of a number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-math-compute-factorial-of-large-numbers-modulo-10-9-7",
+          "title": "Compute factorial of large numbers modulo 10^9+7",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-math-count-trailing-zeros-in-factorial",
+          "title": "Count trailing zeros in factorial",
           "status": "planned"
         }
       ]
@@ -72,20 +65,20 @@
       "link": [
         {
           "type": "articles",
-          "url": "..",
-          "title": "GCD of Two numbers",
+          "url": "dsa-math-find-gcd-of-two-numbers",
+          "title": "Find GCD of two numbers",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
-          "title": "LCM of Two numbers",
+          "url": "dsa-math-find-lcm-of-two-numbers",
+          "title": "Find LCM of two numbers",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
-          "title": "GCD of array of numbers",
+          "url": "dsa-math-gcd-of-an-array-of-numbers",
+          "title": "GCD of an array of numbers",
           "status": "planned"
         }
       ]
@@ -95,19 +88,19 @@
       "link": [
         {
           "type": "articles",
-          "url": "..",
+          "url": "dsa-math-check-if-a-number-is-prime",
           "title": "Check if a number is prime",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
+          "url": "dsa-math-print-all-primes-up-to-n",
           "title": "Print all primes up to N",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
+          "url": "dsa-math-sieve-of-eratosthenes",
           "title": "Sieve of Eratosthenes",
           "status": "planned"
         }
@@ -118,20 +111,20 @@
       "link": [
         {
           "type": "articles",
-          "url": "..",
-          "title": "Prime factors of Number",
+          "url": "dsa-math-print-prime-factors-of-a-number",
+          "title": "Print prime factors of a number",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
-          "title": "Count number of Divisors",
+          "url": "dsa-math-count-number-of-divisors-of-a-number",
+          "title": "Count number of divisors of a number",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
-          "title": "Sum of divisors",
+          "url": "dsa-math-sum-of-divisors-of-a-number",
+          "title": "Sum of divisors of a number",
           "status": "planned"
         }
       ]
@@ -141,17 +134,18 @@
       "link": [
         {
           "type": "articles",
-          "url": "..",
+          "url": "dsa-math-compute-a-n",
           "title": "Compute a^n",
           "status": "planned"
         },
         {
           "type": "articles",
-          "url": "..",
+          "url": "dsa-math-compute-a-n-m",
           "title": "Compute (a^n) % m",
           "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

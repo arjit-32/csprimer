@@ -1,0 +1,63 @@
+---
+title: "Permutations II — with duplicates"
+description: "Return all unique permutations of a collection of integers that may contain duplicate numbers."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 621
+leetcode_url: https://leetcode.com/problems/permutations-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a collection of numbers `nums` that might contain duplicates, return all possible unique permutations in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,1,2]
+Output: [[1,1,2],[1,2,1],[2,1,1]]
+Explanation: Duplicate permutations caused by swapping identical 1s are avoided.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,2,3]
+Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 8`
+- `-10 <= nums[i] <= 10`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sort first to align duplicates">
+Sort `nums` before running backtracking so identical numbers sit next to each other.
+</Accordion>
+
+<Accordion title="Hint 2: Enforce an order among duplicate choices">
+Use a boolean `used[]` array. Skip `nums[i]` if `used[i]` is true, OR if `i > 0 && nums[i] == nums[i - 1] && !used[i - 1]`.
+</Accordion>
+
+<Accordion title="Hint 3: Why !used[i - 1] works">
+Checking `!used[i - 1]` guarantees that for duplicate values, you only pick the second copy at the current position if the first copy has already been placed earlier in the permutation.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

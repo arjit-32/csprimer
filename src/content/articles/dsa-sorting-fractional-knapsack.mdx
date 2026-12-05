@@ -1,0 +1,65 @@
+---
+title: "Fractional knapsack"
+description: "Maximize total value in a capacity-constrained knapsack when items can be broken into fractional amounts."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 328
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `n` items where item `i` has value `values[i]` and weight `weights[i]`, along with a knapsack of total capacity `W`, find the maximum total value that can be placed into the knapsack.
+
+Unlike the 0/1 Knapsack problem, you are allowed to take any fraction of an item to fill remaining capacity.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  values = [60, 100, 120], weights = [10, 20, 30], W = 50
+Output: 240.0
+Explanation: Take item 0 (weight 10, value 60), item 1 (weight 20, value 100), and 2/3 of item 2 (weight 20, value 80) for a total value of 240.0.
+```
+
+### Example 2
+
+```text
+Input:  values = [500], weights = [30], W = 10
+Output: 166.666667
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= values[i], weights[i] <= 10^5`
+- `0 <= W <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Value-to-Weight Ratio">
+Because fractions are allowed, every unit of weight in the knapsack should carry as much value as possible. Compute the density `values[i] / weights[i]` for each item.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid Floating-Point Precision Issues When Sorting">
+Sort items in descending order of `value / weight`. You can compare two items `a` and `b` using cross-multiplication `(long) b.val * a.wt` vs `(long) a.val * b.wt` to avoid precision loss.
+</Accordion>
+
+<Accordion title="Hint 3: Greedy Filling">
+Iterate through the sorted items: if `item.wt <= remainingW`, take the whole item and subtract `item.wt`; otherwise take `remainingW * ((double) item.val / item.wt)` and break. Complexity is `O(n log n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

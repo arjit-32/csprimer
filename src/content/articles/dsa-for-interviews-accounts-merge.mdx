@@ -4,7 +4,8 @@ description: "Combine user accounts that share at least one common email address
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 140
 leetcode_url: https://leetcode.com/problems/accounts-merge/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: [["Ethan","Ethan0@m.co","Ethan4@m.co","Ethan5@m.co"],["Gabe","Gabe0@m.co
 
 ## Hints
 
-<Accordion title="Hint 1 — Graph / Equivalence Classes">
+<Accordion title="Hint 1: Graph / Equivalence Classes">
 Treat each email address (or each account index) as a node in an undirected graph. Two nodes are connected if they appear together in the same account record.
 </Accordion>
 
-<Accordion title="Hint 2 — Union-Find by Account or Email">
+<Accordion title="Hint 2: Union-Find by Account or Email">
 Maintain a map from each email to the first account index where it appeared. Whenever an email appears again in account `i`, union account `i` with that earlier account index.
 </Accordion>
 
-<Accordion title="Hint 3 — Grouping and Sorting">
+<Accordion title="Hint 3: Grouping and Sorting">
 After uniting connected accounts, group every unique email under the root representative of its account component, sort each group's emails, and prepend the account owner's name.
 </Accordion>
 

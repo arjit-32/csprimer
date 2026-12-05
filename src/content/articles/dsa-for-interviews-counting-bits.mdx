@@ -4,7 +4,8 @@ description: "Return an array containing the number of 1 bits for every integer 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 174
 leetcode_url: https://leetcode.com/problems/counting-bits/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Explanation:
 
 ## Hints
 
-<Accordion title="Hint 1 — Reuse Previous Bit Counts">
+<Accordion title="Hint 1: Reuse Previous Bit Counts">
 Instead of counting bits from scratch for every `i` in `O(n log n)` time, look for a relationship between `i` and a smaller number whose bit count is already computed.
 </Accordion>
 
-<Accordion title="Hint 2 — Right Shift Relation">
+<Accordion title="Hint 2: Right Shift Relation">
 Shifting `i` right by `1` bit gives `i >> 1`, which drops the least significant bit `i & 1`. Therefore, `ans[i] = ans[i >> 1] + (i & 1)`.
 </Accordion>
 
-<Accordion title="Hint 3 — Alternative Lowest-Set-Bit DP">
+<Accordion title="Hint 3: Alternative Lowest-Set-Bit DP">
 You can also use `ans[i] = ans[i & (i - 1)] + 1`, because `i & (i - 1)` strips one `1` bit from `i` and produces a strictly smaller index. Both give `O(n)` time and `O(1)` extra space beyond the output array.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Determine whether an array of cards can be rearranged into groups 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 180
 leetcode_url: https://leetcode.com/problems/hand-of-straights/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Explanation: Alice's hand can not be rearranged into groups of 4.
 
 ## Hints
 
-<Accordion title="Hint 1 — Divisibility Check">
+<Accordion title="Hint 1: Divisibility Check">
 First check if `hand.length % groupSize == 0`. If not, it is immediately impossible to form complete groups of size `groupSize`.
 </Accordion>
 
-<Accordion title="Hint 2 — Greedy Choice from the Minimum Card">
+<Accordion title="Hint 2: Greedy Choice from the Minimum Card">
 Look at the smallest remaining card `x`. Because no smaller card exists, `x` MUST be the start of a consecutive group `[x, x + 1, ..., x + groupSize - 1]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Frequency Map with Sorted Keys">
+<Accordion title="Hint 3: Frequency Map with Sorted Keys">
 Count frequencies in a `TreeMap` (or sort `hand` and use a `HashMap`). Repeatedly take the smallest available card `x` with `count[x] > 0`, and decrement counts for `x, x + 1, ..., x + groupSize - 1` (or subtract `count[x]` from each in bulk). If any required card is missing, return `false`.
 </Accordion>
 

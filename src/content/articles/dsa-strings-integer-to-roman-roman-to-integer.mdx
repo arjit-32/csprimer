@@ -1,0 +1,71 @@
+---
+title: "Integer to Roman / Roman to Integer"
+description: "Convert between integers in the range 1 to 3999 and their standard Roman numeral representations."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 378
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Roman numerals are represented by seven symbols: `I` (`1`), `V` (`5`), `X` (`10`), `L` (`50`), `C` (`100`), `D` (`500`), and `M` (`1000`), along with six subtractive combinations:
+- `IV` (`4`), `IX` (`9`)
+- `XL` (`40`), `XC` (`90`)
+- `CD` (`400`), `CM` (`900`)
+
+Implement both conversions:
+1. **Integer to Roman**: Given an integer `num` (`1 <= num <= 3999`), return its Roman numeral string.
+2. **Roman to Integer**: Given a valid Roman numeral string `s`, return its integer value.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  num = 1994
+Output: "MCMXCIV"
+Explanation: M = 1000, CM = 900, XC = 90, IV = 4.
+```
+
+### Example 2
+
+```text
+Input:  s = "LVIII"
+Output: 58
+Explanation: L = 50, V = 5, III = 3.
+```
+
+**Constraints:**
+- `1 <= num <= 3999`
+- `1 <= s.length() <= 15`
+- `s` contains only the characters `('I', 'V', 'X', 'L', 'C', 'D', 'M')` and represents a valid Roman numeral in `[1, 3999]`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Greedy value-symbol table for Integer to Roman">
+Store the 13 standard and subtractive values in descending order: `[1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]` paired with `["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]`. Repeatedly subtract the largest value `<= num` and append its symbol.
+</Accordion>
+
+<Accordion title="Hint 2: Look-ahead comparison for Roman to Integer">
+When scanning `s` from left to right, check if `val(s[i]) < val(s[i + 1])`. If a smaller numeral precedes a larger numeral (such as `I` before `V` or `X` before `C`), subtract `val(s[i])`; otherwise add `val(s[i])`.
+</Accordion>
+
+<Accordion title="Hint 3: Bounded input guarantees constant-time complexity">
+Since valid Roman numerals are bounded by `3999` (`<= 15` characters), both conversions execute in `O(1)` time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

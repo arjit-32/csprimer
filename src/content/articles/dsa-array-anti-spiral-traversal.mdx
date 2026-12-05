@@ -1,0 +1,62 @@
+---
+title: "Anti-spiral traversal"
+description: "Return all elements of a 2D matrix in reverse spiral order, from the innermost center outward."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 261
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, return its elements in **anti-spiral order** - that is, the exact reverse of a standard clockwise spiral traversal, starting from the innermost element and spiraling outward to `matrix[0][0]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [5, 4, 7, 8, 9, 6, 3, 2, 1]
+Explanation: Standard clockwise spiral is [1, 2, 3, 6, 9, 8, 7, 4, 5]. Reversing it yields [5, 4, 7, 8, 9, 6, 3, 2, 1].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+Output: [7, 6, 5, 9, 10, 11, 12, 8, 4, 3, 2, 1]
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Relationship to Spiral Traversal">
+Anti-spiral order is the exact reverse of clockwise spiral order.
+</Accordion>
+
+<Accordion title="Hint 2: Stack or Reverse List">
+Perform a normal four-boundary spiral traversal (`top`, `bottom`, `left`, `right`) while pushing elements into a stack (or appending to a list), then pop from the stack or reverse the list at the end.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Both generating the spiral and reversing it take `O(m * n)` time and `O(m * n)` space for storing the traversal order.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

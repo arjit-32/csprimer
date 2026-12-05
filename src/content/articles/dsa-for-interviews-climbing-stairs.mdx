@@ -4,7 +4,8 @@ description: "Count the number of distinct ways to reach the top of an n-step st
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 146
 leetcode_url: https://leetcode.com/problems/climbing-stairs/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Explanation: There are three ways to reach step 3: (1 + 1 + 1), (1 + 2), or (2 +
 
 ## Hints
 
-<Accordion title="Hint 1 — Last Step Breakdown">
+<Accordion title="Hint 1: Last Step Breakdown">
 To arrive at step `i`, your final move must have been either a single step from `i - 1` or a double step from `i - 2`.
 </Accordion>
 
-<Accordion title="Hint 2 — Recurrence Relation">
+<Accordion title="Hint 2: Recurrence Relation">
 Let `ways(i)` be the number of distinct ways to reach step `i`. Then `ways(i) = ways(i - 1) + ways(i - 2)` with base cases `ways(1) = 1` and `ways(2) = 2`.
 </Accordion>
 
-<Accordion title="Hint 3 — Constant Space Optimization">
+<Accordion title="Hint 3: Constant Space Optimization">
 Because each state depends only on the previous two states, you can compute the answer iteratively using just two variables in `O(n)` time and `O(1)` space.
 </Accordion>
 

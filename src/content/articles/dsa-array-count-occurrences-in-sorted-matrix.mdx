@@ -1,0 +1,63 @@
+---
+title: "Count occurrences in sorted matrix"
+description: "Count how many times a target integer appears in a row-wise and column-wise sorted matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 276
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix` where every row is sorted in non-decreasing order and every column is sorted in non-decreasing order, along with an integer `target`, return the total number of times `target` appears in `matrix`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,2,4],[2,2,3,5],[3,4,4,6]], target = 2
+Output: 4
+Explanation: The value 2 appears at (0,1), (0,2), (1,0), and (1,1).
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1,3,5],[2,4,6],[7,8,9]], target = 10
+Output: 0
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^6 <= matrix[i][j], target <= 10^6`
+- Rows and columns are sorted in non-decreasing order.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Row-Wise Binary Search">
+Since each row is sorted, you can find the first and last occurrence of `target` in each row using `lower_bound` and `upper_bound` binary searches in `O(m log n)` total time.
+</Accordion>
+
+<Accordion title="Hint 2: Staircase Search With Duplicate Counting">
+Alternatively, start at the top-right `(0, n - 1)`. When `matrix[r][c] == target`, you cannot just stop - there may be more copies of `target` to the left in row `r` and below in column `c`.
+</Accordion>
+
+<Accordion title="Hint 3: O(m + n) Staircase Counting">
+To count in `O(m + n)` time, for each row `r` from `0` to `m - 1`, move a column pointer `c` left while `c >= 0 && matrix[r][c] > target`. Then count contiguous cells equal to `target` or maintain two pointers (`upper_bound` minus `lower_bound`) as `c` only moves left across the entire traversal.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

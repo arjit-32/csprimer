@@ -1,0 +1,67 @@
+---
+title: "Rat in a Maze"
+description: "Find all valid paths for a rat to travel from the top-left cell to the bottom-right cell of an n x n binary maze."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 626
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Consider a rat placed at `(0, 0)` in a square matrix `maze` of order `n x n`. It has to reach the destination at `(n - 1, n - 1)`.
+
+Each cell has a value `0` (blocked) or `1` (open). From a cell `(r, c)`, the rat can move in four directions: `'D'` (down), `'L'` (left), `'R'` (right), or `'U'` (up), provided the destination cell is within bounds, open (`1`), and not already visited in the current path.
+
+Return all possible paths from `(0, 0)` to `(n - 1, n - 1)` as strings of direction characters in lexicographical order. If the start or end cell is `0`, or no path exists, return an empty list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  maze = [[1,0,0,0],[1,1,0,1],[1,1,0,0],[0,1,1,1]]
+Output: ["DDRDRR","DRDDRR"]
+Explanation: Both paths avoid blocked 0 cells and reach (3, 3) without revisiting cells.
+```
+
+### Example 2
+
+```text
+Input:  maze = [[1,0],[1,0]]
+Output: []
+Explanation: Destination (1, 1) is blocked.
+```
+
+**Constraints:**
+- `2 <= n <= 5`
+- `0 <= maze[i][j] <= 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Explore directions in lexicographical order">
+If you try moves in the order `'D'`, `'L'`, `'R'`, `'U'`, the generated path strings will naturally appear in sorted lexicographical order.
+</Accordion>
+
+<Accordion title="Hint 2: Prevent cycles with visited tracking">
+Mark the current cell as visited (using a `visited[][]` array or temporarily setting `maze[r][c] = 0`) before recursing, and unmark it when backtracking.
+</Accordion>
+
+<Accordion title="Hint 3: Handle edge cases before starting">
+Check if `maze[0][0] == 0 || maze[n - 1][n - 1] == 0` upfront; if so, immediately return an empty list.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

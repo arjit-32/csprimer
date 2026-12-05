@@ -137,6 +137,26 @@
             </div>
           </div>
 
+          <div id="course-bulk-status-bar" class="bulk-status-bar" style="display: none;">
+            <div class="bulk-status-info">
+              <span class="bulk-status-title">⚡ Bulk Status (All Sections &amp; Articles)</span>
+              <span class="bulk-status-summary" id="course-bulk-status-summary"></span>
+            </div>
+            <div class="bulk-status-controls">
+              <label class="bulk-checkbox-label" title="Also update the course-level status field alongside all lessons">
+                <input type="checkbox" id="bulk-include-course-status">
+                <span>Include course status</span>
+              </label>
+              <select id="course-bulk-status-select" class="lesson-status-select" onchange="changeAllCourseLessonsStatus(this.value)" title="Set status for all lessons across every section in this course">
+                <option value="__mixed__" disabled>⚡ Mixed Statuses</option>
+                <option value="">✅ All Live</option>
+                <option value="in-progress">🔄 All In Progress</option>
+                <option value="re-visiting">🔁 All Re-visiting</option>
+                <option value="planned">🕐 All Planned</option>
+              </select>
+            </div>
+          </div>
+
           <div id="syllabus-modules-container" class="modules-container"></div>
 
           <!-- Unassigned Articles Drawer -->
@@ -737,6 +757,10 @@
               <input type="text" id="editor-meta-title" class="text-input" placeholder="Article title">
             </div>
             <div class="editor-meta-field">
+              <label for="editor-meta-problem-code">Problem Code</label>
+              <input type="text" id="editor-meta-problem-code" class="text-input" placeholder="e.g. 1">
+            </div>
+            <div class="editor-meta-field">
               <label for="editor-meta-difficulty">Difficulty</label>
               <select id="editor-meta-difficulty" class="select-input">
                 <option value="">None</option>
@@ -757,7 +781,7 @@
                 <option value="planned">Planned (Locked)</option>
               </select>
             </div>
-            <div class="editor-meta-field editor-meta-field--span2">
+            <div class="editor-meta-field">
               <label for="editor-meta-description">Description</label>
               <input type="text" id="editor-meta-description" class="text-input" placeholder="Short description for SEO & summary">
             </div>

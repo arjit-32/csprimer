@@ -1,0 +1,65 @@
+---
+title: "Fractional Knapsack"
+description: "Maximize total value in a knapsack of fixed capacity when items can be broken into fractional parts."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 599
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` items, where each item `i` has a `value[i]` and a `weight[i]`, along with a knapsack of maximum weight capacity `W`.
+
+Unlike the 0/1 Knapsack problem, you are allowed to take fractions of any item. Find the maximum total value you can put into the knapsack without exceeding capacity `W`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  values = [60, 100, 120], weights = [10, 20, 30], W = 50
+Output: 240.0
+Explanation: Take full items with weights 10 (value 60) and 20 (value 100), plus 20/30 of the third item (value 80), totaling 240.0.
+```
+
+### Example 2
+
+```text
+Input:  values = [500], weights = [30], W = 10
+Output: 166.67
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= values[i], weights[i] <= 10^4`
+- `0 <= W <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Value Density">
+Compute the value-to-weight ratio `value[i] / weight[i]` for each item.
+</Accordion>
+
+<Accordion title="Hint 2: Greedy Selection Order">
+Sort items in descending order of their value-to-weight ratio so every unit of capacity earns the highest possible value.
+</Accordion>
+
+<Accordion title="Hint 3: Take Whole or Fraction">
+For each item in sorted order, take the whole item if `weight <= remainingCapacity`; otherwise take `remainingCapacity / weight` of it and stop.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

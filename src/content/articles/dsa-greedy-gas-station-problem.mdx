@@ -1,0 +1,68 @@
+---
+title: "Gas Station problem"
+description: "Find the unique starting gas station index to complete a circular route given fuel supplies and travel costs."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 602
+leetcode_url: https://leetcode.com/problems/gas-station/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There are `n` gas stations along a circular route, where the amount of gas at the `i`-th station is `gas[i]`.
+
+You have a car with an unlimited gas tank and it costs `cost[i]` of gas to travel from the `i`-th station to its next `(i + 1)`-th station. You begin the journey with an empty tank at one of the gas stations.
+
+Given two integer arrays `gas` and `cost`, return the starting gas station's index if you can travel around the circuit once in the clockwise direction, otherwise return `-1`. If there exists a solution, it is guaranteed to be unique.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  gas = [1, 2, 3, 4, 5], cost = [3, 4, 5, 1, 2]
+Output: 3
+Explanation: Starting at station 3 with 0 fuel, tank balances are 4 -> 3 -> 6 -> 4 -> 2 -> 0 upon returning to station 3.
+```
+
+### Example 2
+
+```text
+Input:  gas = [2, 3, 4], cost = [3, 4, 3]
+Output: -1
+```
+
+**Constraints:**
+- `n == gas.length == cost.length`
+- `1 <= n <= 10^5`
+- `0 <= gas[i], cost[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Global Feasibility Check">
+If the sum of all `gas[i]` is strictly less than the sum of all `cost[i]`, completing the circuit is impossible from any station.
+</Accordion>
+
+<Accordion title="Hint 2: Skip Failed Starting Range">
+If starting at `start` runs out of gas before reaching `i + 1`, then no station between `start` and `i` can reach `i + 1` either.
+</Accordion>
+
+<Accordion title="Hint 3: Single Pass Reset">
+Track `totalSurplus` and `currTank`. Whenever `currTank < 0`, reset `start = i + 1` and `currTank = 0`. Return `start` if `totalSurplus >= 0`, else `-1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

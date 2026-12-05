@@ -4,7 +4,8 @@ description: "Given an array of integers nums, calculate the leftmost pivot inde
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 12
 leetcode_url: https://leetcode.com/problems/find-pivot-index/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: -1
 
 ## Hints
 
-<Accordion title="Hint 1 — Total Sum Relationship">
+<Accordion title="Hint 1: Total Sum Relationship">
 Let `totalSum` be the sum of all elements in `nums`. For any index `i`, `rightSum = totalSum - leftSum - nums[i]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Avoid Extra Arrays">
+<Accordion title="Hint 2: Avoid Extra Arrays">
 You do not need prefix and suffix arrays; a single pass for `totalSum` followed by a running `leftSum` variable uses `O(1)` extra space.
 </Accordion>
 
-<Accordion title="Hint 3 — Return the First Match">
+<Accordion title="Hint 3: Return the First Match">
 Iterate `i` from `0` to `nums.length - 1`. If `leftSum == totalSum - leftSum - nums[i]`, return `i`; otherwise add `nums[i]` to `leftSum`.
 </Accordion>
 

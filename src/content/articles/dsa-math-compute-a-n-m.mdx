@@ -1,0 +1,66 @@
+---
+title: "Compute (a^n) % m"
+description: "Compute modular exponentiation (a^n) % m in O(log n) time without overflow."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 203
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given three integers `a`, `n`, and `m`, compute `(a^n) % m` (modular exponentiation), where `a >= 0`, `n >= 0`, and `m >= 1`.
+
+Because `a^n` can be vastly larger than 64-bit integer limits, you must apply the modulo operation during intermediate exponentiation steps.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = 3, n = 13, m = 7
+Output: 3
+Explanation: 3^13 = 1594323, and 1594323 % 7 = 3.
+```
+
+### Example 2
+
+```text
+Input:  a = 2, n = 10, m = 1000
+Output: 24
+Explanation: 2^10 = 1024, and 1024 % 1000 = 24.
+```
+
+**Constraints:**
+- `0 <= a <= 10^9`
+- `0 <= n <= 10^18`
+- `1 <= m <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Edge Case When m == 1">
+Any integer modulo `1` is `0`, so start by reducing `a %= m` and initializing `res = 1 % m`.
+</Accordion>
+
+<Accordion title="Hint 2: Apply Modulo at Every Multiplication">
+Using binary exponentiation: whenever `n` is odd (`(n & 1) == 1`), update `res = (res * a) % m`. At every iteration, square the base modulo `m`: `a = (a * a) % m`, then set `n >>= 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Prevent Overflow During Squaring">
+Since `a < m <= 10^9`, `a * a` can be up to `10^18`, which fits in a signed 64-bit `long`. Always use `long` for `res` and `a`. Time complexity is `O(log n)` and space complexity is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

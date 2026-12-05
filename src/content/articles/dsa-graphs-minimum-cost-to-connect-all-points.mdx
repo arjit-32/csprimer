@@ -1,0 +1,68 @@
+---
+title: "Minimum cost to connect all points"
+description: "Find the minimum total Manhattan distance cost required to connect all 2D points into a single spanning tree."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 579
+leetcode_url: https://leetcode.com/problems/min-cost-to-connect-all-points/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array `points` representing integer coordinates of some points on a 2D-plane, where `points[i] = [xi, yi]`.
+
+The cost of connecting two points `[xi, yi]` and `[xj, yj]` is the Manhattan distance between them: `|xi - xj| + |yi - yj|`.
+
+Return the minimum cost to make all points connected. All points are connected if there is exactly one simple path between any two points.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  points = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]
+Output: 20
+Explanation: Connecting [0,0]-[2,2] (4), [2,2]-[5,2] (3), [5,2]-[7,0] (4), and [2,2]-[3,10] (9) gives total cost 20.
+```
+
+### Example 2
+
+```text
+Input:  points = [[3, 12], [-2, 5], [-4, 1]]
+Output: 18
+```
+
+**Constraints:**
+- `1 <= points.length <= 1000`
+- `-10^6 <= xi, yi <= 10^6`
+- All pairs `(xi, yi)` are distinct
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Model as a complete weighted graph">
+Treat each point as a vertex in a complete graph where the edge weight between `i` and `j` is `|xi - xj| + |yi - yj|`. Connecting all points with minimum cost is finding the Minimum Spanning Tree (MST).
+</Accordion>
+
+<Accordion title="Hint 2: Prim's algorithm avoids storing O(n^2) edges">
+Because `n <= 1000`, the dense graph has nearly `500,000` edges. Using Prim's algorithm (especially the `O(n^2)` array-based version without a heap) avoids generating and sorting all edges explicitly.
+</Accordion>
+
+<Accordion title="Hint 3: Track minDist to the current MST">
+Maintain `minDist[i]` (initially `0` for `i = 0`, `INF` otherwise) and `inMST[i]`. In each of `n` steps, pick the unvisited vertex `u` with smallest `minDist[u]`, add `minDist[u]` to total cost, and update `minDist[v]` for every unvisited `v`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

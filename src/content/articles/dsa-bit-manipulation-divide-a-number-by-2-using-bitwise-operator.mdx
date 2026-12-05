@@ -1,0 +1,62 @@
+---
+title: "Divide a number by 2 using bitwise operator"
+description: "Halve a given non-negative integer using bitwise right-shift instead of the division operator."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 214
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a non-negative integer `n`, compute `floor(n / 2)` without using the division (`/`) operator, using only bitwise operations.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 15
+Output: 7
+Explanation: 15 in binary is 1111. Shifting right by 1 bit drops the least significant bit, leaving 0111 (7).
+```
+
+### Example 2
+
+```text
+Input:  n = 24
+Output: 12
+Explanation: 24 in binary is 11000. Shifting right by 1 bit yields 01100 (12).
+```
+
+**Constraints:**
+- `0 <= n <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Shifting right halves each power of 2">
+In binary, moving every bit one position to the right divides each bit's weight (`2^k`) by `2` (`2^(k - 1)`), and discards the `2^0` bit.
+</Accordion>
+
+<Accordion title="Hint 2: Use the right-shift operator">
+Evaluate `n >> 1` (or `n >>> 1` for non-negative integers).
+</Accordion>
+
+<Accordion title="Hint 3: Note on negative numbers">
+For negative integers, arithmetic right shift `n >> 1` rounds toward negative infinity (floor division, e.g., `-3 >> 1 == -2`), whereas standard integer division `-3 / 2` truncates toward zero (`-1`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

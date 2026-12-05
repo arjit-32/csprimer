@@ -1,0 +1,67 @@
+---
+title: "Binary search using recursion"
+description: "Search for a target value in a sorted integer array in O(log n) time using recursive binary search."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 461
+leetcode_url: https://leetcode.com/problems/binary-search/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums` which is sorted in ascending order, and an integer `target`, write a recursive function to search `target` in `nums`. If `target` exists, return its index. Otherwise, return `-1`.
+
+Your algorithm must run in `O(log n)` time complexity.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [-1, 0, 3, 5, 9, 12], target = 9
+Output: 4
+Explanation: 9 exists in nums and its index is 4.
+```
+
+### Example 2
+
+```text
+Input:  nums = [-1, 0, 3, 5, 9, 12], target = 2
+Output: -1
+Explanation: 2 does not exist in nums so return -1.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `-10^4 < nums[i], target < 10^4`
+- All the integers in `nums` are unique and sorted in ascending order.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Search Boundaries">
+Define a helper `binarySearch(int[] nums, int target, int left, int right)` initially called with `left = 0` and `right = nums.length - 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Base Case and Midpoint">
+If `left > right`, the search space is empty - return `-1`. Otherwise compute `mid = left + (right - left) / 2` to avoid integer overflow.
+</Accordion>
+
+<Accordion title="Hint 3: Halving the Search Space">
+If `nums[mid] == target`, return `mid`. If `nums[mid] < target`, recurse on `[mid + 1, right]`; otherwise recurse on `[left, mid - 1]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

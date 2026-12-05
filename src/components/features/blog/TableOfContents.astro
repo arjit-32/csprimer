@@ -3,16 +3,17 @@ interface Props {
   headings: Array<{ depth: number; slug: string; text: string }>;
   title?: string;
   class?: string;
+  sticky?: boolean;
 }
 
-const { headings = [], title = "Table of Contents", class: className = "" } = Astro.props;
+const { headings = [], title = "Table of Contents", class: className = "", sticky = true } = Astro.props;
 
 // Filter for h2 and h3
 const tocHeadings = (headings || []).filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 {tocHeadings.length > 0 && (
-  <aside class={`toc-sidebar ${className}`} aria-label="Table of Contents">
+  <aside class={`toc-sidebar ${sticky ? 'toc-sidebar--sticky' : ''} ${className}`} aria-label="Table of Contents">
     <div class="toc-wrapper">
       <div class="toc-card">
         <div class="toc-header">
@@ -198,12 +199,15 @@ const tocHeadings = (headings || []).filter((h) => h.depth === 2 || h.depth === 
 <style lang="scss">
   .toc-sidebar {
     width: 100%;
-    position: sticky;
-    top: 96px;
     z-index: 20;
-    max-height: calc(100vh - 120px);
     display: flex;
     flex-direction: column;
+
+    &--sticky {
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 120px);
+    }
   }
 
   .toc-wrapper {

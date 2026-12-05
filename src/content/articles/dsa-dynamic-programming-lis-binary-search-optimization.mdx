@@ -1,0 +1,66 @@
+---
+title: "LIS — binary search optimization"
+description: "Find the length of the longest strictly increasing subsequence in O(n log n) time using patience sorting and binary search."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 670
+leetcode_url: https://leetcode.com/problems/longest-increasing-subsequence/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums`, return the length of the longest **strictly increasing subsequence** in `O(n log n)` time complexity.
+
+When `n` can be up to `10^5`, the standard `O(n^2)` DP approach times out, so you must optimize the transition using binary search.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 9, 2, 5, 3, 7, 101, 18]
+Output: 4
+Explanation: One longest strictly increasing subsequence is [2, 3, 7, 101].
+```
+
+### Example 2
+
+```text
+Input:  nums = [7, 7, 7, 7, 7]
+Output: 1
+Explanation: Strict inequality requires each element to be strictly greater than the previous one.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track Smallest Possible Tails">
+Maintain an array `tails` where `tails[k]` stores the **smallest possible ending element** of any strictly increasing subsequence of length `k + 1` seen so far.
+</Accordion>
+
+<Accordion title="Hint 2: Why tails Is Sorted">
+Because `tails` is always strictly increasing, for each new element `x` in `nums`, you can use binary search (`lower_bound`) to find the first index `idx` in `tails` where `tails[idx] >= x`.
+</Accordion>
+
+<Accordion title="Hint 3: Append or Replace">
+If `x` is greater than all elements in `tails`, append `x` to extend the longest subsequence. Otherwise, replace `tails[idx] = x` to keep the tail as small as possible for future elements. Note: `tails.length` gives the exact LIS length, even though `tails` itself is not necessarily a valid subsequence.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

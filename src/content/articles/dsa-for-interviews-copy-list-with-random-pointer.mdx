@@ -4,7 +4,8 @@ description: "Construct a deep copy of a linked list where each node also has an
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 85
 leetcode_url: https://leetcode.com/problems/copy-list-with-random-pointer/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: [[1,1],[2,1]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Hash Map from Original to Copy">
+<Accordion title="Hint 1: Hash Map from Original to Copy">
 In a first pass, create a copy of every node and store `map.put(orig, copy)`. In a second pass, wire `copy.next = map.get(orig.next)` and `copy.random = map.get(orig.random)`.
 </Accordion>
 
-<Accordion title="Hint 2 — O(1) Space via Interweaving">
+<Accordion title="Hint 2: O(1) Space via Interweaving">
 To avoid extra hash map space, insert each copied node immediately after its original node: `A -> A' -> B -> B' -> ...`.
 </Accordion>
 
-<Accordion title="Hint 3 — Assign Random Pointers Then Unweave">
+<Accordion title="Hint 3: Assign Random Pointers Then Unweave">
 With interwoven nodes, `curr.next.random = curr.random.next` (when `curr.random != null`). Finally, separate the original and copied lists into two independent chains.
 </Accordion>
 

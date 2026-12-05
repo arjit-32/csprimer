@@ -1,0 +1,66 @@
+---
+title: "Shortest path in DAG"
+description: "Find shortest path distances from a source vertex in a weighted Directed Acyclic Graph in linear time using topological sorting."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 575
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a weighted Directed Acyclic Graph (DAG) with `V` vertices (numbered `0` to `V - 1`), `E` directed edges `[u, v, w]` (where `w` may be positive, zero, or negative), and a source vertex `src`, find the shortest path distance from `src` to every vertex.
+
+Return `-1` (or `INF`) for any vertex that cannot be reached from `src`. Aim for `O(V + E)` time complexity.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 6, edges = [[0, 1, 2], [0, 4, 1], [4, 5, 4], [4, 2, 2], [1, 2, 3], [2, 3, 6], [5, 3, 1]], src = 0
+Output: [0, 2, 3, 6, 1, 5]
+Explanation: Shortest path to 2 is 0 -> 4 -> 2 (cost 1 + 2 = 3); to 3 is 0 -> 4 -> 5 -> 3 (cost 1 + 4 + 1 = 6).
+```
+
+### Example 2
+
+```text
+Input:  V = 4, edges = [[1, 2, 3], [2, 3, 4]], src = 0
+Output: [0, -1, -1, -1]
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 10^5`
+- `-10^4 <= w <= 10^4`
+- The graph is guaranteed to be a DAG
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Dijkstra or Bellman-Ford is overkill for a DAG">
+Because a DAG has no cycles, vertices can be ordered topologically so that every edge `u -> v` goes from left to right. We never need to revisit a vertex once its predecessors have been processed.
+</Accordion>
+
+<Accordion title="Hint 2: Compute a topological ordering first">
+Use DFS or Kahn's BFS to generate a topological sort of all `V` vertices in `O(V + E)` time.
+</Accordion>
+
+<Accordion title="Hint 3: Relax outgoing edges in topological order">
+Initialize `dist[src] = 0` and all others to `INF`. Iterate through vertices `u` in topological order; if `dist[u] != INF`, relax every outgoing edge `(u -> v, w)` via `dist[v] = min(dist[v], dist[u] + w)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

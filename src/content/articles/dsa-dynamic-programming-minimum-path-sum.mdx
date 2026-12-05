@@ -1,0 +1,67 @@
+---
+title: "Minimum Path Sum"
+description: "Find a path from the top-left to the bottom-right of a grid that minimizes the sum of all numbers along its path."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 651
+leetcode_url: https://leetcode.com/problems/minimum-path-sum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` grid filled with non-negative numbers, find a path from the top-left cell `(0, 0)` to the bottom-right cell `(m - 1, n - 1)` which minimizes the sum of all numbers along its path.
+
+You can only move either **down** or **right** at any point in time.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [[1,3,1],[1,5,1],[4,2,1]]
+Output: 7
+Explanation: Because the path 1 -> 3 -> 1 -> 1 -> 1 minimizes the sum.
+```
+
+### Example 2
+
+```text
+Input:  grid = [[1,2,3],[4,5,6]]
+Output: 12
+```
+
+**Constraints:**
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m, n <= 200`
+- `0 <= grid[i][j] <= 200`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Optimal Substructure">
+Any optimal path to `(r, c)` must arrive from either `(r - 1, c)` or `(r, c - 1)`, whichever has the smaller minimum path sum so far.
+</Accordion>
+
+<Accordion title="Hint 2: Recurrence and Boundaries">
+Let `dp[r][c]` be the minimum path sum from `(0, 0)` to `(r, c)`. Initialize `dp[0][0] = grid[0][0]`. Along the first row, you can only come from the left; along the first column, only from above. For interior cells, `dp[r][c] = grid[r][c] + min(dp[r - 1][c], dp[r][c - 1])`.
+</Accordion>
+
+<Accordion title="Hint 3: Rolling 1D Array">
+You can optimize space from `O(m * n)` to `O(n)` using a 1D array `dp` of length `n`, or `O(1)` extra space if modifying `grid` in-place is permitted.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

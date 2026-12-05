@@ -1,0 +1,69 @@
+---
+title: "Implement stack using array"
+description: "Design and implement a LIFO stack data structure backed by a fixed-size or dynamic array."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 410
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a Last-In-First-Out (LIFO) stack using an array, supporting the following operations:
+
+- `push(x)`: Insert integer `x` onto the top of the stack.
+- `pop()`: Remove and return the top element of the stack (or handle underflow / return `-1` if empty).
+- `peek()` / `top()`: Return the top element without removing it (or `-1` if empty).
+- `isEmpty()`: Return `true` if the stack contains no elements, otherwise `false`.
+- `size()`: Return the current number of elements in the stack.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  operations = [push(10), push(20), peek(), pop(), isEmpty(), pop(), pop()]
+Output: [null, null, 20, 20, false, 10, -1]
+Explanation: Pushing 10 then 20 places 20 on top. After popping 20 and 10, the stack is empty so the final pop returns -1.
+```
+
+### Example 2
+
+```text
+Input:  operations = [isEmpty(), push(5), size(), peek()]
+Output: [true, null, 1, 5]
+```
+
+**Constraints:**
+- `1 <= capacity <= 10^5` (for a fixed-capacity array stack)
+- `-10^9 <= x <= 10^9`
+- All operations should run in `O(1)` time (amortized `O(1)` if resizing dynamically)
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track the Top Index">
+Allocate an integer array `arr` of size `capacity` and initialize `top = -1` to represent an empty stack.
+</Accordion>
+
+<Accordion title="Hint 2: Push and Pop Mechanics">
+On `push(x)`, check if `top == capacity - 1` (stack overflow); otherwise set `arr[++top] = x`. On `pop()`, check if `top == -1` (stack underflow); otherwise return `arr[top--]`.
+</Accordion>
+
+<Accordion title="Hint 3: Size and Complexity">
+The current number of elements is simply `top + 1`. All five operations run in `O(1)` time and use `O(capacity)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Minimum arrows to burst balloons"
+description: "Find the minimum number of vertical arrows required to burst all balloons represented as horizontal intervals."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 612
+leetcode_url: https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There are some spherical balloons taped onto a flat wall that represents the XY-plane. The balloons are represented as a 2D integer array `points` where `points[i] = [x_start, x_end]` denotes a balloon whose horizontal diameter stretches between `x_start` and `x_end`.
+
+An arrow shot vertically upward from position `x` bursts any balloon satisfying `x_start <= x <= x_end`. Given the array `points`, return the minimum number of arrows that must be shot to burst all balloons.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  points = [[10, 16], [2, 8], [1, 6], [7, 12]]
+Output: 2
+Explanation: Shoot an arrow at x = 6 (bursting [2, 8] and [1, 6]) and another at x = 11 (bursting [10, 16] and [7, 12]).
+```
+
+### Example 2
+
+```text
+Input:  points = [[1, 2], [3, 4], [5, 6], [7, 8]]
+Output: 4
+```
+
+**Constraints:**
+- `1 <= points.length <= 10^5`
+- `points[i].length == 2`
+- `-2^31 <= x_start < x_end <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Shoot at the Earliest Right Edge">
+Sort balloons by `x_end` in ascending order. To burst the first balloon while hitting as many overlapping balloons as possible, shoot at its right endpoint `x_end`.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid Integer Overflow in Comparator">
+Because coordinates can reach `-2^31` and `2^31 - 1`, use `Integer.compare(a[1], b[1])` rather than subtraction `a[1] - b[1]` when sorting.
+</Accordion>
+
+<Accordion title="Hint 3: Advance Only When Disjoint">
+Track `arrowPos = points[0][1]` with `arrows = 1`. Whenever `points[i][0] > arrowPos`, increment `arrows` and update `arrowPos = points[i][1]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

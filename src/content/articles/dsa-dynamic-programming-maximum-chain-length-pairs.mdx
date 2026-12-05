@@ -1,0 +1,69 @@
+---
+title: "Maximum chain length pairs"
+description: "Determine the longest chain of non-overlapping pairs where each next pair starts strictly after the previous pair ends."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 673
+leetcode_url: https://leetcode.com/problems/maximum-length-of-pair-chain/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of `n` pairs `pairs` where `pairs[i] = [left_i, right_i]` and `left_i < right_i`.
+
+A pair `p2 = [c, d]` follows a pair `p1 = [a, b]` if `b < c`. A chain of pairs can be formed in this fashion.
+
+Return the length of the longest chain which can be formed. You do not need to use all the given intervals, and you can select pairs in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  pairs = [[1,2],[2,3],[3,4]]
+Output: 2
+Explanation: The longest chain is [1,2] -> [3,4].
+```
+
+### Example 2
+
+```text
+Input:  pairs = [[1,2],[7,8],[4,5]]
+Output: 3
+Explanation: The longest chain is [1,2] -> [4,5] -> [7,8].
+```
+
+**Constraints:**
+- `n == pairs.length`
+- `1 <= n <= 1000`
+- `-1000 <= left_i < right_i <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sort the pairs first">
+Because pairs can be picked in any order, sorting them lets you process candidates sequentially without worrying about earlier indices.
+</Accordion>
+
+<Accordion title="Hint 2: LIS dynamic programming formulation">
+After sorting by `left_i`, define `dp[i]` as the longest chain ending at pair `i`. Transition from all `j < i` where `pairs[j][1] < pairs[i][0]`.
+</Accordion>
+
+<Accordion title="Hint 3: Can you optimize with a greedy choice?">
+If you instead sort by the ending value `right_i` in ascending order, greedily picking the pair that finishes earliest always leaves maximum room for subsequent pairs in `O(n log n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

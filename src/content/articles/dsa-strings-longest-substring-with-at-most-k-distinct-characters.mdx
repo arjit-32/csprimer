@@ -1,0 +1,66 @@
+---
+title: "Longest substring with at most K distinct characters"
+description: "Find the length of the longest substring that contains at most K distinct characters."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 364
+leetcode_url: https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s` and an integer `k`, return the length of the **longest substring** of `s` that contains **at most `k` distinct characters**.
+
+If `k == 0` or `s` is empty, the answer is `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "eceba", k = 2
+Output: 3
+Explanation: The substring "ece" has 2 distinct characters ('e' and 'c') and length 3.
+```
+
+### Example 2
+
+```text
+Input:  s = "aa", k = 1
+Output: 2
+Explanation: The substring "aa" has 1 distinct character ('a') and length 2.
+```
+
+**Constraints:**
+- `1 <= s.length() <= 5 * 10^4`
+- `0 <= k <= 50`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track character frequencies in a sliding window">
+Expand the right boundary `right` one character at a time while recording character counts inside the window `[left, right]` using a `HashMap<Character, Integer>` or an integer frequency array.
+</Accordion>
+
+<Accordion title="Hint 2: Shrink from the left whenever distinct count exceeds k">
+While the number of distinct characters in the window is strictly greater than `k`, decrement the count of `s.charAt(left)` (removing it from the map when its count drops to `0`) and increment `left`.
+</Accordion>
+
+<Accordion title="Hint 3: Update the best length after restoring validity">
+Once the window has at most `k` distinct characters, update `maxLen = Math.max(maxLen, right - left + 1)`. Each index is visited at most twice (`left` and `right` only move forward), giving `O(n)` time and `O(k)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

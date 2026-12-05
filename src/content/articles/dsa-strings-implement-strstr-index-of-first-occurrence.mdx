@@ -1,0 +1,66 @@
+---
+title: "Implement strstr() / index of first occurrence"
+description: "Return the starting index of the first occurrence of a pattern string inside a text string, or -1 if absent."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 370
+leetcode_url: https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `needle` and `haystack`, return the **index of the first occurrence** of `needle` in `haystack`, or `-1` if `needle` is not part of `haystack`.
+
+If `needle` is empty, return `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  haystack = "sadbutsad", needle = "sad"
+Output: 0
+Explanation: "sad" occurs at index 0 and 6. The first occurrence is at index 0.
+```
+
+### Example 2
+
+```text
+Input:  haystack = "leetcode", needle = "leeto"
+Output: -1
+Explanation: "leeto" did not occur in "leetcode", so we return -1.
+```
+
+**Constraints:**
+- `1 <= haystack.length(), needle.length() <= 10^4`
+- `haystack` and `needle` consist of only lowercase English characters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Try sliding the pattern across valid start positions">
+Let `n = haystack.length()` and `m = needle.length()`. Only starting indices `i` from `0` to `n - m` can possibly contain `needle`.
+</Accordion>
+
+<Accordion title="Hint 2: Break early on character mismatch">
+For each start index `i`, compare `haystack.charAt(i + j)` with `needle.charAt(j)` for `j` from `0` to `m - 1`. Break out of the inner loop on the first mismatch; if `j == m`, return `i`.
+</Accordion>
+
+<Accordion title="Hint 3: Linear-time string matching">
+The straightforward two-loop scan takes `O(n * m)` worst-case time and `O(1)` space. For guaranteed `O(n + m)` time on pathological inputs (like `"aaaa...ab"`), apply KMP using the LPS (Longest Prefix Suffix) array.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

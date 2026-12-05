@@ -1,0 +1,76 @@
+---
+title: "Accounts merge"
+description: "Merge user accounts that share at least one common email address and return sorted email lists per owner."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 589
+leetcode_url: https://leetcode.com/problems/accounts-merge/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a list `accounts`, where each element `accounts[i]` is a list of strings: the first element `accounts[i][0]` is a user's name, and the remaining elements are email addresses belonging to that account.
+
+Two accounts belong to the same person if they share at least one common email address (note that two accounts with the same name might belong to different people if they share no emails). Merge all accounts belonging to the same person and return each merged account as `[name, email1, email2, ...]`, with the emails sorted in lexicographical order. The accounts themselves may be returned in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  accounts = [
+  ["John", "johnsmith@mail.com", "john_newyork@mail.com"],
+  ["John", "johnsmith@mail.com", "john00@mail.com"],
+  ["Mary", "mary@mail.com"],
+  ["John", "johnnybravo@mail.com"]
+]
+Output: [
+  ["John", "john00@mail.com", "john_newyork@mail.com", "johnsmith@mail.com"],
+  ["Mary", "mary@mail.com"],
+  ["John", "johnnybravo@mail.com"]
+]
+Explanation: The first two accounts share "johnsmith@mail.com", so their emails are combined and sorted.
+```
+
+### Example 2
+
+```text
+Input:  accounts = [["Alex", "a@m.com", "b@m.com"], ["Alex", "b@m.com", "c@m.com"]]
+Output: [["Alex", "a@m.com", "b@m.com", "c@m.com"]]
+```
+
+**Constraints:**
+- `1 <= accounts.length <= 1000`
+- `2 <= accounts[i].length <= 10`
+- `1 <= accounts[i][j].length <= 30`
+- Account names consist of English letters; emails are valid strings
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Group account indices using emails as bridges">
+Treat each account index `0` to `n - 1` as a node in a Union-Find structure. Map each email address to the first account index where it appears using a `HashMap`.
+</Accordion>
+
+<Accordion title="Hint 2: Union accounts sharing an email">
+While scanning account `i`, for each email `e`: if `e` is already in `emailToAccount`, call `union(i, emailToAccount.get(e))`; otherwise store `emailToAccount.put(e, i)`.
+</Accordion>
+
+<Accordion title="Hint 3: Collect and sort emails per root component">
+After processing all accounts, group every unique email under `find(emailToAccount.get(email))` using a `TreeSet` (or `List` + `Collections.sort`), then prepend `accounts[root][0]` for each group.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,63 @@
+---
+title: "Reverse a number using recursion"
+description: "Reverse the digits of a given integer recursively without using loops."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 457
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, reverse its digits using recursion and return the reversed integer.
+
+Leading zeros in the reversed number should be dropped (for example, reversing `1200` gives `21`). If `n` is negative, preserve the negative sign.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 1234
+Output: 4321
+```
+
+### Example 2
+
+```text
+Input:  n = 1200
+Output: 21
+```
+
+**Constraints:**
+- `-10^9 <= n <= 10^9`
+- Assume the reversed integer fits in a 32-bit signed integer (or return `0` on overflow if checked).
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Accumulator Helper Function">
+It is simplest to use a recursive helper `reverseHelper(int n, int rev)` where `rev` accumulates the reversed digits built so far.
+</Accordion>
+
+<Accordion title="Hint 2: Step and Base Case">
+At each step, extract the last digit `n % 10`, update `rev = rev * 10 + (n % 10)`, and recurse on `n / 10`. When `n == 0`, return `rev`.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative Without Accumulator">
+If you prefer not to pass `rev`, compute the number of remaining digits `d` in `n / 10` so `n % 10` can be multiplied by `10^d` and added to `reverse(n / 10)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

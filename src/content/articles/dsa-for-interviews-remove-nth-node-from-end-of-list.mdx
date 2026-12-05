@@ -4,7 +4,8 @@ description: "Remove the nth node from the end of a singly linked list in one pa
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 84
 leetcode_url: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: []
 
 ## Hints
 
-<Accordion title="Hint 1 — Dummy Node Handles Head Removal">
+<Accordion title="Hint 1: Dummy Node Handles Head Removal">
 Attach a `dummy` node before `head` (`dummy.next = head`). This ensures removing the first node (`n == sz`) works identically to removing any middle or tail node.
 </Accordion>
 
-<Accordion title="Hint 2 — Maintain a Fixed Gap of n Nodes">
+<Accordion title="Hint 2: Maintain a Fixed Gap of n Nodes">
 Start both `fast` and `slow` at `dummy`. Advance `fast` by `n + 1` steps so that `fast` and `slow` are separated by `n + 1` nodes.
 </Accordion>
 
-<Accordion title="Hint 3 — Advance Together to the Predecessor">
+<Accordion title="Hint 3: Advance Together to the Predecessor">
 Move `fast` and `slow` together until `fast == null`. At that moment, `slow` points right before the target node, so set `slow.next = slow.next.next` and return `dummy.next`.
 </Accordion>
 

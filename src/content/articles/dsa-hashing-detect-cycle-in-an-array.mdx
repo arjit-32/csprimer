@@ -1,0 +1,65 @@
+---
+title: "Detect cycle in an array"
+description: "Determine whether following index transitions in an array leads to a repeated index using a hash set."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 352
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n` where each element `nums[i]` represents the next index to jump to from index `i` (with `-1` or an out-of-bounds value indicating termination), determine whether following the jumps starting from index `0` results in a cycle.
+
+Return `true` if a cycle is detected, and `false` if the path terminates.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3, 1]
+Output: true
+Explanation: Starting at index 0 -> 1 -> 2 -> 3 -> 1, index 1 is revisited, forming a cycle.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 3, 0, -1]
+Output: false
+Explanation: Starting at index 0 -> 1 -> 3 -> -1 (terminates without revisiting any index).
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-1 <= nums[i] < n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: What defines a cycle in index jumps?">
+Since each index points to at most one next index, the traversal forms a cycle if and only if you visit the same array index more than once.
+</Accordion>
+
+<Accordion title="Hint 2: Store visited indices, not values">
+Keep a `HashSet<Integer>` of visited indices (not `nums[i]` values, because distinct indices might jump to different or identical targets).
+</Accordion>
+
+<Accordion title="Hint 3: Step until cycle or termination">
+Start with `curr = 0`. While `curr >= 0 && curr < nums.length`, if `!visited.add(curr)` return `true`; otherwise set `curr = nums[curr]`. If the loop exits, return `false`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

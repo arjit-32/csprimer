@@ -1,0 +1,71 @@
+---
+title: "Find median from data stream"
+description: "Maintain a dynamic stream of integers and compute the running median in O(log n) per insertion using two heaps."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 547
+leetcode_url: https://leetcode.com/problems/find-median-from-data-stream/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+The **median** is the middle value in an ordered integer list. If the size of the list is even, there is no single middle value, and the median is the mean of the two middle values.
+
+Implement the `MedianFinder` class:
+- `MedianFinder()` initializes the `MedianFinder` object.
+- `void addNum(int num)` adds the integer `num` from the data stream to the data structure.
+- `double findMedian()` returns the median of all elements seen so far.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  ["MedianFinder", "addNum", "addNum", "findMedian", "addNum", "findMedian"]
+        [[], [1], [2], [], [3], []]
+Output: [null, null, null, 1.5, null, 2.0]
+Explanation: After adding 1 and 2, the median is (1 + 2) / 2 = 1.5. After adding 3, the median is 2.0.
+```
+
+### Example 2
+
+```text
+Input:  ["MedianFinder", "addNum", "findMedian", "addNum", "findMedian"]
+        [[], [5], [], [10], []]
+Output: [null, null, 5.0, null, 7.5]
+```
+
+**Constraints:**
+- `-10^5 <= num <= 10^5`
+- There will be at least one element in the data structure before calling `findMedian`
+- At most `5 * 10^4` calls will be made to `addNum` and `findMedian`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Split Elements Into Two Halves">
+Maintain two heaps: a **max-heap** `low` storing the smaller half of the numbers, and a **min-heap** `high` storing the larger half.
+</Accordion>
+
+<Accordion title="Hint 2: Balance Invariants">
+Enforce two invariants after every `addNum`: every element in `low` is `<=` every element in `high`, and `low.size()` is either equal to `high.size()` or `high.size() + 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Inserting and Querying">
+Push `num` into `low`, move `low.poll()` to `high`, and if `high.size() > low.size()`, move `high.poll()` back to `low`. Then `findMedian` returns `low.peek()` (odd total) or `(low.peek() + high.peek()) / 2.0` (even total) in `O(1)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

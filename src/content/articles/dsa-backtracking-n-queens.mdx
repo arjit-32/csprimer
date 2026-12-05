@@ -1,0 +1,64 @@
+---
+title: "N-Queens"
+description: "Place n queens on an n x n chessboard so that no two queens attack each other, returning all distinct board configurations."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 624
+leetcode_url: https://leetcode.com/problems/n-queens/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+The n-queens puzzle is the problem of placing `n` queens on an `n x n` chessboard such that no two queens attack each other. Two queens attack each other if they share the same row, column, or diagonal.
+
+Given an integer `n`, return all distinct solutions to the n-queens puzzle. Each solution contains a distinct board configuration where `'Q'` represents a queen and `'.'` represents an empty space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 4
+Output: [[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]
+Explanation: There exist two distinct solutions to the 4-queens puzzle.
+```
+
+### Example 2
+
+```text
+Input:  n = 1
+Output: [["Q"]]
+```
+
+**Constraints:**
+- `1 <= n <= 9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Place one queen per row">
+Since no two queens can share a row, recurse row by row from `row = 0` to `n - 1` and try placing a queen in each valid column `col`.
+</Accordion>
+
+<Accordion title="Hint 2: Track attacked columns and diagonals in O(1)">
+Use three boolean arrays or sets: `cols[col]`, `diag1[row - col + n - 1]` (main diagonal), and `diag2[row + col]` (anti-diagonal) to check safety in constant time.
+</Accordion>
+
+<Accordion title="Hint 3: Backtrack cleanly">
+When placing a queen at `(row, col)`, mark the column and both diagonals as occupied, recurse to `row + 1`, and unmark them upon returning.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

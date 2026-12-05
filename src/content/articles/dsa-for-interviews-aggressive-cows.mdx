@@ -4,7 +4,8 @@ description: "Place C cows into N stalls along a line to maximize the minimum di
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 70
 leetcode_url: https://www.spoj.com/problems/AGGRCOW/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Output: 3
 
 ## Hints
 
-<Accordion title="Hint 1 — Sort the Stall Positions">
+<Accordion title="Hint 1: Sort the Stall Positions">
 Sorting the stall coordinates first lets you process stalls from left to right and compute distances between consecutive chosen stalls easily.
 </Accordion>
 
-<Accordion title="Hint 2 — Greedy Feasibility Check">
+<Accordion title="Hint 2: Greedy Feasibility Check">
 For a candidate minimum distance `d`, place the first cow at `stalls[0]`, then greedily place each next cow in the earliest stall at least `d` units away from the previous cow.
 </Accordion>
 
-<Accordion title="Hint 3 — Maximize the Valid Distance with Binary Search">
+<Accordion title="Hint 3: Maximize the Valid Distance with Binary Search">
 If distance `d` is achievable, any smaller distance is also achievable. Binary search on `d` in `[1, stalls[N - 1] - stalls[0]]` to find the maximum feasible distance.
 </Accordion>
 

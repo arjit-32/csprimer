@@ -1,22 +1,229 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 9,
-  "title": "#8 Linked List",
-  "image": "../../assets/images/thumbnails/dsa-linklist.webp",
-  "subtitle": "Learn the fundamentals and advanced techniques of linked lists.",
-  "description": "This series covers the basics and advanced concepts of linked lists, including singly, doubly, and circular linked lists, along with problem-solving techniques and real-world applications.",
+  "weight": 11,
+  "title": "Linked List",
+  "subtitle": "Pointers, cycles and list manipulation",
+  "description": "Practice singly, doubly and circular linked list problems.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-linklist.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Linked Lists",
+      "subheading": "Singly Linked List (Core)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-linklist-introduction",
-          "title": "What is a Linked List?"
+          "url": "dsa-linklist-insert-at-beginning",
+          "title": "Insert at beginning",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-insert-at-end",
+          "title": "Insert at end",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-insert-at-given-position",
+          "title": "Insert at given position",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-delete-node-by-value",
+          "title": "Delete node by value",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-delete-node-by-position",
+          "title": "Delete node by position",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-search-in-linked-list",
+          "title": "Search in linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-reverse-a-linked-list-iterative",
+          "title": "Reverse a linked list — iterative",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-reverse-a-linked-list-recursive",
+          "title": "Reverse a linked list — recursive",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Two Pointer / Fast-Slow Pattern (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-linklist-find-middle-of-linked-list",
+          "title": "Find middle of linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-detect-cycle-floyds-cycle-detection",
+          "title": "Detect cycle — Floyd’s Cycle Detection",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-find-starting-node-of-cycle",
+          "title": "Find starting node of cycle",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-remove-cycle",
+          "title": "Remove cycle",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-check-if-linked-list-is-palindrome",
+          "title": "Check if linked list is palindrome",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Structural Modifications",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-linklist-remove-nth-node-from-end",
+          "title": "Remove Nth node from end",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-merge-two-sorted-linked-lists",
+          "title": "Merge two sorted linked lists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-sort-linked-list-merge-sort",
+          "title": "Sort linked list — Merge Sort",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-reorder-list-l0-ln-l1-ln-1",
+          "title": "Reorder list — L0 → Ln → L1 → Ln-1 …",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-reverse-nodes-in-k-group",
+          "title": "Reverse nodes in k-group",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-rotate-linked-list-by-k-positions",
+          "title": "Rotate linked list by k positions",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-partition-list-around-a-value",
+          "title": "Partition list around a value",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Intersection & Advanced",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-linklist-find-intersection-point-of-two-linked-lists",
+          "title": "Find intersection point of two linked lists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-add-two-numbers-represented-by-linked-lists",
+          "title": "Add two numbers represented by linked lists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-flatten-a-multilevel-linked-list",
+          "title": "Flatten a multilevel linked list",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Doubly Linked List",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-linklist-insert-in-doubly-linked-list",
+          "title": "Insert in doubly linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-delete-in-doubly-linked-list",
+          "title": "Delete in doubly linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-reverse-a-doubly-linked-list",
+          "title": "Reverse a doubly linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-lru-cache-dll-hashmap",
+          "title": "LRU Cache — DLL + HashMap",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Circular Linked List",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-linklist-insert-in-circular-linked-list",
+          "title": "Insert in circular linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-delete-from-circular-linked-list",
+          "title": "Delete from circular linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-detect-circular-linked-list",
+          "title": "Detect circular linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-linklist-split-circular-linked-list-into-two-halves",
+          "title": "Split circular linked list into two halves",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

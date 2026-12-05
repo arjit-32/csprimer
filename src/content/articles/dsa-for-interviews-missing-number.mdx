@@ -4,7 +4,8 @@ description: "Find the single missing number in the range [0, n] from an array o
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 176
 leetcode_url: https://leetcode.com/problems/missing-number/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Explanation: n = 2 since there are 2 numbers, so all numbers are in the range [0
 
 ## Hints
 
-<Accordion title="Hint 1 — Arithmetic Sum Formula">
+<Accordion title="Hint 1: Arithmetic Sum Formula">
 The sum of all integers from `0` to `n` is `n * (n + 1) / 2`. Subtracting the sum of elements in `nums` immediately reveals the missing number in `O(n)` time and `O(1)` space.
 </Accordion>
 
-<Accordion title="Hint 2 — Avoiding Integer Overflow with XOR">
+<Accordion title="Hint 2: Avoiding Integer Overflow with XOR">
 If `n` were very large, `n * (n + 1)` could overflow. Instead, XOR all indices `0..n` together with all values in `nums`.
 </Accordion>
 
-<Accordion title="Hint 3 — Step-by-Step XOR">
+<Accordion title="Hint 3: Step-by-Step XOR">
 Start with `ans = nums.length`. For each index `i` from `0` to `nums.length - 1`, compute `ans ^= i ^ nums[i]`. Every present number cancels with its matching index, leaving the missing number.
 </Accordion>
 

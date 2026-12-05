@@ -1,0 +1,67 @@
+---
+title: "Replace row/column based on condition"
+description: "Mark and transform entire rows and columns of a matrix whenever any cell satisfies a given condition."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 286
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, an integer `target`, and a replacement integer `fillValue`, modify the matrix in-place as follows:
+
+Whenever an original cell `matrix[i][j]` equals `target`, replace every cell in row `i` and every cell in column `j` with `fillValue`.
+
+Be careful not to trigger cascading replacements from cells that were newly set to `fillValue`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,3],[4,-1,6],[7,8,9]], target = -1, fillValue = 0
+Output: [[1,0,3],[0,0,0],[7,0,9]]
+Explanation: Only matrix[1][1] originally equals -1, so row 1 and column 1 are replaced with 0.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[5,2,5],[3,4,6]], target = 5, fillValue = 9
+Output: [[9,9,9],[9,4,9]]
+Explanation: Original 5s at (0,0) and (0,2) cause row 0, col 0, and col 2 to become 9.
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^5 <= matrix[i][j], target, fillValue <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Record Affected Rows and Columns First">
+Allocate two boolean arrays `markRow[m]` and `markCol[n]` initialized to `false`.
+</Accordion>
+
+<Accordion title="Hint 2: Two-Pass Pattern">
+In Pass 1, whenever `matrix[i][j] == target`, set `markRow[i] = true` and `markCol[j] = true`. In Pass 2, if `markRow[i] || markCol[j]`, set `matrix[i][j] = fillValue`.
+</Accordion>
+
+<Accordion title="Hint 3: Edge Case When fillValue == target">
+Notice why the two-pass boolean marker pattern works cleanly even if `fillValue == target`: Pass 1 only inspects the original matrix values before any cell is overwritten.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

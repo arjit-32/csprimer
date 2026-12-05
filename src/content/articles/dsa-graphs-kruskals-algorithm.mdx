@@ -1,0 +1,66 @@
+---
+title: "Kruskal’s Algorithm"
+description: "Find the total weight of a Minimum Spanning Tree in a connected undirected weighted graph by greedily adding sorted edges using Union-Find."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 577
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a connected, undirected, weighted graph with `V` vertices (numbered `0` to `V - 1`) and `E` edges `[u, v, w]`, find the sum of edge weights of its Minimum Spanning Tree (MST) using Kruskal's Algorithm.
+
+A spanning tree connects all `V` vertices using exactly `V - 1` edges without forming any cycles, and the MST minimizes the total edge weight.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 4, edges = [[0, 1, 10], [0, 2, 6], [0, 3, 5], [1, 3, 15], [2, 3, 4]]
+Output: 19
+Explanation: Selected MST edges are [2, 3, 4], [0, 3, 5], and [0, 1, 10], giving total weight 4 + 5 + 10 = 19.
+```
+
+### Example 2
+
+```text
+Input:  V = 3, edges = [[0, 1, 5], [1, 2, 3], [0, 2, 1]]
+Output: 4
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `V - 1 <= E <= 2 * 10^5`
+- `0 <= u, v < V`
+- `0 <= w <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sort edges by weight">
+Sort all edges in ascending order of their weights `w`. Greedily considering lighter edges first ensures minimal total cost.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid cycles with Union-Find">
+Maintain a Disjoint Set Union (DSU) structure over the `V` vertices. For each edge `(u, v, w)` in sorted order, check whether `find(u) != find(v)`.
+</Accordion>
+
+<Accordion title="Hint 3: Stop once V - 1 edges are added">
+If `u` and `v` belong to different components, union them, add `w` to the MST weight, and increment the edge count. Stop early once `V - 1` edges have been included.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

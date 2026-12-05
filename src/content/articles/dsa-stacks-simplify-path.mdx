@@ -1,0 +1,72 @@
+---
+title: "Simplify Path"
+description: "Convert a Unix-style absolute file path into its simplified canonical form."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 429
+leetcode_url: https://leetcode.com/problems/simplify-path/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an absolute path for a Unix-style file system, which begins with a slash `'/'`, transform this path into its simplified canonical path.
+
+In Unix-style file systems:
+- A single period `'.'` represents the current directory.
+- A double period `'..'` represents the previous/parent directory.
+- Multiple consecutive slashes such as `'//'` are treated as a single slash `'/'`.
+- Any other sequence of periods such as `'...'` is treated as a valid file or directory name.
+
+The canonical path must start with a single `'/'`, separate directories with a single `'/'`, not end with a trailing `'/'` (unless it is the root `"/"`), and contain no `'.'` or `'..'` components.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  path = "/home//foo/"
+Output: "/home/foo"
+Explanation: Consecutive slashes collapse into one and the trailing slash is removed.
+```
+
+### Example 2
+
+```text
+Input:  path = "/a/./b/../../c/"
+Output: "/c"
+```
+
+**Constraints:**
+- `1 <= path.length <= 3000`
+- `path` consists of English letters, digits, period `'.'`, slash `'/'`, or `'_'`
+- `path` is a valid absolute Unix path
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Split by '/'">
+Splitting the path by `'/'` isolates each directory token and automatically ignores empty tokens caused by leading, trailing, or consecutive slashes like `"//"`.
+</Accordion>
+
+<Accordion title="Hint 2: Stack for Directory Navigation">
+Process each non-empty token left to right: skip `"."` (stay in current directory), pop from the stack if you see `".."` (move to parent if not already at root), and push any other valid directory name.
+</Accordion>
+
+<Accordion title="Hint 3: Rebuild the Canonical Path">
+Join all remaining directory names in the stack from bottom to top with `'/'` and prefix with `'/'`. If the stack is empty, return `"/"`. Runs in `O(n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

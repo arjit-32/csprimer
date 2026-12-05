@@ -1,0 +1,62 @@
+---
+title: "Count occurrences of X in matrix"
+description: "Count how many times a given target value X appears in an unsorted 2D matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 251
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix` and a target integer `X`, return the total number of times `X` appears in the matrix.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [2, 5, 2], [7, 2, 9]], X = 2
+Output: 4
+Explanation: The value 2 appears at positions (0,1), (1,0), (1,2), and (2,1).
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 4], [7, 9]], X = 5
+Output: 0
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j], X <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Unsorted Assumption">
+Because no sorted order is guaranteed across rows or columns, every element must be checked.
+</Accordion>
+
+<Accordion title="Hint 2: Counter Increment">
+Maintain a `count = 0` variable and increment it whenever `matrix[r][c] == X` during a full matrix scan.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Scanning all cells takes `O(m * n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

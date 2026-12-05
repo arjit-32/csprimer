@@ -4,7 +4,8 @@ description: "Determine whether an array of positive integers can be split into 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 156
 leetcode_url: https://leetcode.com/problems/partition-equal-subset-sum/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Parity and Target Sum">
+<Accordion title="Hint 1: Parity and Target Sum">
 Let `total` be the sum of all elements in `nums`. If `total` is odd, an equal two-way partition is impossible (`false`). Otherwise, the problem reduces to checking whether any subset sums to `target = total / 2`.
 </Accordion>
 
-<Accordion title="Hint 2 — 0/1 Knapsack Subset Sum">
+<Accordion title="Hint 2: 0/1 Knapsack Subset Sum">
 Maintain a boolean array `dp` of size `target + 1`, where `dp[s]` indicates whether sum `s` is achievable using a subset of processed elements, starting with `dp[0] = true`.
 </Accordion>
 
-<Accordion title="Hint 3 — Reverse Iteration Order">
+<Accordion title="Hint 3: Reverse Iteration Order">
 For each number `num` in `nums`, iterate `s` downward from `target` down to `num` and set `dp[s] = dp[s] || dp[s - num]`. Iterating backward prevents reusing the same element multiple times.
 </Accordion>
 

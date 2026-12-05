@@ -1,0 +1,66 @@
+---
+title: "Convert BST to greater sum tree"
+description: "Transform each node value in a BST to the sum of itself and all values greater than it."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 526
+leetcode_url: https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST), convert it to a **Greater Tree** such that every key of the original BST is changed to the original key plus the sum of all keys greater than the original key in the BST.
+
+Return the `root` of the modified tree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [4, 1, 6, 0, 2, 5, 7, null, null, null, 3, null, null, null, 8]
+Output: [30, 36, 21, 36, 35, 26, 15, null, null, null, 33, null, null, null, 8]
+Explanation: Node 8 stays 8; node 7 becomes 7 + 8 = 15; node 6 becomes 6 + 7 + 8 = 21, and so on.
+```
+
+### Example 2
+
+```text
+Input:  root = [0, null, 1]
+Output: [1, null, 1]
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 100`
+- `0 <= Node.val <= 100`
+- All values in the tree are unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Traverse from largest to smallest">
+To know the sum of all keys greater than a node, process larger keys before smaller keys using a reverse inorder traversal (`right -> root -> left`).
+</Accordion>
+
+<Accordion title="Hint 2: Maintain a running prefix sum">
+Keep a running variable `runningSum = 0`. When visiting a node after finishing its right subtree, update `runningSum += node.val` and assign `node.val = runningSum`, then recurse into `node.left`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each node is visited once, resulting in `O(n)` time and `O(h)` recursion stack space (or `O(1)` space with reverse Morris traversal).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Number of connected components using DSU"
+description: "Count the number of connected components in an undirected graph using a Disjoint Set Union data structure."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 590
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an undirected graph with `n` vertices labeled from `0` to `n - 1` and a list of undirected `edges`, where each edge `[u, v]` connects vertex `u` and vertex `v`.
+
+Using the Disjoint Set Union (DSU) data structure with path compression and union by rank or size, determine the total number of connected components in the graph.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5, edges = [[0, 1], [1, 2], [3, 4]]
+Output: 2
+Explanation: Vertices {0, 1, 2} form one connected component and {3, 4} form a second component.
+```
+
+### Example 2
+
+```text
+Input:  n = 4, edges = [[0, 1], [1, 2], [2, 3], [0, 3]]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= edges.length <= 10^5`
+- `edges[i].length == 2`
+- `0 <= u, v < n` and `u != v`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track Component Count">
+Initialize `components = n` so every vertex starts in its own singleton set.
+</Accordion>
+
+<Accordion title="Hint 2: Merge Sets on Each Edge">
+For every edge `[u, v]`, find the representatives `rootU = find(u)` and `rootV = find(v)`. If `rootU != rootV`, merge the two sets and decrement `components` by `1`.
+</Accordion>
+
+<Accordion title="Hint 3: Optimize DSU Operations">
+Combine path compression in `find` with union by rank (or size) so each operation runs in nearly constant `O(alpha(n))` amortized time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,81 @@
+---
+title: "Preorder traversal — recursive"
+description: "Return the preorder traversal (root, left, right) of a binary tree's node values using recursion."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 475
+leetcode_url: https://leetcode.com/problems/binary-tree-preorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **preorder traversal** of its nodes' values using recursion.
+
+In a **preorder traversal**, each subtree is visited in the order:
+1. Visit the **root** (record `root.val`).
+2. Traverse the **left** subtree recursively.
+3. Traverse the **right** subtree recursively.
+
+If `root` is `null`, return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, null, 2, 3]
+        1
+         \
+          2
+         /
+        3
+
+Output: [1, 2, 3]
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 3, 4, 5]
+          1
+         / \
+        2   3
+       / \
+      4   5
+
+Output: [1, 2, 4, 5, 3]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Process the current node before recursing">
+Unlike inorder or postorder, preorder records `node.val` immediately upon entering `preorder(node, res)` (as long as `node != null`).
+</Accordion>
+
+<Accordion title="Hint 2: Recurse left then right">
+After adding `node.val` to the result list, call `preorder(node.left, res)` followed by `preorder(node.right, res)`. Preorder is especially useful when serializing or cloning a tree structure.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity analysis">
+Time complexity is `O(n)` because each node is processed once. Call-stack space complexity is `O(h)` where `h` is the height of the tree (`O(n)` worst-case for a skewed tree).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

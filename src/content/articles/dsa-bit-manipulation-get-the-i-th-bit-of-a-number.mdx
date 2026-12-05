@@ -1,0 +1,63 @@
+---
+title: "Get the i-th bit of a number"
+description: "Extract the value (0 or 1) of the bit at 0-based index i in the binary representation of an integer."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 205
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n` and a 0-based bit position `i` (counting from the least significant bit on the right), return the value (`0` or `1`) of the `i`-th bit of `n`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 13, i = 2
+Output: 1
+Explanation: 13 in binary is 1101. Indexing from right (0-based): bit 0 is 1, bit 1 is 0, bit 2 is 1, bit 3 is 1.
+```
+
+### Example 2
+
+```text
+Input:  n = 13, i = 1
+Output: 0
+Explanation: 13 in binary is 1101, and the bit at index 1 is 0.
+```
+
+**Constraints:**
+- `0 <= n <= 2^31 - 1`
+- `0 <= i <= 30`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Isolate bit i with a mask or a shift">
+You can either bring the `i`-th bit down to position `0` by shifting `n` right by `i` places, or create a bitmask with a single `1` at position `i` (`1 << i`).
+</Accordion>
+
+<Accordion title="Hint 2: Masking with 1">
+Using right shift: `(n >> i) & 1` shifts the `i`-th bit to the least significant position and masks off all higher bits, directly yielding `0` or `1`.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative with left shift">
+Using left shift: `(n & (1 << i)) != 0 ? 1 : 0` checks whether the `i`-th bit in `n` is non-zero.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

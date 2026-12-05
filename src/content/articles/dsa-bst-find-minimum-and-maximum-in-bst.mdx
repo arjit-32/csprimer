@@ -1,0 +1,64 @@
+---
+title: "Find minimum and maximum in BST"
+description: "Find both the smallest and largest key values stored in a given Binary Search Tree."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 515
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a non-empty Binary Search Tree (BST), find and return the minimum and maximum node values present in the tree.
+
+Because of the BST property, smaller values always reside toward the left and larger values always reside toward the right.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [10, 5, 20, 2, 8, 15, 25]
+Output: min = 2, max = 25
+Explanation: Walking down the leftmost path reaches 2, and walking down the rightmost path reaches 25.
+```
+
+### Example 2
+
+```text
+Input:  root = [7, null, 12, null, 19]
+Output: min = 7, max = 19
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^5`
+- `-10^9 <= Node.val <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use the BST ordering property">
+You do not need to visit every node in the tree. At any node, all smaller keys lie strictly in its left subtree and all larger keys lie strictly in its right subtree.
+</Accordion>
+
+<Accordion title="Hint 2: Follow the extreme paths">
+To find the minimum, start at `root` and keep moving to `curr.left` until `curr.left == null`. To find the maximum, keep moving to `curr.right` until `curr.right == null`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity analysis">
+An iterative loop along a single root-to-leaf path uses `O(h)` time (where `h` is the height of the BST) and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Insert a new interval into a sorted list of non-overlapping interv
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 46
 leetcode_url: https://leetcode.com/problems/insert-interval/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Explanation: Because the new interval [4,8] overlaps with [3,5],[6,7],[8,10].
 
 ## Hints
 
-<Accordion title="Hint 1 — Three Phases Around newInterval">
+<Accordion title="Hint 1: Three Phases Around newInterval">
 Because `intervals` is already sorted and non-overlapping, every existing interval falls into one of three groups relative to `newInterval`: completely before it, overlapping with it, or completely after it.
 </Accordion>
 
-<Accordion title="Hint 2 — Merging the Overlapping Window">
+<Accordion title="Hint 2: Merging the Overlapping Window">
 First add all intervals whose `end_i < newInterval[0]`. Next, while `intervals[i][0] <= newInterval[1]`, expand `newInterval` by setting `newInterval[0] = min(newInterval[0], intervals[i][0])` and `newInterval[1] = max(newInterval[1], intervals[i][1])`.
 </Accordion>
 
-<Accordion title="Hint 3 — Append Remaining Intervals">
+<Accordion title="Hint 3: Append Remaining Intervals">
 Once no more intervals overlap with the merged `newInterval`, append `newInterval` to the result and then append all remaining intervals in `O(n)` total time.
 </Accordion>
 

@@ -1,0 +1,64 @@
+---
+title: "Find pair with given sum in BST"
+description: "Determine whether there exist two distinct nodes in a Binary Search Tree whose values add up to a given target."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 523
+leetcode_url: https://leetcode.com/problems/two-sum-iv-input-is-a-bst/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and an integer `k`, return `true` if there exist two distinct nodes in the BST such that the sum of their values equals `k`, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [5, 3, 6, 2, 4, null, 7], k = 9
+Output: true
+Explanation: Nodes with values 2 and 7 (or 3 and 6, or 4 and 5) sum to 9.
+```
+
+### Example 2
+
+```text
+Input:  root = [5, 3, 6, 2, 4, null, 7], k = 28
+Output: false
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^4`
+- `-10^4 <= Node.val <= 10^4`
+- `-10^5 <= k <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: HashSet approach">
+Traverse the tree (DFS or BFS) while keeping a `HashSet` of visited values. Before inserting `node.val`, check whether `k - node.val` is already in the set. This takes `O(n)` time and `O(n)` space.
+</Accordion>
+
+<Accordion title="Hint 2: Two-pointer approach via inorder">
+Collecting the inorder traversal gives a sorted array, on which classic left/right two pointers find a pair sum in `O(n)` time.
+</Accordion>
+
+<Accordion title="Hint 3: Space-optimal BST iterators">
+To reduce space from `O(n)` to `O(h)`, maintain two BST iterators simultaneously: a forward inorder iterator (`next`) and a backward reverse-inorder iterator (`before`), advancing them like two pointers until they meet.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

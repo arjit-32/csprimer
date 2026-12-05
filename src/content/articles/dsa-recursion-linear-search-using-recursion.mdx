@@ -1,0 +1,63 @@
+---
+title: "Linear search using recursion"
+description: "Search for a target value in an array recursively and return its first matching index or -1."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 460
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `arr` and an integer `target`, perform a linear search using recursion to find `target`.
+
+Return the index of the first occurrence of `target` in `arr`, or `-1` if `target` is not present.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [4, 2, 7, 1, 9], target = 7
+Output: 2
+```
+
+### Example 2
+
+```text
+Input:  arr = [5, 8, 3], target = 6
+Output: -1
+```
+
+**Constraints:**
+- `0 <= arr.length <= 10^4`
+- `-10^9 <= arr[i], target <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Helper Signature">
+Write a recursive helper `linearSearch(int[] arr, int target, int idx)` starting from `idx = 0`.
+</Accordion>
+
+<Accordion title="Hint 2: Base Cases">
+Check bounds first: if `idx == arr.length`, the target was not found, so return `-1`. Next, if `arr[idx] == target`, return `idx`.
+</Accordion>
+
+<Accordion title="Hint 3: Recursive Step">
+If `arr[idx] != target`, return `linearSearch(arr, target, idx + 1)`. Searching from `idx = 0` upward guarantees returning the first occurrence.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

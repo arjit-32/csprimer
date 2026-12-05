@@ -1,0 +1,77 @@
+---
+title: "Flatten binary tree to linked list"
+description: "Flatten a binary tree in place into a right-skewed linked list following preorder traversal order."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 505
+leetcode_url: https://leetcode.com/problems/flatten-binary-tree-to-linked-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, flatten the tree into a "linked list" **in place**:
+
+- The "linked list" should use the same `TreeNode` class where the `right` child pointer points to the next node in the list and the `left` child pointer is always `null`.
+- The "linked list" should be in the same order as a **preorder traversal** of the binary tree (`root -> left -> right`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 5, 3, 4, null, 6]
+          1                  1
+         / \                  \
+        2   5     --->         2
+       / \   \                  \
+      3   4   6                  3
+                                  \
+                                   4
+                                    \
+                                     5
+                                      \
+                                       6
+
+Output: [1, null, 2, null, 3, null, 4, null, 5, null, 6]
+```
+
+### Example 2
+
+```text
+Input:  root = []
+Output: []
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 2000`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reverse Postorder (Right, Left, Root)">
+If you traverse in **reverse preorder** (`right -> left -> root`) and maintain a `prev` pointer initialized to `null`, at each node you simply set `node.right = prev`, `node.left = null`, and `prev = node`. This stitches the list together from tail to head cleanly.
+</Accordion>
+
+<Accordion title="Hint 2: O(1) Extra Space Morris-Style Rewiring">
+Iteratively, start at `curr = root`. Whenever `curr.left != null`, find the **rightmost node** (`predecessor`) in `curr.left`, connect `predecessor.right = curr.right`, move `curr.right = curr.left`, and set `curr.left = null`. Then advance `curr = curr.right`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Reverse postorder takes `O(n)` time and `O(h)` stack space. The iterative Morris-style rewiring achieves `O(n)` time with `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

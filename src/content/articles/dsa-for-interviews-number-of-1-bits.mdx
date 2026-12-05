@@ -4,7 +4,8 @@ description: "Count the number of set bits (Hamming weight) in the binary repres
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 173
 leetcode_url: https://leetcode.com/problems/number-of-1-bits/
 draft: false
 featured: false
@@ -41,15 +42,15 @@ Explanation: The input binary string 10000000 has a total of one set bit.
 
 ## Hints
 
-<Accordion title="Hint 1 — Checking Each Bit">
+<Accordion title="Hint 1: Checking Each Bit">
 You can check the least significant bit using `n & 1` and shift `n` right using unsigned shift `n >>>= 1` across all 32 bit positions.
 </Accordion>
 
-<Accordion title="Hint 2 — Brian Kernighan's Trick">
+<Accordion title="Hint 2: Brian Kernighan's Trick">
 Computing `n & (n - 1)` always clears the lowest set bit (`1`) of `n`. Counting how many times you can apply `n = n & (n - 1)` until `n == 0` counts the exact number of `1` bits.
 </Accordion>
 
-<Accordion title="Hint 3 — Time Complexity Comparison">
+<Accordion title="Hint 3: Time Complexity Comparison">
 Both approaches run in `O(1)` time for a 32-bit integer, but `n & (n - 1)` skips all `0` bits and executes at most `k` iterations, where `k` is the number of set bits.
 </Accordion>
 

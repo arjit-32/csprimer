@@ -4,7 +4,8 @@ description: "Search for a target integer in a row-sorted 2D matrix in logarithm
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 60
 leetcode_url: https://leetcode.com/problems/search-a-2d-matrix/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Flatten the Matrix Conceptually">
+<Accordion title="Hint 1: Flatten the Matrix Conceptually">
 Because the first element of every row is strictly greater than the last element of the previous row, reading `matrix` row by row forms a single sorted 1D array of length `m * n`.
 </Accordion>
 
-<Accordion title="Hint 2 — Convert Between 1D Index and 2D Coordinates">
+<Accordion title="Hint 2: Convert Between 1D Index and 2D Coordinates">
 A virtual 1D index `idx` in `[0, m * n - 1]` maps to row `idx / n` and column `idx % n`. No extra array allocation is needed.
 </Accordion>
 
-<Accordion title="Hint 3 — Standard Binary Search on Virtual Indices">
+<Accordion title="Hint 3: Standard Binary Search on Virtual Indices">
 Run binary search with `left = 0` and `right = m * n - 1`. At `mid`, inspect `matrix[mid / n][mid % n]` and compare it against `target`, achieving `O(log(m * n))` time and `O(1)` space.
 </Accordion>
 

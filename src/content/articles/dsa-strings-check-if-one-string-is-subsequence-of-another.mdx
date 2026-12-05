@@ -1,0 +1,66 @@
+---
+title: "Check if one string is subsequence of another"
+description: "Determine whether string s can be formed from string t by deleting zero or more characters without changing relative order."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 373
+leetcode_url: https://leetcode.com/problems/is-subsequence/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s` and `t`, return `true` if `s` is a **subsequence** of `t`, or `false` otherwise.
+
+A **subsequence** of a string is a new string formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters (for example, `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abc", t = "ahbgdc"
+Output: true
+Explanation: 'a', 'b', and 'c' appear in t in that relative order.
+```
+
+### Example 2
+
+```text
+Input:  s = "axc", t = "ahbgdc"
+Output: false
+```
+
+**Constraints:**
+- `0 <= s.length() <= 100`
+- `0 <= t.length() <= 10^4`
+- `s` and `t` consist only of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Match greedily with two pointers">
+Maintain pointer `i = 0` for `s` and pointer `j = 0` for `t`. We always want to match `s.charAt(i)` with the earliest available matching character in `t`.
+</Accordion>
+
+<Accordion title="Hint 2: Advance pointer i only on a match">
+In a loop while `i < s.length() && j < t.length()`, if `s.charAt(i) == t.charAt(j)`, increment `i`. Always increment `j` on every iteration.
+</Accordion>
+
+<Accordion title="Hint 3: Check completion condition">
+When the loop ends, `s` is a subsequence of `t` if and only if `i == s.length()`. Time complexity is `O(t.length())` and space complexity is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

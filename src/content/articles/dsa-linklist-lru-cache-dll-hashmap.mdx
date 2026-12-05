@@ -1,0 +1,84 @@
+---
+title: "LRU Cache — DLL + HashMap"
+description: "Design a Least Recently Used cache supporting O(1) get and put operations using a doubly linked list and hash map."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 405
+leetcode_url: https://leetcode.com/problems/lru-cache/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design a data structure that follows the constraints of a **Least Recently Used (LRU) cache**.
+
+Implement the `LRUCache` class:
+- `LRUCache(int capacity)` initializes the cache with positive size `capacity`.
+- `int get(int key)` returns the value of `key` if it exists in the cache; otherwise returns `-1`.
+- `void put(int key, int value)` updates the value of `key` if it exists, or inserts the key-value pair into the cache. If inserting causes the number of keys to exceed `capacity`, evict the **least recently used** key.
+
+Both `get` and `put` must run in `O(1)` average time complexity.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"]
+[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]
+Output:
+[null, null, null, 1, null, -1, null, -1, 3, 4]
+Explanation:
+put(1,1), put(2,2) -> cache: {2=2, 1=1} (2 is MRU, 1 is LRU)
+get(1) -> returns 1, cache order: {1=1, 2=2}
+put(3,3) -> evicts key 2, cache: {3=3, 1=1}
+get(2) -> returns -1
+put(4,4) -> evicts key 1, cache: {4=4, 3=3}
+get(1) -> returns -1, get(3) -> 3, get(4) -> 4
+```
+
+### Example 2
+
+```text
+Input:
+["LRUCache", "put", "get", "put", "get"]
+[[1], [5, 10], [5], [5, 20], [5]]
+Output:
+[null, null, 10, null, 20]
+```
+
+**Constraints:**
+- `1 <= capacity <= 3000`
+- `0 <= key <= 10^4`
+- `0 <= value <= 10^5`
+- At most `2 * 10^5` calls will be made to `get` and `put`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why HashMap + Doubly Linked List">
+A `HashMap` gives `O(1)` lookup by key, while a doubly linked list lets you remove any node and move it to the front (most recently used) or evict from the tail (least recently used) in `O(1)` time.
+</Accordion>
+
+<Accordion title="Hint 2: Dummy Head and Dummy Tail">
+Maintain sentinel `head` and `tail` nodes in the doubly linked list (`head <-> ... <-> tail`). Storing both `key` and `value` inside each DLL node lets you delete the evicted node's key from the `HashMap` directly.
+</Accordion>
+
+<Accordion title="Hint 3: Helper Operations">
+Write two `O(1)` helpers: `remove(Node node)` and `insertAfterHead(Node node)`. On `get`, look up the node in the map, remove it, and re-insert after `head`. On `put`, update or insert the node after `head`, and if `map.size() > capacity`, remove `tail.prev` from both the list and the map.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,68 @@
+---
+title: "Invert / Mirror a binary tree"
+description: "Invert a binary tree in place by swapping the left and right children of every node."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 491
+leetcode_url: https://leetcode.com/problems/invert-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, **invert** (mirror) the tree by swapping the left and right subtrees of every node, and return its `root`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [4, 2, 7, 1, 3, 6, 9]
+          4                  4
+        /   \              /   \
+       2     7    --->    7     2
+      / \   / \          / \   / \
+     1   3 6   9        9   6 3   1
+
+Output: [4, 7, 2, 9, 6, 3, 1]
+```
+
+### Example 2
+
+```text
+Input:  root = [2, 1, 3]
+Output: [2, 3, 1]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Swap Children at Each Node">
+If `root == null`, return `null`. Otherwise, swap `root.left` and `root.right` using a temporary pointer.
+</Accordion>
+
+<Accordion title="Hint 2: Recurse Before or After Swapping">
+Recursively invert `root.left` and `root.right` (either before or after the swap; postorder or preorder both work cleanly), then return `root`.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative BFS/DFS & Complexity">
+An iterative queue or stack can swap children node-by-node as well. Every node is visited once, taking `O(n)` time and `O(h)` stack space (or `O(w)` queue space).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

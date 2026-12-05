@@ -1,0 +1,69 @@
+---
+title: "Construct tree from inorder & preorder"
+description: "Reconstruct a unique binary tree from its preorder and inorder traversal arrays."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 502
+leetcode_url: https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integer arrays `preorder` and `inorder` where `preorder` is the preorder traversal of a binary tree and `inorder` is the inorder traversal of the same tree (with all node values **unique**), construct and return the binary tree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]
+Output: [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+```
+
+### Example 2
+
+```text
+Input:  preorder = [-1], inorder = [-1]
+Output: [-1]
+```
+
+**Constraints:**
+- `1 <= preorder.length <= 3000`
+- `inorder.length == preorder.length`
+- `-3000 <= preorder[i], inorder[i] <= 3000`
+- `preorder` and `inorder` consist of unique values
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Preorder Picks the Root, Inorder Splits Left and Right">
+The first element of any `preorder` segment is the root of that subtree. Locating that root value at index `mid` inside `inorder` splits `inorder` into the left subtree (`inStart .. mid - 1`) and the right subtree (`mid + 1 .. inEnd`).
+</Accordion>
+
+<Accordion title="Hint 2: Use a HashMap + Advancing Preorder Index">
+Precompute a `Map<Integer, Integer>` mapping each value in `inorder` to its index for `O(1)` lookup. Maintain a shared `preIndex` pointer starting at `0`: create `root = new TreeNode(preorder[preIndex++])`, then recursively build `root.left` on `[inStart, mid - 1]` **before** `root.right` on `[mid + 1, inEnd]`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+With the `inorder` index map, each node is created once in `O(1)` work, yielding `O(n)` total time and `O(n)` space for the map and recursion stack.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

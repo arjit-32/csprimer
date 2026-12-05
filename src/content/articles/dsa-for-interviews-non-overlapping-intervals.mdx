@@ -4,7 +4,8 @@ description: "Find the minimum number of intervals to remove so that the remaini
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 48
 leetcode_url: https://leetcode.com/problems/non-overlapping-intervals/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Explanation: You need to remove two [1,2] to make the rest of the intervals non-
 
 ## Hints
 
-<Accordion title="Hint 1 — Dual Problem: Activity Selection">
+<Accordion title="Hint 1: Dual Problem: Activity Selection">
 Removing the minimum number of intervals is equivalent to keeping the maximum number of non-overlapping intervals.
 </Accordion>
 
-<Accordion title="Hint 2 — Greedy Choice on End Time">
+<Accordion title="Hint 2: Greedy Choice on End Time">
 If two intervals overlap, which one should you keep? Keeping the interval with the smaller `end_i` leaves the most room for future intervals.
 </Accordion>
 
-<Accordion title="Hint 3 — Sort and Track Previous End">
+<Accordion title="Hint 3: Sort and Track Previous End">
 Sort `intervals` by `end_i` ascending (or by `start_i` and keep `min(prevEnd, currEnd)` on overlap). Whenever `currStart < prevEnd`, increment the removal count; otherwise update `prevEnd = currEnd`.
 </Accordion>
 

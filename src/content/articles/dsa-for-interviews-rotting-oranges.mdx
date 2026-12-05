@@ -4,7 +4,8 @@ description: "Determine the minimum minutes until no fresh orange remains in a g
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 131
 leetcode_url: https://leetcode.com/problems/rotting-oranges/
 draft: false
 featured: false
@@ -51,15 +52,15 @@ Explanation: The fresh orange in the bottom-left corner (2,0) is isolated and ca
 
 ## Hints
 
-<Accordion title="Hint 1 — Multi-Source BFS">
+<Accordion title="Hint 1: Multi-Source BFS">
 Because all rotten oranges spread simultaneously every minute, enqueue all initial `2` cells into a BFS queue at time `0`, and also count the total number of fresh (`1`) oranges.
 </Accordion>
 
-<Accordion title="Hint 2 — Track Levels and Remaining Fresh Count">
+<Accordion title="Hint 2: Track Levels and Remaining Fresh Count">
 If the initial fresh count is `0`, return `0` immediately. Otherwise, process the queue level by level (one minute per BFS wave). Whenever a fresh neighbor becomes rotten, decrement `freshCount`, mark it `2`, and enqueue it.
 </Accordion>
 
-<Accordion title="Hint 3 — Careful Off-by-One on Minutes">
+<Accordion title="Hint 3: Careful Off-by-One on Minutes">
 Only increment `minutes` when at least one fresh orange rots during the current BFS wave (or loop `while (!queue.isEmpty() && freshCount > 0)`). At the end, return `freshCount == 0 ? minutes : -1`.
 </Accordion>
 

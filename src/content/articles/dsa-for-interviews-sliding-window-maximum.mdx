@@ -4,7 +4,8 @@ description: "Return the maximum element in each contiguous sliding window of si
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 44
 leetcode_url: https://leetcode.com/problems/sliding-window-maximum/
 draft: false
 featured: false
@@ -52,15 +53,15 @@ Output: [1]
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Older Smaller Elements Never Matter">
+<Accordion title="Hint 1: Why Older Smaller Elements Never Matter">
 If index `j < i` and `nums[j] <= nums[i]`, then `nums[j]` can never be the maximum of any window that includes both `j` and `i`, and `j` will leave the window sooner than `i`.
 </Accordion>
 
-<Accordion title="Hint 2 — Monotonic Decreasing Deque">
+<Accordion title="Hint 2: Monotonic Decreasing Deque">
 Maintain a double-ended queue (`Deque` of indices) whose corresponding `nums` values are strictly decreasing from front to back. Before pushing `i` to the back, pop all indices `j` from the back where `nums[j] <= nums[i]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Evicting Out-of-Bounds Indices">
+<Accordion title="Hint 3: Evicting Out-of-Bounds Indices">
 At each index `i`, remove the front index if `deque.peekFirst() <= i - k`. Once `i >= k - 1`, `nums[deque.peekFirst()]` is the maximum for the current window.
 </Accordion>
 

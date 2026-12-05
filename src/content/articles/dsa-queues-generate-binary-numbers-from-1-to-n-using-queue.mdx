@@ -1,0 +1,61 @@
+---
+title: "Generate binary numbers from 1 to N using queue"
+description: "Generate the binary string representations of all integers from 1 to N in order using a FIFO queue."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 448
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, generate and return a list of the binary representations of all numbers from `1` to `n` in ascending numerical order using a queue.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 2
+Output: ["1", "10"]
+Explanation: Binary representations of 1 and 2 are "1" and "10".
+```
+
+### Example 2
+
+```text
+Input:  n = 5
+Output: ["1", "10", "11", "100", "101"]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Level-Order Pattern in Binary Strings">
+Notice how binary numbers grow like a binary tree: from `"1"`, appending `'0'` gives `"10"` (2) and appending `'1'` gives `"11"` (3).
+</Accordion>
+
+<Accordion title="Hint 2: Queue Simulation">
+Enqueue `"1"` initially. Repeat `n` times: dequeue the front string `s`, add `s` to the result list, and enqueue `s + "0"` followed by `s + "1"`.
+</Accordion>
+
+<Accordion title="Hint 3: Avoid Extra Enqueues">
+Once you have generated `n` numbers, stop immediately; you can also stop enqueuing new children once the total number of generated/queued strings reaches `n` to save memory.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

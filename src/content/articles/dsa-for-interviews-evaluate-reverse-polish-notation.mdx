@@ -4,7 +4,8 @@ description: "Evaluate the value of an arithmetic expression written in Reverse 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 74
 leetcode_url: https://leetcode.com/problems/evaluate-reverse-polish-notation/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Output: 6
 
 ## Hints
 
-<Accordion title="Hint 1 — Operands Wait for Operators">
+<Accordion title="Hint 1: Operands Wait for Operators">
 In postfix notation, an operator always applies to the two most recent values produced so far.
 </Accordion>
 
-<Accordion title="Hint 2 — Order Matters for Subtraction and Division">
+<Accordion title="Hint 2: Order Matters for Subtraction and Division">
 When popping two operands from the stack, the first popped value is the right operand (`b`) and the second popped value is the left operand (`a`), so compute `a - b` and `a / b`.
 </Accordion>
 
-<Accordion title="Hint 3 — Single Pass Evaluation">
+<Accordion title="Hint 3: Single Pass Evaluation">
 Push parsed integers onto the stack, and whenever you see an operator, pop two values, compute the result, and push it back. The final remaining element is the answer.
 </Accordion>
 

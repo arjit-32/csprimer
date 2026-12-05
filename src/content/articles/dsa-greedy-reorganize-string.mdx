@@ -1,0 +1,65 @@
+---
+title: "Reorganize string"
+description: "Rearrange the characters of a string so that no two adjacent characters are identical."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 603
+leetcode_url: https://leetcode.com/problems/reorganize-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, rearrange its characters so that any two adjacent characters are not the same.
+
+Return any possible valid rearrangement of `s`, or return an empty string `""` if no valid rearrangement exists.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aab"
+Output: "aba"
+Explanation: Placing 'b' between the two 'a' characters prevents adjacent duplicates.
+```
+
+### Example 2
+
+```text
+Input:  s = "aaab"
+Output: ""
+```
+
+**Constraints:**
+- `1 <= s.length <= 500`
+- `s` consists of lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Feasibility Condition">
+If the most frequent character appears more than `(n + 1) / 2` times (where `n = s.length`), it is impossible to separate all its copies.
+</Accordion>
+
+<Accordion title="Hint 2: Max-Heap Greedy Placement">
+Count character frequencies and push `(count, char)` into a max-heap. Repeatedly pick the top two most frequent characters, append them, decrement their counts, and reinsert if counts remain positive.
+</Accordion>
+
+<Accordion title="Hint 3: Even/Odd Index Fill in O(n)">
+Alternatively, place the most frequent character at even indices `0, 2, 4, ...` first, then fill the remaining even and odd indices with the other characters.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

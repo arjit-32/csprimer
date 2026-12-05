@@ -1,0 +1,63 @@
+---
+title: "Perimeter sum of matrix"
+description: "Calculate the sum of all outer boundary elements of a 2D matrix without double-counting corners."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 258
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, compute and return the **perimeter sum** - the sum of all elements lying on the outer border of the matrix. Each boundary cell must be counted exactly once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: 40
+Explanation: Every element except the center 5 is on the boundary: 1 + 2 + 3 + 6 + 9 + 8 + 7 + 4 = 40.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[10, 20], [30, 40]]
+Output: 100
+Explanation: All four elements lie on the perimeter: 10 + 20 + 40 + 30 = 100.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Edge-by-Edge Traversal">
+Sum the top row (`r = 0`), then the right column (`c = n - 1`, skipping `r = 0`), then the bottom row (`r = m - 1` if `m > 1`, skipping `c = n - 1`), and finally the left column (`c = 0` if `n > 1`, skipping both corners).
+</Accordion>
+
+<Accordion title="Hint 2: Single Row or Single Column">
+Check `m == 1` and `n == 1` explicitly so that a `1 x n` or `m x 1` matrix does not add its elements twice.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Walking only the four outer edges visits at most `2 * (m + n)` cells, giving `O(m + n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

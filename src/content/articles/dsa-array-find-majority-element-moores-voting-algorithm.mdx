@@ -1,0 +1,67 @@
+---
+title: "Find majority element — Moore’s Voting Algorithm"
+description: "Find the element appearing strictly more than n/2 times in an array using O(1) space."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 243
+leetcode_url: https://leetcode.com/problems/majority-element/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n`, return the **majority element**.
+
+The majority element is the element that appears strictly more than `floor(n / 2)` times. You may assume that the majority element always exists in the array.
+
+Solve the problem in `O(n)` time and `O(1)` extra space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3, 2, 3]
+Output: 3
+Explanation: 3 appears 2 times, which is strictly greater than 3 / 2 = 1.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 2, 1, 1, 1, 2, 2]
+Output: 2
+```
+
+**Constraints:**
+- `1 <= nums.length <= 5 * 10^4`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Pairwise Cancellation Idea">
+Imagine pairing off each occurrence of the majority element with an occurrence of any other element and removing both. Because the majority element occurs more than `n / 2` times, it can never be completely cancelled out.
+</Accordion>
+
+<Accordion title="Hint 2: Boyer-Moore Voting State">
+Keep a `candidate` and a `count = 0`. For each `num` in `nums`: if `count == 0`, set `candidate = num`. Then increment `count` if `num == candidate`, else decrement `count`.
+</Accordion>
+
+<Accordion title="Hint 3: Verification When Existence Is Not Guaranteed">
+If the problem guarantees a majority element exists, `candidate` is directly the answer. If existence is not guaranteed, run one extra `O(n)` pass to verify that `candidate` actually occurs more than `n / 2` times.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

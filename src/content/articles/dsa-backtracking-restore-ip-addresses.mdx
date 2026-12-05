@@ -1,0 +1,67 @@
+---
+title: "Restore IP addresses"
+description: "Return all possible valid IPv4 addresses formed by inserting three dots into a string of digits."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 631
+leetcode_url: https://leetcode.com/problems/restore-ip-addresses/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A valid IP address consists of exactly four integers separated by single dots. Each integer is between `0` and `255` (inclusive) and cannot have leading zeros.
+
+For example, `"0.1.2.201"` and `"192.168.1.1"` are valid IP addresses, while `"0.011.255.245"`, `"192.168.1.312"`, and `"192.168@1.1"` are invalid IP addresses.
+
+Given a string `s` containing only digits, return all possible valid IP addresses that can be formed by inserting dots into `s`. You are not allowed to reorder or remove any digits in `s`. You may return the valid IP addresses in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "25525511135"
+Output: ["255.255.11.135","255.255.111.35"]
+Explanation: Both segmentations produce 4 valid octets between 0 and 255 without leading zeros.
+```
+
+### Example 2
+
+```text
+Input:  s = "0000"
+Output: ["0.0.0.0"]
+```
+
+**Constraints:**
+- `1 <= s.length <= 20`
+- `s` consists of digits only
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Quick length filter">
+An IPv4 address has 4 segments, each of length 1 to 3. If `s.length() < 4 || s.length() > 12`, no valid IP address is possible.
+</Accordion>
+
+<Accordion title="Hint 2: Try segment lengths 1, 2, and 3">
+At recursion step `(index, segmentCount)`, try taking `len = 1, 2, 3` characters (if within bounds). Validate that the substring does not have a leading zero when `len > 1` and its integer value is `<= 255`.
+</Accordion>
+
+<Accordion title="Hint 3: Base case">
+When `segmentCount == 4` and `index == s.length()`, join the 4 segments with `.` and add to the answer. If `segmentCount == 4` or `index == s.length()` alone, backtrack immediately.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

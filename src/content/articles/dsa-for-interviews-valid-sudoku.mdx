@@ -4,7 +4,8 @@ description: "Determine if a partially filled 9x9 Sudoku board is valid accordin
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 8
 leetcode_url: https://leetcode.com/problems/valid-sudoku/
 draft: false
 featured: false
@@ -67,15 +68,15 @@ Explanation: Two 8s appear in the first column and in the top-left 3x3 sub-box.
 
 ## Hints
 
-<Accordion title="Hint 1 — Track Seen Digits Per Group">
+<Accordion title="Hint 1: Track Seen Digits Per Group">
 Maintain separate tracking structures for the `9` rows, `9` columns, and `9` sub-boxes.
 </Accordion>
 
-<Accordion title="Hint 2 — Indexing the 3x3 Sub-Boxes">
+<Accordion title="Hint 2: Indexing the 3x3 Sub-Boxes">
 A cell at `(r, c)` belongs to sub-box index `(r / 3) * 3 + (c / 3)` (or keyed by `(r / 3, c / 3)`).
 </Accordion>
 
-<Accordion title="Hint 3 — Bitmasks or Boolean Arrays">
+<Accordion title="Hint 3: Bitmasks or Boolean Arrays">
 Use `boolean[9][9]` arrays (or `9` integer bitmasks) for rows, columns, and boxes so every cell check takes `O(1)` time in a single pass.
 </Accordion>
 

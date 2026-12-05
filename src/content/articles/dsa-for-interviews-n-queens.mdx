@@ -4,7 +4,8 @@ description: "Place n queens on an n x n chessboard so that no two queens attack
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 125
 leetcode_url: https://leetcode.com/problems/n-queens/
 draft: false
 featured: false
@@ -44,11 +45,11 @@ Output: [["Q"]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Place One Queen Per Row">
+<Accordion title="Hint 1: Place One Queen Per Row">
 Because no two queens can share a row, solve row by row from `r = 0` to `n - 1`. In row `r`, try placing a queen in each column `c` from `0` to `n - 1`.
 </Accordion>
 
-<Accordion title="Hint 2 — O(1) Conflict Checks Using Diagonal Keys">
+<Accordion title="Hint 2: O(1) Conflict Checks Using Diagonal Keys">
 Two cells `(r, c)` share:
 - The same column if `c` is already occupied.
 - The same main diagonal if `r - c` is occupied.
@@ -56,7 +57,7 @@ Two cells `(r, c)` share:
 Track these with three boolean arrays (offsetting `r - c + n` to keep indices non-negative) or sets.
 </Accordion>
 
-<Accordion title="Hint 3 — Backtracking Cleanup">
+<Accordion title="Hint 3: Backtracking Cleanup">
 When placing a queen at `(r, c)`, mark the column and both diagonals, set `board[r][c] = 'Q'`, recurse on `r + 1`, and then clear all four marks afterward. When `r == n`, convert the board rows into strings and add them to the answer.
 </Accordion>
 

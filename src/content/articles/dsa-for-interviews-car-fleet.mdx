@@ -4,7 +4,8 @@ description: "Determine how many car fleets will arrive at the destination given
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 76
 leetcode_url: https://leetcode.com/problems/car-fleet/
 draft: false
 featured: false
@@ -51,15 +52,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Process Cars Closest to Target First">
+<Accordion title="Hint 1: Process Cars Closest to Target First">
 Sort the cars by `position` in descending order so you examine cars from the front of the road toward the back.
 </Accordion>
 
-<Accordion title="Hint 2 — Compute Arrival Time">
+<Accordion title="Hint 2: Compute Arrival Time">
 For each car, its unimpeded time to reach `target` is `(double)(target - position[i]) / speed[i]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Merge Behind Slower Leaders">
+<Accordion title="Hint 3: Merge Behind Slower Leaders">
 As you scan from closest to farthest, if a trailing car's arrival time is less than or equal to the current fleet leader's arrival time, it catches up and merges; otherwise it starts a new fleet.
 </Accordion>
 

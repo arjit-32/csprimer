@@ -4,7 +4,8 @@ description: "Check whether a target triplet can be formed by repeatedly taking 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 181
 leetcode_url: https://leetcode.com/problems/merge-triplets-to-form-target-triplet/
 draft: false
 featured: false
@@ -51,15 +52,15 @@ Explanation: It is impossible to have [3,2,5] as an element because there is no 
 
 ## Hints
 
-<Accordion title="Hint 1 — Disqualifying Triplets">
+<Accordion title="Hint 1: Disqualifying Triplets">
 Because the merge operation takes the elementwise `max`, values can never decrease. Any triplet `[a, b, c]` where `a > target[0]` or `b > target[1]` or `c > target[2]` can NEVER be used in forming `target`.
 </Accordion>
 
-<Accordion title="Hint 2 — Combining All Valid Triplets">
+<Accordion title="Hint 2: Combining All Valid Triplets">
 Once you filter out all triplets that exceed `target` in any coordinate, taking the elementwise `max` of all remaining valid triplets can never overshoot `target`.
 </Accordion>
 
-<Accordion title="Hint 3 — Track Three Booleans">
+<Accordion title="Hint 3: Track Three Booleans">
 Scan `triplets` once: ignore any triplet with a component strictly greater than `target`'s corresponding component. For valid triplets, track whether you have seen `a == target[0]`, `b == target[1]`, and `c == target[2]`. Return `true` if all three coordinates are matched.
 </Accordion>
 

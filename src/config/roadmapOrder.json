@@ -57,6 +57,7 @@
         "id": "dsa-interviews",
         "title": "For Interviews",
         "courses": [
+          "dsa-overview",
           "java",
           "dsa-for-interviews"
         ]
@@ -65,7 +66,6 @@
         "id": "dsa-foundations",
         "title": "Foundations & Math",
         "courses": [
-          "dsa-overview",
           "dsa-math",
           "dsa-bit-manipulation"
         ]
@@ -99,18 +99,17 @@
         "courses": [
           "dsa-greedy",
           "dsa-backtracking",
-          "dsa-dynamic-programming",
-          "dsa-advanced"
+          "dsa-dynamic-programming"
         ]
       }
     ],
     "edges": [
       {
-        "from": "java",
-        "to": "dsa-overview"
+        "from": "dsa-overview",
+        "to": "java"
       },
       {
-        "from": "dsa-overview",
+        "from": "java",
         "to": "dsa-math"
       },
       {
@@ -172,10 +171,6 @@
       {
         "from": "dsa-backtracking",
         "to": "dsa-dynamic-programming"
-      },
-      {
-        "from": "dsa-dynamic-programming",
-        "to": "dsa-advanced"
       },
       {
         "from": "java",

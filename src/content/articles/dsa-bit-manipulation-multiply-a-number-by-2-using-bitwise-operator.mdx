@@ -1,0 +1,62 @@
+---
+title: "Multiply a number by 2 using bitwise operator"
+description: "Double a given integer using bitwise shifting instead of the multiplication operator."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 213
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, compute `2 * n` without using the multiplication (`*`) or addition (`+`) operators, using only bitwise operations.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 15
+Output: 30
+Explanation: 15 in binary is 00001111. Shifting left by 1 bit gives 00011110, which is 30.
+```
+
+### Example 2
+
+```text
+Input:  n = -7
+Output: -14
+Explanation: Left-shifting -7 by 1 bit yields -14.
+```
+
+**Constraints:**
+- `-10^8 <= n <= 10^8`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Understand binary place values">
+In base 10, shifting digits left by 1 appends a `0` and multiplies by `10`. In base 2 (binary), shifting bits left by 1 appends a `0` and multiplies by `2`.
+</Accordion>
+
+<Accordion title="Hint 2: Use the left-shift operator">
+Evaluate `n << 1`. Each bit at position `k` (representing `2^k`) moves to position `k + 1` (representing `2^(k + 1)`), doubling the value.
+</Accordion>
+
+<Accordion title="Hint 3: Watch out for overflow">
+Ensure `2 * n` fits within the 32-bit signed integer range (or use `long` if `n` can exceed `Integer.MAX_VALUE / 2`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

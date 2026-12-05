@@ -1,0 +1,66 @@
+---
+title: "Partition to K equal subsets — DP version"
+description: "Determine whether an array of integers can be partitioned into k non-empty subsets with equal sums using bitmask DP."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 685
+leetcode_url: https://leetcode.com/problems/partition-to-k-equal-sum-subsets/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, return `true` if it is possible to divide this array into `k` non-empty subsets whose sums are all equal.
+
+Solve this using bitmask dynamic programming by tracking which elements have already been assigned to subsets.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4,3,2,3,5,2,1], k = 4
+Output: true
+Explanation: It is possible to divide it into 4 subsets (5), (1, 4), (2, 3), (2, 3) with equal sums of 5.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,2,3,4], k = 3
+Output: false
+```
+
+**Constraints:**
+- `1 <= k <= nums.length <= 16`
+- `1 <= nums[i] <= 10^4`
+- The frequency of each element is in the range `[1, 4]`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Check divisibility early">
+Compute `totalSum`. If `totalSum % k != 0` or any element exceeds `target = totalSum / k`, immediately return `false`.
+</Accordion>
+
+<Accordion title="Hint 2: Track current subset remainder in 1D bitmask DP">
+Let `dp[mask]` store the current partial sum modulo `target` (or `-1` if `mask` is unreachable). Because every completed subset resets the running sum to `0`, `dp[mask]` uniquely determines how much room remains in the active bucket.
+</Accordion>
+
+<Accordion title="Hint 3: Transition by adding one unused element">
+For each reachable `mask` and each unused index `i`, if `dp[mask] + nums[i] <= target`, set `dp[mask | (1 << i)] = (dp[mask] + nums[i]) % target`. Answer is `dp[(1 << n) - 1] == 0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

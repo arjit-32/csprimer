@@ -4,7 +4,8 @@ description: "Given the root of a binary tree, determine whether it is a valid b
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 101
 leetcode_url: https://leetcode.com/problems/validate-binary-search-tree/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Explanation: The root node's value is 5, but its right child's value is 4.
 
 ## Hints
 
-<Accordion title="Hint 1 — Local Parent Comparison Is Not Enough">
+<Accordion title="Hint 1: Local Parent Comparison Is Not Enough">
 Checking only `node.left.val < node.val < node.right.val` fails when a node deep in the right subtree is smaller than an ancestor above its parent (e.g., `3` in the left child of `4` when root is `5`).
 </Accordion>
 
-<Accordion title="Hint 2 — Propagate Valid Value Bounds">
+<Accordion title="Hint 2: Propagate Valid Value Bounds">
 Pass an allowable open interval `(minBound, maxBound)` down the recursion. Initially use `Long.MIN_VALUE` and `Long.MAX_VALUE` (or nullable `Integer` bounds) to avoid overflow at `Integer.MIN_VALUE` and `Integer.MAX_VALUE`.
 </Accordion>
 
-<Accordion title="Hint 3 — In-Order Traversal Alternative">
+<Accordion title="Hint 3: In-Order Traversal Alternative">
 An in-order traversal of a valid BST visits node values in strictly increasing order (`prev < curr.val`). Either bounded DFS or in-order traversal runs in `O(n)` time and `O(h)` space.
 </Accordion>
 

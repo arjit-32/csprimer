@@ -4,7 +4,8 @@ description: "Fill each empty room in a 2D grid with the shortest distance to it
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 132
 leetcode_url: https://leetcode.com/problems/walls-and-gates/
 draft: false
 featured: false
@@ -58,15 +59,15 @@ Output: [[-1]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Start BFS from All Gates Simultaneously">
+<Accordion title="Hint 1: Start BFS from All Gates Simultaneously">
 Running a separate BFS from every empty room wastes work. Instead, enqueue all gate cells (`rooms[r][c] == 0`) at distance `0` and run a single multi-source BFS outward.
 </Accordion>
 
-<Accordion title="Hint 2 — First Visit Guarantees Shortest Distance">
+<Accordion title="Hint 2: First Visit Guarantees Shortest Distance">
 Because BFS explores cells in strictly non-decreasing order of distance, the first time an empty room (`rooms[nr][nc] == Integer.MAX_VALUE`) is reached from `(r, c)`, its shortest distance is guaranteed to be `rooms[r][c] + 1`.
 </Accordion>
 
-<Accordion title="Hint 3 — No Extra Visited Matrix Needed">
+<Accordion title="Hint 3: No Extra Visited Matrix Needed">
 Updating `rooms[nr][nc] = rooms[r][c] + 1` before enqueueing both records the answer and marks the room visited (so walls `-1`, gates `0`, and already-updated rooms are automatically skipped). Time and space complexity are `O(m * n)`.
 </Accordion>
 

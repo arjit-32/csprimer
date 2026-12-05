@@ -1,0 +1,66 @@
+---
+title: "Multiply matrices (basic logic)"
+description: "Compute the matrix product of an m x k matrix and a k x n matrix using three nested loops."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 255
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x k` integer matrix `A` and a `k x n` integer matrix `B`, compute and return their matrix product `C` of dimensions `m x n`.
+
+Each cell `C[i][j]` is the dot product of row `i` of `A` and column `j` of `B`:
+`C[i][j] = sum(A[i][p] * B[p][j])` for `0 <= p < k`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  A = [[1, 2, 3], [4, 5, 6]], B = [[7, 8], [9, 10], [11, 12]]
+Output: [[58, 64], [139, 154]]
+Explanation: C[0][0] = 1*7 + 2*9 + 3*11 = 58, C[0][1] = 1*8 + 2*10 + 3*12 = 64.
+```
+
+### Example 2
+
+```text
+Input:  A = [[2, 0], [0, 2]], B = [[3, 4], [5, 6]]
+Output: [[6, 8], [10, 12]]
+```
+
+**Constraints:**
+- `1 <= m, k, n <= 200`
+- `-10^4 <= A[i][j], B[i][j] <= 10^4`
+- Number of columns in `A` equals number of rows in `B`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Result Dimensions">
+When multiplying an `m x k` matrix by a `k x n` matrix, the shared inner dimension `k` cancels out and the output matrix has size `m x n`.
+</Accordion>
+
+<Accordion title="Hint 2: Three Nested Loops">
+Use outer loops for `i` (`0` to `m - 1`) and `j` (`0` to `n - 1`), and an inner loop for `p` (`0` to `k - 1`) that accumulates `A[i][p] * B[p][j]` into `C[i][j]`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+The standard triple-loop algorithm runs in `O(m * k * n)` time and uses `O(m * n)` space for the result matrix.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

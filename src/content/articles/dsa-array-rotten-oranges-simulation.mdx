@@ -1,0 +1,74 @@
+---
+title: "Rotten oranges simulation"
+description: "Find the minimum number of minutes required until no fresh orange remains in a grid where rot spreads to adjacent cells each minute."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 295
+leetcode_url: https://leetcode.com/problems/rotting-oranges/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `m x n` integer matrix `grid` where each cell can have one of three values:
+
+- `0` representing an empty cell,
+- `1` representing a fresh orange, or
+- `2` representing a rotten orange.
+
+Every minute, any fresh orange that is 4-directionally adjacent (up, down, left, or right) to a rotten orange becomes rotten.
+
+Return the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [[2,1,1],[1,1,0],[0,1,1]]
+Output: 4
+Explanation: Rot spreads layer by layer over 4 minutes until all reachable fresh oranges become rotten.
+```
+
+### Example 2
+
+```text
+Input:  grid = [[2,1,1],[0,1,1],[1,0,1]]
+Output: -1
+Explanation: The orange in the bottom-left corner (row 2, col 0) is isolated and can never rot.
+```
+
+**Constraints:**
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m, n <= 10`
+- `grid[i][j]` is `0`, `1`, or `2`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Model the spread as level-by-level traversal">
+All initially rotten oranges start rotting their neighbors simultaneously at minute 0. Think of this as a multi-source Breadth-First Search (BFS) where each BFS level corresponds to 1 minute.
+</Accordion>
+
+<Accordion title="Hint 2: Track fresh oranges upfront">
+Before starting BFS, count the total number of fresh oranges and enqueue the coordinates of every cell containing `2`. If the fresh count is already `0`, you can return `0` immediately.
+</Accordion>
+
+<Accordion title="Hint 3: Avoid double counting minutes">
+Process the queue one level (all cells for the current minute) at a time. Only increment the elapsed time when at least one fresh orange rots during that level, and after BFS finishes, check if `freshCount == 0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

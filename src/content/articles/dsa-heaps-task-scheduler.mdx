@@ -1,0 +1,69 @@
+---
+title: "Task Scheduler"
+description: "Find the minimum number of CPU intervals required to execute all tasks with a cooldown constraint between identical tasks."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 549
+leetcode_url: https://leetcode.com/problems/task-scheduler/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of CPU `tasks`, each labeled with a capital English letter from `'A'` to `'Z'`, and a non-negative integer `n` representing the cooling interval between two **same** tasks.
+
+In each time interval, the CPU can complete either one task or remain idle. However, there must be at least `n` intervals between any two executions of the same task.
+
+Return the minimum number of CPU intervals required to complete all tasks.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  tasks = ["A","A","A","B","B","B"], n = 2
+Output: 8
+Explanation: One optimal schedule is A -> B -> idle -> A -> B -> idle -> A -> B, taking 8 intervals.
+```
+
+### Example 2
+
+```text
+Input:  tasks = ["A","C","A","B","D","B"], n = 1
+Output: 6
+Explanation: A -> B -> C -> D -> A -> B satisfies n = 1 with no idle time.
+```
+
+**Constraints:**
+- `1 <= tasks.length <= 10^4`
+- `tasks[i]` is an uppercase English letter
+- `0 <= n <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Always Schedule Most Frequent Available Tasks">
+To minimize idle slots, greedily prioritize the available task with the highest remaining count using a **max-heap** of task frequencies.
+</Accordion>
+
+<Accordion title="Hint 2: Cooldown Queue or Cycle Simulation">
+Simulate cycles of length `n + 1`: pop up to `n + 1` distinct tasks from the max-heap, decrement their counts, and collect those with remaining count `> 0` to push back after the cycle ends. Alternatively, use a queue storing `(remainingCount, availableTime)`.
+</Accordion>
+
+<Accordion title="Hint 3: Handling the Final Cycle">
+If the heap becomes empty and no tasks remain pending after a partial cycle, add only the number of tasks actually run in that final cycle rather than `n + 1`. Time complexity is `O(T log 26) = O(T)` where `T = tasks.length`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

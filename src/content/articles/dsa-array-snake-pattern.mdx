@@ -1,0 +1,62 @@
+---
+title: "Snake pattern"
+description: "Traverse a 2D matrix row by row, alternating left-to-right on even rows and right-to-left on odd rows."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 264
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, print or return its elements in a **snake pattern**: traverse row `0` from left to right, row `1` from right to left, row `2` from left to right, and continue alternating horizontal directions for every row.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 2, 3, 6, 5, 4, 7, 8, 9]
+Explanation: Row 0 goes right [1, 2, 3], Row 1 goes left [6, 5, 4], and Row 2 goes right [7, 8, 9].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[10, 20], [30, 40], [50, 60]]
+Output: [10, 20, 40, 30, 50, 60]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Row Parity">
+Iterate the row index `r` from `0` to `m - 1` in the outer loop, and switch the column direction based on `r % 2`.
+</Accordion>
+
+<Accordion title="Hint 2: Inner Column Loop">
+When `r % 2 == 0`, iterate `c` from `0` to `n - 1`; when `r % 2 == 1`, iterate `c` from `n - 1` down to `0`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Visiting all `m * n` cells once takes `O(m * n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

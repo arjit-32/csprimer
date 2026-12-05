@@ -1,0 +1,78 @@
+---
+title: "Vertical order traversal"
+description: "Group and sort binary tree node values by column and row coordinates from left to right and top to bottom."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 501
+leetcode_url: https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, calculate the **vertical order traversal** of the binary tree.
+
+For each node at position `(row, col)`, its left and right children will be at positions `(row + 1, col - 1)` and `(row + 1, col + 1)` respectively. The `root` of the tree is at `(0, 0)`.
+
+The vertical order traversal of a binary tree is a list of top-to-bottom orderings for each column index starting from the leftmost column and ending on the rightmost column. If there are multiple nodes in the **same row and same column**, sort those nodes by their **values** in ascending order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+          3 (0,0)
+         / \
+   (1,-1) 9 20 (1,1)
+           /  \
+     (2,0) 15  7 (2,2)
+
+Output: [[9], [3, 15], [20], [7]]
+Explanation:
+- Column -1: [9]
+- Column  0: [3, 15]
+- Column  1: [20]
+- Column  2: [7]
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 3, 4, 6, 5, 7]
+Output: [[4], [2], [1, 5, 6], [3], [7]]
+Explanation: Nodes 5 and 6 are both at position (2, 0), so they are sorted by value as [5, 6].
+```
+
+**Constraints:**
+- `1 <= Number of nodes <= 1000`
+- `0 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Record Coordinates (col, row, val) for Every Node">
+Perform any traversal (DFS or BFS) to assign every node its `(col, row, node.val)` tuple. You can either collect all tuples into a list or group them into a map keyed by `col`.
+</Accordion>
+
+<Accordion title="Hint 2: Multi-Key Sorting">
+Sort nodes primarily by `col` ascending, secondarily by `row` ascending, and finally by `val` ascending. Group consecutive tuples sharing the same `col` into each inner list.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Collecting all `n` nodes takes `O(n)` time, and sorting all `(col, row, val)` entries takes `O(n log n)` time with `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

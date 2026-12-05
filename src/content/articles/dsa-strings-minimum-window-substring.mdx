@@ -1,0 +1,69 @@
+---
+title: "Minimum window substring"
+description: "Find the shortest contiguous substring of s that contains all characters of string t including duplicates."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 365
+leetcode_url: https://leetcode.com/problems/minimum-window-substring/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s` and `t` of lengths `m` and `n` respectively, return the **minimum window substring** of `s` such that every character in `t` (including duplicates) is included in the window.
+
+If there is no such substring, return the empty string `""`.
+
+The test cases are generated such that the answer is unique.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "ADOBECODEBANC", t = "ABC"
+Output: "BANC"
+Explanation: The minimum window substring "BANC" includes 'A', 'B', and 'C' from string t.
+```
+
+### Example 2
+
+```text
+Input:  s = "a", t = "aa"
+Output: ""
+Explanation: Both 'a's from t must be included in the window, which is impossible in s = "a".
+```
+
+**Constraints:**
+- `m == s.length()`, `n == t.length()`
+- `1 <= m, n <= 10^5`
+- `s` and `t` consist of uppercase and lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a frequency map for needed characters">
+Build a frequency table `need` for all characters in `t`, and count how many distinct characters (or total required characters) must be satisfied.
+</Accordion>
+
+<Accordion title="Hint 2: Expand until valid, then contract greedily">
+Move `right` forward to include characters in the window. Maintain a `formed` counter tracking how many distinct characters from `t` have met their required frequency in the current window. As soon as `formed == required`, shrink `left` while keeping `formed == required` to minimize the window length.
+</Accordion>
+
+<Accordion title="Hint 3: Record best start index and length only">
+Avoid calling `s.substring(...)` inside the loop; instead track `bestStart` and `bestLen` and slice once at the end. Both pointers advance at most `m` times, resulting in `O(m + n)` time and `O(1)` space for ASCII letters.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

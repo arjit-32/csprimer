@@ -1,0 +1,66 @@
+---
+title: "Matchsticks to square"
+description: "Check whether all given matchstick lengths can be arranged into four sides of equal length to form a square."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 640
+leetcode_url: https://leetcode.com/problems/matchsticks-to-square/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `matchsticks` where `matchsticks[i]` is the length of the `i`-th matchstick. You want to use **all** the matchsticks to make one square.
+
+You must **not break** any matchstick, though you can link them up, and each matchstick must be used **exactly one time**. Return `true` if you can make this square, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matchsticks = [1, 1, 2, 2, 2]
+Output: true
+Explanation: You can form a square with side length 2, using [1, 1] for one side and [2] for each of the other three sides.
+```
+
+### Example 2
+
+```text
+Input:  matchsticks = [3, 3, 3, 3, 4]
+Output: false
+Explanation: You cannot find a way to form a square using all the matchsticks.
+```
+
+**Constraints:**
+- `1 <= matchsticks.length <= 15`
+- `1 <= matchsticks[i] <= 10^8`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Notice the connection to K equal sum subsets">
+A square has 4 equal sides, so the total perimeter `sum(matchsticks)` must be divisible by `4`, with target side length `side = sum / 4`. If `matchsticks.length < 4` or `sum % 4 != 0`, return `false`.
+</Accordion>
+
+<Accordion title="Hint 2: Sort descending and assign each matchstick to one of 4 sides">
+Sort `matchsticks` in descending order so oversized sticks fail early. Maintain an array `sides` of length `4` initialized to `0`, and at step `idx`, try adding `matchsticks[idx]` to each side `j` where `sides[j] + matchsticks[idx] <= side`.
+</Accordion>
+
+<Accordion title="Hint 3: Symmetry pruning">
+If two sides currently have the same length (`sides[j] == sides[k]` for some `k < j`), trying to place the current matchstick onto side `j` produces an identical state to placing it onto side `k` - skip duplicate side lengths to drastically cut down recursion.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

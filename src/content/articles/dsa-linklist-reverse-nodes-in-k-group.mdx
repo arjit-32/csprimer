@@ -1,0 +1,65 @@
+---
+title: "Reverse nodes in k-group"
+description: "Reverse nodes of a singly linked list in consecutive groups of size k while leaving any trailing remainder intact."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 396
+leetcode_url: https://leetcode.com/problems/reverse-nodes-in-k-group/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, reverse the nodes of the list `k` at a time and return the modified list.
+
+`k` is a positive integer less than or equal to the length of the linked list. If the number of remaining nodes at the end is not a multiple of `k`, those left-out nodes must remain in their original order. You may not alter node values - only `next` pointers may be changed.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4, 5], k = 2
+Output: [2, 1, 4, 3, 5]
+Explanation: Groups [1, 2] and [3, 4] are reversed, while [5] has fewer than 2 nodes and stays unchanged.
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2, 3, 4, 5], k = 3
+Output: [3, 2, 1, 4, 5]
+```
+
+**Constraints:**
+- `1 <= k <= length of list <= 5000`
+- `0 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Check Group Availability First">
+Before reversing a segment, walk `k` steps from the current group start to verify that at least `k` nodes remain. If fewer than `k` nodes exist, stop immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Track Group Boundaries">
+Use a `dummy` node before `head` and a `groupPrev` pointer pointing just before the current group. Find `kth`, save `groupNext = kth.next`, and reverse the `k` nodes from `groupPrev.next` up to `kth`.
+</Accordion>
+
+<Accordion title="Hint 3: Reconnect and Advance">
+After reversing, the old group start `oldHead = groupPrev.next` becomes the group tail, so link `oldHead.next = groupNext`, set `groupPrev.next = kth`, and move `groupPrev = oldHead` for the next iteration. Runs in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

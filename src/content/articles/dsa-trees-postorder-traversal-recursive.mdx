@@ -1,0 +1,81 @@
+---
+title: "Postorder traversal — recursive"
+description: "Return the postorder traversal (left, right, root) of a binary tree's node values using recursion."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 476
+leetcode_url: https://leetcode.com/problems/binary-tree-postorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **postorder traversal** of its nodes' values using recursion.
+
+In a **postorder traversal**, each subtree is visited in the order:
+1. Traverse the **left** subtree recursively.
+2. Traverse the **right** subtree recursively.
+3. Visit the **root** (record `root.val`).
+
+If `root` is `null`, return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, null, 2, 3]
+        1
+         \
+          2
+         /
+        3
+
+Output: [3, 2, 1]
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 3, 4, 5]
+          1
+         / \
+        2   3
+       / \
+      4   5
+
+Output: [4, 5, 2, 3, 1]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Children must finish before their parent">
+In `postorder(TreeNode node, List<Integer> res)`, handle the base case `if (node == null) return;` first, then visit both subtrees before adding `node.val`.
+</Accordion>
+
+<Accordion title="Hint 2: Left-Right-Root recursive calls">
+Execute `postorder(node.left, res)`, then `postorder(node.right, res)`, and finally `res.add(node.val)`. Postorder is the natural traversal when deleting a tree or computing bottom-up subtree properties like height or diameter.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity analysis">
+Each node is visited once in `O(n)` time, and the recursion stack uses `O(h)` space where `h` is the height of the binary tree.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

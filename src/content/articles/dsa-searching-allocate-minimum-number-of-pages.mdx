@@ -1,0 +1,70 @@
+---
+title: "Allocate minimum number of pages"
+description: "Minimize the maximum number of pages assigned to any student when allocating contiguous books."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 306
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array `pages` of size `n` where `pages[i]` denotes the number of pages in the `i`th book, and an integer `k` representing the number of students.
+
+Allocate all `n` books to `k` students such that:
+1. Each student receives at least one book.
+2. Each book is assigned to exactly one student.
+3. Books assigned to each student must be **contiguous**.
+
+Minimize the **maximum number of pages** assigned to any student. Return `-1` if allocation is not possible (`k > n`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  pages = [12, 34, 67, 90], k = 2
+Output: 113
+Explanation: Optimal split is [12, 34, 67] (113 pages) and [90] (90 pages). Maximum is 113.
+```
+
+### Example 2
+
+```text
+Input:  pages = [15, 17, 20], k = 2
+Output: 32
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= pages[i] <= 10^4`
+- `1 <= k <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Binary Search on the Answer">
+If a maximum limit `maxPages` is feasible with `<= k` students, any larger limit is also feasible. This monotonicity lets you binary search on `maxPages`.
+</Accordion>
+
+<Accordion title="Hint 2: Search Bounds">
+The minimum possible answer is `max(pages)` (a student must hold the largest single book), and the maximum possible answer is `sum(pages)` (one student reads everything).
+</Accordion>
+
+<Accordion title="Hint 3: Greedy Feasibility Check">
+For a candidate `mid`, greedily assign contiguous books to the current student until adding the next book exceeds `mid`, then start a new student. If total students needed `<= k`, `mid` is feasible (`high = mid - 1`), else increase (`low = mid + 1`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

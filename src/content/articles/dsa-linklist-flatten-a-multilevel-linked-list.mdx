@@ -1,0 +1,74 @@
+---
+title: "Flatten a multilevel linked list"
+description: "Flatten a multilevel linked list where nodes have next and child pointers into a single-level list."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 401
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a multilevel linked list where each node has a `next` pointer (pointing to the next node on the same level) and an optional `child` pointer (pointing to a separate sub-list), flatten the list so that all nodes appear in a single-level linked list.
+
+When a node has a `child` list, all nodes in its `child` list (and any nested children within it) should be inserted immediately after the node and before its original `next` node. After flattening, every node's `child` pointer must be `null`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+1 -> 2 -> 3 -> 4
+     |
+     5 -> 6
+          |
+          7
+
+Output: [1, 2, 5, 6, 7, 3, 4]
+Explanation: Node 2's child list [5, 6] is spliced before 3, and node 6's child [7] is spliced before 3.
+```
+
+### Example 2
+
+```text
+Input:
+1 -> 2
+|
+3
+
+Output: [1, 3, 2]
+```
+
+**Constraints:**
+- `0 <= total number of nodes <= 10^4`
+- `1 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Depth-First Order">
+Notice that inserting a child list before continuing to `next` corresponds to a preorder traversal: visit `node`, flatten `node.child`, then proceed to `node.next`.
+</Accordion>
+
+<Accordion title="Hint 2: Iterative Tail-Splicing Without Extra Space">
+Traverse with `curr = head`. Whenever `curr.child != null`, find the tail of `curr.child`, link `childTail.next = curr.next`, move `curr.next = curr.child`, and set `curr.child = null`.
+</Accordion>
+
+<Accordion title="Hint 3: Why Iterative Splicing Works for Nested Levels">
+Because `curr` advances only one step (`curr = curr.next`) into the newly spliced child list, any nested `child` pointers inside that sublist will be encountered and spliced in turn. Time: `O(n)` with DFS tail-tracking (or `O(n)` worst-case with iterative splicing when tails are found carefully), Space: `O(1)` iterative / `O(depth)` recursive.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

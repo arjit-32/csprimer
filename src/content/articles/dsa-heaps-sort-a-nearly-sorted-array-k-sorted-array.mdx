@@ -1,0 +1,65 @@
+---
+title: "Sort a nearly sorted array (k-sorted array)"
+description: "Sort an array where every element is at most k positions away from its sorted index using a size-(k+1) min-heap."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 546
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `arr` of length `n` where each element is at most `k` positions away from its target position in the fully sorted array (a **k-sorted** or **nearly sorted** array), sort `arr` in non-decreasing order.
+
+Take advantage of the `k`-sorted property to achieve `O(n log k)` time complexity instead of `O(n log n)`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [6, 5, 3, 2, 8, 10, 9], k = 3
+Output: [2, 3, 5, 6, 8, 9, 10]
+Explanation: Every element in the input is within 3 indices of its final sorted position (e.g., 2 starts at index 3 and belongs at index 0).
+```
+
+### Example 2
+
+```text
+Input:  arr = [10, 9, 8, 7, 4, 70, 60, 50], k = 4
+Output: [4, 7, 8, 9, 10, 50, 60, 70]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= k < n`
+- `-10^9 <= arr[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Where Can the Minimum Element Live?">
+Because every element is at most `k` positions from its final sorted index, the global smallest element (which belongs at index `0`) must appear somewhere in `arr[0..k]`.
+</Accordion>
+
+<Accordion title="Hint 2: Sliding Window Min Heap">
+Insert the first `k + 1` elements (`arr[0..k]`) into a min-heap. Pop the minimum and place it at index `0`, then push `arr[k + 1]` and repeat as the window slides right.
+</Accordion>
+
+<Accordion title="Hint 3: Drain Remaining Elements">
+Once all elements up to `n - 1` have been pushed, pop the remaining elements from the min-heap one by one to fill the tail of `arr`. Time complexity is `O(n log k)` and extra space is `O(k)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

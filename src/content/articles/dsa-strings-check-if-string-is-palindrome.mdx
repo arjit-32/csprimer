@@ -1,0 +1,64 @@
+---
+title: "Check if string is palindrome"
+description: "Determine whether a given string reads the same forward and backward."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 356
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s` of length `n`, determine whether `s` is a palindrome.
+
+A string is a palindrome if it reads the same forward and backward (i.e., `s[i] == s[n - 1 - i]` for all valid `i`). Return `true` if `s` is a palindrome, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "racecar"
+Output: true
+Explanation: Reading "racecar" backward gives "racecar", which matches the original string.
+```
+
+### Example 2
+
+```text
+Input:  s = "hello"
+Output: false
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^5`
+- `s` consists of printable ASCII characters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Avoid Creating a Reversed Copy">
+Reversing the whole string and comparing takes `O(n)` extra space. You can compare characters directly in place without extra memory.
+</Accordion>
+
+<Accordion title="Hint 2: Two Pointers Converging Inward">
+Place `left = 0` at the start and `right = s.length() - 1` at the end. While `left < right`, check if `s.charAt(left) == s.charAt(right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Early Exit on Mismatch">
+If any pair differs, immediately return `false`. If the pointers meet or cross without mismatch, return `true` in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

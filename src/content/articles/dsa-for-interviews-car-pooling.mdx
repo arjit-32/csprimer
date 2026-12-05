@@ -4,7 +4,8 @@ description: "Determine whether a vehicle with given capacity can pick up and dr
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 22
 leetcode_url: https://leetcode.com/problems/car-pooling/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: true
 
 ## Hints
 
-<Accordion title="Hint 1 — Net Passenger Change at Each Stop">
+<Accordion title="Hint 1: Net Passenger Change at Each Stop">
 At location `from_i`, `numPassengers_i` enter the car; at location `to_i`, `numPassengers_i` leave before new pickups at `to_i` matter.
 </Accordion>
 
-<Accordion title="Hint 2 — Bounded Location Timeline">
+<Accordion title="Hint 2: Bounded Location Timeline">
 Because `0 <= from_i < to_i <= 1000`, create a difference array `stops` of size `1001` and do `stops[from] += num` and `stops[to] -= num`.
 </Accordion>
 
-<Accordion title="Hint 3 — Check Capacity During Sweep">
+<Accordion title="Hint 3: Check Capacity During Sweep">
 Sweep `i` from `0` to `1000`, accumulating `currentPassengers += stops[i]`. If `currentPassengers > capacity` at any stop, immediately return `false`.
 </Accordion>
 

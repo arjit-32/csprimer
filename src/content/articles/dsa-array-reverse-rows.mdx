@@ -1,0 +1,67 @@
+---
+title: "Reverse rows"
+description: "Reverse the order of elements within every row of a given 2D matrix in-place."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 270
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, reverse the elements of each row in-place.
+
+In other words, for every row `i` (`0 <= i < m`), the element originally at `matrix[i][j]` should move to `matrix[i][n - 1 - j]`. Return the modified matrix.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[3,2,1],[6,5,4],[9,8,7]]
+Explanation:
+Row 0: [1, 2, 3] becomes [3, 2, 1]
+Row 1: [4, 5, 6] becomes [6, 5, 4]
+Row 2: [7, 8, 9] becomes [9, 8, 7]
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[10,20],[30,40]]
+Output: [[20,10],[40,30]]
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Process One Row at a Time">
+Each row is independent of every other row, so you can iterate over row index `i` from `0` to `m - 1` and reverse `matrix[i]` as a 1D array.
+</Accordion>
+
+<Accordion title="Hint 2: Two Pointers Within Each Row">
+For a fixed row `i`, initialize `left = 0` and `right = n - 1`. While `left < right`, swap `matrix[i][left]` and `matrix[i][right]`, then increment `left` and decrement `right`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity Check">
+Each element is swapped at most once, giving `O(m * n)` time complexity and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

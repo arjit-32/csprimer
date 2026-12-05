@@ -1,0 +1,64 @@
+---
+title: "Remove cycle"
+description: "Detect a cycle in a singly linked list and break the loop so the list terminates properly at null."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 390
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list that may contain a cycle, detect whether a cycle exists and remove it by setting the `next` pointer of the last node in the cycle to `null`.
+
+Preserve the relative order of all nodes in the list. If there is no cycle, leave the list unchanged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4, 5], where node 5 points back to node 3
+Output: [1, 2, 3, 4, 5] (with node 5's next set to null)
+Explanation: Breaking the link 5 -> 3 removes the cycle while keeping all 5 nodes intact.
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2, 3], no cycle
+Output: [1, 2, 3]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Detect Meeting Point First">
+Use Floyd's tortoise and hare pointers (`slow` and `fast`) to check if a cycle exists. If they never meet, return immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Handle the Full-Cycle Edge Case">
+If `slow == fast == head` (the tail connects directly back to `head`), walking both pointers from `head` and meeting point would stop at `head` immediately. In that case, advance `fast` around the cycle until `fast.next == slow` and set `fast.next = null`.
+</Accordion>
+
+<Accordion title="Hint 3: General Case Predecessor">
+Otherwise, move `slow` to `head` and advance both `slow` and `fast` one step at a time while `slow.next != fast.next`. When they stop, `fast` is the last node in the cycle, so set `fast.next = null`. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

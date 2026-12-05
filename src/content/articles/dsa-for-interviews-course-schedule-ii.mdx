@@ -4,7 +4,8 @@ description: "Return a valid ordering of courses to finish all classes given pre
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 134
 leetcode_url: https://leetcode.com/problems/course-schedule-ii/
 draft: false
 featured: false
@@ -50,16 +51,16 @@ Explanation: Course 0 has no prerequisites, enabling courses 1 and 2, which both
 
 ## Hints
 
-<Accordion title="Hint 1 — Topological Ordering">
+<Accordion title="Hint 1: Topological Ordering">
 This extends Course Schedule: instead of returning a boolean, output a valid topological order of all `numCourses` vertices if no cycle exists, or `new int[0]` if a cycle prevents completion.
 </Accordion>
 
-<Accordion title="Hint 2 — Kahn's Algorithm Builds the Order Directly">
+<Accordion title="Hint 2: Kahn's Algorithm Builds the Order Directly">
 Build an adjacency list from `b -> a` and track `indegree[a]`. Start a queue with all vertices of `indegree == 0`. Each vertex popped from the queue is appended directly to the `order` array; after BFS finishes, return `order` if `index == numCourses`, otherwise return `new int[0]`.
 </Accordion>
 
-<Accordion title="Hint 3 — DFS Postorder Alternative">
-With 3-color DFS (`0 = unvisited`, `1 = visiting`, `2 = done`), append a node to a list after all its outgoing dependencies finish (postorder), then reverse the list at the end—unless edges are stored `a -> b`, in which case postorder gives the order directly. Complexity is `O(V + E)`.
+<Accordion title="Hint 3: DFS Postorder Alternative">
+With 3-color DFS (`0 = unvisited`, `1 = visiting`, `2 = done`), append a node to a list after all its outgoing dependencies finish (postorder), then reverse the list at the end - unless edges are stored `a -> b`, in which case postorder gives the order directly. Complexity is `O(V + E)`.
 </Accordion>
 
 ---

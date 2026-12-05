@@ -1,0 +1,68 @@
+---
+title: "Word Search"
+description: "Determine whether a target word can be formed by sequentially adjacent horizontal or vertical cells in a 2D character grid."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 627
+leetcode_url: https://leetcode.com/problems/word-search/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` grid of characters `board` and a string `word`, return `true` if `word` exists in the grid.
+
+The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
+Output: true
+Explanation: The path (0,0) -> (0,1) -> (0,2) -> (1,2) -> (2,2) -> (2,1) spells "ABCCED".
+```
+
+### Example 2
+
+```text
+Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCB"
+Output: false
+```
+
+**Constraints:**
+- `m == board.length`
+- `n == board[i].length`
+- `1 <= m, n <= 6`
+- `1 <= word.length <= 15`
+- `board` and `word` consist of only lowercase and uppercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Start DFS from matching first characters">
+Iterate over every cell `(r, c)` in the board. Whenever `board[r][c] == word.charAt(0)`, launch a recursive DFS search from `(r, c)` matching index `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Mark visited cells in-place">
+Before exploring the 4 neighbors, save `char ch = board[r][c]` and overwrite `board[r][c] = '#'`. Restore `board[r][c] = ch` when backtracking so other paths can reuse the cell.
+</Accordion>
+
+<Accordion title="Hint 3: Optional pruning">
+If `word.length() > m * n`, return `false` immediately. You can also count character frequencies in `board` and `word` to reject impossible queries before DFS.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

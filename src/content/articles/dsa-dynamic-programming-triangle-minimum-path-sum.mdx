@@ -1,0 +1,72 @@
+---
+title: "Triangle minimum path sum"
+description: "Find the minimum path sum from top to bottom of a triangle array moving to adjacent numbers on the row below."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 653
+leetcode_url: https://leetcode.com/problems/triangle/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a `triangle` array, return the minimum path sum from top to bottom.
+
+For each step, you may move to an adjacent number of the row below. More formally, if you are on index `i` on the current row, you may move to either index `i` or index `i + 1` on the next row.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]
+Output: 11
+Explanation: The triangle looks like:
+   2
+  3 4
+ 6 5 7
+4 1 8 3
+The minimum path sum from top to bottom is 2 + 3 + 5 + 1 = 11.
+```
+
+### Example 2
+
+```text
+Input:  triangle = [[-10]]
+Output: -10
+```
+
+**Constraints:**
+- `1 <= triangle.length <= 200`
+- `triangle[0].length == 1`
+- `triangle[i].length == triangle[i - 1].length + 1`
+- `-10^4 <= triangle[i][j] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Bottom-Up Beats Top-Down for Simplicity">
+If you start from the bottom row and move upward to row `0`, you avoid boundary checks at the edges and end with the single answer at `dp[0]`.
+</Accordion>
+
+<Accordion title="Hint 2: Recurrence Relation">
+Let `dp[r][i]` be the minimum path sum from cell `(r, i)` to the bottom row. Then `dp[r][i] = triangle[r][i] + min(dp[r + 1][i], dp[r + 1][i + 1])`.
+</Accordion>
+
+<Accordion title="Hint 3: O(n) Space Optimization">
+Initialize a 1D array `dp` as a copy of the bottom row `triangle[n - 1]`. Iterate `r` from `n - 2` down to `0`, and update `dp[i] = triangle[r][i] + min(dp[i], dp[i + 1])` from left to right.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Quick Sort — recursive"
+description: "Sort an integer array in ascending order using the recursive divide-and-conquer Quick Sort algorithm."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 468
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n`, sort the array in non-decreasing order using the recursive Quick Sort algorithm.
+
+Quick Sort selects a pivot element, partitions the array so elements smaller than or equal to the pivot appear before it and larger elements appear after it, and recursively sorts the two partitions.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 7, 8, 9, 1, 5]
+Output: [1, 5, 7, 8, 9, 10]
+Explanation: Partitioning places each pivot in its final sorted position before sorting left and right subarrays.
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 2, 4, 1, 3]
+Output: [1, 2, 3, 4, 4]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Partitioning">
+Pick a pivot (for example `nums[high]` in Lomuto partition or a random element swapped to the end) and rearrange elements so all values `<= pivot` move to the left and values `> pivot` move to the right.
+</Accordion>
+
+<Accordion title="Hint 2: Recursive Calls">
+Once the pivot lands at its final index `p`, recursively call Quick Sort on `[low, p - 1]` and `[p + 1, high]`. Base case is `low >= high`.
+</Accordion>
+
+<Accordion title="Hint 3: Avoiding Worst Case">
+Using a randomized pivot avoids the `O(n^2)` worst case on already-sorted arrays, achieving `O(n log n)` expected time and `O(log n)` average stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

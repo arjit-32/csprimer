@@ -1,0 +1,68 @@
+---
+title: "Lowest Common Ancestor in BST"
+description: "Find the lowest common ancestor node of two given nodes in a Binary Search Tree."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 522
+leetcode_url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a Binary Search Tree (BST) with root `root` and two nodes `p` and `q` present in the tree, find their **Lowest Common Ancestor (LCA)**.
+
+The lowest common ancestor between two nodes `p` and `q` is defined as the lowest node `T` in the tree that has both `p` and `q` as descendants (where we allow a node to be a descendant of itself).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 8
+Output: 6
+Explanation: The LCA of nodes 2 and 8 is 6.
+```
+
+### Example 2
+
+```text
+Input:  root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 4
+Output: 2
+Explanation: The LCA of nodes 2 and 4 is 2, since a node can be a descendant of itself.
+```
+
+**Constraints:**
+- `2 <= number of nodes <= 10^5`
+- `-10^9 <= Node.val <= 10^9`
+- All `Node.val` are unique
+- `p != q` and both `p` and `q` exist in the BST
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Exploit BST ordering instead of general binary tree LCA">
+In a general binary tree you must explore both subtrees, but in a BST the values of `p` and `q` tell you directly which subtree contains them.
+</Accordion>
+
+<Accordion title="Hint 2: Find the split point">
+Starting at `curr = root`: if both `p.val < curr.val` and `q.val < curr.val`, the LCA must be in `curr.left`. If both `p.val > curr.val` and `q.val > curr.val`, move to `curr.right`.
+</Accordion>
+
+<Accordion title="Hint 3: When paths diverge">
+The first node where `p` and `q` lie on different sides (or one of them equals `curr`) is the LCA. An iterative loop takes `O(h)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

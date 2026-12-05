@@ -1,0 +1,64 @@
+---
+title: "Check if a number is a power of 2"
+description: "Determine whether a given integer is an exact power of two in O(1) time using bit manipulation."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 209
+leetcode_url: https://leetcode.com/problems/power-of-two/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, return `true` if it is a power of two; otherwise, return `false`.
+
+An integer `n` is a power of two if there exists an integer `x` such that `n == 2^x`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 16
+Output: true
+Explanation: 2^4 = 16.
+```
+
+### Example 2
+
+```text
+Input:  n = 18
+Output: false
+```
+
+**Constraints:**
+- `-2^31 <= n <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Look at the binary representation of powers of 2">
+Positive powers of 2 (`1, 2, 4, 8, 16, ...`) in binary are `1, 10, 100, 1000, 10000, ...` - each has **exactly one** set bit (`1`).
+</Accordion>
+
+<Accordion title="Hint 2: What happens when you subtract 1?">
+Subtracting `1` from a positive integer clears its rightmost set bit and turns all trailing `0` bits into `1`s. For a power of 2, `n` and `n - 1` share no set bits at all.
+</Accordion>
+
+<Accordion title="Hint 3: Handle non-positive values carefully">
+Check `n > 0 && (n & (n - 1)) == 0`. Guarding `n > 0` ensures `0` and negative numbers (including `-2^31`, where `n - 1` overflows) are correctly rejected.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Given an array of 2D points and an integer k, return the k points 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 108
 leetcode_url: https://leetcode.com/problems/k-closest-points-to-origin/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Explanation: The answer [[-2, 4], [3, 3]] would also be accepted.
 
 ## Hints
 
-<Accordion title="Hint 1 — Compare Squared Distances">
+<Accordion title="Hint 1: Compare Squared Distances">
 Because square root is strictly increasing for non-negative numbers, comparing `x^2 + y^2` gives the exact same ordering as `sqrt(x^2 + y^2)` without floating-point precision issues.
 </Accordion>
 
-<Accordion title="Hint 2 — Max-Heap of Size k">
+<Accordion title="Hint 2: Max-Heap of Size k">
 Maintain a max-heap ordered by squared distance `x^2 + y^2`. Push each point into the heap, and whenever `heap.size() > k`, poll the farthest point. This runs in `O(n log k)` time and `O(k)` space.
 </Accordion>
 
-<Accordion title="Hint 3 — Quickselect for Average O(n) Time">
+<Accordion title="Hint 3: Quickselect for Average O(n) Time">
 If `n` is large and `k` is not small, Quickselect (partitioning around a random pivot by squared distance) finds the `k` closest points in `O(n)` average time and `O(1)` extra space.
 </Accordion>
 

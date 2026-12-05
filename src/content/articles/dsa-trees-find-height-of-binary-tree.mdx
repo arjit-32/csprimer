@@ -1,0 +1,71 @@
+---
+title: "Find height of binary tree"
+description: "Compute the maximum depth (height) of a binary tree as the number of nodes along the longest root-to-leaf path."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 482
+leetcode_url: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return its **maximum height** (maximum depth).
+
+A binary tree's height is defined here as the number of nodes along the longest path from the `root` node down to the farthest leaf node. An empty tree (`root == null`) has a height of `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+
+Output: 3
+Explanation: The longest root-to-leaf paths are 3 -> 20 -> 15 and 3 -> 20 -> 7, each containing 3 nodes.
+```
+
+### Example 2
+
+```text
+Input:  root = [1, null, 2]
+Output: 2
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 10^4`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Recursive Subproblem Definition">
+The height of a subtree rooted at `node` depends directly on the heights of its left and right subtrees: if `node == null`, its height is `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Combine Left and Right Heights">
+For any non-null node, compute `leftHeight = height(node.left)` and `rightHeight = height(node.right)`, then return `1 + Math.max(leftHeight, rightHeight)`.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative BFS Alternative & Complexity">
+You can also count levels using a queue (BFS). Both recursive DFS and iterative BFS run in `O(n)` time; DFS uses `O(h)` call-stack space where `h` is the tree height (`O(n)` worst case for a skewed tree).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

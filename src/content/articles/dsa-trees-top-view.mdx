@@ -1,0 +1,86 @@
+---
+title: "Top view"
+description: "Return the nodes visible when viewing a binary tree from directly above, ordered from leftmost to rightmost horizontal distance."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 499
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return its **top view** ordered from the leftmost horizontal distance to the rightmost horizontal distance.
+
+Assign horizontal distance `hd = 0` to `root`. Moving to a left child changes `hd` to `hd - 1`, and moving to a right child changes `hd` to `hd + 1`. A node is visible in the top view if it is the **shallowest (topmost)** node at its horizontal distance `hd`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 3, 4, 5, 6, 7]
+          1 (hd=0)
+         / \
+   (hd=-1) 2 3 (hd=1)
+       / \   / \
+      4   5 6   7
+
+Output: [4, 2, 1, 3, 7]
+Explanation:
+- hd = -2: 4
+- hd = -1: 2
+- hd =  0: 1 (masks 5 and 6)
+- hd =  1: 3
+- hd =  2: 7
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 3, null, 4, null, null, null, 5, null, 6]
+          1
+         / \
+        2   3
+         \
+          4
+           \
+            5
+             \
+              6
+
+Output: [2, 1, 3, 6]
+Explanation: Node 6 reaches hd = 2, which is not covered by any shallower node.
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 10^4`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why BFS Beats Plain DFS Here">
+In BFS (level-order traversal), nodes are visited in strictly non-decreasing order of depth. Therefore, the **very first time** a horizontal distance `hd` is encountered during BFS, that node is guaranteed to be the topmost node for that `hd`.
+</Accordion>
+
+<Accordion title="Hint 2: Track (Node, hd) Pairs and Min/Max Bounds">
+Push `(root, 0)` into a queue and store the first seen value for each `hd` in a `Map<Integer, Integer>` (only insert if `!map.containsKey(hd)`). Track `minHd` and `maxHd` as you go so you can collect results from `minHd` to `maxHd` without needing a `TreeMap` sort.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Using a `HashMap` with `minHd` and `maxHd` bounds gives `O(n)` time and `O(n)` space. (Using a `TreeMap` instead takes `O(n log n)` time.)
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Locate a target value in a rotated sorted array of distinct intege
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 62
 leetcode_url: https://leetcode.com/problems/search-in-rotated-sorted-array/
 draft: false
 featured: false
@@ -49,15 +50,15 @@ Output: -1
 
 ## Hints
 
-<Accordion title="Hint 1 — One Half Is Always Sorted">
+<Accordion title="Hint 1: One Half Is Always Sorted">
 When you split `[left, right]` at `mid`, at least one of `[left, mid]` or `[mid, right]` is guaranteed to be strictly sorted in ascending order.
 </Accordion>
 
-<Accordion title="Hint 2 — Identify Which Half Is Sorted">
+<Accordion title="Hint 2: Identify Which Half Is Sorted">
 Check if `nums[left] <= nums[mid]`. If true, the left half `[left, mid]` is sorted; otherwise, the right half `[mid, right]` is sorted.
 </Accordion>
 
-<Accordion title="Hint 3 — Decide Whether Target Lies in the Sorted Half">
+<Accordion title="Hint 3: Decide Whether Target Lies in the Sorted Half">
 If the left half is sorted, check whether `nums[left] <= target && target < nums[mid]` to set `right = mid - 1`, or else set `left = mid + 1`. Symmetrically, if the right half is sorted, check `nums[mid] < target && target <= nums[right]` to set `left = mid + 1`, or else set `right = mid - 1`.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Find any peak element strictly greater than its neighbors in an ar
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 63
 leetcode_url: https://leetcode.com/problems/find-peak-element/
 draft: false
 featured: false
@@ -49,15 +50,15 @@ Explanation: Your function can return either index number 1 where the peak eleme
 
 ## Hints
 
-<Accordion title="Hint 1 — Follow the Upward Slope">
+<Accordion title="Hint 1: Follow the Upward Slope">
 Because both ends outside the array are treated as `-infinity` and adjacent elements are never equal, moving in the direction of a strictly larger neighbor must eventually reach a peak.
 </Accordion>
 
-<Accordion title="Hint 2 — Compare nums[mid] with nums[mid + 1]">
+<Accordion title="Hint 2: Compare nums[mid] with nums[mid + 1]">
 If `nums[mid] < nums[mid + 1]`, the array is rising to the right, so at least one peak is guaranteed to exist in `[mid + 1, right]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Binary Search Convergence">
+<Accordion title="Hint 3: Binary Search Convergence">
 Maintain `left = 0` and `right = nums.length - 1`. While `left < right`, if `nums[mid] < nums[mid + 1]`, set `left = mid + 1`; otherwise set `right = mid`. When `left == right`, `left` is a peak index.
 </Accordion>
 

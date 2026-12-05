@@ -1,0 +1,64 @@
+---
+title: "Counting Sort"
+description: "Sort an array of bounded integers in linear time by counting frequencies of each distinct value."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 329
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n` whose elements lie within a small known range `[minVal, maxVal]`, sort the array in non-decreasing order using Counting Sort and return the sorted array.
+
+Instead of comparing elements pairwise, count how many times each value occurs and use prefix sums to place every element into its sorted position.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 2, 2, 8, 3, 3, 1]
+Output: [1, 2, 2, 3, 3, 4, 8]
+Explanation: Counting frequencies of values 1..8 and accumulating prefix counts yields the exact output positions in linear time.
+```
+
+### Example 2
+
+```text
+Input:  nums = [-2, 3, 0, -2, 1]
+Output: [-2, -2, 0, 1, 3]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `maxVal - minVal <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Shifting Negative Numbers">
+Compute `minVal` and `maxVal`, then allocate a `count` array of size `k = maxVal - minVal + 1`. Map any value `x` to index `x - minVal`.
+</Accordion>
+
+<Accordion title="Hint 2: Preserving Stability via Prefix Sums">
+Turn `count` into prefix sums (`count[i] += count[i - 1]`). Then iterate `nums` from right to left (`n - 1` down to `0`), decrement `count[nums[i] - minVal]`, and place `nums[i]` at that index in the output array.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity and Trade-offs">
+Counting Sort runs in `O(n + k)` time and `O(n + k)` space, where `k = maxVal - minVal + 1`. It is non-comparison-based and stable, but impractical when `k` is huge compared to `n`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Find two numbers in a 1-indexed sorted array that add up to a spec
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 31
 leetcode_url: https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/
 draft: false
 featured: false
@@ -59,15 +60,15 @@ Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We ret
 
 ## Hints
 
-<Accordion title="Hint 1 — Exploit Sorted Order">
+<Accordion title="Hint 1: Exploit Sorted Order">
 Because `numbers` is sorted, a hash map is unnecessary. Place `left = 0` at the smallest value and `right = numbers.length - 1` at the largest value.
 </Accordion>
 
-<Accordion title="Hint 2 — Shrinking the Search Space">
+<Accordion title="Hint 2: Shrinking the Search Space">
 Compute `sum = numbers[left] + numbers[right]`. If `sum < target`, increment `left` to increase the sum; if `sum > target`, decrement `right` to decrease the sum.
 </Accordion>
 
-<Accordion title="Hint 3 — 1-Based Indexing">
+<Accordion title="Hint 3: 1-Based Indexing">
 Remember to return `[left + 1, right + 1]` when `sum == target`.
 </Accordion>
 

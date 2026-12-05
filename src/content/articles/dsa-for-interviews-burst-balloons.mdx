@@ -4,7 +4,8 @@ description: "Maximize the total coins collected by bursting balloons in an opti
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 171
 leetcode_url: https://leetcode.com/problems/burst-balloons/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: 10
 
 ## Hints
 
-<Accordion title="Hint 1 — Think About the Last Balloon Burst">
+<Accordion title="Hint 1: Think About the Last Balloon Burst">
 Bursting a balloon first changes the adjacency of its neighbors, making subproblems dependent. Instead, pad `nums` with `1` on both ends and ask: which balloon `k` is burst LAST in the open interval `(left, right)`?
 </Accordion>
 
-<Accordion title="Hint 2 — Independent Subproblems">
+<Accordion title="Hint 2: Independent Subproblems">
 If `k` is the last balloon burst inside `(left, right)`, then all balloons in `(left, k)` and `(k, right)` have already been burst. Therefore, `k`'s immediate remaining neighbors at the moment it bursts are guaranteed to be `padded[left]` and `padded[right]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Interval DP Recurrence">
+<Accordion title="Hint 3: Interval DP Recurrence">
 Let `dp[left][right]` be the maximum coins obtained from bursting all balloons strictly between `left` and `right`. Then `dp[left][right] = max over (left < k < right) of (padded[left] * padded[k] * padded[right] + dp[left][k] + dp[k][right])`.
 </Accordion>
 

@@ -1,0 +1,69 @@
+---
+title: "Course Schedule — cycle detection"
+description: "Determine if it is possible to finish all courses given prerequisite pairs by checking for cycles in a directed graph."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 568
+leetcode_url: https://leetcode.com/problems/course-schedule/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There are a total of `numCourses` courses you have to take, labeled from `0` to `numCourses - 1`. You are given an array `prerequisites` where `prerequisites[i] = [ai, bi]` indicates that you must take course `bi` first if you want to take course `ai`.
+
+Return `true` if you can finish all courses. Otherwise, return `false`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  numCourses = 2, prerequisites = [[1, 0]]
+Output: true
+Explanation: There are 2 courses. Take course 0 first, then course 1.
+```
+
+### Example 2
+
+```text
+Input:  numCourses = 2, prerequisites = [[1, 0], [0, 1]]
+Output: false
+Explanation: Course 1 requires course 0, and course 0 requires course 1, forming a cycle.
+```
+
+**Constraints:**
+- `1 <= numCourses <= 2000`
+- `0 <= prerequisites.length <= 5000`
+- `prerequisites[i].length == 2`
+- `0 <= ai, bi < numCourses`
+- All pairs `[ai, bi]` are unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Model prerequisites as a directed graph">
+Treat each course as a vertex and each prerequisite `[a, b]` as a directed edge `b -> a` (meaning `b` must come before `a`). Finishing all courses is possible if and only if this directed graph has no cycle.
+</Accordion>
+
+<Accordion title="Hint 2: Choose DFS or Kahn's BFS">
+You can detect a cycle either using DFS with a recursion stack (`0/1/2` state coloring) or using Kahn's topological sort algorithm by tracking in-degrees.
+</Accordion>
+
+<Accordion title="Hint 3: Early check with Kahn's algorithm">
+In Kahn's algorithm, repeatedly pop nodes with `inDegree == 0` and decrement neighbors' in-degrees. If the count of processed courses equals `numCourses`, return `true`; otherwise, a cycle prevents completing the rest.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

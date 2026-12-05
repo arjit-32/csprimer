@@ -1,0 +1,63 @@
+---
+title: "Find intersection of two arrays"
+description: "Return the unique elements that appear in both given integer arrays."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 338
+leetcode_url: https://leetcode.com/problems/intersection-of-two-arrays/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integer arrays `nums1` and `nums2`, return an array of their intersection. Each element in the result must be unique, and you may return the result in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums1 = [1, 2, 2, 1], nums2 = [2, 2]
+Output: [2]
+Explanation: 2 is the only unique element common to both arrays.
+```
+
+### Example 2
+
+```text
+Input:  nums1 = [4, 9, 5], nums2 = [9, 4, 9, 8, 4]
+Output: [9, 4]
+```
+
+**Constraints:**
+- `1 <= nums1.length, nums2.length <= 1000`
+- `0 <= nums1[i], nums2[i] <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Deduplicate the first array">
+Insert all elements of `nums1` into a `HashSet` so membership checks take `O(1)` average time.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid duplicates in the output">
+When scanning `nums2`, if an element exists in the first set, add it to a second `resultSet` (or remove it from the first set immediately) so it is never added twice.
+</Accordion>
+
+<Accordion title="Hint 3: Optimize space slightly">
+Always build the initial `HashSet` from the smaller of `nums1` and `nums2` to minimize memory usage while keeping time complexity at `O(n + m)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

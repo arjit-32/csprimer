@@ -1,0 +1,65 @@
+---
+title: "Evaluate Infix expression"
+description: "Evaluate a mathematical expression in standard infix notation with operators and parentheses."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 419
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s` representing a valid arithmetic expression in infix notation, evaluate it and return its integer value.
+
+The expression may contain non-negative integers, spaces, `'+'`, `'-'`, `'*'`, `'/'`, and parentheses `'('` and `')'`. Integer division should truncate toward zero.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "2*(5+5*2)/3+(6/2+8)"
+Output: 21
+Explanation: 2*(15)/3 + (3+8) = 10 + 11 = 21.
+```
+
+### Example 2
+
+```text
+Input:  s = " 3+5 / 2 "
+Output: 5
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^4`
+- `s` consists of digits, `'+'`, `'-'`, `'*'`, `'/'`, `'('`, `')'`, and spaces `' '`
+- Every intermediate and final result fits in a signed 32-bit integer
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Two Stacks: Values and Operators">
+Maintain one stack `values` for integers and another stack `ops` for operators and `'('`. Parse multi-digit numbers completely before pushing them onto `values`.
+</Accordion>
+
+<Accordion title="Hint 2: Eager Evaluation by Precedence">
+Before pushing a new operator `op`, repeatedly pop the top operator from `ops` and apply it to the top two values from `values` as long as the top of `ops` is not `'('` and has precedence greater than or equal to `op`.
+</Accordion>
+
+<Accordion title="Hint 3: Closing Parentheses and Cleanup">
+When encountering `')'`, apply operators until `'('` is popped. After scanning the entire string, apply any remaining operators in `ops` to finish in `O(n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

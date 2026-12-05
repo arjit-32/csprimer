@@ -4,7 +4,8 @@ description: "Find the next greater element for every element in a circular inte
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 77
 leetcode_url: https://leetcode.com/problems/next-greater-element-ii/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: [2,3,4,-1,4]
 
 ## Hints
 
-<Accordion title="Hint 1 — Simulate Circularity by Doubling the Pass">
+<Accordion title="Hint 1: Simulate Circularity by Doubling the Pass">
 Instead of concatenating a copy of `nums`, iterate `i` from `0` to `2 * n - 1` and access elements via `nums[i % n]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Monotonic Decreasing Stack of Indices">
+<Accordion title="Hint 2: Monotonic Decreasing Stack of Indices">
 Keep a stack of indices (from the first pass, `i < n`) whose next greater element has not yet been found.
 </Accordion>
 
-<Accordion title="Hint 3 — Pop When a Larger Element Appears">
+<Accordion title="Hint 3: Pop When a Larger Element Appears">
 Initialize `result` with `-1`. At step `i`, while `nums[i % n] > nums[stack.peek()]`, pop and record `nums[i % n]` as its answer. Only push `i` onto the stack when `i < n`.
 </Accordion>
 

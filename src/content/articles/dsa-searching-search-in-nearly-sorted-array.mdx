@@ -1,0 +1,65 @@
+---
+title: "Search in nearly sorted array"
+description: "Search for a target element in a nearly sorted array where elements may be shifted by at most one index."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 310
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A **nearly sorted** (almost sorted) array is an array where every element that belongs at index `i` in the fully sorted array can be found at index `i - 1`, `i`, or `i + 1`.
+
+Given a nearly sorted integer array `nums` and an integer `target`, return the index of `target` if it exists in `nums`, or `-1` otherwise. Aim for `O(log n)` time complexity.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 3, 40, 20, 50, 80, 70], target = 40
+Output: 2
+Explanation: Element 40 is present at index 2 (its sorted position would be 3).
+```
+
+### Example 2
+
+```text
+Input:  nums = [10, 3, 40, 20, 50, 80, 70], target = 90
+Output: -1
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^9 <= nums[i], target <= 10^9`
+- Every element is displaced by at most 1 position from its sorted index
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Check Three Positions Around Mid">
+In standard binary search you only check `nums[mid]`. Here, `target` could sit at `mid`, `mid - 1` (if `mid - 1 >= low`), or `mid + 1` (if `mid + 1 <= high`).
+</Accordion>
+
+<Accordion title="Hint 2: Step Boundaries by Two">
+Since `mid - 1`, `mid`, and `mid + 1` have already been checked, if `target < nums[mid]` you can safely set `high = mid - 2`; otherwise set `low = mid + 2`.
+</Accordion>
+
+<Accordion title="Hint 3: Why Stepping by Two Is Safe">
+Because any element strictly smaller than `nums[mid]` cannot be beyond index `mid + 1`, skipping `mid - 1` and `mid + 1` after checking them preserves correctness and achieves `O(log n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

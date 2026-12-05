@@ -4,7 +4,8 @@ description: "Determine whether a string can be segmented into a sequence of one
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 153
 leetcode_url: https://leetcode.com/problems/word-break/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Boolean Prefix DP">
+<Accordion title="Hint 1: Boolean Prefix DP">
 Define `dp[i]` as `true` if the prefix `s[0..i - 1]` can be segmented into dictionary words, with `dp[0] = true`.
 </Accordion>
 
-<Accordion title="Hint 2 — Transition Check">
+<Accordion title="Hint 2: Transition Check">
 For each end index `i` from `1` to `s.length()`, `dp[i]` is `true` if there exists any split point `j < i` such that `dp[j]` is `true` and `s.substring(j, i)` is in the dictionary set.
 </Accordion>
 
-<Accordion title="Hint 3 — Pruning by Word Length">
+<Accordion title="Hint 3: Pruning by Word Length">
 Put all dictionary words into a `HashSet` for `O(1)` average lookup, and only test split points `j` where `i - j` does not exceed the maximum word length in `wordDict`.
 </Accordion>
 

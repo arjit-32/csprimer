@@ -1,0 +1,62 @@
+---
+title: "Find first non-repeating element"
+description: "Return the first element in an array whose total frequency is equal to one."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 334
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n`, find the first element (scanning from left to right) that appears exactly once in the entire array. If no such non-repeating element exists, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [9, 4, 9, 6, 7, 4]
+Output: 6
+Explanation: 9 and 4 repeat, while 6 is the first element from the left with a frequency of 1.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 5, 3, 5]
+Output: -1
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why one pass is tricky">
+When you see an element at index `0`, you cannot immediately tell whether it will appear again later in the array.
+</Accordion>
+
+<Accordion title="Hint 2: Two-pass hashing">
+In the first pass, store the frequency of every element in a hash map.
+</Accordion>
+
+<Accordion title="Hint 3: Preserve original array order">
+In the second pass, iterate over `nums` from index `0` to `n - 1` (not over the hash map keys) and return the first `nums[i]` whose count in the map is `1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

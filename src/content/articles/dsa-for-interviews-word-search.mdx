@@ -4,7 +4,8 @@ description: "Determine whether a given word exists in a 2D character grid by mo
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 122
 leetcode_url: https://leetcode.com/problems/word-search/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Start DFS from Every Matching Cell">
+<Accordion title="Hint 1: Start DFS from Every Matching Cell">
 Scan every cell `(r, c)` in the board. Whenever `board[r][c] == word.charAt(0)`, launch a DFS trying to match `word` starting at index `0`.
 </Accordion>
 
-<Accordion title="Hint 2 — Mark Visited Cells In-Place and Backtrack">
+<Accordion title="Hint 2: Mark Visited Cells In-Place and Backtrack">
 To avoid revisiting a cell in the current path without allocating a separate `visited` matrix, temporarily overwrite `board[r][c]` with a sentinel like `'#'` before recursing to its 4 neighbors, then restore the original character afterward.
 </Accordion>
 
-<Accordion title="Hint 3 — Pruning Tricks for Speed">
+<Accordion title="Hint 3: Pruning Tricks for Speed">
 Before starting DFS, check that the board actually contains at least as many occurrences of every character as `word` requires. If `word` starts with a character that appears more frequently on the board than `word`'s last character, reversing `word` can dramatically shrink the search tree.
 </Accordion>
 

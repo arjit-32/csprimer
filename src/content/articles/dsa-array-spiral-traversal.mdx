@@ -1,0 +1,65 @@
+---
+title: "Spiral traversal"
+description: "Return all elements of a 2D matrix in clockwise spiral order starting from the top-left corner."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 260
+leetcode_url: https://leetcode.com/problems/spiral-matrix/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer `matrix`, return all elements of the `matrix` in **clockwise spiral order** starting from `matrix[0][0]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 2, 3, 6, 9, 8, 7, 4, 5]
+Explanation: Moving right across row 0, down column 2, left across row 2, up to (1,0), and ending at (1,1).
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+Output: [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+```
+
+**Constraints:**
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= m, n <= 10`
+- `-100 <= matrix[i][j] <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Maintain Four Boundaries">
+Keep four pointers: `top = 0`, `bottom = m - 1`, `left = 0`, and `right = n - 1` representing the unvisited submatrix.
+</Accordion>
+
+<Accordion title="Hint 2: Shrink Boundaries Layer by Layer">
+In each iteration of `while (top <= bottom && left <= right)`, traverse top row left-to-right (`top++`), right column top-to-bottom (`right--`), bottom row right-to-left (`bottom--`), and left column bottom-to-top (`left++`).
+</Accordion>
+
+<Accordion title="Hint 3: Guard Against Duplicate Middle Rows or Columns">
+Before traversing the bottom row, verify `top <= bottom`; before traversing the left column, verify `left <= right`. This prevents double-counting on rectangular matrices.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

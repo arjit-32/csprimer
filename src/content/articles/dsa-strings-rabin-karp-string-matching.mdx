@@ -1,0 +1,66 @@
+---
+title: "Rabin–Karp string matching"
+description: "Search for all occurrences of a pattern in a text using rolling hashes in expected linear time."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 371
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a text string `text` of length `n` and a pattern string `pattern` of length `m`, use the **Rabin-Karp algorithm** to find and return all starting indices (`0`-indexed) where `pattern` occurs as a substring of `text`.
+
+If `pattern` does not appear in `text`, return an empty list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  text = "ababcabcabababd", pattern = "ababd"
+Output: [10]
+Explanation: "ababd" starts at index 10 in text.
+```
+
+### Example 2
+
+```text
+Input:  text = "aaaaa", pattern = "aa"
+Output: [0, 1, 2, 3]
+Explanation: Overlapping matches are also reported at indices 0, 1, 2, and 3.
+```
+
+**Constraints:**
+- `1 <= m <= n <= 10^5`
+- `text` and `pattern` consist of printable ASCII characters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Represent substrings with a polynomial rolling hash">
+Treat a string of length `m` as a base-`d` number modulo a large prime `q` (for example, `d = 256` and `q = 1000000007`). Compute the hash of `pattern` and the first `m`-character window of `text`.
+</Accordion>
+
+<Accordion title="Hint 2: Slide the window in O(1) time">
+Precompute `h = d^(m - 1) mod q`. When sliding the window from index `i` to `i + 1`, remove the leading character `text[i]` and add the trailing character `text[i + m]`:
+`windowHash = (d * (windowHash - text[i] * h) + text[i + m]) mod q`. Always normalize negative modulo results by adding `q`.
+</Accordion>
+
+<Accordion title="Hint 3: Always verify exact equality on hash match">
+Because two different strings can share the same hash (a spurious hit / hash collision), whenever `windowHash == patternHash`, compare the `m` characters one by one to confirm a true match. Average time is `O(n + m)`, worst-case is `O(n * m)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

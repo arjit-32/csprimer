@@ -4,7 +4,8 @@ description: "Recover a valid character ordering of an alien language from a lex
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 138
 leetcode_url: https://leetcode.com/problems/alien-dictionary/
 draft: false
 featured: false
@@ -49,15 +50,15 @@ Explanation: "z" < "x" and "x" < "z" is a contradiction (cycle), so no valid ord
 
 ## Hints
 
-<Accordion title="Hint 1 — Extract Constraints from Adjacent Words">
+<Accordion title="Hint 1: Extract Constraints from Adjacent Words">
 Compare every adjacent pair `(words[i], words[i + 1])`. Find the first index `j` where `words[i].charAt(j) != words[i + 1].charAt(j)`: that gives a single directed edge `c1 -> c2`, and you must `break` immediately because later characters do not constrain the order.
 </Accordion>
 
-<Accordion title="Hint 2 — Watch the Invalid Prefix Edge Case">
+<Accordion title="Hint 2: Watch the Invalid Prefix Edge Case">
 What if `words[i]` is longer than `words[i + 1]` and `words[i + 1]` is a prefix of `words[i]` (for example, `["abc", "ab"]`)? That violates lexicographical ordering regardless of alphabet, so return `""` immediately! Also ensure every unique character across all words is registered as a vertex, even if it has no edges.
 </Accordion>
 
-<Accordion title="Hint 3 — Topological Sort">
+<Accordion title="Hint 3: Topological Sort">
 Avoid adding duplicate edges (use a `Set` per adjacency entry so `indegree` counts stay accurate), then run Kahn's BFS topological sort (or 3-color DFS). If the output length equals the number of unique characters, return it; otherwise a cycle exists, so return `""`.
 </Accordion>
 

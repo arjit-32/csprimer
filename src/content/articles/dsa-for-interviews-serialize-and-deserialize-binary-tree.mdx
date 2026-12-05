@@ -4,7 +4,8 @@ description: "Design an algorithm to encode a binary tree into a string represen
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 105
 leetcode_url: https://leetcode.com/problems/serialize-and-deserialize-binary-tree/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: []
 
 ## Hints
 
-<Accordion title="Hint 1 — Include Null Markers to Preserve Structure">
+<Accordion title="Hint 1: Include Null Markers to Preserve Structure">
 A single preorder or level-order traversal without null markers is ambiguous. Recording an explicit sentinel (such as `"#"`) for every `null` child uniquely determines the tree from a single traversal.
 </Accordion>
 
-<Accordion title="Hint 2 — Preorder DFS Serialization and Decoding">
+<Accordion title="Hint 2: Preorder DFS Serialization and Decoding">
 In `serialize`, append `node.val + ","` or `"#,"` in preorder using a `StringBuilder`. In `deserialize`, split by `","` and recursively consume tokens with a shared index pointer: if the token is `"#"`, return `null`; otherwise create the node and build its left then right subtree.
 </Accordion>
 
-<Accordion title="Hint 3 — BFS Queue Alternative">
+<Accordion title="Hint 3: BFS Queue Alternative">
 You can also serialize level by level with a queue (emitting `"#"` for null children) and deserialize with a queue by assigning two tokens at a time as the left and right children of each dequeued node. Both run in `O(n)` time.
 </Accordion>
 

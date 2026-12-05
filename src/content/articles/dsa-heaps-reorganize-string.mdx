@@ -1,0 +1,66 @@
+---
+title: "Reorganize string"
+description: "Rearrange the characters of a string so that no two adjacent characters are identical using a max-heap."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 550
+leetcode_url: https://leetcode.com/problems/reorganize-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, rearrange the characters of `s` so that any two adjacent characters are **not** the same.
+
+Return any possible rearrangement of `s`, or return `""` (empty string) if no valid rearrangement exists.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aab"
+Output: "aba"
+Explanation: No two adjacent characters in "aba" are equal.
+```
+
+### Example 2
+
+```text
+Input:  s = "aaab"
+Output: ""
+Explanation: 'a' appears 3 times in a string of length 4, making it impossible to separate all 'a's.
+```
+
+**Constraints:**
+- `1 <= s.length <= 500`
+- `s` consists of lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Feasibility Check">
+If any character has frequency strictly greater than `(s.length() + 1) / 2`, no valid arrangement is possible and you can return `""` immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Greedy Max Heap Pairing">
+Count character frequencies and push `(freq, char)` pairs into a max-heap ordered by `freq`. Pop the top two most frequent characters, append both to the result, decrement their counts, and push back whichever still has `freq > 0`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle the Last Character">
+Alternatively, pop one character at a time while holding the previous character on cooldown until the next step. If a single character remains in the heap at the end, append it if its count is `1`; otherwise return `""`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

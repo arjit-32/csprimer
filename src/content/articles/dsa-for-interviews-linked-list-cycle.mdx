@@ -4,7 +4,8 @@ description: "Determine whether a singly linked list contains a cycle using cons
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 82
 leetcode_url: https://leetcode.com/problems/linked-list-cycle/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Space vs. Pointer Trick">
+<Accordion title="Hint 1: Space vs. Pointer Trick">
 A hash set of visited node references solves this in `O(n)` space, but you can achieve `O(1)` space using two pointers moving at different speeds.
 </Accordion>
 
-<Accordion title="Hint 2 — Floyd's Tortoise and Hare">
+<Accordion title="Hint 2: Floyd's Tortoise and Hare">
 Initialize `slow = head` and `fast = head`. In each iteration, move `slow` by `1` step and `fast` by `2` steps.
 </Accordion>
 
-<Accordion title="Hint 3 — Meeting vs. Reaching Null">
+<Accordion title="Hint 3: Meeting vs. Reaching Null">
 If there is a cycle, `fast` gains `1` step per iteration on `slow` inside the cycle and must eventually equal `slow`. If `fast` or `fast.next` reaches `null`, return `false`.
 </Accordion>
 

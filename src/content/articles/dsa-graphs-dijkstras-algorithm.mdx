@@ -1,0 +1,66 @@
+---
+title: "Dijkstra’s Algorithm"
+description: "Compute the shortest paths from a single source vertex to all vertices in a weighted graph with non-negative edge weights."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 573
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a weighted graph with `V` vertices (numbered `0` to `V - 1`), an adjacency list `adj` where each entry `(v, w)` denotes a directed edge to `v` with non-negative weight `w`, and a source vertex `src`, find the shortest distance from `src` to every vertex in the graph.
+
+If a vertex is unreachable from `src`, its distance should be reported as `-1` (or infinity).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 5, edges = [[0, 1, 2], [0, 2, 4], [1, 2, 1], [1, 3, 7], [2, 4, 3], [3, 4, 1]], src = 0
+Output: [0, 2, 3, 9, 6]
+Explanation: Shortest path to 4 is 0 -> 1 -> 2 -> 4 with total weight 2 + 1 + 3 = 6.
+```
+
+### Example 2
+
+```text
+Input:  V = 3, edges = [[0, 1, 5]], src = 0
+Output: [0, 5, -1]
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 2 * 10^5`
+- `0 <= w <= 10^6` (all edge weights are non-negative)
+- `0 <= src < V`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Greedy choice with non-negative weights">
+Always settle the unvisited vertex with the smallest tentative distance from `src`. Because all edge weights are non-negative, no future path through remaining vertices can produce a shorter distance to it.
+</Accordion>
+
+<Accordion title="Hint 2: Use a min-heap (PriorityQueue)">
+Store `(distance, vertex)` pairs in a min-heap ordered by `distance`. Initialize `dist[src] = 0` and all other `dist[i] = INF`.
+</Accordion>
+
+<Accordion title="Hint 3: Skip stale heap entries and relax neighbors">
+When popping `(d, u)` from the heap, if `d > dist[u]`, skip it. Otherwise, for each neighbor `(v, w)`, if `dist[u] + w < dist[v]`, update `dist[v] = dist[u] + w` and push `(dist[v], v)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Sort array of 0s, 1s, and 2s — Dutch National Flag"
+description: "Sort an array containing only 0s, 1s, and 2s in-place in a single pass using three pointers."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 240
+leetcode_url: https://leetcode.com/problems/sort-colors/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` with `n` objects colored red (`0`), white (`1`), or blue (`2`), sort them **in-place** so that objects of the same color are adjacent, with the colors in the order `0`, `1`, and `2`.
+
+Solve this problem without using a library sort function, and aim for a **single-pass** (`O(n)` time) algorithm using `O(1)` extra space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, 0, 2, 1, 1, 0]
+Output: [0, 0, 1, 1, 2, 2]
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 0, 1]
+Output: [0, 1, 2]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 300`
+- `nums[i]` is either `0`, `1`, or `2`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Counting Approach (Two Passes)">
+A simple two-pass solution counts the occurrences of `0`, `1`, and `2` and overwrites the array. Can you partition the array in a single pass instead?
+</Accordion>
+
+<Accordion title="Hint 2: Three-Way Partitioning Invariants">
+Maintain three pointers `low = 0`, `mid = 0`, and `high = n - 1` with the invariants: `nums[0..low-1]` are all `0`, `nums[low..mid-1]` are all `1`, `nums[mid..high]` are unknown, and `nums[high+1..n-1]` are all `2`.
+</Accordion>
+
+<Accordion title="Hint 3: Pointer Transitions">
+While `mid <= high`: if `nums[mid] == 0`, swap `low` and `mid` and increment both; if `nums[mid] == 1`, increment `mid`; if `nums[mid] == 2`, swap `mid` and `high` and decrement `high` (do not increment `mid` yet because the swapped-in element has not been inspected).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

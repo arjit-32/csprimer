@@ -1,0 +1,62 @@
+---
+title: "Print primary diagonal"
+description: "Extract all elements lying on the main diagonal from top-left to bottom-right of a square matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 247
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `n x n` square integer matrix `matrix`, print or return all elements on its **primary (main) diagonal**, running from the top-left corner `matrix[0][0]` down to the bottom-right corner `matrix[n - 1][n - 1]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 5, 9]
+Explanation: The primary diagonal consists of matrix[0][0]=1, matrix[1][1]=5, and matrix[2][2]=9.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[4, 8], [12, 16]]
+Output: [4, 16]
+```
+
+**Constraints:**
+- `1 <= n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Index Relationship">
+Every element on the primary diagonal has the exact same row and column index: `i == j`.
+</Accordion>
+
+<Accordion title="Hint 2: Single Loop Optimization">
+You do not need nested loops (`O(n^2)`). A single loop with `i` from `0` to `n - 1` accessing `matrix[i][i]` suffices.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Using a single index loop reduces the time complexity to `O(n)` with `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

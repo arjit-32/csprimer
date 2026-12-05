@@ -1,0 +1,65 @@
+---
+title: "Reverse a linked list — recursive"
+description: "Reverse a singly linked list recursively by reversing the tail sublist and re-linking the head."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 386
+leetcode_url: https://leetcode.com/problems/reverse-linked-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, reverse the list using recursion and return the head of the reversed list.
+
+Think about how reversing the sublist starting at `head.next` relates to placing `head` at the very end of that reversed sublist.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4, 5]
+Output: [5, 4, 3, 2, 1]
+Explanation: Recursively reversing [2, 3, 4, 5] yields [5, 4, 3, 2], and node 2 is then linked back to 1.
+```
+
+### Example 2
+
+```text
+Input:  head = []
+Output: []
+```
+
+**Constraints:**
+- `0 <= length of list <= 5000`
+- `-5000 <= Node.val <= 5000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case">
+If `head == null || head.next == null`, the list has zero or one node, so it is already reversed - return `head`.
+</Accordion>
+
+<Accordion title="Hint 2: Trust the Recursive Call">
+Call `ListNode newHead = reverseList(head.next)`. After this call returns, `head.next` is the tail of the reversed sublist.
+</Accordion>
+
+<Accordion title="Hint 3: Flip the Link and Break the Cycle">
+Set `head.next.next = head` so the old next node points back to `head`, then set `head.next = null` to avoid creating a 2-node cycle. Return `newHead`. Complexity: `O(n)` time, `O(n)` call-stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

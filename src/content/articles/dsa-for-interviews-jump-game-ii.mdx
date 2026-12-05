@@ -4,7 +4,8 @@ description: "Find the minimum number of jumps required to reach the last index 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 178
 leetcode_url: https://leetcode.com/problems/jump-game-ii/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: 2
 
 ## Hints
 
-<Accordion title="Hint 1 — BFS Level Analogy">
+<Accordion title="Hint 1: BFS Level Analogy">
 Think of each jump as expanding a BFS layer `[l, r]` of indices reachable with the current number of jumps. The next layer starts right after `r` and ends at the farthest index reachable from any position in `[l, r]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Single-Pass Greedy Window">
+<Accordion title="Hint 2: Single-Pass Greedy Window">
 Maintain `currentEnd` (the end of the range for the current jump count) and `farthest` (the maximum `i + nums[i]` seen so far). Iterate `i` from `0` to `nums.length - 2`.
 </Accordion>
 
-<Accordion title="Hint 3 — When to Increment Jumps">
+<Accordion title="Hint 3: When to Increment Jumps">
 Whenever `i == currentEnd`, you must take another jump: increment `jumps` and set `currentEnd = farthest`. Stop before `nums.length - 1` so you do not count an extra jump after already reaching the last index. This runs in `O(n)` time and `O(1)` space.
 </Accordion>
 

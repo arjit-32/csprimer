@@ -1,0 +1,65 @@
+---
+title: "Reorder list — L0 → Ln → L1 → Ln-1 …"
+description: "Reorder a singly linked list in-place by interleaving nodes from the front and the reversed back half."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 395
+leetcode_url: https://leetcode.com/problems/reorder-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given the `head` of a singly linked list represented as `L0 -> L1 -> ... -> Ln-1 -> Ln`.
+
+Reorder the list in-place so that it takes the form `L0 -> Ln -> L1 -> Ln-1 -> L2 -> Ln-2 -> ...`. You may not modify the values in the list's nodes; only the `next` pointers may be changed.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4]
+Output: [1, 4, 2, 3]
+Explanation: Node 0 (1) is followed by node 3 (4), then node 1 (2), then node 2 (3).
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2, 3, 4, 5]
+Output: [1, 5, 2, 4, 3]
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 5 * 10^4`
+- `1 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Break Into Three Familiar Subproblems">
+You can solve this in `O(n)` time and `O(1)` space by combining three standard linked list operations: find the middle, reverse the second half, and merge alternately.
+</Accordion>
+
+<Accordion title="Hint 2: Split and Reverse">
+Use slow and fast pointers to find the middle node `slow`. Set `second = slow.next`, detach the two halves with `slow.next = null`, and reverse the `second` list.
+</Accordion>
+
+<Accordion title="Hint 3: Interleave Alternating Nodes">
+Maintain pointers `first = head` and `second`. In each step while `second != null`, save `tmp1 = first.next` and `tmp2 = second.next`, link `first.next = second` and `second.next = tmp1`, then advance `first = tmp1` and `second = tmp2`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

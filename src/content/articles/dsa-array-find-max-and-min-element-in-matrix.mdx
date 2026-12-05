@@ -1,0 +1,62 @@
+---
+title: "Find max & min element in matrix"
+description: "Find both the maximum and minimum integer values present in a 2D matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 250
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, find and return both the **maximum** and **minimum** elements present anywhere in the matrix.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[3, 8, 1], [9, 2, 7], [4, 6, 5]]
+Output: max = 9, min = 1
+Explanation: The largest element in the matrix is 9 and the smallest is 1.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[-10, -3], [-25, -1]]
+Output: max = -1, min = -25
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^9 <= matrix[i][j] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Safe Initialization">
+Initialize both `minVal` and `maxVal` to `matrix[0][0]` rather than `0`, because all elements in the matrix might be negative or strictly positive.
+</Accordion>
+
+<Accordion title="Hint 2: Updating Extremes">
+During a standard nested traversal over all cells, update `minVal = Math.min(minVal, matrix[r][c])` and `maxVal = Math.max(maxVal, matrix[r][c])`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Inspecting every cell once takes `O(m * n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

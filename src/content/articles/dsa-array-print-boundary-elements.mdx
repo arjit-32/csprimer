@@ -1,0 +1,63 @@
+---
+title: "Print boundary elements"
+description: "Extract all elements lying on the outer border of a 2D matrix without duplicating corners."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 256
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, print or return all elements that lie on the **outer boundary** of the matrix (the first row, last row, first column, and last column), making sure corner cells or single-row/single-column cells are not printed more than once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+Output: [1, 2, 3, 4, 8, 12, 11, 10, 9, 5]
+Explanation: All outer border cells are included once, excluding the interior elements 6 and 7.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2, 3]]
+Output: [1, 2, 3]
+Explanation: With only one row, every element is on the boundary and should appear only once.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Boundary Condition">
+A cell `(r, c)` lies on the boundary if and only if `r == 0 || r == m - 1 || c == 0 || c == n - 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Handling Edge Cases">
+If you traverse the four sides separately instead of checking the boolean condition, guard against `m == 1` or `n == 1` so you do not print the single row or column twice.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Checking the boundary condition takes `O(m * n)` time, while tracing the four edges directly takes `O(m + n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

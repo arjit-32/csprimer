@@ -4,7 +4,8 @@ description: "Given an integer array nums and an integer k, return true if nums 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 18
 leetcode_url: https://leetcode.com/problems/continuous-subarray-sum/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Remainder Matching">
+<Accordion title="Hint 1: Remainder Matching">
 Just like checking divisibility by `k`, a subarray `(i, j]` has a sum divisible by `k` if and only if `prefix[j] % k == prefix[i] % k`.
 </Accordion>
 
-<Accordion title="Hint 2 — Enforcing Length At Least Two">
+<Accordion title="Hint 2: Enforcing Length At Least Two">
 If `prefix[j] % k` first appeared at index `i`, then the subarray `(i, j]` has length `j - i`. We need `j - i >= 2`.
 </Accordion>
 
-<Accordion title="Hint 3 — Earliest Remainder Index Map">
+<Accordion title="Hint 3: Earliest Remainder Index Map">
 Initialize a `HashMap` with `{0: -1}`. For each index `j`, compute `rem = runningSum % k`. If `rem` is already in the map, check if `j - map.get(rem) >= 2` (and do not overwrite the earlier index!). Otherwise insert `(rem, j)`.
 </Accordion>
 

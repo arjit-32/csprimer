@@ -1,0 +1,61 @@
+---
+title: "Generate all binary strings of length N"
+description: "Generate all binary strings consisting of 0s and 1s of a given length N."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 465
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `N`, generate all binary strings of length `N` (strings containing only `'0'` and `'1'`). Return them in lexicographical order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  N = 2
+Output: ["00", "01", "10", "11"]
+Explanation: All 2^2 = 4 binary strings of length 2 in lexicographical order.
+```
+
+### Example 2
+
+```text
+Input:  N = 3
+Output: ["000", "001", "010", "011", "100", "101", "110", "111"]
+```
+
+**Constraints:**
+- `1 <= N <= 16`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Two Branches per Position">
+At each index `pos` from `0` to `N - 1`, you can append `'0'` or `'1'` to the current prefix.
+</Accordion>
+
+<Accordion title="Hint 2: Lexicographical Order">
+Exploring the `'0'` branch before the `'1'` branch automatically produces all strings in lexicographical order.
+</Accordion>
+
+<Accordion title="Hint 3: Base Case and Complexity">
+When the current string reaches length `N`, add it to the output list and return. Time complexity is `O(N * 2^N)` with `O(N)` recursion stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

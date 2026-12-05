@@ -1,0 +1,65 @@
+---
+title: "Subarray with given sum (positive numbers)"
+description: "Find a contiguous subarray of non-negative or positive integers whose elements add up to a target sum."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 228
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of **positive** integers and a target integer `target`, find a contiguous subarray `nums[l..r]` whose sum equals `target`.
+
+Return the 0-based start and end indices `[l, r]` of the first such subarray found (smallest `l`, then smallest `r`), or `[-1]` if no subarray has sum equal to `target`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3, 7, 5], target = 12
+Output: [1, 3]
+Explanation: nums[1] + nums[2] + nums[3] = 2 + 3 + 7 = 12.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 4, 2, 1, 3, 10, 5], target = 7
+Output: [1, 3]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `1 <= nums[i] <= 10^4`
+- `1 <= target <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Monotonicity of Positive Sums">
+Because every element is positive, adding an element to the right end of a window strictly increases the window sum, and removing an element from the left end strictly decreases it.
+</Accordion>
+
+<Accordion title="Hint 2: Variable-Size Sliding Window">
+Maintain two pointers `left = 0` and `right = 0` along with `windowSum`. Expand `right` and add `nums[right]` to `windowSum`.
+</Accordion>
+
+<Accordion title="Hint 3: Shrink When Sum Exceeds Target">
+While `windowSum > target` and `left <= right`, subtract `nums[left]` and increment `left`. Whenever `windowSum == target`, return `[left, right]`. This runs in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

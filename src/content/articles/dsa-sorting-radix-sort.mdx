@@ -1,0 +1,64 @@
+---
+title: "Radix Sort"
+description: "Sort non-negative integers in linear time relative to digit count by sorting digit by digit from least to most significant."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 330
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of `n` non-negative integers, sort the array in non-decreasing order using the Radix Sort algorithm and return the sorted array.
+
+Process the numbers digit by digit starting from the least significant digit (`exp = 1, 10, 100, ...`) up to the most significant digit of the maximum element.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [170, 45, 75, 90, 802, 24, 2, 66]
+Output: [2, 24, 45, 66, 75, 90, 170, 802]
+Explanation: Sorting stably by the ones place, then tens place, then hundreds place produces the fully sorted array.
+```
+
+### Example 2
+
+```text
+Input:  nums = [9, 105, 0, 12, 5]
+Output: [0, 5, 9, 12, 105]
+```
+
+**Constraints:**
+- `0 <= n <= 10^5`
+- `0 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Stability Is Essential">
+At each digit position `exp`, you must use a stable subroutine (Counting Sort over base `b = 10`) so the ordering established by less significant digits is preserved when two numbers share the same current digit.
+</Accordion>
+
+<Accordion title="Hint 2: Extracting the Current Digit">
+For a given `exp` (`1, 10, 100, ...`), the current digit of `nums[i]` is `(nums[i] / exp) % 10`. Continue while `maxVal / exp > 0` (using `long` for `exp` to avoid overflow when `maxVal` is near `2^31 - 1`).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+With base `b` and `d` digits in the maximum number (`d = floor(log_b(maxVal)) + 1`), Radix Sort takes `O(d * (n + b))` time and `O(n + b)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

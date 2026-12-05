@@ -4,7 +4,8 @@ description: "Check whether a string containing '(', ')', and wildcard '*' chara
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 183
 leetcode_url: https://leetcode.com/problems/valid-parenthesis-string/
 draft: false
 featured: false
@@ -46,17 +47,17 @@ Output: true
 
 ## Hints
 
-<Accordion title="Hint 1 — Track a Range of Open Parentheses">
+<Accordion title="Hint 1: Track a Range of Open Parentheses">
 Because each `'*'` can act as `'('` (`+1`), `')'` (`-1`), or `""` (`0`), the count of unmatched open `'('` characters at any prefix is not a single integer, but a contiguous range `[low, high]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Updating [low, high]">
+<Accordion title="Hint 2: Updating [low, high]">
 - On `'('`: `low++`, `high++`
 - On `')'`: `low--`, `high--`
 - On `'*'`: `low--` (treat as `')'`), `high++` (treat as `'('`)
 </Accordion>
 
-<Accordion title="Hint 3 — Clamping and Validity Checks">
+<Accordion title="Hint 3: Clamping and Validity Checks">
 If `high < 0` at any point, there are too many `')'` even in the best case, so return `false`. Otherwise clamp `low = Math.max(low, 0)` because negative unmatched opens are invalid branches we discard. At the end, return `low == 0`.
 </Accordion>
 

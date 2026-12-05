@@ -1,0 +1,68 @@
+---
+title: "Assign cookies"
+description: "Distribute cookies of given sizes to children with greed factors to maximize the number of content children."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 601
+leetcode_url: https://leetcode.com/problems/assign-cookies/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Assume you are an awesome parent and want to give your children some cookies. However, you should give each child at most one cookie.
+
+Each child `i` has a greed factor `g[i]`, which is the minimum size of a cookie that the child will be content with; and each cookie `j` has a size `s[j]`. If `s[j] >= g[i]`, we can assign cookie `j` to child `i`, and the child will be content.
+
+Your goal is to maximize the number of your content children and output the maximum number.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  g = [1, 2, 3], s = [1, 1]
+Output: 1
+Explanation: You have 3 children and 2 cookies of size 1. Only the child with greed factor 1 can be satisfied.
+```
+
+### Example 2
+
+```text
+Input:  g = [1, 2], s = [1, 2, 3]
+Output: 2
+```
+
+**Constraints:**
+- `1 <= g.length <= 3 * 10^4`
+- `0 <= s.length <= 3 * 10^4`
+- `1 <= g[i], s[j] <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Do Not Waste Large Cookies">
+Satisfying the least greedy child with the smallest cookie that fits leaves larger cookies available for greedier children.
+</Accordion>
+
+<Accordion title="Hint 2: Sort Both Arrays">
+Sort both `g` and `s` in ascending order.
+</Accordion>
+
+<Accordion title="Hint 3: Two Pointers">
+Use pointer `i` for children and `j` for cookies. Always advance `j`; advance `i` only when `s[j] >= g[i]`. Return `i`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

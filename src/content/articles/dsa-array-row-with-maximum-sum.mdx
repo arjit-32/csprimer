@@ -1,0 +1,67 @@
+---
+title: "Row with maximum sum"
+description: "Find the row index (and its sum) that achieves the highest sum of elements in a 2D matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 278
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, find the `0`-based index of the row whose elements have the maximum sum.
+
+If there is a tie between multiple rows with the same maximum sum, return the smallest row index.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: 2
+Explanation:
+Row 0 sum = 6, Row 1 sum = 15, Row 2 sum = 24. Row 2 has the maximum sum.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[-5,-1],[-2,-4]]
+Output: 0
+Explanation:
+Row 0 sum = -6, Row 1 sum = -6. Both tie at -6, so return the smaller index 0.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track Best Sum and Best Index">
+Initialize `maxSum` using a safe sentinel such as `Long.MIN_VALUE` (or compute row `0` sum first) and `bestRow = 0`, because matrix values can be negative.
+</Accordion>
+
+<Accordion title="Hint 2: Sum Each Row Sequentially">
+For each row `i` from `0` to `m - 1`, compute `rowSum` across all columns `0` to `n - 1`. Update `maxSum` and `bestRow` only when `rowSum > maxSum` (strictly greater) to preserve the smallest index on ties.
+</Accordion>
+
+<Accordion title="Hint 3: Watch Out for Integer Overflow">
+Use a `long` accumulator if `n * 10^5` could exceed 32-bit limits in general scenarios. Total complexity is `O(m * n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

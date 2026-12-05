@@ -1,0 +1,63 @@
+---
+title: "Toggle the i-th bit of a number"
+description: "Flip the bit at 0-based index i of a given integer (0 becomes 1 and 1 becomes 0)."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 208
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n` and a 0-based bit position `i` (counting from the least significant bit), toggle (flip) the `i`-th bit of `n` - changing `0` to `1` or `1` to `0` - and return the resulting integer.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 13, i = 2
+Output: 9
+Explanation: 13 in binary is 1101. Toggling bit 2 changes it from 1 to 0, giving 1001 (9).
+```
+
+### Example 2
+
+```text
+Input:  n = 9, i = 2
+Output: 13
+Explanation: 9 in binary is 1001. Toggling bit 2 changes it from 0 to 1, giving 1101 (13).
+```
+
+**Constraints:**
+- `0 <= n <= 2^31 - 1`
+- `0 <= i <= 30`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use bitwise XOR properties">
+Bitwise XOR (`^`) satisfies `x ^ 0 = x` (no change) and `x ^ 1 = ~x` (flips the bit).
+</Accordion>
+
+<Accordion title="Hint 2: Create a single-bit mask">
+Construct `1 << i`, which has `1` at index `i` and `0` everywhere else.
+</Accordion>
+
+<Accordion title="Hint 3: Combine with XOR">
+Compute `n ^ (1 << i)` to flip only the `i`-th bit while leaving all other bits untouched.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "For each query point, determine the size of the smallest interval 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 50
 leetcode_url: https://leetcode.com/problems/minimum-interval-to-include-each-query/
 draft: false
 featured: false
@@ -57,15 +58,15 @@ Explanation:
 
 ## Hints
 
-<Accordion title="Hint 1 — Offline Processing of Queries">
+<Accordion title="Hint 1: Offline Processing of Queries">
 Queries do not have to be answered in their original order as long as we remember each query's original index. Sort both `intervals` (by `left_i`) and the queries (along with their original indices) in ascending order.
 </Accordion>
 
-<Accordion title="Hint 2 — Sweep Line with a Min-Heap">
+<Accordion title="Hint 2: Sweep Line with a Min-Heap">
 As you process each sorted query `q`, push into a min-heap every interval whose `left_i <= q`. Order the heap by interval size `right_i - left_i + 1` (breaking ties by `right_i`).
 </Accordion>
 
-<Accordion title="Hint 3 — Lazy Removal of Expired Intervals">
+<Accordion title="Hint 3: Lazy Removal of Expired Intervals">
 Before reading the top of the heap for query `q`, pop any intervals from the top whose `right_i < q`, because they can never cover `q` or any later larger query. The heap's top element then gives the minimum valid size, or `-1` if empty.
 </Accordion>
 

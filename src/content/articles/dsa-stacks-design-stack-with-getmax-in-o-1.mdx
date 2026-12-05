@@ -1,0 +1,71 @@
+---
+title: "Design stack with getMax in O(1)"
+description: "Design a stack data structure that supports push, pop, top, and getMax in constant time."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 431
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design a stack data structure `MaxStack` that supports standard stack operations along with retrieving the maximum element in `O(1)` time:
+- `push(x)`: Pushes integer `x` onto the stack.
+- `pop()`: Removes the top element from the stack.
+- `top()`: Returns the top element without removing it.
+- `getMax()`: Returns the maximum element currently in the stack in `O(1)` time.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+push(3), push(7), push(5), getMax(), pop(), pop(), getMax()
+Output:
+7, 3
+Explanation: Maximum is 7 while [3, 7, 5] is on the stack; after popping 5 and 7, the maximum becomes 3.
+```
+
+### Example 2
+
+```text
+Input:
+push(10), push(10), getMax(), pop(), getMax()
+Output:
+10, 10
+```
+
+**Constraints:**
+- `-10^9 <= x <= 10^9`
+- `pop`, `top`, and `getMax` are only called when the stack is non-empty
+- Up to `10^5` total operations
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Symmetry with Min Stack">
+Whenever you push a new element `x`, the maximum of the stack either stays the same as before or becomes `x`. Tracking the maximum at each depth lets you restore the previous maximum immediately on `pop()`.
+</Accordion>
+
+<Accordion title="Hint 2: Auxiliary Max Stack or Pair Encoding">
+Store `(value, maxSoFar)` as a node on the stack, or maintain a second `maxStack`. If pushing only when `x >= maxStack.peek()`, be sure to use `>=` so duplicate maximums are popped the correct number of times.
+</Accordion>
+
+<Accordion title="Hint 3: Optional O(1) Auxiliary Space Formula">
+For an advanced `O(1)` extra-space trick, store `2 * x - maxVal` when `x > maxVal` and update `maxVal = x`; on `pop()` of a value greater than `maxVal`, recover the previous maximum as `2 * maxVal - top`. Watch out for 64-bit integer overflow if using this encoding.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

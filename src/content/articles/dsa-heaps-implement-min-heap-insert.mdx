@@ -1,0 +1,65 @@
+---
+title: "Implement Min Heap — insert"
+description: "Implement the insert operation on an array-backed binary Min Heap while restoring the heap property."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 533
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design and implement the `insert(int val)` operation for a `0`-indexed binary Min Heap stored in a dynamic array or fixed-size array.
+
+In a Min Heap, every node's value must be less than or equal to the values of its children. After inserting a new element into the heap, restore the Min Heap property and return the resulting heap array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  initial heap = [2, 5, 8, 10, 12], insert(3)
+Output: [2, 3, 8, 10, 12, 5]
+Explanation: 3 is appended at index 5 (child of 8 at index 2), then sifted up by swapping with 8.
+```
+
+### Example 2
+
+```text
+Input:  initial heap = [4, 7, 9], insert(1)
+Output: [1, 4, 9, 7]
+```
+
+**Constraints:**
+- `0 <= heap.size() <= 10^5`
+- `-10^9 <= val <= 10^9`
+- Inserting one element must run in `O(log n)` time
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Parent and child index formulas">
+For a `0`-indexed array representation, a node at index `i` has its parent at `(i - 1) / 2`, left child at `2 * i + 1`, and right child at `2 * i + 2`.
+</Accordion>
+
+<Accordion title="Hint 2: Where to place the new element initially">
+Append `val` at the end of the array (`index = size - 1`) so the binary tree stays complete.
+</Accordion>
+
+<Accordion title="Hint 3: Sift up (bubble up)">
+While `i > 0` and `heap[i] < heap[(i - 1) / 2]`, swap `heap[i]` with its parent and update `i = (i - 1) / 2`. This restores the heap invariant in `O(log n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "0/1 Knapsack"
+description: "Maximize the total value of items placed into a knapsack of fixed capacity when each item can be taken at most once."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 655
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` items, where the `i`-th item has weight `wt[i]` and value `val[i]`, along with a knapsack of maximum weight capacity `W`.
+
+Each item can either be taken completely (`1`) or left behind (`0`) - you cannot break an item or take it multiple times. Find the maximum total value you can carry in the knapsack without exceeding capacity `W`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  W = 4, val = [1, 2, 3], wt = [4, 5, 1]
+Output: 3
+Explanation: Choose the item with weight 1 and value 3 (total weight 1 <= 4).
+```
+
+### Example 2
+
+```text
+Input:  W = 50, val = [60, 100, 120], wt = [10, 20, 30]
+Output: 220
+Explanation: Choose items of weights 20 and 30 for value 100 + 120 = 220.
+```
+
+**Constraints:**
+- `1 <= n <= 1000`
+- `1 <= W <= 1000`
+- `1 <= wt[i], val[i] <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Include or Exclude Choice">
+For item `i` and remaining capacity `w`: if `wt[i] > w`, you must skip item `i`. Otherwise, take the maximum of skipping it or including it (`val[i]` + best value with remaining capacity `w - wt[i]` using earlier items).
+</Accordion>
+
+<Accordion title="Hint 2: 2D DP Table">
+Define `dp[i][w]` as the maximum value achievable using the first `i` items with capacity `w`. Transition: `dp[i][w] = max(dp[i - 1][w], val[i - 1] + dp[i - 1][w - wt[i - 1]])` when `wt[i - 1] <= w`.
+</Accordion>
+
+<Accordion title="Hint 3: 1D Space Optimization (Reverse Loop)">
+You can compress `dp` to a 1D array of size `W + 1`. Crucially, iterate `w` **downward** from `W` to `wt[i]` so each item is considered at most once and you don't overwrite values needed for the current row.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

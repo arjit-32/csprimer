@@ -1,0 +1,67 @@
+---
+title: "Delete a node in BST — one child"
+description: "Delete a node that has exactly one child from a Binary Search Tree by bypassing it with its child."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 512
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and a target integer `key` whose node has **at most one child** (specifically focusing on the one-child case, where either `left == null` or `right == null`), delete the node with value `key` and return the updated root while preserving the BST property.
+
+If `key` does not exist in the tree, return the tree unchanged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [5, 3, 7, 2, null, null, 8], key = 3
+Output: [5, 2, 7, null, null, null, 8]
+Explanation: Node 3 has only one child (2). Replacing 3 with 2 preserves the BST ordering.
+```
+
+### Example 2
+
+```text
+Input:  root = [5, null, 8, 6, 9], key = 5
+Output: [8, 6, 9]
+Explanation: The root 5 has only a right child (8). Removing 5 makes 8 the new root.
+```
+
+**Constraints:**
+- The number of nodes in the tree is in the range `[0, 10^4]`
+- `-10^5 <= Node.val <= 10^5`
+- All values in the BST are unique
+- If `key` exists in the BST, it has at most one non-null child
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Search for key recursively or with a parent pointer">
+Use standard BST search: go left if `key < curr.val`, or right if `key > curr.val`.
+</Accordion>
+
+<Accordion title="Hint 2: Bypass the deleted node with its sole child">
+When `curr.val == key`: if `curr.left == null`, return `curr.right`; if `curr.right == null`, return `curr.left`.
+</Accordion>
+
+<Accordion title="Hint 3: Why the BST invariant still holds">
+Every node in `curr`'s single child subtree lies on the same side of `curr`'s parent as `curr` itself did, so promoting that child directly into `curr`'s slot preserves the BST ordering everywhere.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,74 @@
+---
+title: "Maximum in every window of size K"
+description: "Find the maximum element inside every contiguous sliding window of size K across an integer array in linear time."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 442
+leetcode_url: https://leetcode.com/problems/sliding-window-maximum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums` and an integer `k`, there is a sliding window of size `k` moving from the very left of the array to the very right. You can only see the `k` numbers in the window. Each time the sliding window moves right by one position, record the maximum value in the current window.
+
+Return an array containing the maximum for every window of size `k`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3
+Output: [3, 3, 5, 5, 6, 7]
+Explanation:
+Window position                Max
+---------------               -----
+[1  3  -1] -3  5  3  6  7       3
+ 1 [3  -1  -3] 5  3  6  7       3
+ 1  3 [-1  -3  5] 3  6  7       5
+ 1  3  -1 [-3  5  3] 6  7       5
+ 1  3  -1  -3 [5  3  6] 7       6
+ 1  3  -1  -3  5 [3  6  7]      7
+```
+
+### Example 2
+
+```text
+Input:  nums = [1], k = 1
+Output: [1]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+- `1 <= k <= nums.length`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Naive or Heap Approaches Are Slower">
+Scanning each window takes `O(n * k)` time, and using a max-heap takes `O(n log k)`. Can we discard elements that can never become a future window maximum?
+</Accordion>
+
+<Accordion title="Hint 2: Monotonic Decreasing Deque">
+Store array indices in a `Deque` such that their corresponding values are strictly decreasing from front to back. Before pushing index `i`, pop all indices from the back whose values are `<= nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Window Expiration">
+At index `i`, if the index at the front of the deque is `<= i - k`, remove it from the front because it has slid out of the window. Once `i >= k - 1`, `nums[deque.peekFirst()]` is the maximum for the current window.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

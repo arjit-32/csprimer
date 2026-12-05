@@ -4,7 +4,8 @@ description: "Given two strings s and t, return true if t is an anagram of s, an
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 2
 leetcode_url: https://leetcode.com/problems/valid-anagram/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Quick Length Check">
+<Accordion title="Hint 1: Quick Length Check">
 If `s` and `t` have different lengths, they cannot be anagrams. Return `false` immediately.
 </Accordion>
 
-<Accordion title="Hint 2 — Sorting vs. Frequency Counting">
+<Accordion title="Hint 2: Sorting vs. Frequency Counting">
 Sorting both strings takes `O(n log n)` time, whereas counting character frequencies in a fixed-size array of length `26` takes `O(n)` time and `O(1)` space.
 </Accordion>
 
-<Accordion title="Hint 3 — Single Counter Array">
+<Accordion title="Hint 3: Single Counter Array">
 Increment the count for each character in `s` and decrement for each character in `t`. At the end, every entry in the `26`-element array should be `0`.
 </Accordion>
 

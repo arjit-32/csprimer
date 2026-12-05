@@ -4,7 +4,8 @@ description: "Find the extra edge in an undirected graph that transforms a tree 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 139
 leetcode_url: https://leetcode.com/problems/redundant-connection/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Output: [1,4]
 
 ## Hints
 
-<Accordion title="Hint 1 — Detecting the Cycle">
+<Accordion title="Hint 1: Detecting the Cycle">
 A tree with `n` vertices has `n - 1` edges and zero cycles. Adding one more edge creates exactly one cycle, and removing any edge on that cycle restores a tree.
 </Accordion>
 
-<Accordion title="Hint 2 — Union-Find (Disjoint Set Union)">
+<Accordion title="Hint 2: Union-Find (Disjoint Set Union)">
 Process edges sequentially using a Disjoint Set Union (DSU) structure. Before uniting two endpoints, check if they already share the same root representative.
 </Accordion>
 
-<Accordion title="Hint 3 — Choosing the Last Edge">
+<Accordion title="Hint 3: Choosing the Last Edge">
 The very first edge encountered during a left-to-right scan whose endpoints already belong to the same connected component must close the cycle, and since there is only one cycle, it is also the last cycle edge in `edges`.
 </Accordion>
 

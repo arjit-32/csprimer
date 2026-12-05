@@ -1,0 +1,65 @@
+---
+title: "Count trailing zeros in factorial"
+description: "Find the number of trailing zeros in n! without computing the factorial directly."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 192
+leetcode_url: https://leetcode.com/problems/factorial-trailing-zeroes/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, return the number of trailing zeros in `n!`.
+
+Note that `n!` can be astronomically large even for moderate `n`, so you must find the answer mathematically in logarithmic time without computing `n!`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5
+Output: 1
+Explanation: 5! = 120, which has 1 trailing zero.
+```
+
+### Example 2
+
+```text
+Input:  n = 25
+Output: 6
+Explanation: Multiples of 5 contribute 5 factors, and 25 = 5 * 5 contributes 1 extra factor of 5, giving 6 trailing zeros.
+```
+
+**Constraints:**
+- `0 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Where Do Trailing Zeros Come From?">
+A trailing zero is created by a factor of `10 = 2 * 5`. In `n!`, factors of `2` are always more abundant than factors of `5`, so the number of trailing zeros equals the total number of times `5` divides `n!`.
+</Accordion>
+
+<Accordion title="Hint 2: Count Powers of 5">
+Numbers like `25`, `125`, and `625` contribute more than one factor of `5`. Using Legendre's formula, the count is `floor(n/5) + floor(n/25) + floor(n/125) + ...`.
+</Accordion>
+
+<Accordion title="Hint 3: Avoid Overflow in the Loop">
+Instead of multiplying a power `p *= 5` (which can overflow `int` for large `n`), divide `n` repeatedly by `5` while `n >= 5`: `n /= 5; count += n;`. This runs in `O(log5(n))` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

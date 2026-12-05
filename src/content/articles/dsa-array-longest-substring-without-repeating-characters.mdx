@@ -1,0 +1,74 @@
+---
+title: "Longest substring without repeating characters"
+description: "Find the length of the longest substring in a string that contains no duplicate characters."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 232
+leetcode_url: https://leetcode.com/problems/longest-substring-without-repeating-characters/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, find the length of the **longest substring** without repeating characters.
+
+A **substring** is a contiguous non-empty sequence of characters within a string.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abcabcbb"
+Output: 3
+Explanation: The answer is "abc", with length 3.
+```
+
+### Example 2
+
+```text
+Input:  s = "bbbbb"
+Output: 1
+Explanation: The answer is "b", with length 1.
+```
+
+### Example 3
+
+```text
+Input:  s = "pwwkew"
+Output: 3
+Explanation: The answer is "wke", with length 3. Notice "pwke" is a subsequence, not a substring.
+```
+
+**Constraints:**
+- `0 <= s.length <= 5 * 10^4`
+- `s` consists of English letters, digits, symbols, and spaces.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sliding Window Invariant">
+Maintain a window `[left, right]` that always contains unique characters. When adding `s.charAt(right)` introduces a duplicate, move `left` forward until the duplicate is removed.
+</Accordion>
+
+<Accordion title="Hint 2: Track Last Seen Index">
+Instead of advancing `left` one character at a time, store each character's most recent index in an array (`int[128]` for ASCII) or `HashMap<Character, Integer>`.
+</Accordion>
+
+<Accordion title="Hint 3: Jump Left Directly">
+If `c = s.charAt(right)` was last seen at index `prev >= left`, immediately jump `left = prev + 1`. Update `lastSeen[c] = right` and `maxLen = Math.max(maxLen, right - left + 1)` in `O(n)` total time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

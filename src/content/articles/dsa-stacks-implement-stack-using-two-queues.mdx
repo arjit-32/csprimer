@@ -1,0 +1,71 @@
+---
+title: "Implement stack using two queues"
+description: "Implement a LIFO stack supporting push, pop, top, and empty operations using only standard FIFO queues."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 412
+leetcode_url: https://leetcode.com/problems/implement-stack-using-queues/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a Last-In-First-Out (LIFO) stack using only two First-In-First-Out (FIFO) queues. The implemented stack should support all the functions of a normal stack:
+
+- `push(x)`: Pushes element `x` to the top of the stack.
+- `pop()`: Removes the element on the top of the stack and returns it.
+- `top()`: Returns the element on the top of the stack.
+- `empty()`: Returns `true` if the stack is empty, `false` otherwise.
+
+Use only standard queue operations (`offer`/`add`, `poll`/`remove`, `peek`, `size`, and `isEmpty`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  operations = [MyStack(), push(1), push(2), top(), pop(), empty()]
+Output: [null, null, null, 2, 2, false]
+Explanation: After pushing 1 and 2, the most recently pushed element 2 is at the top and is returned by both top() and pop().
+```
+
+### Example 2
+
+```text
+Input:  operations = [MyStack(), push(10), pop(), empty()]
+Output: [null, null, 10, true]
+```
+
+**Constraints:**
+- `1 <= x <= 9`
+- At most `100` calls will be made to `push`, `pop`, `top`, and `empty`
+- All calls to `pop` and `top` are valid
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Making Push Costly (O(n) push, O(1) pop)">
+Keep `q1` in stack order (top element at the front). To `push(x)`, enqueue `x` into `q2`, move all elements from `q1` to `q2`, and then swap the references `q1` and `q2`.
+</Accordion>
+
+<Accordion title="Hint 2: Alternative: Making Pop Costly">
+Alternatively, `push(x)` simply enqueues into `q1` in `O(1)` time. On `pop()`, move the first `size - 1` elements from `q1` to `q2`, dequeue the last element as the result, and swap `q1` and `q2`.
+</Accordion>
+
+<Accordion title="Hint 3: Single-Queue Follow-Up">
+You can even simulate the two-queue rotation with one queue: after `q.offer(x)` during `push`, rotate the queue `q.size() - 1` times (`q.offer(q.poll())`) so `x` moves to the front.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

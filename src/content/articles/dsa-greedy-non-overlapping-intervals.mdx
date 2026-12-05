@@ -1,0 +1,66 @@
+---
+title: "Non-overlapping intervals"
+description: "Find the minimum number of intervals to remove so that the remaining intervals do not overlap."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 592
+leetcode_url: https://leetcode.com/problems/non-overlapping-intervals/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of intervals `intervals` where `intervals[i] = [start_i, end_i]`, return the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
+
+Note that intervals that only touch at a boundary point, such as `[1, 2]` and `[2, 3]`, are considered non-overlapping.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  intervals = [[1, 2], [2, 3], [3, 4], [1, 3]]
+Output: 1
+Explanation: Removing [1, 3] leaves [1, 2], [2, 3], and [3, 4], which do not overlap.
+```
+
+### Example 2
+
+```text
+Input:  intervals = [[1, 2], [1, 2], [1, 2]]
+Output: 2
+```
+
+**Constraints:**
+- `1 <= intervals.length <= 10^5`
+- `intervals[i].length == 2`
+- `-5 * 10^4 <= start_i < end_i <= 5 * 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Complementary Problem">
+Minimizing the number of removed intervals is equivalent to maximizing the number of non-overlapping intervals you keep.
+</Accordion>
+
+<Accordion title="Hint 2: Sort by End Time">
+Sort `intervals` in ascending order of `end_i`. When two intervals overlap, always keep the one with the smaller end time.
+</Accordion>
+
+<Accordion title="Hint 3: Count Removals Directly">
+Track `prevEnd` of the last kept interval. Whenever `currStart < prevEnd`, increment the removal count without updating `prevEnd`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

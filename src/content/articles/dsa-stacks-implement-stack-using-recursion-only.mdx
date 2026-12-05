@@ -1,0 +1,65 @@
+---
+title: "Implement Stack using recursion only"
+description: "Reverse or sort a stack using only standard stack operations and recursion without extra loops or auxiliary structures."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 432
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a stack of integers, implement core stack manipulations - specifically reversing a stack and inserting an element at the bottom of a stack - using **recursion only**, without using any loops (`for`, `while`) or auxiliary data structures (like arrays or secondary stacks).
+
+You may use only the standard stack operations `push`, `pop`, `peek`, and `isEmpty`, along with the implicit function call stack.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  stack = [1, 2, 3, 4] (4 is at top)
+Output: [4, 3, 2, 1] (1 is at top)
+Explanation: Recursively popping all elements and inserting each at the bottom reverses the stack.
+```
+
+### Example 2
+
+```text
+Input:  stack = [10, 20], insertAtBottom(stack, 5)
+Output: [5, 10, 20] (20 is at top)
+```
+
+**Constraints:**
+- `0 <= stack.size() <= 10^3`
+- `-10^5 <= element <= 10^5`
+- No explicit loops or extra containers may be used
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use the Call Stack as Temporary Storage">
+When you `pop()` an element into a recursive function's local variable, the call stack temporarily remembers that element while the rest of the stack is processed.
+</Accordion>
+
+<Accordion title="Hint 2: Recursive insertAtBottom Helper">
+To insert `x` at the bottom of `stack`: if `stack.isEmpty()`, call `stack.push(x)`. Otherwise, pop `top`, recursively call `insertAtBottom(stack, x)`, and then push `top` back on top.
+</Accordion>
+
+<Accordion title="Hint 3: Recursive reverse Using insertAtBottom">
+To reverse the entire stack: if `stack.isEmpty()`, return. Otherwise, pop `top`, recursively call `reverse(stack)`, and finally call `insertAtBottom(stack, top)`. Each operation uses `O(n^2)` time and `O(n)` call-stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

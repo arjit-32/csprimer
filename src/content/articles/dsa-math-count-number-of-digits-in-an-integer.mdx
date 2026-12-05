@@ -1,0 +1,63 @@
+---
+title: "Count number of digits in an integer"
+description: "Count the total number of base-10 digits present in a given integer."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 186
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, return the total number of digits in its base-10 representation (ignoring any negative sign if `n` is negative).
+
+Note that the integer `0` consists of `1` digit.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 12345
+Output: 5
+Explanation: 12345 has five digits: 1, 2, 3, 4, and 5.
+```
+
+### Example 2
+
+```text
+Input:  n = -708
+Output: 3
+```
+
+**Constraints:**
+- `-10^18 <= n <= 10^18`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle Zero and Negative Numbers">
+If `n == 0`, return `1` immediately. If `n < 0`, work with its absolute value (careful with `Long.MIN_VALUE` overflow if negating directly; dividing by `10` works directly even on negative numbers!).
+</Accordion>
+
+<Accordion title="Hint 2: Repeated Division by 10">
+While `n != 0`, divide `n` by `10` (`n /= 10`) and increment a counter. Each division removes the rightmost digit.
+</Accordion>
+
+<Accordion title="Hint 3: Logarithmic Formula and Complexity">
+For positive `n`, the digit count is also `floor(log10(n)) + 1`. Both the loop and logarithm approaches run in `O(d)` / `O(1)` time where `d` is the number of digits, using `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

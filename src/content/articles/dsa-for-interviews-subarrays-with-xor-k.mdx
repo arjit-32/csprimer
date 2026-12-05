@@ -4,7 +4,8 @@ description: "Given an array of integers arr and an integer k, count the number 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 17
 leetcode_url: https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: 2
 
 ## Hints
 
-<Accordion title="Hint 1 — Prefix XOR Property">
+<Accordion title="Hint 1: Prefix XOR Property">
 Let `prefixXor[j]` be the XOR of `arr[0..j]`. Then the XOR of subarray `arr[i..j]` is `prefixXor[j] ^ prefixXor[i - 1]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Solve for the Earlier Prefix">
+<Accordion title="Hint 2: Solve for the Earlier Prefix">
 If `prefixXor[j] ^ prefixXor[i - 1] == k`, XORing both sides by `prefixXor[j] ^ k` gives `prefixXor[i - 1] == prefixXor[j] ^ k`.
 </Accordion>
 
-<Accordion title="Hint 3 — Prefix XOR Frequency Map">
+<Accordion title="Hint 3: Prefix XOR Frequency Map">
 Maintain a `HashMap` of prefix XOR frequencies initialized with `{0: 1}`. For each element, update `xr ^= num`, add `map.getOrDefault(xr ^ k, 0)` to the count, and increment `map[xr]`.
 </Accordion>
 

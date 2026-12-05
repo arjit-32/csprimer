@@ -1,0 +1,64 @@
+---
+title: "Heap Sort"
+description: "Sort an integer array in ascending order in-place in O(n log n) time using a binary max-heap."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 538
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, sort the array in non-decreasing (ascending) order **in-place** using the **Heap Sort** algorithm.
+
+Your implementation should build a binary max-heap from the input array and repeatedly extract the maximum element to place it in its final sorted position at the end of the array, achieving `O(n log n)` worst-case time complexity and `O(1)` auxiliary space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 10, 3, 5, 1]
+Output: [1, 3, 4, 5, 10]
+Explanation: Building a max-heap yields [10, 5, 3, 4, 1]. Repeatedly swapping the root with the end of the unsorted prefix and sifting down sorts the array.
+```
+
+### Example 2
+
+```text
+Input:  nums = [12, 11, 13, 5, 6, 7]
+Output: [5, 6, 7, 11, 12, 13]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Phase 1: Build a Max Heap">
+Use bottom-up heap construction (`i` from `n / 2 - 1` down to `0`) to convert `nums` into a max-heap in `O(n)` time. A max-heap puts the largest element at index `0`, which is ideal for ascending order.
+</Accordion>
+
+<Accordion title="Hint 2: Phase 2: Shrink and Heapify">
+Loop `end` from `n - 1` down to `1`. Swap `nums[0]` with `nums[end]`, placing the largest remaining element in its sorted slot. Then call `heapify(nums, end, 0)` on the reduced heap of size `end`.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative Heapify for True O(1) Space">
+Use an iterative sift-down loop inside `heapify` so no recursion stack frames are allocated, guaranteeing `O(1)` extra space and `O(n log n)` worst-case time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Longest substring without repeating characters"
+description: "Find the length of the longest contiguous substring that contains no duplicate characters."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 363
+leetcode_url: https://leetcode.com/problems/longest-substring-without-repeating-characters/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, find the length of the **longest substring** without repeating characters.
+
+A **substring** is a contiguous non-empty sequence of characters within a string.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abcabcbb"
+Output: 3
+Explanation: The longest substring without repeating characters is "abc", which has length 3.
+```
+
+### Example 2
+
+```text
+Input:  s = "bbbbb"
+Output: 1
+Explanation: The longest substring without repeating characters is "b", which has length 1.
+```
+
+**Constraints:**
+- `0 <= s.length() <= 5 * 10^4`
+- `s` consists of English letters, digits, symbols, and spaces.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a sliding window with two pointers">
+Maintain a window `[left, right]` that always contains only unique characters. As you advance `right`, check whether `s.charAt(right)` is already inside the current window.
+</Accordion>
+
+<Accordion title="Hint 2: Jump the left pointer directly using last seen indices">
+Instead of shrinking `left` one step at a time with a `HashSet`, store the most recent index of each character in an array `lastSeen[128]` (or `HashMap`). When a duplicate appears at `right`, update `left = Math.max(left, lastSeen[c] + 1)`.
+</Accordion>
+
+<Accordion title="Hint 3: Never move left backward">
+Using `Math.max(left, lastSeen[c] + 1)` ensures `left` never shifts backward to an older occurrence that is already outside `[left, right]`. Update `maxLen = Math.max(maxLen, right - left + 1)` at every step for `O(n)` time and `O(1)` (fixed ASCII) space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

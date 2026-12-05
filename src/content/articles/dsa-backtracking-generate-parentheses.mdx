@@ -1,0 +1,62 @@
+---
+title: "Generate Parentheses"
+description: "Generate all combinations of n pairs of well-formed parentheses using backtracking."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 629
+leetcode_url: https://leetcode.com/problems/generate-parentheses/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `n` pairs of parentheses, write a function to generate all combinations of well-formed parentheses.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 3
+Output: ["((()))","(()())","(())()","()(())","()()()"]
+Explanation: All 5 strings have 3 pairs of balanced parentheses.
+```
+
+### Example 2
+
+```text
+Input:  n = 1
+Output: ["()"]
+```
+
+**Constraints:**
+- `1 <= n <= 8`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track open and close counts">
+Maintain two counters: `open` (number of `'('` placed so far) and `close` (number of `')'` placed so far).
+</Accordion>
+
+<Accordion title="Hint 2: Validity rules at each step">
+You can append `'('` whenever `open < n`. You can append `')'` only when `close < open`, ensuring no prefix ever has more closing than opening parentheses.
+</Accordion>
+
+<Accordion title="Hint 3: Base case">
+When the built string reaches length `2 * n`, add it to the result list. Use a `StringBuilder` and delete the last character after each recursive call to backtrack efficiently.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

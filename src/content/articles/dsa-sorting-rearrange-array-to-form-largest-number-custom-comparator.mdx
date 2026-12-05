@@ -1,0 +1,65 @@
+---
+title: "Rearrange array to form largest number — custom comparator"
+description: "Arrange non-negative integers in an order that forms the largest possible concatenated number."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 320
+leetcode_url: https://leetcode.com/problems/largest-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a list of non-negative integers `nums`, arrange them such that they form the largest possible number when concatenated together, and return the result as a string.
+
+Because the resulting number can be very large, return a string instead of an integer.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 2]
+Output: "210"
+Explanation: Comparing concatenations "2" + "10" = "210" and "10" + "2" = "102", "210" is larger.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 30, 34, 5, 9]
+Output: "9534330"
+```
+
+**Constraints:**
+- `1 <= nums.length <= 100`
+- `0 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Convert to Strings">
+Convert each integer to a string so concatenation and lexicographical comparison are straightforward without integer overflow.
+</Accordion>
+
+<Accordion title="Hint 2: Custom Comparator">
+For two number strings `a` and `b`, `a` should come before `b` if `(b + a)` is lexicographically smaller than `(a + b)` - i.e., sort by `(b + a).compareTo(a + b)`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle All-Zeros Edge Case">
+If the largest element after sorting is `"0"` (for example `nums = [0, 0]`), return `"0"` instead of `"00"`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

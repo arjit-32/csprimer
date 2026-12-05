@@ -1,0 +1,77 @@
+---
+title: "Min Stack — getMin in O(1)"
+description: "Design a stack supporting push, pop, top, and retrieving the minimum element in constant time."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 430
+leetcode_url: https://leetcode.com/problems/min-stack/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design a stack that supports `push`, `pop`, `top`, and retrieving the minimum element in constant `O(1)` time.
+
+Implement the `MinStack` class:
+- `MinStack()` initializes the stack object.
+- `void push(int val)` pushes the element `val` onto the stack.
+- `void pop()` removes the element on the top of the stack.
+- `int top()` gets the top element of the stack.
+- `int getMin()` retrieves the minimum element in the stack.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["MinStack", "push", "push", "push", "getMin", "pop", "top", "getMin"]
+[[], [-2], [0], [-3], [], [], [], []]
+Output:
+[null, null, null, null, -3, null, 0, -2]
+Explanation: After pushing -2, 0, -3 the minimum is -3; popping -3 restores the minimum to -2.
+```
+
+### Example 2
+
+```text
+Input:
+["MinStack", "push", "push", "getMin", "pop", "getMin"]
+[[], [5], [2], [], [], []]
+Output:
+[null, null, null, 2, null, 5]
+```
+
+**Constraints:**
+- `-2^31 <= val <= 2^31 - 1`
+- Methods `pop`, `top`, and `getMin` will always be called on non-empty stacks
+- At most `3 * 10^4` calls will be made to `push`, `pop`, `top`, and `getMin`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why a Single min Variable Fails">
+Keeping just one `minVal` integer works during `push`, but when the current minimum is popped, you need to know what the minimum was before it was pushed.
+</Accordion>
+
+<Accordion title="Hint 2: Store Running Minimum Per State">
+Use an auxiliary `minStack` (or store pairs `(val, currentMin)` in a single stack) so that every stack level records the minimum of all elements at or below that level.
+</Accordion>
+
+<Accordion title="Hint 3: O(1) Operations">
+On `push(val)`, push `val` to the value stack and `Math.min(val, minStack.peek())` to `minStack` (or push to `minStack` only when `val <= minStack.peek()`). `pop()` pops accordingly, and `getMin()` simply returns `minStack.peek()` in `O(1)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

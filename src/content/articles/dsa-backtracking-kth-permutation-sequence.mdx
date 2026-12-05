@@ -1,0 +1,68 @@
+---
+title: "Kth permutation sequence"
+description: "Find the kth lexicographical permutation of numbers 1 through n directly without generating all permutations."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 623
+leetcode_url: https://leetcode.com/problems/permutation-sequence/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+The set `[1, 2, 3, ..., n]` contains a total of `n!` unique permutations.
+
+By listing and labeling all of the permutations in lexicographical order, we get the sequence for `n = 3`:
+`"123"`, `"132"`, `"213"`, `"231"`, `"312"`, `"321"`.
+
+Given `n` and `k`, return the `k`-th permutation sequence as a string.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 3, k = 3
+Output: "213"
+Explanation: The 3rd permutation of [1,2,3] is "213".
+```
+
+### Example 2
+
+```text
+Input:  n = 4, k = 9
+Output: "2314"
+```
+
+**Constraints:**
+- `1 <= n <= 9`
+- `1 <= k <= n!`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Group permutations by their leading digit">
+With `n` remaining digits, each choice of the first digit corresponds to a block of `(n - 1)!` permutations.
+</Accordion>
+
+<Accordion title="Hint 2: Convert k to 0-based indexing">
+Decrement `k` by `1` so `k` is 0-indexed. Maintain a list of available digits `[1, 2, ..., n]` and precompute factorials.
+</Accordion>
+
+<Accordion title="Hint 3: Pick one digit per step in O(n^2) time">
+At each step with block size `fact = (remaining - 1)!`, the index of the next digit is `k / fact`. Append that digit, remove it from the available list, and update `k = k % fact`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

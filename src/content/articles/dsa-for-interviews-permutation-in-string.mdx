@@ -4,7 +4,8 @@ description: "Determine whether one string contains any permutation of another s
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 40
 leetcode_url: https://leetcode.com/problems/permutation-in-string/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Permutation Equivalence">
+<Accordion title="Hint 1: Permutation Equivalence">
 Two strings are permutations of each other if and only if they have the exact same length and the exact same character frequency counts.
 </Accordion>
 
-<Accordion title="Hint 2 — Fixed-Size Sliding Window">
+<Accordion title="Hint 2: Fixed-Size Sliding Window">
 Slide a window of fixed size `s1.length()` across `s2`, maintaining a `26`-element frequency array for the current window and comparing it against `s1`'s frequency array.
 </Accordion>
 
-<Accordion title="Hint 3 — O(1) Window Comparison">
+<Accordion title="Hint 3: O(1) Window Comparison">
 Instead of scanning all `26` letters at every step, track a `matches` counter representing how many of the `26` letters currently have identical counts in both arrays. Return `true` as soon as `matches == 26`.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Given an integer array that may contain duplicates, return all pos
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 119
 leetcode_url: https://leetcode.com/problems/subsets-ii/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: [[], [0]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Sort First to Group Duplicates">
+<Accordion title="Hint 1: Sort First to Group Duplicates">
 Sorting `nums` places identical elements next to each other. This makes it straightforward to detect when you are about to branch on the same value at the same recursion depth.
 </Accordion>
 
-<Accordion title="Hint 2 — Skip Duplicates at the Same Tree Level">
+<Accordion title="Hint 2: Skip Duplicates at the Same Tree Level">
 In a `for` loop starting at `start`, if `i > start && nums[i] == nums[i - 1]`, skip `nums[i]`. Why `i > start`? Because the first occurrence (`i == start`) is allowed to extend the current subset, whereas a second occurrence at the same level would produce an identical subtree.
 </Accordion>
 
-<Accordion title="Hint 3 — Include/Exclude Alternative">
+<Accordion title="Hint 3: Include/Exclude Alternative">
 If using the binary include/exclude DFS, after choosing to exclude `nums[i]`, advance the index past all consecutive duplicates of `nums[i]` before recursing on the exclude branch.
 </Accordion>
 

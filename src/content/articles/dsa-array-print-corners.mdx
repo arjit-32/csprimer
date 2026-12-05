@@ -1,0 +1,63 @@
+---
+title: "Print corners"
+description: "Retrieve the corner elements of a 2D matrix while handling single-row or single-column edge cases."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 257
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, print or return its **corner elements** (top-left, top-right, bottom-left, and bottom-right). If the matrix has only 1 row or 1 column (or is `1 x 1`), ensure each distinct corner position is reported only once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 3, 7, 9]
+Explanation: The four distinct corners are matrix[0][0]=1, matrix[0][2]=3, matrix[2][0]=7, and matrix[2][2]=9.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[5, 6, 7]]
+Output: [5, 7]
+Explanation: With only 1 row, the top-left and bottom-left corners coincide (5), and top-right and bottom-right coincide (7).
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Corner Coordinates">
+The four candidate corner coordinates are `(0, 0)`, `(0, n - 1)`, `(m - 1, 0)`, and `(m - 1, n - 1)`.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid Duplicate Coordinates">
+Only include `(0, n - 1)` if `n > 1`, only include `(m - 1, 0)` if `m > 1`, and only include `(m - 1, n - 1)` if both `m > 1` and `n > 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Since at most four cells are accessed directly by index, this runs in `O(1)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

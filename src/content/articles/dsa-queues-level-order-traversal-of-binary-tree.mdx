@@ -1,0 +1,66 @@
+---
+title: "Level order traversal of binary tree"
+description: "Traverse a binary tree level by level from left to right using a queue and return each level's node values."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 449
+leetcode_url: https://leetcode.com/problems/binary-tree-level-order-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the level order traversal of its nodes' values (i.e., from left to right, level by level).
+
+Each level should be returned as a separate list inside the outer result list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+Output: [[3], [9, 20], [15, 7]]
+Explanation:
+Level 0 has [3], level 1 has [9, 20], and level 2 has [15, 7].
+```
+
+### Example 2
+
+```text
+Input:  root = [1]
+Output: [[1]]
+```
+
+**Constraints:**
+- The number of nodes in the tree is in the range `[0, 2000]`.
+- `-1000 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Breadth-First Search with a Queue">
+Use a FIFO queue initialized with `root` (if `root != null`). Processing nodes in FIFO order naturally visits shallower depths before deeper ones.
+</Accordion>
+
+<Accordion title="Hint 2: Separating Levels">
+At the start of each level iteration, record `levelSize = queue.size()`. Loop exactly `levelSize` times, polling nodes for the current level and enqueuing their non-null `left` and `right` children for the next level.
+</Accordion>
+
+<Accordion title="Hint 3: Handle Empty Tree">
+Always check if `root == null` at the beginning and return an empty list immediately.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

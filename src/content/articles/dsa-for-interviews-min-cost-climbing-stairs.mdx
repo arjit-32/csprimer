@@ -4,7 +4,8 @@ description: "Find the minimum total cost to climb past the top of a staircase w
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 147
 leetcode_url: https://leetcode.com/problems/min-cost-climbing-stairs/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Explanation: Pay at indices 0, 2, 4, 6, 7, and 9 for a total cost of 6.
 
 ## Hints
 
-<Accordion title="Hint 1 — Defining the DP State">
+<Accordion title="Hint 1: Defining the DP State">
 Define `dp[i]` as the minimum cost needed to reach index `i` (before paying `cost[i]` to leave it), where the target top is index `n = cost.length`.
 </Accordion>
 
-<Accordion title="Hint 2 — Transition Formula">
+<Accordion title="Hint 2: Transition Formula">
 With base cases `dp[0] = 0` and `dp[1] = 0`, reaching index `i` comes from either `i - 1` or `i - 2`, giving `dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])`.
 </Accordion>
 
-<Accordion title="Hint 3 — O(1) Space Optimization">
+<Accordion title="Hint 3: O(1) Space Optimization">
 Just like Fibonacci, you only need two rolling variables (`prev2` and `prev1`) to track the last two minimum costs as you iterate from `2` to `n`.
 </Accordion>
 

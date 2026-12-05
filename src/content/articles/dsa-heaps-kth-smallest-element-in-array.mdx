@@ -1,0 +1,64 @@
+---
+title: "Kth smallest element in array"
+description: "Find the kth smallest element in an unsorted array efficiently using a bounded max-heap."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 540
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n` and an integer `k` (`1 <= k <= n`), return the `k`-th smallest element in the array when all elements are ordered from smallest to largest (counting duplicates).
+
+Solve this efficiently without sorting the entire array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [7, 10, 4, 3, 20, 15], k = 3
+Output: 7
+Explanation: Sorted elements are [3, 4, 7, 10, 15, 20], and the 3rd smallest element is 7.
+```
+
+### Example 2
+
+```text
+Input:  nums = [7, 10, 4, 20, 15], k = 4
+Output: 15
+```
+
+**Constraints:**
+- `1 <= k <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a Max Heap of Size K">
+To keep track of the `k` smallest elements seen so far, maintain a **max-heap** of maximum capacity `k`. Its root holds the largest among those `k` smallest candidates.
+</Accordion>
+
+<Accordion title="Hint 2: Prune Larger Elements">
+For each element `x` in `nums`, insert `x` into the max-heap (or insert only if `heap.size() < k` or `x < heap.peek()`). If the heap size exceeds `k`, pop the root.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+After processing all `n` elements, `heap.peek()` is the `k`-th smallest element. This takes `O(n log k)` time and `O(k)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

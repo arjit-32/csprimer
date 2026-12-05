@@ -1,0 +1,65 @@
+---
+title: "Find the only non-repeating element in an array"
+description: "Find the single unique element in an array where every other element appears exactly twice."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 211
+leetcode_url: https://leetcode.com/problems/single-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a non-empty array of integers `nums`, every element appears **twice** except for one. Find and return that single non-repeating element.
+
+Your solution must run in linear time `O(n)` and use only constant extra space `O(1)`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, 2, 1]
+Output: 1
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 1, 2, 1, 2]
+Output: 4
+```
+
+**Constraints:**
+- `1 <= nums.length <= 3 * 10^4`
+- `-3 * 10^4 <= nums[i] <= 3 * 10^4`
+- Every element in `nums` appears twice except for one element which appears once
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Recall key properties of XOR">
+Bitwise XOR (`^`) is commutative and associative, and satisfies two crucial identities: `a ^ a = 0` and `a ^ 0 = a`.
+</Accordion>
+
+<Accordion title="Hint 2: XOR all elements together">
+If you XOR every number in the array together, every duplicate pair cancels out to `0`, leaving `0 ^ unique = unique`.
+</Accordion>
+
+<Accordion title="Hint 3: Constant space and linear time">
+Initialize `ans = 0` and loop over `nums`, updating `ans ^= num`. Return `ans` at the end.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

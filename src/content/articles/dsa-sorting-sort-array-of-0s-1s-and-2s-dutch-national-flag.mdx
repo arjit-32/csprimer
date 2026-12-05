@@ -1,0 +1,65 @@
+---
+title: "Sort array of 0s, 1s, and 2s — Dutch National Flag"
+description: "Sort an array containing only 0s, 1s, and 2s in-place in a single linear pass."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 318
+leetcode_url: https://leetcode.com/problems/sort-colors/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of length `n` containing only the integers `0`, `1`, and `2`, sort the array in-place so that all `0`s come first, followed by all `1`s, and finally all `2`s.
+
+Solve this in a single pass (`O(n)` time) using constant extra space (`O(1)`) without calling any built-in sort function.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, 0, 2, 1, 1, 0]
+Output: [0, 0, 1, 1, 2, 2]
+Explanation: Partitioning with three pointers moves all 0s to the front, 1s to the middle, and 2s to the back.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 0, 1]
+Output: [0, 1, 2]
+```
+
+**Constraints:**
+- `1 <= n <= 300`
+- `nums[i]` is `0`, `1`, or `2`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Three-Way Partitioning Invariant">
+Maintain three pointers `low = 0`, `mid = 0`, and `high = n - 1` representing four regions: `0`s in `[0..low-1]`, `1`s in `[low..mid-1]`, unknown elements in `[mid..high]`, and `2`s in `[high+1..n-1]`.
+</Accordion>
+
+<Accordion title="Hint 2: Handling Each Value at mid">
+While `mid <= high`: if `nums[mid] == 0`, swap `nums[low]` and `nums[mid]` and increment both `low` and `mid`. If `nums[mid] == 1`, simply increment `mid`.
+</Accordion>
+
+<Accordion title="Hint 3: Careful When Swapping 2">
+If `nums[mid] == 2`, swap `nums[mid]` and `nums[high]` and decrement `high`, but do not increment `mid` because the value swapped from `high` has not been inspected yet.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

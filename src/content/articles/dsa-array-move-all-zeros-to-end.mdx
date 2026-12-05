@@ -1,0 +1,65 @@
+---
+title: "Move all zeros to end"
+description: "Move every zero in an array to the end in-place while preserving the relative order of non-zero elements."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 234
+leetcode_url: https://leetcode.com/problems/move-zeroes/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums`, move all `0`s to the end of the array while maintaining the relative order of the non-zero elements.
+
+You must do this **in-place** without making a copy of the array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [0, 1, 0, 3, 12]
+Output: [1, 3, 12, 0, 0]
+Explanation: Non-zero elements 1, 3, 12 keep their relative order at the front.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0]
+Output: [0]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `-2^31 <= nums[i] <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Partition Non-Zeros to the Front">
+Think of maintaining an index `write` representing the position where the next non-zero element should be placed.
+</Accordion>
+
+<Accordion title="Hint 2: Two-Pointer Swap">
+Iterate `read` from `0` to `n - 1`. Whenever `nums[read] != 0`, swap `nums[write]` and `nums[read]` and increment `write`.
+</Accordion>
+
+<Accordion title="Hint 3: Why Swapping Works">
+All elements between `write` and `read - 1` are guaranteed to be `0`, so swapping a non-zero element into `write` shifts a `0` rightward while keeping all non-zero elements in their original relative order in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Remove K digits"
+description: "Remove k digits from a non-negative integer string so that the resulting number is as small as possible."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 607
+leetcode_url: https://leetcode.com/problems/remove-k-digits/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `num` representing a non-negative integer and an integer `k`, return the smallest possible integer after removing `k` digits from `num`.
+
+The returned string must not contain any leading zeros (unless the result itself is `"0"`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  num = "1432219", k = 3
+Output: "1219"
+Explanation: Removing the digits 4, 3, and 2 forms the smallest possible number 1219.
+```
+
+### Example 2
+
+```text
+Input:  num = "10200", k = 1
+Output: "200"
+```
+
+**Constraints:**
+- `1 <= k <= num.length <= 10^5`
+- `num` consists of only digits
+- `num` does not have any leading zeros except for the zero itself
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Most Significant Digits Matter Most">
+Whenever a digit is strictly smaller than the digit immediately to its left, removing the larger left digit decreases the overall number.
+</Accordion>
+
+<Accordion title="Hint 2: Monotonic Increasing Stack">
+Iterate through `num`. While the stack is non-empty, `k > 0`, and `stack.peek() > currentDigit`, pop from the stack and decrement `k`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle Remaining k and Leading Zeros">
+If `k > 0` after the loop (e.g., digits were non-decreasing), pop `k` digits from the end. Finally, strip leading `'0'`s and return `"0"` if empty.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

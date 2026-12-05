@@ -1,0 +1,66 @@
+---
+title: "Topological sort — DFS based"
+description: "Find a linear ordering of vertices in a Directed Acyclic Graph (DAG) using Depth-First Search."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 569
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a Directed Acyclic Graph (DAG) with `V` vertices (numbered `0` to `V - 1`) and `E` directed edges represented as an adjacency list `adj`, return a topological ordering of its vertices.
+
+In a valid topological ordering, for every directed edge `u -> v`, vertex `u` appears before vertex `v` in the ordering. If multiple valid orderings exist, any one of them is acceptable.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 6, edges = [[5, 2], [5, 0], [4, 0], [4, 1], [2, 3], [3, 1]]
+Output: [5, 4, 2, 3, 1, 0]
+Explanation: Every directed edge u -> v has u appearing before v in the output list.
+```
+
+### Example 2
+
+```text
+Input:  V = 4, edges = [[0, 1], [1, 2], [2, 3]]
+Output: [0, 1, 2, 3]
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 10^5`
+- `0 <= u, v < V`
+- The input graph is guaranteed to be a DAG
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Think about DFS finish times">
+In a DAG, when a DFS call finishes exploring all outgoing neighbors of vertex `u`, every vertex reachable from `u` has already finished and been recorded.
+</Accordion>
+
+<Accordion title="Hint 2: Push to a stack on post-order">
+Run DFS from every unvisited vertex. After visiting all neighbors of `u`, push `u` onto a stack (or append to a list).
+</Accordion>
+
+<Accordion title="Hint 3: Reverse the post-order">
+Popping all elements from the stack (or reversing the post-order list) places every vertex `u` before all vertices `v` reachable from `u`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

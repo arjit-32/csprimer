@@ -1,0 +1,66 @@
+---
+title: "Subset Sum"
+description: "Determine whether there exists a subset of a given non-negative integer array whose elements sum up to a target value."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 656
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of non-negative integers and a target integer `sum`, determine whether there is a subset of `nums` whose elements add up to exactly `sum`.
+
+Return `true` if such a subset exists, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3, 34, 4, 12, 5, 2], sum = 9
+Output: true
+Explanation: The subset [4, 5] sums to 9.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 34, 4, 12, 5, 2], sum = 30
+Output: false
+Explanation: No subset of the array sums to 30.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 200`
+- `0 <= nums[i] <= 100`
+- `0 <= sum <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reduction to 0/1 Knapsack">
+Think of each number `nums[i]` as an item whose weight equals its value. Can you reach exact capacity `sum` using a subset of items?
+</Accordion>
+
+<Accordion title="Hint 2: Boolean DP Table">
+Define `dp[i][s]` as `true` if a subset of the first `i` numbers can form sum `s`. Base case: `dp[i][0] = true` for all `i` (empty subset). Transition: `dp[i][s] = dp[i - 1][s]` or (if `s >= nums[i - 1]`) `dp[i - 1][s - nums[i - 1]]`.
+</Accordion>
+
+<Accordion title="Hint 3: 1D Space Optimization">
+Maintain a boolean array `dp[0 ... sum]` initialized with `dp[0] = true`. For each number `x` in `nums`, iterate `s` backward from `sum` down to `x` and set `dp[s] = dp[s] || dp[s - x]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

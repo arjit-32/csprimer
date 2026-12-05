@@ -4,7 +4,8 @@ description: "Find all grid cells from which rainwater can flow to both the Paci
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 129
 leetcode_url: https://leetcode.com/problems/pacific-atlantic-water-flow/
 draft: false
 featured: false
@@ -49,15 +50,15 @@ Output: [[0,0]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Reverse the Flow Direction">
+<Accordion title="Hint 1: Reverse the Flow Direction">
 Instead of running a search from every cell `(r, c)` to check if it reaches both oceans, start from the ocean borders and flow uphill! A neighbor `(nr, nc)` can reach an ocean if `heights[nr][nc] >= heights[r][c]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Two Separate Reachability Matrices">
+<Accordion title="Hint 2: Two Separate Reachability Matrices">
 Maintain two `m x n` boolean arrays: `pacific` and `atlantic`. Seed DFS or BFS for `pacific` from row `0` and column `0`, and seed `atlantic` from row `m - 1` and column `n - 1`.
 </Accordion>
 
-<Accordion title="Hint 3 — Intersect the Reachable Sets">
+<Accordion title="Hint 3: Intersect the Reachable Sets">
 After both traversals finish, collect every coordinate `[r, c]` where `pacific[r][c] && atlantic[r][c]`. Each cell is visited at most twice, giving `O(m * n)` time and `O(m * n)` space.
 </Accordion>
 

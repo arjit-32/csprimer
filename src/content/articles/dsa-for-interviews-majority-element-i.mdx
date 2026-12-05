@@ -4,7 +4,8 @@ description: "Find the element that appears strictly more than floor(n / 2) time
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 24
 leetcode_url: https://leetcode.com/problems/majority-element/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: 2
 
 ## Hints
 
-<Accordion title="Hint 1 — Counting with a Hash Map">
+<Accordion title="Hint 1: Counting with a Hash Map">
 A straightforward approach is to count the frequency of each element using a hash map and return the value whose count exceeds `n / 2`. Can you achieve `O(1)` extra space?
 </Accordion>
 
-<Accordion title="Hint 2 — Pairing Distinct Elements">
+<Accordion title="Hint 2: Pairing Distinct Elements">
 If you pair up and remove two different elements from the array repeatedly, the majority element will still remain as the majority among the remaining elements.
 </Accordion>
 
-<Accordion title="Hint 3 — Boyer-Moore Voting Algorithm">
+<Accordion title="Hint 3: Boyer-Moore Voting Algorithm">
 Maintain a `candidate` and a `count`. When `count == 0`, pick the current element as `candidate`. Increment `count` if the current element equals `candidate`, otherwise decrement `count`. The final `candidate` is guaranteed to be the majority element.
 </Accordion>
 

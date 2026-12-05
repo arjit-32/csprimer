@@ -1,0 +1,62 @@
+---
+title: "Count digits in a number"
+description: "Count the total number of digits in a given integer recursively."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 456
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, count and return the number of digits in `n` using recursion.
+
+If `n = 0`, the number of digits is `1`. For negative numbers, count the digits of `|n|` (ignoring the minus sign).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 12345
+Output: 5
+```
+
+### Example 2
+
+```text
+Input:  n = 0
+Output: 1
+```
+
+**Constraints:**
+- `-10^9 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reducing the Number">
+Dividing an integer `n` by `10` (`n / 10`) removes its last digit. Each removal corresponds to `1` digit counted.
+</Accordion>
+
+<Accordion title="Hint 2: Base Case for Single-Digit Numbers">
+Instead of checking `n == 0` as the base case (which fails when the input itself is `0`), check `if (n < 10) return 1;` after taking the absolute value.
+</Accordion>
+
+<Accordion title="Hint 3: Recursive Formula">
+For `n >= 10`, return `1 + countDigits(n / 10)`. Be careful with `Integer.MIN_VALUE` if converting negative numbers to positive; use `long` or handle `n / 10` directly.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

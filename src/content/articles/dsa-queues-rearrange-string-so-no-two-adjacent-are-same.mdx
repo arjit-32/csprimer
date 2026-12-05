@@ -1,0 +1,66 @@
+---
+title: "Rearrange string so no two adjacent are same"
+description: "Rearrange the characters of a string so that no two adjacent characters are identical, or return an empty string if impossible."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 447
+leetcode_url: https://leetcode.com/problems/reorganize-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, rearrange the characters of `s` so that any two adjacent characters are not the same.
+
+Return any possible valid rearrangement of `s`, or return `""` if it is not possible to rearrange `s` to satisfy the condition.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aab"
+Output: "aba"
+Explanation: No two adjacent characters in "aba" are the same.
+```
+
+### Example 2
+
+```text
+Input:  s = "aaab"
+Output: ""
+Explanation: Since 'a' appears 3 times in a string of length 4, two 'a's must end up adjacent.
+```
+
+**Constraints:**
+- `1 <= s.length <= 500`
+- `s` consists of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Feasibility Condition">
+A valid rearrangement exists if and only if the maximum frequency of any single character is at most `(n + 1) / 2`, where `n` is the length of `s`.
+</Accordion>
+
+<Accordion title="Hint 2: Greedy Max-Heap + Hold-Back">
+Count character frequencies and put all characters into a max-heap ordered by remaining count. Repeatedly pop the most frequent character, append it to the result, and keep the previously used character in a temporary `prev` variable (like a cooldown queue of size `1`) before pushing `prev` back into the heap if its count is still `> 0`.
+</Accordion>
+
+<Accordion title="Hint 3: O(n) Even-Odd Placement">
+You can also place the most frequent character at even indices `0, 2, 4, ...` first, and then fill the remaining even and odd indices with the rest of the characters.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

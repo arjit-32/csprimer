@@ -4,7 +4,8 @@ description: "For each day, find how many days you must wait until a warmer temp
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 75
 leetcode_url: https://leetcode.com/problems/daily-temperatures/
 draft: false
 featured: false
@@ -41,15 +42,15 @@ Output: [1,1,1,0]
 
 ## Hints
 
-<Accordion title="Hint 1 — Next Greater Element Pattern">
+<Accordion title="Hint 1: Next Greater Element Pattern">
 For each index `i`, you are looking for the earliest index `j > i` such that `temperatures[j] > temperatures[i]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Monotonic Decreasing Stack">
+<Accordion title="Hint 2: Monotonic Decreasing Stack">
 Maintain a stack of indices whose temperatures are in decreasing order from bottom to top. These represent days still waiting for a warmer day.
 </Accordion>
 
-<Accordion title="Hint 3 — Resolve Waiting Days on Arrival">
+<Accordion title="Hint 3: Resolve Waiting Days on Arrival">
 When visiting day `i`, while the stack is non-empty and `temperatures[i] > temperatures[stack.peek()]`, pop `prev = stack.pop()` and set `answer[prev] = i - prev`. Then push `i`.
 </Accordion>
 

@@ -1,0 +1,66 @@
+---
+title: "Graph coloring"
+description: "Determine whether an undirected graph can be colored with at most m colors such that no two adjacent vertices share the same color."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 637
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an undirected graph with `V` vertices, an adjacency representation `graph`, and an integer `m`, determine if it is possible to assign one of `m` colors (`1` to `m`) to every vertex such that no two adjacent vertices receive the same color.
+
+Return `true` if a valid coloring exists, or `false` otherwise. (Some variants also ask for one valid color assignment or all valid assignments.)
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 4, edges = [[0,1],[1,2],[2,3],[3,0],[0,2]], m = 3
+Output: true
+Explanation: Vertices 0, 1, 2 form a triangle requiring 3 colors; vertex 3 can reuse vertex 1's color.
+```
+
+### Example 2
+
+```text
+Input:  V = 3, edges = [[0,1],[1,2],[0,2]], m = 2
+Output: false
+Explanation: A triangle (3-clique) cannot be properly colored using only 2 colors.
+```
+
+**Constraints:**
+- `1 <= V <= 20`
+- `1 <= m <= V`
+- Graph has no self-loops
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Color vertices sequentially">
+Process vertices from `node = 0` to `V - 1`. At `node == V`, all vertices have been validly colored, so return `true`.
+</Accordion>
+
+<Accordion title="Hint 2: Check neighbor safety before assigning">
+Before assigning color `c` (`1 <= c <= m`) to `node`, iterate over all neighbors of `node` and verify none of them currently has color `c`.
+</Accordion>
+
+<Accordion title="Hint 3: Backtrack on failure">
+Assign `color[node] = c` and recurse on `node + 1`. If the recursive call returns `true`, propagate `true` upward; otherwise reset `color[node] = 0` and try the next color.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

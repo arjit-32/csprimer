@@ -1,0 +1,65 @@
+---
+title: "Check if subarray with zero sum exists"
+description: "Detect whether an array has a contiguous non-empty subarray whose sum equals zero using prefix sums."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 339
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n` (which may contain positive numbers, negative numbers, and zeros), determine whether there exists a contiguous non-empty subarray whose elements sum to `0`.
+
+Return `true` if such a subarray exists, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 2, -3, 1, 6]
+Output: true
+Explanation: The subarray [2, -3, 1] has a sum of 2 + (-3) + 1 = 0.
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 2, 0, 1, 6]
+Output: true
+Explanation: The single-element subarray [0] has sum 0.
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^5 <= nums[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: What does a zero-sum subarray do to the prefix sum?">
+Let `prefix[i]` be the sum of elements from index `0` to `i`. If the subarray from `l + 1` to `r` sums to `0`, how do `prefix[r]` and `prefix[l]` compare?
+</Accordion>
+
+<Accordion title="Hint 2: Repeated prefix sums">
+If `prefix[r] == prefix[l]` for any `l < r`, then `nums[l + 1] + ... + nums[r] == 0`. Also check the case where `prefix[r] == 0` directly (subarray starting at index `0`).
+</Accordion>
+
+<Accordion title="Hint 3: Seed the HashSet">
+Maintain a running `sum` and a `HashSet<Long>` initialized with `0L`. For each element, update `sum += x`; if `seen.contains(sum)`, return `true`, otherwise add `sum` to `seen`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

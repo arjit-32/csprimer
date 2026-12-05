@@ -1,0 +1,66 @@
+---
+title: "Count subsets with given sum"
+description: "Count the total number of subsets in an array whose elements add up to a specified target sum."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 659
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of non-negative integers and a target integer `target`, count the number of subsets of `nums` whose elements sum up to `target`.
+
+Since the count can be large, return the result modulo `10^9 + 7` when specified by constraints. Note that zeros in `nums` multiply the number of valid subsets because each `0` can be either included or excluded without changing the sum.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, 3, 5, 6, 8, 10], target = 10
+Output: 3
+Explanation: The subsets summing to 10 are [2, 8], [2, 3, 5], and [10].
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3, 3], target = 6
+Output: 3
+Explanation: Indices (0, 1, 2), (0, 1, 3), and (2, 3) form three distinct subsets summing to 6.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 1000`
+- `0 <= nums[i] <= 1000`
+- `0 <= target <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Change OR to Addition">
+In Subset Sum, we computed `dp[s] = dp[s] || dp[s - x]` to check existence. To count subsets instead, simply replace boolean OR with integer addition: `dp[s] = dp[s] + dp[s - x]`.
+</Accordion>
+
+<Accordion title="Hint 2: Watch Out for Zeros in Base Cases">
+If `nums` can contain `0`, initializing `dp[i][0] = 1` for all `i` in a 2D table is buggy because `0` elements can be chosen or skipped to still get sum `0`. Either only initialize `dp[0][0] = 1` (and iterate `s` starting from `0` in row transitions), or use the 1D reverse-loop trick.
+</Accordion>
+
+<Accordion title="Hint 3: Clean 1D DP Transition">
+Initialize `dp[0 ... target]` with `dp[0] = 1` and all other entries `0`. For each `x` in `nums`, loop `s` from `target` down to `x` and update `dp[s] = (dp[s] + dp[s - x]) % MOD`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

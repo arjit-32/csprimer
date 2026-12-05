@@ -1,0 +1,67 @@
+---
+title: "Top K frequent elements"
+description: "Return the k most frequently occurring integers in an array using frequency counting and a min-heap."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 541
+leetcode_url: https://leetcode.com/problems/top-k-frequent-elements/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, return the `k` most frequent elements. You may return the answer in any order.
+
+Your algorithm's time complexity should be better than `O(n log n)`, where `n` is the array's size.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 1, 1, 2, 2, 3], k = 2
+Output: [1, 2]
+Explanation: 1 appears 3 times and 2 appears 2 times, which are the top 2 frequencies.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1], k = 1
+Output: [1]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+- `k` is in the range `[1, number of unique elements in nums]`
+- The answer is guaranteed to be unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Count Frequencies First">
+Use a `HashMap` to map each distinct number to its frequency count in `O(n)` time.
+</Accordion>
+
+<Accordion title="Hint 2: Maintain a Min Heap of Size K">
+Create a min-heap ordered by frequency. Iterate through the map entries, adding each `(value, freq)` to the heap, and popping the lowest-frequency entry whenever `heap.size() > k`.
+</Accordion>
+
+<Accordion title="Hint 3: Extract the Result">
+The `k` remaining entries in the min-heap are the top `k` frequent elements. Total time complexity is `O(n + m log k)` where `m` is the number of unique elements, using `O(m)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

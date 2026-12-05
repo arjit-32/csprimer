@@ -1,0 +1,66 @@
+---
+title: "Detect cycle — Floyd’s Cycle Detection"
+description: "Determine whether a singly linked list contains a cycle using Floyd's fast and slow pointers."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 388
+leetcode_url: https://leetcode.com/problems/linked-list-cycle/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, determine if the linked list has a cycle in it.
+
+A cycle exists if some node in the list can be reached again by continuously following the `next` pointer. Return `true` if there is a cycle, and `false` otherwise. Solve it in `O(1)` extra space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [3, 2, 0, -4], pos = 1 (tail connects to node at index 1)
+Output: true
+Explanation: There is a cycle in the linked list where the tail connects back to the second node (value 2).
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2], pos = -1 (no cycle)
+Output: false
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+- `pos` is `-1` or a valid index in the linked list
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Tortoise and Hare">
+Using a `HashSet` takes `O(n)` extra memory. Instead, use two pointers moving at different speeds: `slow` moves `1` step at a time and `fast` moves `2` steps at a time.
+</Accordion>
+
+<Accordion title="Hint 2: Why They Must Meet">
+If there is no cycle, `fast` reaches `null` first. If there is a cycle, once both pointers enter the cycle, `fast` closes the gap to `slow` by `1` node per step and must eventually collide with `slow`.
+</Accordion>
+
+<Accordion title="Hint 3: Loop Condition">
+While `fast != null && fast.next != null`, advance `slow = slow.next` and `fast = fast.next.next`. If `slow == fast`, return `true`; if the loop exits, return `false`. Runs in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

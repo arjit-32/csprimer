@@ -1,0 +1,65 @@
+---
+title: "Find element in infinite sorted array (conceptual)"
+description: "Search for a target key in a conceptually unbounded sorted array using exponential bounding and binary search."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 301
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Suppose you are given a sorted array of infinite (or unknown) size, accessed via a helper `get(index)` (where out-of-bounds reads conceptually return infinity or do not occur before the target if the array is infinite).
+
+Given a `target` value, find the index of `target` in `O(log p)` time, where `p` is the position of `target` (or the insertion point). You cannot use `nums.length` to set the initial upper bound.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3, 5, 7, 9, 10, 90, 100, 130, 140, 160, 170, ...], target = 10
+Output: 4
+Explanation: Expand the search window exponentially until nums[high] >= target, then binary search inside [low, high].
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 4, 6, 8, 12, 15, 20, ...], target = 10
+Output: -1
+```
+
+**Constraints:**
+- Array elements are sorted in non-decreasing order
+- Length is unknown (`nums.length` cannot be queried directly)
+- Target position `p` satisfies `p >= 0`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Standard Binary Search Fails">
+Standard binary search requires a finite `high = n - 1` boundary. Without knowing `n`, you must first discover a finite range `[low, high]` that brackets `target`.
+</Accordion>
+
+<Accordion title="Hint 2: Exponential Window Doubling">
+Start with `low = 0` and `high = 1`. While `get(high) < target`, update `low = high` and double `high = high * 2` (in finite simulated arrays, also guard against out-of-bounds).
+</Accordion>
+
+<Accordion title="Hint 3: Binary Search the Bracket">
+Once `get(high) >= target`, perform standard binary search on `[low, high]`. Both the doubling phase and binary search phase take `O(log p)` steps.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

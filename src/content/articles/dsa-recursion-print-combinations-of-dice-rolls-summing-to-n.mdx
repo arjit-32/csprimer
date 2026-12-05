@@ -1,0 +1,63 @@
+---
+title: "Print combinations of dice rolls summing to N"
+description: "Find and print all sequences of standard 6-sided dice rolls whose values sum to a target N."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 473
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a target integer `N`, generate and print all possible sequences of standard 6-sided dice rolls (each face between `1` and `6`) whose sum equals `N`.
+
+Order matters in the roll sequence (for instance, `"12"` and `"21"` are distinct roll sequences summing to `3`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  N = 3
+Output: ["111", "12", "21", "3"]
+Explanation: Rolling 1+1+1, 1+2, 2+1, or 3 all sum to 3.
+```
+
+### Example 2
+
+```text
+Input:  N = 2
+Output: ["11", "2"]
+```
+
+**Constraints:**
+- `1 <= N <= 12`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Branching Choices">
+From any remaining sum `rem`, you can try rolling every face `d` from `1` to `min(6, rem)`.
+</Accordion>
+
+<Accordion title="Hint 2: Base Case">
+When `rem == 0`, the accumulated sequence of dice faces is a valid combination - add it to the output or print it.
+</Accordion>
+
+<Accordion title="Hint 3: Pruning">
+Only recurse on `d <= rem` so you never explore negative remaining sums.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

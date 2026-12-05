@@ -4,7 +4,8 @@ description: "Find a contiguous non-empty subarray within an integer array that 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 27
 leetcode_url: https://leetcode.com/problems/maximum-product-subarray/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Explanation: The result cannot be 2, because [-2,-1] is not a subarray.
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Negatives Flip the Best Subarray">
+<Accordion title="Hint 1: Why Negatives Flip the Best Subarray">
 Unlike subarray sums, multiplying by a negative number turns a very negative product into a very large positive product, and vice versa.
 </Accordion>
 
-<Accordion title="Hint 2 — Track Both Max and Min">
+<Accordion title="Hint 2: Track Both Max and Min">
 At each index `i`, maintain both `currMax` (maximum product ending at `i`) and `currMin` (minimum product ending at `i`). When `nums[i]` is negative, `currMax` and `currMin` swap roles.
 </Accordion>
 
-<Accordion title="Hint 3 — Alternative Prefix and Suffix Scan">
+<Accordion title="Hint 3: Alternative Prefix and Suffix Scan">
 Without zeros, the maximum product subarray must either be a prefix or a suffix of the array (to avoid leaving out an even number of negatives). Scanning prefix products from left to right and suffix products from right to left (resetting to `1` on `0`) also finds the maximum in `O(n)` time and `O(1)` space.
 </Accordion>
 

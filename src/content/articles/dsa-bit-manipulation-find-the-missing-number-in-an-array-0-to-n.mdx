@@ -1,0 +1,68 @@
+---
+title: "Find the missing number in an array (0 to n)"
+description: "Find the single missing number from a distinct array containing n numbers in the range [0, n]."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 216
+leetcode_url: https://leetcode.com/problems/missing-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, return the only number in the range that is missing from the array.
+
+Can you solve it in `O(n)` time and `O(1)` extra space without risking integer overflow?
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3, 0, 1]
+Output: 2
+Explanation: n = 3 since there are 3 numbers, so all numbers are in the range [0, 3]. 2 is the missing number in the range.
+```
+
+### Example 2
+
+```text
+Input:  nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]
+Output: 8
+Explanation: n = 9, and 8 is missing from [0, 9].
+```
+
+**Constraints:**
+- `n == nums.length`
+- `1 <= n <= 10^4`
+- `0 <= nums[i] <= n`
+- All the numbers in `nums` are unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Combine the array elements with indices 0 to n">
+Together, the indices `0, 1, ..., n` and the values `nums[0], nums[1], ..., nums[n - 1]` contain every number from `0` to `n` twice, except for the missing number which appears only once.
+</Accordion>
+
+<Accordion title="Hint 2: Use XOR to cancel matching pairs">
+Initialize `xor = n`. Loop `i` from `0` to `n - 1` and update `xor ^= i ^ nums[i]`. Every number present in `nums` cancels with its corresponding index, leaving the missing number.
+</Accordion>
+
+<Accordion title="Hint 3: Why XOR is even safer than sum">
+While `n * (n + 1) / 2 - sum` also works, XOR never overflows `int` even for huge `n` and works cleanly in one pass.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

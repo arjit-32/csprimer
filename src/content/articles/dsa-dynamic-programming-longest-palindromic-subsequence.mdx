@@ -1,0 +1,66 @@
+---
+title: "Longest Palindromic Subsequence"
+description: "Find the length of the longest subsequence of a string that reads the same forwards and backwards."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 665
+leetcode_url: https://leetcode.com/problems/longest-palindromic-subsequence/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, find the longest palindromic **subsequence**'s length in `s`.
+
+A **subsequence** is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "bbbab"
+Output: 4
+Explanation: One possible longest palindromic subsequence is "bbbb".
+```
+
+### Example 2
+
+```text
+Input:  s = "cbbd"
+Output: 2
+Explanation: One possible longest palindromic subsequence is "bb".
+```
+
+**Constraints:**
+- `1 <= s.length <= 1000`
+- `s` consists only of lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Connection to LCS">
+A palindrome reads the same forward and backward. Therefore, the longest palindromic subsequence of `s` is simply the **Longest Common Subsequence** of `s` and `reverse(s)`.
+</Accordion>
+
+<Accordion title="Hint 2: Interval DP Formulation">
+Alternatively, define `dp[i][j]` as the LPS length within substring `s[i ... j]`. Base case: `dp[i][i] = 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Interval Transitions">
+If `s[i] == s[j]`, both endpoints match and contribute `2` to the inner result: `dp[i][j] = 2 + dp[i + 1][j - 1]`. Otherwise, `dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])`. Iterate `i` from `n - 1` down to `0` and `j` from `i + 1` to `n - 1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

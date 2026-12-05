@@ -4,7 +4,8 @@ description: "Set the entire row and column of every zero element in a matrix to
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 55
 leetcode_url: https://leetcode.com/problems/set-matrix-zeroes/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Not Zero Immediately During Traversal?">
+<Accordion title="Hint 1: Why Not Zero Immediately During Traversal?">
 If you zero out rows and columns as soon as you encounter a `0`, newly written `0`'s will look identical to original `0`'s and cascade across the entire matrix. You first need to record which rows and columns should be zeroed.
 </Accordion>
 
-<Accordion title="Hint 2 — From O(m + n) Space to O(1) Space">
+<Accordion title="Hint 2: From O(m + n) Space to O(1) Space">
 Instead of allocating separate `rowZero[m]` and `colZero[n]` boolean arrays, reuse the first row `matrix[0][c]` and first column `matrix[r][0]` of the matrix itself as marker flags.
 </Accordion>
 
-<Accordion title="Hint 3 — Handle the Shared Corner Cell Carefully">
+<Accordion title="Hint 3: Handle the Shared Corner Cell Carefully">
 Cell `matrix[0][0]` overlaps between row `0` and column `0`. Use one extra boolean `firstRowZero` (or `firstColZero`) to separate those two flags, populate inner cells `(r >= 1, c >= 1)` first in the second pass, and finally update row `0` and column `0`.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Determine whether you can reach the last index of an array where e
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 177
 leetcode_url: https://leetcode.com/problems/jump-game/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Explanation: You will always arrive at index 3 no matter what. Its maximum jump 
 
 ## Hints
 
-<Accordion title="Hint 1 — Track Farthest Reachable Index">
+<Accordion title="Hint 1: Track Farthest Reachable Index">
 Notice that if index `i` is reachable, then every index from `0` to `i` is also reachable. You only need to track a single variable `maxReach`, the farthest index reachable so far.
 </Accordion>
 
-<Accordion title="Hint 2 — Greedy Scan">
+<Accordion title="Hint 2: Greedy Scan">
 Iterate `i` from `0` to `nums.length - 1`. If `i > maxReach`, you are stuck before reaching `i`, so return `false`. Otherwise, update `maxReach = Math.max(maxReach, i + nums[i])`.
 </Accordion>
 
-<Accordion title="Hint 3 — Alternative Backward Goal Shift">
+<Accordion title="Hint 3: Alternative Backward Goal Shift">
 You can also scan backwards starting with `goal = nums.length - 1`: whenever `i + nums[i] >= goal`, shift `goal = i`. At the end, return `goal == 0`. Both run in `O(n)` time and `O(1)` space.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Design a dictionary data structure that supports adding words and 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 114
 leetcode_url: https://leetcode.com/problems/design-add-and-search-words-data-structure/
 draft: false
 featured: false
@@ -63,15 +64,15 @@ Output:
 
 ## Hints
 
-<Accordion title="Hint 1 — Store Words in a Trie">
+<Accordion title="Hint 1: Store Words in a Trie">
 Inserting words into a standard `Trie` handles `addWord` in `O(L)` time where `L` is the word length, while grouping words with shared prefixes together.
 </Accordion>
 
-<Accordion title="Hint 2 — Backtracking on Wildcard Dots">
+<Accordion title="Hint 2: Backtracking on Wildcard Dots">
 During `search(word)`, use a recursive helper `dfs(index, node)`. If `word.charAt(index)` is a regular letter, follow that single child link if it exists.
 </Accordion>
 
-<Accordion title="Hint 3 — Branch Across All Non-Null Children">
+<Accordion title="Hint 3: Branch Across All Non-Null Children">
 When `word.charAt(index) == '.'`, iterate through all `26` children of `node`; if any non-null child leads to `dfs(index + 1, child) == true`, immediately return `true`. At `index == word.length()`, return `node.isEndOfWord`.
 </Accordion>
 

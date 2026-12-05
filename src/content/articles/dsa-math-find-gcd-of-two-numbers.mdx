@@ -1,0 +1,62 @@
+---
+title: "Find GCD of two numbers"
+description: "Compute the Greatest Common Divisor (GCD) of two non-negative integers using the Euclidean algorithm."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 193
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two non-negative integers `a` and `b` (not both zero), find and return their **Greatest Common Divisor (GCD)**, i.e., the largest positive integer that divides both `a` and `b` without leaving a remainder.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = 48, b = 18
+Output: 6
+Explanation: The divisors of 48 and 18 share 1, 2, 3, and 6; the greatest is 6.
+```
+
+### Example 2
+
+```text
+Input:  a = 17, b = 0
+Output: 17
+```
+
+**Constraints:**
+- `0 <= a, b <= 10^9`
+- `a + b > 0`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Euclidean Property">
+For any integers `a` and `b` with `b != 0`, `gcd(a, b) = gcd(b, a % b)`. Replacing `(a, b)` with `(b, a % b)` strictly reduces the second argument.
+</Accordion>
+
+<Accordion title="Hint 2: Base Case">
+When `b == 0`, every positive integer divides `0`, so the greatest common divisor of `a` and `0` is `a`.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative Implementation and Complexity">
+Using an iterative `while (b != 0)` loop avoids recursion stack space and runs in `O(log(min(a, b)))` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

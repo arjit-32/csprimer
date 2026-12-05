@@ -4,7 +4,8 @@ description: "Find the minimum integer eating speed k such that Koko can eat all
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 67
 leetcode_url: https://leetcode.com/problems/koko-eating-bananas/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Output: 30
 
 ## Hints
 
-<Accordion title="Hint 1 — Monotonicity of Eating Speed">
+<Accordion title="Hint 1: Monotonicity of Eating Speed">
 If Koko can finish all piles at speed `k`, she can also finish at any speed greater than `k`. Conversely, if she cannot finish at speed `k`, no slower speed will work.
 </Accordion>
 
-<Accordion title="Hint 2 — Search Space Bounds">
+<Accordion title="Hint 2: Search Space Bounds">
 The minimum possible eating speed is `1`, and the maximum speed ever needed is `max(piles)` (since eating faster than the largest pile still takes at least `1` hour per pile).
 </Accordion>
 
-<Accordion title="Hint 3 — Binary Search on the Answer">
+<Accordion title="Hint 3: Binary Search on the Answer">
 Binary search on `k` in `[1, max(piles)]`. For a candidate `mid`, compute total hours as the sum of `(pile + mid - 1) / mid` using 64-bit integers to avoid overflow, and narrow the search to find the smallest valid `k`.
 </Accordion>
 

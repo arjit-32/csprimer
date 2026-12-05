@@ -1,0 +1,63 @@
+---
+title: "Largest Rectangle in Histogram"
+description: "Compute the area of the largest axis-aligned rectangle contained within a histogram."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 425
+leetcode_url: https://leetcode.com/problems/largest-rectangle-in-histogram/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `heights` representing the histogram's bar heights where the width of each bar is `1`, return the area of the largest rectangle that can be formed in the histogram.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  heights = [2, 1, 5, 6, 2, 3]
+Output: 10
+Explanation: The largest rectangle spans bars at indices 2 and 3 (heights 5 and 6), giving width 2 and height 5 for area 10.
+```
+
+### Example 2
+
+```text
+Input:  heights = [2, 4]
+Output: 4
+```
+
+**Constraints:**
+- `1 <= heights.length <= 10^5`
+- `0 <= heights[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Fix the Limiting Bar Height">
+Any optimal rectangle has its height equal to one of the bars `heights[i]`. For bar `i`, the widest rectangle of height `heights[i]` extends left until the Previous Smaller bar and right until the Next Smaller bar.
+</Accordion>
+
+<Accordion title="Hint 2: Monotonic Increasing Stack">
+Maintain a stack of bar indices in strictly increasing order of height. When a bar at index `i` is shorter than `heights[stack.peek()]`, index `i` is the right boundary for the popped bar.
+</Accordion>
+
+<Accordion title="Hint 3: Compute Width on Pop">
+When popping `h = heights[stack.pop()]` at right index `i`, the left boundary is the new `stack.peek()` (or `-1` if the stack is empty), so the width is `i - leftBoundary - 1`. Append a sentinel height `0` at the end to flush all remaining bars in `O(n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Given an integer array of unique elements, return all possible sub
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 116
 leetcode_url: https://leetcode.com/problems/subsets/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: [[], [0]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Include or Exclude Decision Tree">
+<Accordion title="Hint 1: Include or Exclude Decision Tree">
 For each element at index `i`, you have two independent choices: include `nums[i]` in the current subset or skip it. Building this binary decision tree via DFS naturally generates all `2^n` subsets.
 </Accordion>
 
-<Accordion title="Hint 2 — Backtracking with Start Index">
+<Accordion title="Hint 2: Backtracking with Start Index">
 Alternatively, maintain a current path and iterate `j` from `start` to `nums.length - 1`. At each recursive call, record a copy of the current path, then append `nums[j]`, recurse with `j + 1`, and pop `nums[j]` on return.
 </Accordion>
 
-<Accordion title="Hint 3 — Iterative Cascading or Bitmasking">
+<Accordion title="Hint 3: Iterative Cascading or Bitmasking">
 You can also start with `[[]]` and for each number `x` in `nums`, append `x` to a copy of every existing subset, or iterate over bitmasks from `0` to `(1 << n) - 1` where bit `i` indicates whether `nums[i]` is included. Time and space complexity are `O(n * 2^n)`.
 </Accordion>
 

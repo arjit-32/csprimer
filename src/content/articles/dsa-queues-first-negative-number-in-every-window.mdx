@@ -1,0 +1,69 @@
+---
+title: "First negative number in every window"
+description: "Find the first negative integer in each contiguous sliding window of size K, or 0 if no negative integer exists in that window."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 444
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `arr` of size `n` and a positive integer `k`, find the first negative integer for each and every contiguous window (subarray) of size `k`.
+
+If a window does not contain any negative integer, output `0` for that window.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [-8, 2, 3, -6, 10], k = 2
+Output: [-8, 0, -6, -6]
+Explanation:
+Window [-8, 2]  -> first negative is -8
+Window [2, 3]   -> no negative, so 0
+Window [3, -6]  -> first negative is -6
+Window [-6, 10] -> first negative is -6
+```
+
+### Example 2
+
+```text
+Input:  arr = [12, -1, -7, 8, -15, 30, 16, 28], k = 3
+Output: [-1, -1, -7, -15, -15, 0]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^5 <= arr[i] <= 10^5`
+- `1 <= k <= n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Which Elements Matter?">
+Non-negative numbers never affect the answer directly; only the indices of negative numbers inside the current `[i - k + 1, i]` window matter.
+</Accordion>
+
+<Accordion title="Hint 2: Using a Queue of Negative Indices">
+Iterate through `arr` with a FIFO queue storing the indices of negative elements seen so far. Whenever `arr[i] < 0`, enqueue `i`.
+</Accordion>
+
+<Accordion title="Hint 3: Polling Expired Indices">
+Before reading the answer for window ending at `i` (where `i >= k - 1`), remove indices from the front of the queue while `queue.peek() <= i - k`. If the queue is empty, the answer is `0`; otherwise, it is `arr[queue.peek()]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

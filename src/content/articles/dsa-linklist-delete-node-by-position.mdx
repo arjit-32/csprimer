@@ -1,0 +1,65 @@
+---
+title: "Delete node by position"
+description: "Delete the node at a given 0-based position in a singly linked list and return the updated head."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 383
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list and a `0`-based integer index `pos`, remove the node located at position `pos` and return the head of the modified list.
+
+If `pos` is out of bounds (less than `0` or greater than or equal to the length of the list), leave the list unchanged and return `head`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [10, 20, 30, 40, 50], pos = 2
+Output: [10, 20, 40, 50]
+Explanation: The node at index 2 (value 30) is removed by linking 20 directly to 40.
+```
+
+### Example 2
+
+```text
+Input:  head = [10, 20, 30], pos = 0
+Output: [20, 30]
+```
+
+**Constraints:**
+- `0 <= length of list <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+- `-10^4 <= pos <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle Head Deletion Separately">
+If `head == null` or `pos < 0`, return `head`. When `pos == 0`, the new head is simply `head.next`.
+</Accordion>
+
+<Accordion title="Hint 2: Stop at the Predecessor Node">
+To delete the node at `pos > 0`, traverse until you reach the node at index `pos - 1`. That predecessor node holds the `next` pointer you need to update.
+</Accordion>
+
+<Accordion title="Hint 3: Guard Against Out-of-Bounds Positions">
+Ensure both `curr != null` and `curr.next != null` before re-linking `curr.next = curr.next.next`. This runs in `O(n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

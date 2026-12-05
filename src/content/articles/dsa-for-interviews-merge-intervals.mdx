@@ -4,7 +4,8 @@ description: "Merge all overlapping intervals from a given array and return the 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 47
 leetcode_url: https://leetcode.com/problems/merge-intervals/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Explanation: Intervals [1,4] and [4,5] are considered overlapping because they s
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Sorting Helps">
+<Accordion title="Hint 1: Why Sorting Helps">
 In an unsorted list, overlapping intervals can appear far apart. If you sort `intervals` by `start_i` in ascending order, any intervals that overlap with the current merged interval will appear consecutively.
 </Accordion>
 
-<Accordion title="Hint 2 — Maintaining the Active Interval">
+<Accordion title="Hint 2: Maintaining the Active Interval">
 Keep a result list initialized with the first sorted interval. For each subsequent interval `[s, e]`, compare `s` with the end of the last interval in the result list.
 </Accordion>
 
-<Accordion title="Hint 3 — Merge or Append">
+<Accordion title="Hint 3: Merge or Append">
 If `s <= lastEnd`, update `lastEnd = max(lastEnd, e)`. Otherwise, `[s, e]` does not overlap with any earlier interval, so append it as a new entry in the result.
 </Accordion>
 

@@ -1,0 +1,66 @@
+---
+title: "Hamiltonian path"
+description: "Determine whether an undirected graph contains a simple path that visits every vertex exactly once."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 638
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an undirected graph with `V` vertices (numbered from `0` to `V - 1`) and `E` edges, determine whether there exists a **Hamiltonian path** in the graph.
+
+A Hamiltonian path is a path in an undirected or directed graph that visits each vertex **exactly once**. You may start at any vertex and end at any vertex.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 4, edges = [[0, 1], [1, 2], [2, 3], [1, 3]]
+Output: true
+Explanation: The path 0 -> 1 -> 2 -> 3 visits all 4 vertices exactly once.
+```
+
+### Example 2
+
+```text
+Input:  V = 4, edges = [[0, 1], [0, 2], [0, 3]]
+Output: false
+Explanation: Vertex 0 is connected to 1, 2, and 3, but 1, 2, and 3 have no edges among themselves. Any path starting or passing through 0 can visit at most two of its neighbors, leaving at least one vertex unvisited.
+```
+
+**Constraints:**
+- `1 <= V <= 15`
+- `0 <= E <= V * (V - 1) / 2`
+- `0 <= u, v < V` and `u != v`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Try every starting vertex">
+Since a Hamiltonian path can begin at any vertex, iterate over every vertex `start` from `0` to `V - 1` and run a backtracking search from `start`.
+</Accordion>
+
+<Accordion title="Hint 2: Track visited vertices and path length">
+Maintain a boolean `visited` array and a counter `count` of vertices visited so far in the current path. When `count == V`, every vertex has been visited once and you can immediately return `true`.
+</Accordion>
+
+<Accordion title="Hint 3: Backtrack when stuck">
+From the current vertex `u`, try each unvisited neighbor `v`: mark `visited[v] = true`, recurse with `count + 1`, and if that branch returns `false`, unmark `visited[v] = false` before trying the next neighbor.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

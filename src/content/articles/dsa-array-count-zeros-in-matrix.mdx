@@ -1,0 +1,65 @@
+---
+title: "Count zeros in matrix"
+description: "Count the total number of zeros in a matrix, optimizing when rows and columns are sorted."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 288
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` binary matrix `matrix` (containing only `0`s and `1`s) where every row and every column is sorted in non-decreasing order (all `0`s appear before `1`s), count and return the total number of `0`s in the matrix.
+
+Can you solve it faster than `O(m * n)`?
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[0,0,0],[0,0,1],[0,1,1]]
+Output: 6
+Explanation: Row 0 has three 0s, row 1 has two 0s, and row 2 has one 0. Total = 6.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[0,1],[1,1]]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `matrix[i][j]` is `0` or `1`
+- Every row and every column is sorted in non-decreasing order.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Brute Force vs. Sorted Structure">
+A simple nested loop counts all `0`s in `O(m * n)` time, which works even on unsorted matrices. However, sorted rows and columns allow an `O(m + n)` staircase scan.
+</Accordion>
+
+<Accordion title="Hint 2: Staircase From Bottom-Left or Top-Right">
+Start at the bottom-left `(r = m - 1, c = 0)` (or top-right `(0, n - 1)`). If `matrix[r][c] == 0`, then because columns are sorted, all cells above `(r, c)` in column `c` (`0` through `r`) are also `0`!
+</Accordion>
+
+<Accordion title="Hint 3: Advance Pointers">
+When `matrix[r][c] == 0` at `(r, c)` (starting bottom-left), add `r + 1` to `count` and move right (`c++`). Otherwise (`matrix[r][c] == 1`), move up (`r--`). This runs in `O(m + n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

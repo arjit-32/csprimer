@@ -1,0 +1,64 @@
+---
+title: "Activity Selection Problem"
+description: "Select the maximum number of mutually non-overlapping activities given their start and finish times."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 591
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` activities, where activity `i` has a start time `start[i]` and a finish time `end[i]`. Only one activity can be performed at any given time.
+
+Find the maximum number of activities that a single person can perform without any two chosen activities overlapping. Two activities `[s1, e1]` and `[s2, e2]` are non-overlapping if `s2 >= e1` (or `s1 >= e2`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  start = [1, 3, 0, 5, 8, 5], end = [2, 4, 6, 7, 9, 9]
+Output: 4
+Explanation: One optimal selection is activities with times [1, 2], [3, 4], [5, 7], and [8, 9].
+```
+
+### Example 2
+
+```text
+Input:  start = [10, 12, 20], end = [20, 25, 30]
+Output: 2
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= start[i] < end[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Greedy Choice Property">
+Choosing the activity that finishes earliest leaves as much remaining time as possible for subsequent activities.
+</Accordion>
+
+<Accordion title="Hint 2: Sort by Finish Time">
+Pair each `(start[i], end[i])` and sort all activities in ascending order of `end[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Single Linear Scan">
+Select the first activity and record `lastEnd`. For each next activity, select it if `start >= lastEnd` and update `lastEnd`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

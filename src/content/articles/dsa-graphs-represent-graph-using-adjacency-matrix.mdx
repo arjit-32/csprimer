@@ -1,0 +1,74 @@
+---
+title: "Represent graph using adjacency matrix"
+description: "Build an adjacency matrix representation for weighted or unweighted graphs given vertices and edges."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 557
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `V` vertices (numbered `0` to `V - 1`) and a list of `E` edges `edges`, construct the `V x V` adjacency matrix `matrix` representing the graph.
+
+For an unweighted graph, `matrix[u][v] = 1` if there is an edge from `u` to `v`, and `0` otherwise. For an undirected graph, set both `matrix[u][v]` and `matrix[v][u]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 3, edges = [[0,1],[1,2]], directed = false
+Output:
+[
+  [0, 1, 0],
+  [1, 0, 1],
+  [0, 1, 0]
+]
+```
+
+### Example 2
+
+```text
+Input:  V = 3, edges = [[0,1],[2,0]], directed = true
+Output:
+[
+  [0, 1, 0],
+  [0, 0, 0],
+  [1, 0, 0]
+]
+```
+
+**Constraints:**
+- `1 <= V <= 1000`
+- `0 <= E <= V * (V - 1)`
+- `0 <= u, v < V`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Allocate a V x V integer array">
+Initialize `int[][] matrix = new int[V][V]`, which defaults all entries to `0` (meaning no edge).
+</Accordion>
+
+<Accordion title="Hint 2: Populate matrix cells for each edge">
+For every `[u, v]` in `edges`, assign `matrix[u][v] = 1`. If the graph is undirected, also assign `matrix[v][u] = 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Understand the time vs. space trade-off">
+Checking whether an edge `(u, v)` exists takes `O(1)` time, while iterating over all neighbors of a vertex takes `O(V)` time and total memory is `O(V^2)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

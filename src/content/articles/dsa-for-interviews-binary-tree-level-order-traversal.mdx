@@ -4,7 +4,8 @@ description: "Given the root of a binary tree, return the level order traversal 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 98
 leetcode_url: https://leetcode.com/problems/binary-tree-level-order-traversal/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: []
 
 ## Hints
 
-<Accordion title="Hint 1 — Standard BFS with a Queue">
+<Accordion title="Hint 1: Standard BFS with a Queue">
 Breadth-first search visits nodes in order of their distance from the root. Start by handling `root == null` (return an empty list), then push `root` into a FIFO queue.
 </Accordion>
 
-<Accordion title="Hint 2 — Grouping Nodes by Level">
+<Accordion title="Hint 2: Grouping Nodes by Level">
 At the beginning of each outer loop iteration, record `levelSize = queue.size()`. Polling exactly `levelSize` nodes processes one complete level before any nodes from the next level are popped.
 </Accordion>
 
-<Accordion title="Hint 3 — DFS with Depth Tracking">
+<Accordion title="Hint 3: DFS with Depth Tracking">
 Alternatively, a pre-order DFS passing `depth` can append `node.val` to `result.get(depth)` (creating a new inner list whenever `depth == result.size()`). Both BFS and DFS run in `O(n)` time and space.
 </Accordion>
 

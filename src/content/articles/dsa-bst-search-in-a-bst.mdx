@@ -1,0 +1,68 @@
+---
+title: "Search in a BST"
+description: "Locate a node with a target value in a Binary Search Tree and return its subtree root."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 509
+leetcode_url: https://leetcode.com/problems/search-in-a-binary-search-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given the `root` of a Binary Search Tree (BST) and an integer `val`.
+
+Find the node in the BST whose node value equals `val` and return the subtree rooted with that node. If such a node does not exist, return `null`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [4, 2, 7, 1, 3], val = 2
+Output: [2, 1, 3]
+Explanation: Node 2 is found in the left subtree of 4, so the subtree [2, 1, 3] is returned.
+```
+
+### Example 2
+
+```text
+Input:  root = [4, 2, 7, 1, 3], val = 5
+Output: []
+Explanation: No node has value 5, so return null.
+```
+
+**Constraints:**
+- The number of nodes in the tree is in the range `[1, 5000]`
+- `1 <= Node.val <= 10^7`
+- `root` is a valid binary search tree
+- `1 <= val <= 10^7`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Exploit the BST ordering property">
+At any node `curr`, all values in `curr.left` are strictly less than `curr.val`, and all values in `curr.right` are strictly greater than `curr.val`.
+</Accordion>
+
+<Accordion title="Hint 2: Move in one direction at each step">
+If `curr.val == val`, return `curr`. If `val < curr.val`, move to `curr.left`; otherwise, move to `curr.right`. Stop and return `null` if `curr` becomes `null`.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative vs. recursive space">
+An iterative `while (curr != null)` loop achieves `O(h)` time and `O(1)` extra space (where `h` is the tree height), avoiding recursion stack overhead.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

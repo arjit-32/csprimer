@@ -1,0 +1,65 @@
+---
+title: "Partition labels"
+description: "Split a string into as many contiguous parts as possible so that each letter appears in at most one part."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 610
+leetcode_url: https://leetcode.com/problems/partition-labels/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a string `s`. We want to partition the string into as many parts as possible so that each letter appears in at most one part.
+
+Note that the partition is done so that after concatenating all the parts in order, the resultant string should be `s`. Return a list of integers representing the sizes of these parts.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "ababcbacadefegdehijhklij"
+Output: [9, 7, 8]
+Explanation: The partition is "ababcbaca", "defegde", "hijhklij". Each letter appears in at most one part.
+```
+
+### Example 2
+
+```text
+Input:  s = "eccbbbbdec"
+Output: [10]
+```
+
+**Constraints:**
+- `1 <= s.length <= 500`
+- `s` consists of lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Last Occurrence Dictates Minimum Span">
+If a character `c` appears inside the current partition, the partition must extend at least up to the last index where `c` occurs in `s`.
+</Accordion>
+
+<Accordion title="Hint 2: Precompute Last Indices">
+Record `last[c]` as the rightmost index of every character `'a'` through `'z'` in a single pass.
+</Accordion>
+
+<Accordion title="Hint 3: Cut When Reaching Partition End">
+Maintain `start` and `end`. For each index `i`, update `end = max(end, last[s[i]])`. Whenever `i == end`, close the partition of length `end - start + 1` and set `start = i + 1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

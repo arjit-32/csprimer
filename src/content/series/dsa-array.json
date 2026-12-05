@@ -1,22 +1,550 @@
 {
-  "ongoing": "false",
-  "status": "planned",
   "weight": 6,
-  "title": "#3 Arrays",
-  "image": "../../assets/images/thumbnails/dsa-array.webp",
-  "subtitle": "Master the fundamentals and advanced techniques of array manipulation.",
-  "description": "This series explores the core concepts and problem-solving techniques using arrays, covering everything from basic operations to complex algorithms.",
+  "title": "Array",
+  "subtitle": "Arrays, windows and matrices",
+  "description": "Practice array and matrix problems from traversal to sliding window and grids.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-array.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Arrays",
+      "subheading": "Basics & Traversal",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-array-introduction",
-          "title": "What are Arrays?"
+          "url": "dsa-array-find-maximum-and-minimum-element-in-an-array",
+          "title": "Find maximum and minimum element in an array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-check-if-array-is-sorted",
+          "title": "Check if array is sorted",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-reverse-an-array",
+          "title": "Reverse an array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-rotate-array-by-k-positions-left-rotation",
+          "title": "Rotate array by K positions — Left rotation",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-rotate-array-by-k-positions-right-rotation",
+          "title": "Rotate array by K positions — Right rotation",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Prefix Sum Pattern",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-range-sum-query-static-array",
+          "title": "Range Sum Query (static array)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-find-equilibrium-index",
+          "title": "Find equilibrium index",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-subarray-with-given-sum-positive-numbers",
+          "title": "Subarray with given sum (positive numbers)",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Sliding Window (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-maximum-sum-subarray-of-size-k",
+          "title": "Maximum sum subarray of size K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-first-negative-number-in-every-window-of-size-k",
+          "title": "First negative number in every window of size K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-longest-subarray-with-sum-k",
+          "title": "Longest subarray with sum ≤ K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-longest-substring-without-repeating-characters",
+          "title": "Longest substring without repeating characters",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Two Pointers",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-remove-duplicates-from-sorted-array",
+          "title": "Remove duplicates from sorted array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-move-all-zeros-to-end",
+          "title": "Move all zeros to end",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-pair-with-given-sum-in-sorted-array",
+          "title": "Pair with given sum in sorted array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-container-with-most-water",
+          "title": "Container with most water",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Kadane & Subarrays",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-maximum-subarray-sum-kadanes-algorithm",
+          "title": "Maximum subarray sum (Kadane’s Algorithm)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-print-all-subarrays",
+          "title": "Print all subarrays",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-count-subarrays-with-sum-k",
+          "title": "Count subarrays with sum = K",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Rearrangement & Sorting Logic",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-sort-array-of-0s-1s-and-2s-dutch-national-flag",
+          "title": "Sort array of 0s, 1s, and 2s — Dutch National Flag",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-rearrange-array-alternately-positive-and-negative",
+          "title": "Rearrange array alternately positive and negative",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-find-missing-number-in-array-1-to-n",
+          "title": "Find missing number in array (1 to n)",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Frequency / Hashing Style (still array-first)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-find-majority-element-moores-voting-algorithm",
+          "title": "Find majority element — Moore’s Voting Algorithm",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-find-elements-appearing-more-than-n-3-times",
+          "title": "Find elements appearing more than n/3 times",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Traversal",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-print-matrix-row-wise",
+          "title": "Print matrix row-wise",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-print-matrix-column-wise",
+          "title": "Print matrix column-wise",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-print-primary-diagonal",
+          "title": "Print primary diagonal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-print-secondary-diagonal",
+          "title": "Print secondary diagonal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-sum-of-elements-in-matrix",
+          "title": "Sum of elements in matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-find-max-and-min-element-in-matrix",
+          "title": "Find max & min element in matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-count-occurrences-of-x-in-matrix",
+          "title": "Count occurrences of X in matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-transpose-matrix",
+          "title": "Transpose matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-check-symmetric-matrix",
+          "title": "Check symmetric matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-add-two-matrices",
+          "title": "Add two matrices",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-multiply-matrices-basic-logic",
+          "title": "Multiply matrices (basic logic)",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Boundary Traversal (movement control)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-print-boundary-elements",
+          "title": "Print boundary elements",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-print-corners",
+          "title": "Print corners",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-perimeter-sum-of-matrix",
+          "title": "Perimeter sum of matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-boundary-in-clockwise-order",
+          "title": "Boundary in clockwise order",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Pattern Traversal (Very Important)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-spiral-traversal",
+          "title": "Spiral traversal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-anti-spiral-traversal",
+          "title": "Anti-spiral traversal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-zig-zag-traversal",
+          "title": "Zig-zag traversal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-wave-traversal-column-up-down",
+          "title": "Wave traversal (column up/down)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-snake-pattern",
+          "title": "Snake pattern",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-diagonal-traversal",
+          "title": "Diagonal traversal",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Matrix Rotation & Transformation",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-rotate-90-clockwise",
+          "title": "Rotate 90° clockwise",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-rotate-90-anticlockwise",
+          "title": "Rotate 90° anticlockwise",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-rotate-180",
+          "title": "Rotate 180°",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-rotate-matrix-in-place-no-extra-space",
+          "title": "Rotate matrix in-place (no extra space)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-reverse-rows",
+          "title": "Reverse rows",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-reverse-columns",
+          "title": "Reverse columns",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Searching in Matrix (MOST ASKED)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-linear-search-in-matrix",
+          "title": "Linear search in matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-search-in-row-wise-sorted-matrix",
+          "title": "Search in row-wise sorted matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-search-in-row-and-column-sorted-matrix-staircase-search",
+          "title": "Search in row & column sorted matrix (staircase search)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-binary-search-treating-matrix-as-1d",
+          "title": "Binary search treating matrix as 1D",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-count-occurrences-in-sorted-matrix",
+          "title": "Count occurrences in sorted matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-find-row-with-maximum-1s",
+          "title": "Find row with maximum 1s",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Row/Column Based Logic Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-row-with-maximum-sum",
+          "title": "Row with maximum sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-column-with-maximum-sum",
+          "title": "Column with maximum sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-check-if-rows-are-equal",
+          "title": "Check if rows are equal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-interchange-rows-columns",
+          "title": "Interchange rows / columns",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-sort-each-row",
+          "title": "Sort each row",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-sort-each-column",
+          "title": "Sort each column",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Boolean / Marking Matrix Problems (Very Popular)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-set-matrix-zeros",
+          "title": "Set matrix zeros",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-boolean-matrix-if-1-full-row-and-column-1",
+          "title": "Boolean matrix — if 1, full row & column = 1",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-replace-row-column-based-on-condition",
+          "title": "Replace row/column based on condition",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-modify-matrix-using-first-row-column-as-marker",
+          "title": "Modify matrix using first row/column as marker",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Counting & Submatrix Logic",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-count-zeros-in-matrix",
+          "title": "Count zeros in matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-count-negative-numbers-in-sorted-matrix",
+          "title": "Count negative numbers in sorted matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-submatrix-sum-brute-force",
+          "title": "Submatrix sum — brute force",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-find-all-square-submatrices-of-size-k",
+          "title": "Find all square submatrices of size K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-largest-square-of-1s-simple-version",
+          "title": "Largest square of 1s (simple version)",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Matrix as Movement Grid (Light DFS thinking — still matrix level)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-array-flood-fill",
+          "title": "Flood fill",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-count-islands-basic-version",
+          "title": "Count islands (basic version)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-rotten-oranges-simulation",
+          "title": "Rotten oranges simulation",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-array-replace-surrounded-regions",
+          "title": "Replace surrounded regions",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": [],
+  "ongoing": false
 }

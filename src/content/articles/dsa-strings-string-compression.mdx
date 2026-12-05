@@ -1,0 +1,72 @@
+---
+title: "String compression"
+description: "Compress consecutive repeating characters in a character array in-place and return the new compressed length."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 377
+leetcode_url: https://leetcode.com/problems/string-compression/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of characters `chars`, compress it using the following algorithm:
+
+Begin with an empty string `s`. For each group of **consecutive repeating characters** in `chars`:
+- If the group's length is `1`, append the character to `s`.
+- Otherwise, append the character followed by the group's length.
+
+The compressed string `s` should not be returned separately, but instead be **stored in the input character array `chars`**. Note that group lengths that are `10` or longer will be split into multiple characters in `chars`.
+
+After you are done modifying the input array, return **the new length of the array**. You must write an algorithm that uses only **constant extra space**.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  chars = ['a','a','b','b','c','c','c']
+Output: 6
+Explanation: The first 6 characters of chars should be ['a','2','b','2','c','3'].
+```
+
+### Example 2
+
+```text
+Input:  chars = ['a','b','b','b','b','b','b','b','b','b','b','b','b']
+Output: 4
+Explanation: The first 4 characters of chars should be ['a','b','1','2'].
+```
+
+**Constraints:**
+- `1 <= chars.length <= 2000`
+- `chars[i]` is a lowercase English letter, uppercase English letter, digit, or symbol.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Separate read and write pointers">
+Use a `read` pointer to scan groups of identical consecutive characters and a `write` pointer to overwrite `chars` in-place from left to right. Because the compressed representation never exceeds the group length, `write <= read` always holds.
+</Accordion>
+
+<Accordion title="Hint 2: Measure each contiguous run">
+At each group starting at `groupStart = read`, advance `read` while `read < chars.length && chars[read] == chars[groupStart]`. The run length is `count = read - groupStart`.
+</Accordion>
+
+<Accordion title="Hint 3: Write multi-digit counts character by character">
+Write `chars[write++] = chars[groupStart]`. If `count > 1`, convert `count` to characters (via `Integer.toString(count).toCharArray()` or extracting digits in reverse) and write each digit into `chars[write++]`. Time complexity is `O(n)` and extra space is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

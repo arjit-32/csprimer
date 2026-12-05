@@ -1,0 +1,65 @@
+---
+title: "Insert in circular linked list"
+description: "Insert a new node at a specified 0-based position in a circular singly linked list while preserving the circular link."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 406
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a circular singly linked list (where the last node's `next` pointer points back to `head`), an integer `val`, and a `0`-based index `pos`, insert a new node with value `val` at position `pos` and return the updated `head`.
+
+Make sure the circular property (`tail.next == head`) remains intact for all cases, including inserting into an empty list or inserting at position `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [10, 20, 30] (30 -> 10), val = 15, pos = 1
+Output: [10, 15, 20, 30] (30 -> 10)
+Explanation: The new node 15 is inserted after 10 and points to 20, preserving the cycle.
+```
+
+### Example 2
+
+```text
+Input:  head = [], val = 5, pos = 0
+Output: [5] (5 -> 5)
+```
+
+**Constraints:**
+- `0 <= length of list <= 10^4`
+- `-10^5 <= Node.val, val <= 10^5`
+- `0 <= pos <= length of list`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Empty List Case">
+If `head == null` and `pos == 0`, create `newNode`, set `newNode.next = newNode`, and return `newNode`.
+</Accordion>
+
+<Accordion title="Hint 2: Inserting at Position 0 in a Non-Empty List">
+When `pos == 0` and `head != null`, the tail node still points to the old `head`. Walk to the `tail` (where `tail.next == head`), set `newNode.next = head`, `tail.next = newNode`, and return `newNode` as the new `head`.
+</Accordion>
+
+<Accordion title="Hint 3: Inserting at Any Other Position">
+For `pos > 0`, advance `curr` by `pos - 1` steps from `head` (stopping early if you return to `head` when `pos` exceeds length). Insert with `newNode.next = curr.next` and `curr.next = newNode`. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

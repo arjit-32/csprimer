@@ -1,0 +1,62 @@
+---
+title: "Find common elements in two arrays"
+description: "Find all common elements present in two arrays, accounting for duplicate occurrences."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 337
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integer arrays `a` and `b`, return a list containing all elements that appear in both arrays. Each common element should appear in the result as many times as it occurs in both arrays (i.e., `min(freqA, freqB)` times). You may return the result in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = [1, 2, 2, 1], b = [2, 2]
+Output: [2, 2]
+Explanation: 2 appears twice in both arrays, so it is included twice.
+```
+
+### Example 2
+
+```text
+Input:  a = [4, 9, 5], b = [9, 4, 9, 8, 4]
+Output: [4, 9]
+```
+
+**Constraints:**
+- `1 <= a.length, b.length <= 10^5`
+- `-10^9 <= a[i], b[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track available counts">
+Unlike unique set intersection, duplicates matter here. A plain `HashSet` is not enough because it loses frequency information.
+</Accordion>
+
+<Accordion title="Hint 2: Build a frequency map for one array">
+Count the occurrences of each element in the smaller array (`a` or `b`) using a `HashMap<Integer, Integer>`.
+</Accordion>
+
+<Accordion title="Hint 3: Consume counts while scanning the second array">
+Iterate through the second array. If `map.getOrDefault(x, 0) > 0`, add `x` to the answer list and decrement its count in `map` by `1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Convert BST to sorted array — inorder"
+description: "Flatten a Binary Search Tree into a sorted array in ascending order using inorder traversal."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 521
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST), return an array containing all node values of the tree in sorted (non-decreasing) order.
+
+Use the inorder traversal property of a BST so that no extra sorting step is required.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [5, 3, 7, 2, 4, 6, 8]
+Output: [2, 3, 4, 5, 6, 7, 8]
+Explanation: Visiting left subtree, current node, and right subtree outputs keys in sorted order.
+```
+
+### Example 2
+
+```text
+Input:  root = [10, 5, null, 1]
+Output: [1, 5, 10]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^5`
+- `-10^9 <= Node.val <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Recall BST inorder property">
+For every node in a BST, all left-subtree elements are smaller and all right-subtree elements are larger. Thus, `inorder(left)`, `visit(node)`, `inorder(right)` emits values in ascending order.
+</Accordion>
+
+<Accordion title="Hint 2: Recursive or iterative collection">
+Pass a dynamic list (like `ArrayList` in Java) into a helper function `dfs(node, list)` that recurses left, appends `node.val`, and recurses right.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Because each node is visited exactly once without calling `Arrays.sort`, the time complexity is `O(n)` and auxiliary space is `O(n)` for the output array plus `O(h)` recursion stack.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

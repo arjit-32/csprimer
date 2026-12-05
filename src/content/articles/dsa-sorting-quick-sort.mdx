@@ -1,0 +1,64 @@
+---
+title: "Quick Sort"
+description: "Sort an integer array in ascending order by partitioning elements around a pivot using Quick Sort."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 316
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, sort the array in non-decreasing order using the Quick Sort algorithm and return the sorted array.
+
+Choose a pivot element, partition the subarray so elements smaller than or equal to the pivot appear before it and larger elements appear after it, then recursively sort both partitions.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 7, 8, 9, 1, 5]
+Output: [1, 5, 7, 8, 9, 10]
+Explanation: Each partition places the chosen pivot in its exact final position and recursively sorts the left and right subarrays.
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 2, 4, 1]
+Output: [1, 2, 4, 4]
+```
+
+**Constraints:**
+- `0 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Lomuto vs Hoare Partitioning">
+In Lomuto partitioning, pick `nums[high]` as pivot and maintain a boundary `i` for elements `<= pivot`, then swap `nums[i + 1]` with `nums[high]`. Hoare partitioning uses two pointers moving inward and performs fewer swaps on average.
+</Accordion>
+
+<Accordion title="Hint 2: Avoiding Worst-Case Pivot">
+If the array is already sorted, always picking the first or last element causes `O(n^2)` time. Pick a random pivot (or median-of-three) and swap it into the pivot slot before partitioning.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Average time complexity is `O(n log n)` with `O(log n)` recursion stack space. Worst-case time is `O(n^2)` if partitions are consistently unbalanced.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,62 @@
+---
+title: "Diagonal traversal"
+description: "Traverse all anti-diagonals of a 2D matrix consistently from bottom-left to top-right."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 265
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, print or return its elements grouped or ordered along its **anti-diagonals** in a consistent direction (bottom-left to top-right), starting from the top-left corner `matrix[0][0]` down to the bottom-right corner `matrix[m - 1][n - 1]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 4, 2, 7, 5, 3, 8, 6, 9]
+Explanation: Each anti-diagonal is traversed bottom-left to top-right: [1], [4, 2], [7, 5, 3], [8, 6], [9].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2, 3, 4], [5, 6, 7, 8]]
+Output: [1, 5, 2, 6, 3, 7, 4, 8]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Starting Points of Every Diagonal">
+Every diagonal starts either on the first column (`r` from `0` to `m - 1`, `c = 0`) or on the bottom row (`r = m - 1`, `c` from `1` to `n - 1`).
+</Accordion>
+
+<Accordion title="Hint 2: Moving Up-Right Along a Diagonal">
+From any starting cell `(r, c)`, repeatedly step up and right by updating `r--` and `c++` while `r >= 0 && c < n`.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative Index-Sum Approach">
+Alternatively, for each diagonal sum `d` from `0` to `m + n - 2`, row `r` starts at `Math.min(d, m - 1)` and decreases while `c = d - r < n`. Both approaches run in `O(m * n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

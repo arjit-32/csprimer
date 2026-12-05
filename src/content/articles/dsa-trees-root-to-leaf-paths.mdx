@@ -1,0 +1,71 @@
+---
+title: "Root to leaf paths"
+description: "Return all root-to-leaf paths in a binary tree."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 492
+leetcode_url: https://leetcode.com/problems/binary-tree-paths/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return **all root-to-leaf paths** in any order.
+
+A **leaf** is a node with no children (`node.left == null && node.right == null`). Each path can be represented as a string `"a->b->c"` (or as a list of node values along the path from root to leaf).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 3, null, 5]
+          1
+         / \
+        2   3
+         \
+          5
+
+Output: ["1->2->5", "1->3"]
+Explanation: There are two leaves (5 and 3), yielding two root-to-leaf paths.
+```
+
+### Example 2
+
+```text
+Input:  root = [1]
+Output: ["1"]
+```
+
+**Constraints:**
+- `1 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: DFS with Path Backtracking">
+Maintain the current path from the root down to the current node. When you reach a leaf (`node.left == null && node.right == null`), format/copy the current path and add it to the result list.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid Quadratic String Concatenation Overhead">
+If building paths with a `StringBuilder` or a `List<Integer>`, remember to backtrack (restore `StringBuilder` length or remove the last element from the list) after exploring both children.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+There can be up to `O(n)` leaves and each path can have length up to `O(n)`, so copying paths into the output takes `O(n^2)` worst-case time (or `O(n * h)`). Recursion depth is `O(h)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

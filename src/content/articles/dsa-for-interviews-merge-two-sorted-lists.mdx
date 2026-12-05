@@ -4,7 +4,8 @@ description: "Merge two sorted singly linked lists into one sorted linked list b
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 81
 leetcode_url: https://leetcode.com/problems/merge-two-sorted-lists/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: [0]
 
 ## Hints
 
-<Accordion title="Hint 1 — Use a Dummy Head">
+<Accordion title="Hint 1: Use a Dummy Head">
 Creating a sentinel `dummy` node before the merged list eliminates special-case logic for choosing the initial head node.
 </Accordion>
 
-<Accordion title="Hint 2 — Compare Current Heads">
+<Accordion title="Hint 2: Compare Current Heads">
 Maintain a `tail` pointer starting at `dummy`. While both `list1` and `list2` are non-null, attach the smaller node to `tail.next` and advance that list and `tail`.
 </Accordion>
 
-<Accordion title="Hint 3 — Attach Remaining Tail">
+<Accordion title="Hint 3: Attach Remaining Tail">
 Once either list becomes `null`, attach the remaining non-null list directly via `tail.next = (list1 != null) ? list1 : list2` and return `dummy.next`.
 </Accordion>
 

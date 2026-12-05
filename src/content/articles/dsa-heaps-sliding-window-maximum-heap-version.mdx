@@ -1,0 +1,72 @@
+---
+title: "Sliding window maximum — heap version"
+description: "Find the maximum value in every contiguous subarray of size k using a lazy-deletion max-heap."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 553
+leetcode_url: https://leetcode.com/problems/sliding-window-maximum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of integers `nums`, and there is a sliding window of size `k` moving from the very left of the array to the very right. You can only see the `k` numbers in the window, and each time the sliding window moves right by one position.
+
+Return an array containing the maximum element in each sliding window. Solve this problem using a **max-heap** (priority queue) with index tracking.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3
+Output: [3, 3, 5, 5, 6, 7]
+Explanation:
+Window [1, 3, -1] -> 3
+Window [3, -1, -3] -> 3
+Window [-1, -3, 5] -> 5
+Window [-3, 5, 3] -> 5
+Window [5, 3, 6] -> 6
+Window [3, 6, 7] -> 7
+```
+
+### Example 2
+
+```text
+Input:  nums = [1], k = 1
+Output: [1]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+- `1 <= k <= nums.length`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Store Value and Index Together">
+Push pairs `(nums[i], i)` into a max-heap ordered by value descending (and optionally index descending). Storing the index lets you tell whether the top element has fallen outside the current window `[i - k + 1, i]`.
+</Accordion>
+
+<Accordion title="Hint 2: Lazy Deletion at the Heap Top">
+When the window advances to index `i`, push `(nums[i], i)` into the heap. Before reading the maximum, run `while (heap.peek()[1] <= i - k) heap.poll();` to discard expired elements that sit at the top.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+You do not need to remove stale elements buried inside the heap until they reach the root. Each element is pushed and popped at most once, yielding `O(n log n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

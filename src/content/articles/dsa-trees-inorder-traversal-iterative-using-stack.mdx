@@ -1,0 +1,76 @@
+---
+title: "Inorder traversal — iterative using stack"
+description: "Return the inorder traversal of a binary tree iteratively by simulating the call stack with an explicit stack."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 477
+leetcode_url: https://leetcode.com/problems/binary-tree-inorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **inorder traversal** (`left -> root -> right`) of its nodes' values **without using recursion**, by explicitly managing a stack.
+
+If `root` is `null`, return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, null, 2, 3]
+        1
+         \
+          2
+         /
+        3
+
+Output: [1, 3, 2]
+```
+
+### Example 2
+
+```text
+Input:  root = [4, 2, 5, 1, 3]
+          4
+         / \
+        2   5
+       / \
+      1   3
+
+Output: [1, 2, 3, 4, 5]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Push all left ancestors onto the stack">
+Maintain a pointer `curr = root` and an explicit stack (`Deque<TreeNode>`). While `curr != null`, push `curr` onto the stack and move `curr = curr.left` until you reach the leftmost node.
+</Accordion>
+
+<Accordion title="Hint 2: Pop, record, and step right">
+When `curr == null`, pop the top node from the stack, add its value to the result list, and set `curr = popped.right`. Continue the outer loop while `curr != null || !stack.isEmpty()`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity analysis">
+Each node is pushed onto and popped from the stack exactly once, giving `O(n)` time and `O(h)` space where `h` is the tree height.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

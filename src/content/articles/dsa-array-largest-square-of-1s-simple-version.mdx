@@ -1,0 +1,63 @@
+---
+title: "Largest square of 1s (simple version)"
+description: "Find the side length (or area) of the largest square submatrix consisting solely of 1s in a binary matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 292
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` binary matrix `matrix` filled with `0`s and `1`s, find the largest square submatrix containing only `1`s and return its side length (note: variants may ask for area `side * side`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,0,1,0,0],[1,0,1,1,1],[1,1,1,1,1],[1,0,0,1,0]]
+Output: 2
+Explanation: The largest square of all 1s has side length 2 (area 4).
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[0,1],[1,0]]
+Output: 1
+Explanation: Only 1x1 squares of 1s exist.
+```
+
+**Constraints:**
+- `1 <= m, n <= 300`
+- `matrix[i][j]` is `0` or `1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Simple Top-Left Expansion">
+For each cell `(i, j)` where `matrix[i][j] == 1`, try expanding a square of side `len = 1, 2, ...` while `i + len < m` and `j + len < n`, checking the newly added bottom row and right column for all `1`s.
+</Accordion>
+
+<Accordion title="Hint 2: Check What Limits a Square Ending at (i, j)">
+Think about what makes `(i, j)` the bottom-right corner of a `k x k` square of `1`s: `(i - 1, j)` must support at least `(k - 1)`, `(i, j - 1)` must support at least `(k - 1)`, and `(i - 1, j - 1)` must support at least `(k - 1)`.
+</Accordion>
+
+<Accordion title="Hint 3: Clean O(m * n) Table Update">
+Create a helper table `dp[m][n]`. For `matrix[i][j] == 1`, if `i == 0 || j == 0`, `dp[i][j] = 1`; otherwise `dp[i][j] = 1 + Math.min(dp[i - 1][j], Math.min(dp[i][j - 1], dp[i - 1][j - 1]))`. Track the maximum value in `dp`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

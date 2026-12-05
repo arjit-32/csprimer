@@ -1,0 +1,68 @@
+---
+title: "Russian Doll Envelopes"
+description: "Find the maximum number of envelopes you can nest inside one another based on width and height."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 672
+leetcode_url: https://leetcode.com/problems/russian-doll-envelopes/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a 2D array of integers `envelopes` where `envelopes[i] = [wi, hi]` represents the width and the height of an envelope.
+
+One envelope can fit into another if and only if both the width and height of one envelope are strictly greater than the width and height of the other envelope (`w1 < w2` and `h1 < h2`).
+
+Return the maximum number of envelopes you can Russian doll (i.e., put one inside the other). You cannot rotate an envelope.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  envelopes = [[5,4],[6,4],[6,7],[2,3]]
+Output: 3
+Explanation: The maximum number of envelopes you can Russian doll is 3 ([2,3] -> [5,4] -> [6,7]).
+```
+
+### Example 2
+
+```text
+Input:  envelopes = [[1,1],[1,1],[1,1]]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= envelopes.length <= 10^5`
+- `envelopes[i].length == 2`
+- `1 <= wi, hi <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reduce the 2D problem to 1D">
+Sort the envelopes by width in ascending order. Once widths are sorted, you only need to consider heights - except when two envelopes share the exact same width.
+</Accordion>
+
+<Accordion title="Hint 2: Break ties carefully">
+If two envelopes have the same width, they cannot fit inside each other. Sort envelopes with equal width by height in descending order so that at most one envelope per width can be chosen in a strictly increasing height sequence.
+</Accordion>
+
+<Accordion title="Hint 3: Use binary search for LIS">
+Since `n` can be up to `10^5`, an `O(n^2)` Longest Increasing Subsequence DP will time out. Maintain a `tails` array and use binary search to achieve `O(n log n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

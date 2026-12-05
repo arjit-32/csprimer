@@ -1,22 +1,187 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 17,
-  "title": "#16 Greedy Algorithms",
-  "image": "../../assets/images/thumbnails/dsa-greedy.webp",
-  "subtitle": "Master greedy algorithms for optimal problem-solving.",
-  "description": "This series explores the fundamentals and applications of greedy algorithms, covering their principles, problem-solving strategies, and real-world use cases for efficient decision-making.",
+  "weight": 19,
+  "title": "Greedy Algorithms",
+  "subtitle": "Locally optimal choices that win",
+  "description": "Practice greedy strategies for scheduling, reachability, allocation and strings.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-greedy.webp",
   "navbar": [
     {
-      "subheading": "Introduction",
+      "subheading": "Interval Scheduling (Core Greedy Pattern)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-greedy-introduction",
-          "title": "What is a Greedy Algorithm?"
+          "url": "dsa-greedy-activity-selection-problem",
+          "title": "Activity Selection Problem",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-non-overlapping-intervals",
+          "title": "Non-overlapping intervals",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-insert-interval",
+          "title": "Insert interval",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-merge-intervals",
+          "title": "Merge intervals",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-minimum-number-of-meeting-rooms",
+          "title": "Minimum number of meeting rooms",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Jump / Reachability",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-greedy-jump-game",
+          "title": "Jump Game",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-jump-game-ii",
+          "title": "Jump Game II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-minimum-platforms",
+          "title": "Minimum platforms",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Resource Allocation",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-greedy-fractional-knapsack",
+          "title": "Fractional Knapsack",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-job-sequencing-with-deadlines",
+          "title": "Job sequencing with deadlines",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-assign-cookies",
+          "title": "Assign cookies",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-gas-station-problem",
+          "title": "Gas Station problem",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Greedy + Heap",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-greedy-reorganize-string",
+          "title": "Reorganize string",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-task-scheduler",
+          "title": "Task Scheduler",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-minimum-cost-to-connect-ropes",
+          "title": "Minimum cost to connect ropes",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-huffman-coding",
+          "title": "Huffman Coding",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "String / Number Greedy",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-greedy-remove-k-digits",
+          "title": "Remove K digits",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-largest-number-from-array",
+          "title": "Largest number from array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-candy-distribution",
+          "title": "Candy distribution",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-partition-labels",
+          "title": "Partition labels",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Greedy Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-greedy-n-meetings-in-one-room",
+          "title": "N meetings in one room",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-minimum-arrows-to-burst-balloons",
+          "title": "Minimum arrows to burst balloons",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-ipo-problem",
+          "title": "IPO problem",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-greedy-split-array-into-consecutive-subsequences",
+          "title": "Split array into consecutive subsequences",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

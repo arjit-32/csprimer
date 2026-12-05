@@ -1,0 +1,74 @@
+---
+title: "Level order traversal — line by line"
+description: "Traverse a binary tree breadth-first and group node values level by level from top to bottom."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 481
+leetcode_url: https://leetcode.com/problems/binary-tree-level-order-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return its **level order traversal** (also known as line-by-line breadth-first traversal) as a list of lists, where each inner list contains the node values at that depth from left to right.
+
+If the tree is empty (`root == null`), return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+
+Output: [[3], [9, 20], [15, 7]]
+Explanation:
+- Level 0: [3]
+- Level 1: [9, 20]
+- Level 2: [15, 7]
+```
+
+### Example 2
+
+```text
+Input:  root = [1]
+Output: [[1]]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 2000`
+- `-1000 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a Queue for Breadth-First Search">
+Start by pushing `root` into a FIFO queue (if `root != null`). Standard BFS visits nodes in increasing order of distance from the root.
+</Accordion>
+
+<Accordion title="Hint 2: Capture Level Boundaries with Queue Size">
+At the start of each iteration of the `while (!queue.isEmpty())` loop, record `levelSize = queue.size()`. Loop exactly `levelSize` times to pop all nodes of the current level into a temporary list and enqueue their non-null `left` and `right` children for the next level.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity Analysis">
+Each node is enqueued and dequeued once, taking `O(n)` time. The queue holds at most one level of nodes at a time, which is `O(w)` where `w` is the maximum width of the tree (`O(n)` in the worst case).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Find the length of the shortest transformation sequence from begin
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 137
 leetcode_url: https://leetcode.com/problems/word-ladder/
 draft: false
 featured: false
@@ -52,15 +53,15 @@ Explanation: The endWord "cog" is not in wordList, therefore there is no valid t
 
 ## Hints
 
-<Accordion title="Hint 1 — Unweighted Shortest Path via BFS">
+<Accordion title="Hint 1: Unweighted Shortest Path via BFS">
 Each word is a graph node, and an edge connects two words that differ by one letter. Because all step weights are `1`, standard BFS starting from `beginWord` (at length `1`) finds the shortest sequence to `endWord`. First verify `endWord` is in the `wordSet`.
 </Accordion>
 
-<Accordion title="Hint 2 — Generating Neighbors Efficiently">
+<Accordion title="Hint 2: Generating Neighbors Efficiently">
 Rather than comparing a word against all `N` words in `wordList` (`O(N * L)` per word), try replacing each position `0..L-1` with `'a'..'z'` (`26 * L` candidates) and checking membership in a `HashSet` of remaining unvisited words. Remove matched words from the set immediately when enqueueing.
 </Accordion>
 
-<Accordion title="Hint 3 — Bidirectional BFS Optimization">
+<Accordion title="Hint 3: Bidirectional BFS Optimization">
 Since both `beginWord` and `endWord` are known, expand whichever frontier (`beginSet` or `endSet`) is currently smaller at each step until the two frontiers meet. This cuts the search space dramatically while maintaining `O(N * L^2)` worst-case time.
 </Accordion>
 

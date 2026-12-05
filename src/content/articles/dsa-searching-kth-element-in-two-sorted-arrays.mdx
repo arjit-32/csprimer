@@ -1,0 +1,66 @@
+---
+title: "Kth element in two sorted arrays"
+description: "Find the Kth smallest element in the combined sorted order of two sorted integer arrays."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 311
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two sorted integer arrays `arr1` of size `n` and `arr2` of size `m`, and an integer `k` (`1 <= k <= n + m`), return the `k`-th smallest element (1-indexed) in the merged sorted array formed by combining `arr1` and `arr2`.
+
+Aim for a solution better than `O(n + m)` time, ideally `O(log(min(n, m)))`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr1 = [2, 3, 6, 7, 9], arr2 = [1, 4, 8, 10], k = 5
+Output: 6
+Explanation: The merged sorted array is [1, 2, 3, 4, 6, 7, 8, 9, 10]. The 5th element (1-indexed) is 6.
+```
+
+### Example 2
+
+```text
+Input:  arr1 = [100, 112, 256, 349, 770], arr2 = [72, 86, 113, 119, 265, 445, 892], k = 7
+Output: 256
+```
+
+**Constraints:**
+- `1 <= n, m <= 10^5`
+- `-10^9 <= arr1[i], arr2[j] <= 10^9`
+- `1 <= k <= n + m`
+- Both `arr1` and `arr2` are sorted in non-decreasing order
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Two-Pointer Baseline">
+Merging with two pointers until you have counted `k` elements solves the problem in `O(k)` time and `O(1)` space, which is a good starting point before optimizing.
+</Accordion>
+
+<Accordion title="Hint 2: Partitioning with Binary Search">
+Always binary search on the smaller array `arr1`. If you pick `cut1` elements from `arr1` for the left half of size `k`, you must pick `cut2 = k - cut1` elements from `arr2`.
+</Accordion>
+
+<Accordion title="Hint 3: Validating the Partition">
+Make sure `cut1` stays within `[max(0, k - m), min(k, n)]`. A partition is valid when `l1 <= r2` and `l2 <= r1` (using `-infinity` and `+infinity` for out-of-bounds boundaries), in which case the answer is `max(l1, l2)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

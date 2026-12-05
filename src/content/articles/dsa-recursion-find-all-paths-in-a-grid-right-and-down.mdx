@@ -1,0 +1,63 @@
+---
+title: "Find all paths in a grid — right and down"
+description: "Generate all paths from the top-left to the bottom-right cell of a grid moving only right or down."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 471
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` grid, start at the top-left corner `(0, 0)` and reach the bottom-right corner `(m - 1, n - 1)`. At each step, you may only move **Right (`R`)** or **Down (`D`)**.
+
+Return all distinct paths from `(0, 0)` to `(m - 1, n - 1)` represented as strings of `'R'` and `'D'` characters.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  m = 2, n = 2
+Output: ["RD", "DR"]
+Explanation: From (0, 0) to (1, 1), you can go Right then Down, or Down then Right.
+```
+
+### Example 2
+
+```text
+Input:  m = 2, n = 3
+Output: ["RRD", "RDR", "DRR"]
+```
+
+**Constraints:**
+- `1 <= m, n <= 10`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Recursive State">
+Represent your current position as `(row, col)` and keep a string or `StringBuilder` recording the moves made so far.
+</Accordion>
+
+<Accordion title="Hint 2: Boundary Checks">
+If `row == m - 1 && col == n - 1`, record the current path and return. Otherwise, explore moving Down (`row + 1, col`) if `row + 1 < m`, and moving Right (`row, col + 1`) if `col + 1 < n`.
+</Accordion>
+
+<Accordion title="Hint 3: Path Count">
+Every valid path has length `(m - 1) + (n - 1)`, and there are `C(m + n - 2, m - 1)` paths in total.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

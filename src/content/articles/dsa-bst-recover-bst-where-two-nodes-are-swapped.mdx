@@ -1,0 +1,64 @@
+---
+title: "Recover BST where two nodes are swapped"
+description: "Restore a Binary Search Tree in which the values of exactly two nodes were swapped by mistake."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 528
+leetcode_url: https://leetcode.com/problems/recover-binary-search-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given the `root` of a Binary Search Tree (BST), where the values of **exactly two** nodes of the tree were swapped by mistake. Recover the tree without changing its structure.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 3, null, null, 2]
+Output: [3, 1, null, null, 2]
+Explanation: 3 cannot be a left child of 1 because 3 > 1. Swapping 1 and 3 restores a valid BST.
+```
+
+### Example 2
+
+```text
+Input:  root = [3, 1, 4, null, null, 2]
+Output: [2, 1, 4, null, null, 3]
+Explanation: 2 cannot be in the right subtree of 3 because 2 < 3. Swapping 2 and 3 makes the tree valid.
+```
+
+**Constraints:**
+- `2 <= number of nodes <= 1000`
+- `-2^31 <= Node.val <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Inspect the inorder traversal">
+In a valid BST, the inorder traversal is strictly increasing. When two nodes are swapped, there will be either one or two inversions (`prev.val > curr.val`) in the inorder sequence.
+</Accordion>
+
+<Accordion title="Hint 2: Identify first and second misplaced nodes">
+When you see the first inversion (`prev.val > curr.val`), record `first = prev` and `second = curr`. If a second inversion occurs later, update `second = curr`. After traversal finishes, swap `first.val` and `second.val`.
+</Accordion>
+
+<Accordion title="Hint 3: Achieve O(1) space">
+Standard recursive inorder traversal takes `O(h)` stack space. Using Morris inorder traversal threads temporary right pointers so you can locate `first` and `second` in `O(n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

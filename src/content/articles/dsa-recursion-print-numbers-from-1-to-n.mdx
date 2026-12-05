@@ -1,0 +1,60 @@
+---
+title: "Print numbers from 1 to N"
+description: "Print all integers from 1 up to N in ascending order using recursion."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 452
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, print all integers from `1` to `n` in increasing order using recursion (without using loops).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5
+Output: 1 2 3 4 5
+```
+
+### Example 2
+
+```text
+Input:  n = 3
+Output: 1 2 3
+```
+
+**Constraints:**
+- `1 <= n <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case">
+What is the smallest valid problem? When `n == 0` (or `n < 1`), there is nothing left to print, so return immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Trust the Recursive Call">
+To print `1 ... n`, first recursively print `1 ... n - 1`, and then print `n` after the recursive call returns.
+</Accordion>
+
+<Accordion title="Hint 3: Call Stack Order">
+Because printing `n` happens after `print1ToN(n - 1)` returns (head recursion), the deepest stack frame (`n = 1`) prints first and the top-level frame (`n`) prints last.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

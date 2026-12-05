@@ -1,0 +1,65 @@
+---
+title: "Delete in doubly linked list"
+description: "Delete a node at a given 0-based position in a doubly linked list and update adjacent prev and next pointers."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 403
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a doubly linked list and a `0`-based index `pos`, delete the node at position `pos` and return the updated `head`.
+
+If the list is empty or `pos` is out of bounds (`pos < 0` or `pos >= length`), leave the list unchanged and return `head`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [10, 20, 30, 40], pos = 1
+Output: [10, 30, 40]
+Explanation: Node 20 at index 1 is unlinked by connecting 10.next = 30 and 30.prev = 10.
+```
+
+### Example 2
+
+```text
+Input:  head = [10, 20], pos = 0
+Output: [20]
+```
+
+**Constraints:**
+- `0 <= length of list <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+- `-10^4 <= pos <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reach the Target Node Directly">
+Unlike a singly linked list, a doubly linked list node knows its predecessor via `curr.prev`. Walk `curr` to index `pos` (`pos` steps from `head`). If `curr == null`, return `head`.
+</Accordion>
+
+<Accordion title="Hint 2: Deleting the Head Node">
+If `curr == head` (`pos == 0`), advance `head = head.next`. If the new `head != null`, set `head.prev = null`.
+</Accordion>
+
+<Accordion title="Hint 3: Unlinking Middle or Tail Nodes">
+If `curr.prev != null`, set `curr.prev.next = curr.next`. If `curr.next != null`, set `curr.next.prev = curr.prev`. Clear `curr.prev = null` and `curr.next = null`. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

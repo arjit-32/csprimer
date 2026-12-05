@@ -4,7 +4,8 @@ description: "Find two vertical lines that together with the x-axis form a conta
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 35
 leetcode_url: https://leetcode.com/problems/container-with-most-water/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Area Formula">
+<Accordion title="Hint 1: Area Formula">
 For any two lines at indices `left` and `right` (`left < right`), the water held is `(right - left) * Math.min(height[left], height[right])`.
 </Accordion>
 
-<Accordion title="Hint 2 — Start With Maximum Width">
+<Accordion title="Hint 2: Start With Maximum Width">
 Begin with `left = 0` and `right = n - 1` so the width is maximized. As you move inward, the width strictly decreases, so you can only get a larger area by finding a taller limiting line.
 </Accordion>
 
-<Accordion title="Hint 3 — Greedy Pointer Movement">
+<Accordion title="Hint 3: Greedy Pointer Movement">
 Always move the pointer pointing to the shorter line inward (`if (height[left] < height[right]) left++; else right--;`). Keeping the shorter line and moving the taller one can never improve the area because the height remains capped by the shorter line while the width shrinks.
 </Accordion>
 

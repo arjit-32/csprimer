@@ -1,0 +1,65 @@
+---
+title: "Find floor and ceil of an element"
+description: "Find the largest element less than or equal to target and smallest element greater than or equal to target in a sorted array."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 300
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a sorted integer array `nums` and an integer `x`, find both the **floor** and the **ceil** of `x` in `nums`:
+- **Floor** of `x`: the largest element in `nums` that is `<= x` (or `-1` if no such element exists).
+- **Ceil** of `x`: the smallest element in `nums` that is `>= x` (or `-1` if no such element exists).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 8, 10, 11, 12, 19], x = 5
+Output: floor = 2, ceil = 8
+Explanation: 2 is the greatest element <= 5, and 8 is the smallest element >= 5.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 4, 7, 8, 8, 10], x = 8
+Output: floor = 8, ceil = 8
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `0 <= nums[i], x <= 10^9`
+- `nums` is sorted in non-decreasing order
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Binary Search for Floor">
+While `low <= high`, if `nums[mid] <= x`, record `floor = nums[mid]` and move `low = mid + 1` to look for a larger valid candidate; otherwise move `high = mid - 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Binary Search for Ceil">
+Similarly, if `nums[mid] >= x`, record `ceil = nums[mid]` and move `high = mid - 1` to look for a smaller valid candidate; otherwise move `low = mid + 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Single Pass Optimization">
+If `nums[mid] == x`, both floor and ceil are immediately `x`. Even a single binary search can track `floor` whenever `nums[mid] < x` and `ceil` whenever `nums[mid] > x`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

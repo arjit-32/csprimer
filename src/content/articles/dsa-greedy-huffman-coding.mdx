@@ -1,0 +1,64 @@
+---
+title: "Huffman Coding"
+description: "Build an optimal prefix-free binary code tree to minimize the total weighted encoding length for character frequencies."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 606
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `n` distinct characters `chars` and their corresponding frequencies `freq`, construct a Huffman Tree to generate prefix-free binary codes that minimize the total encoded message length.
+
+Return the list of binary codes corresponding to the characters in preorder traversal of the Huffman Tree (assigning `'0'` to the left branch and `'1'` to the right branch), or compute the minimum weighted path length `sum(freq[i] * codeLength[i])`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  chars = ['a', 'b', 'c', 'd', 'e', 'f'], freq = [5, 9, 12, 13, 16, 45]
+Output: ['0', '100', '101', '1100', '1101', '111'] (preorder: f, c, d, a, b, e)
+Explanation: Combining the two lowest-frequency nodes at each step produces an optimal prefix-free tree with minimum weighted length 224.
+```
+
+### Example 2
+
+```text
+Input:  chars = ['a', 'b', 'c'], freq = [1, 2, 3]
+Output: ['10', '11', '0'] (preorder: c, a, b)
+```
+
+**Constraints:**
+- `1 <= n <= 10^4`
+- `1 <= freq[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Merge Lowest Frequencies First">
+Characters with lower frequencies should sit deeper in the tree, while higher-frequency characters stay closer to the root for shorter codes.
+</Accordion>
+
+<Accordion title="Hint 2: Build Bottom-Up with a Min-Heap">
+Create a leaf node for each `(char, freq)` and insert all nodes into a min-heap ordered by frequency.
+</Accordion>
+
+<Accordion title="Hint 3: Combine Two Smallest Subtrees">
+Repeatedly pop the two nodes with minimum frequency, create an internal parent with frequency `left.freq + right.freq`, and push it back until one root node remains. Traverse the tree to read each code.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

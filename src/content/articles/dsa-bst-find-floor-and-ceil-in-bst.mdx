@@ -1,0 +1,64 @@
+---
+title: "Find floor and ceil in BST"
+description: "Find the greatest value less than or equal to a target (floor) and smallest value greater than or equal to a target (ceil) in a BST."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 520
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and a target integer `x`, find both:
+- **Floor of `x`**: the largest value in the BST that is less than or equal to `x` (`val <= x`), or `-1` if no such value exists.
+- **Ceil of `x`**: the smallest value in the BST that is greater than or equal to `x` (`val >= x`), or `-1` if no such value exists.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [8, 4, 12, 2, 6, 10, 14], x = 5
+Output: floor = 4, ceil = 6
+Explanation: Among all keys in the BST, 4 is the largest value <= 5 and 6 is the smallest value >= 5.
+```
+
+### Example 2
+
+```text
+Input:  root = [8, 4, 12, 2, 6, 10, 14], x = 10
+Output: floor = 10, ceil = 10
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^5`
+- `0 <= Node.val, x <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Solve floor and ceil via BST search">
+Unlike predecessor and successor, floor and ceil allow equality (`== x`). If `curr.val == x`, both floor and ceil are immediately `x`.
+</Accordion>
+
+<Accordion title="Hint 2: Updating floor during traversal">
+Start at `root` with `floor = -1`. If `curr.val <= x`, record `floor = curr.val` and try to find a closer (larger) value in `curr.right`. Otherwise move to `curr.left`.
+</Accordion>
+
+<Accordion title="Hint 3: Updating ceil during traversal">
+Start at `root` with `ceil = -1`. If `curr.val >= x`, record `ceil = curr.val` and try to find a closer (smaller) value in `curr.left`. Otherwise move to `curr.right`. Both take `O(h)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

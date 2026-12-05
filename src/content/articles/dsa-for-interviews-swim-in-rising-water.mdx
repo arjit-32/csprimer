@@ -4,7 +4,8 @@ description: "Determine the earliest time you can swim from the top-left corner 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 144
 leetcode_url: https://leetcode.com/problems/swim-in-rising-water/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: 16
 
 ## Hints
 
-<Accordion title="Hint 1 — Minimax Path Formulation">
+<Accordion title="Hint 1: Minimax Path Formulation">
 A path from `(0, 0)` to `(n - 1, n - 1)` becomes traversable as soon as `t` equals the maximum elevation along that path. You want to minimize this maximum elevation.
 </Accordion>
 
-<Accordion title="Hint 2 — Modified Dijkstra's Algorithm">
+<Accordion title="Hint 2: Modified Dijkstra's Algorithm">
 Use a min-heap prioritized by the maximum elevation seen so far on the path to each cell. Pop the lowest-cost cell `(r, c)` and expand to unvisited 4-neighbors with cost `max(currMax, grid[nr][nc])`.
 </Accordion>
 
-<Accordion title="Hint 3 — Alternative: Binary Search + BFS/DFS">
+<Accordion title="Hint 3: Alternative: Binary Search + BFS/DFS">
 Alternatively, binary search `t` in `[grid[0][0], n^2 - 1]` and check with BFS or DFS whether `(n - 1, n - 1)` is reachable using only cells with elevation `<= t`.
 </Accordion>
 

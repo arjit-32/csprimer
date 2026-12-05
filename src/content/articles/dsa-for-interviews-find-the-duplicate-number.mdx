@@ -4,7 +4,8 @@ description: "Find the repeated integer in an array of n + 1 integers in [1, n] 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 87
 leetcode_url: https://leetcode.com/problems/find-the-duplicate-number/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: 3
 
 ## Hints
 
-<Accordion title="Hint 1 — Model the Array as a Functional Graph">
+<Accordion title="Hint 1: Model the Array as a Functional Graph">
 Treat index `i` as a node with a directed edge `i -> nums[i]`. Since values are in `[1, n]`, every index maps cleanly inside `[0, n]` and index `0` has no incoming edge.
 </Accordion>
 
-<Accordion title="Hint 2 — Duplicate Value Creates a Cycle Entrance">
+<Accordion title="Hint 2: Duplicate Value Creates a Cycle Entrance">
 Because two different indices hold the duplicate value `d`, two paths point into node `d`, making `d` the entry point of a cycle reachable from index `0`.
 </Accordion>
 
-<Accordion title="Hint 3 — Floyd's Cycle Detection in Two Phases">
+<Accordion title="Hint 3: Floyd's Cycle Detection in Two Phases">
 Run `slow = nums[slow]` and `fast = nums[nums[fast]]` until they meet. Then reset `slow = 0` and advance both `slow = nums[slow]` and `fast = nums[fast]` one step at a time until they meet at the duplicate number.
 </Accordion>
 

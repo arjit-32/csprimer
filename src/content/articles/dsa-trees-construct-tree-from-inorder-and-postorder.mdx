@@ -1,0 +1,69 @@
+---
+title: "Construct tree from inorder & postorder"
+description: "Reconstruct a unique binary tree from its inorder and postorder traversal arrays."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 503
+leetcode_url: https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integer arrays `inorder` and `postorder` where `inorder` is the inorder traversal of a binary tree and `postorder` is the postorder traversal of the same tree (with all node values **unique**), construct and return the binary tree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  inorder = [9, 3, 15, 20, 7], postorder = [9, 15, 7, 20, 3]
+Output: [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+```
+
+### Example 2
+
+```text
+Input:  inorder = [-1], postorder = [-1]
+Output: [-1]
+```
+
+**Constraints:**
+- `1 <= inorder.length <= 3000`
+- `postorder.length == inorder.length`
+- `-3000 <= inorder[i], postorder[i] <= 3000`
+- `inorder` and `postorder` consist of unique values
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Postorder Ends with the Root">
+In postorder (`left -> right -> root`), the **last** element of the current segment is the subtree's root. Finding that root at `mid` in `inorder` partitions the left subtree (`inStart .. mid - 1`) and right subtree (`mid + 1 .. inEnd`).
+</Accordion>
+
+<Accordion title="Hint 2: Build Right Subtree Before Left Subtree When Stepping Backward">
+If you maintain a global `postIndex` initialized to `postorder.length - 1` and decrement it at each node creation, the elements immediately preceding the root in `postorder` belong to the **right** subtree! Always build `root.right` (`[mid + 1, inEnd]`) **before** `root.left` (`[inStart, mid - 1]`).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Storing `inorder` value-to-index mappings in a `HashMap` achieves `O(n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

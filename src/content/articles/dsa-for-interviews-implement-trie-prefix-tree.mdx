@@ -4,7 +4,8 @@ description: "Implement a Trie data structure supporting word insertion, exact w
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 113
 leetcode_url: https://leetcode.com/problems/implement-trie-prefix-tree/
 draft: false
 featured: false
@@ -61,15 +62,15 @@ Output:
 
 ## Hints
 
-<Accordion title="Hint 1 — Node Structure for 26 Lowercase Letters">
+<Accordion title="Hint 1: Node Structure for 26 Lowercase Letters">
 Each `TrieNode` needs an array of `26` child pointers (`TrieNode[] children = new TrieNode[26]`) indexed by `ch - 'a'`, plus a boolean flag `isEndOfWord` indicating whether a complete inserted word ends at this node.
 </Accordion>
 
-<Accordion title="Hint 2 — Distinguishing search from startsWith">
+<Accordion title="Hint 2: Distinguishing search from startsWith">
 Both `search` and `startsWith` walk down the trie character by character, returning `false` as soon as a child link is `null`. After finishing the string, `startsWith` returns `true`, whereas `search` must also check `curr.isEndOfWord`.
 </Accordion>
 
-<Accordion title="Hint 3 — Shared Traversal Helper">
+<Accordion title="Hint 3: Shared Traversal Helper">
 Extract a private helper `TrieNode searchPrefix(String s)` that walks the trie and returns the final node (or `null` if any character is missing). Then `startsWith(prefix)` is `searchPrefix(prefix) != null`, and `search(word)` is `node != null && node.isEndOfWord`.
 </Accordion>
 

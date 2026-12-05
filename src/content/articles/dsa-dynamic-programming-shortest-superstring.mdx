@@ -1,0 +1,67 @@
+---
+title: "Shortest superstring"
+description: "Find the shortest string that contains every string in a given array as a substring using bitmask DP."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 687
+leetcode_url: https://leetcode.com/problems/find-the-shortest-superstring/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of strings `words`, return the smallest string that contains each string in `words` as a substring. If there are multiple valid strings of the smallest length, return any of them.
+
+You may assume that no string in `words` is a substring of another string in `words`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  words = ["alex","loves","leetcode"]
+Output: "alexlovesleetcode"
+Explanation: All permutations of "alex", "loves", and "leetcode" would also be accepted.
+```
+
+### Example 2
+
+```text
+Input:  words = ["catg","ctaagt","gcta","ttca","atgcatc"]
+Output: "gctaagttcatgcatc"
+```
+
+**Constraints:**
+- `1 <= words.length <= 12`
+- `1 <= words[i].length <= 20`
+- `words[i]` consists of lowercase English letters
+- All strings of `words` are unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Precompute pairwise overlaps">
+For every ordered pair `(i, j)`, compute `overlap[i][j]`: the longest suffix of `words[i]` that matches a prefix of `words[j]`. Appending `words[j]` after `words[i]` only adds `words[j].length() - overlap[i][j]` characters.
+</Accordion>
+
+<Accordion title="Hint 2: Reduce to Hamiltonian Path via bitmask DP">
+With `n <= 12`, let `dp[mask][last]` store the minimum length (or maximum total overlap) when covering the subset `mask` and ending with `words[last]`. Store a `parent[mask][last]` pointer to reconstruct the string.
+</Accordion>
+
+<Accordion title="Hint 3: Reconstruct the final superstring">
+Find the ending index `last` that minimizes `dp[(1 << n) - 1][last]`, follow `parent` pointers backward to recover the word ordering, and concatenate each word skipping its overlapping prefix.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

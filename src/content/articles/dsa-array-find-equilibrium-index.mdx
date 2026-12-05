@@ -1,0 +1,71 @@
+---
+title: "Find equilibrium index"
+description: "Find the index in an array where the sum of elements on its left equals the sum of elements on its right."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 227
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, find the **leftmost equilibrium index** of the array.
+
+An index `i` is an equilibrium index if the sum of all elements strictly to the left of `i` equals the sum of all elements strictly to the right of `i`:
+
+`nums[0] + ... + nums[i - 1] == nums[i + 1] + ... + nums[n - 1]`
+
+For index `0`, the left sum is `0`. For index `n - 1`, the right sum is `0`. Return `-1` if no such index exists.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 7, 3, 6, 5, 6]
+Output: 3
+Explanation:
+  Left sum of index 3  = 1 + 7 + 3 = 11
+  Right sum of index 3 = 5 + 6 = 11
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3]
+Output: -1
+Explanation: No index has equal left and right sums.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Total Sum Relationship">
+Compute `totalSum` of the entire array first. At any index `i`, if you already know `leftSum`, then `rightSum` is simply `totalSum - leftSum - nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 2: Single Pass Check">
+Initialize `leftSum = 0` and iterate `i` from `0` to `n - 1`. At each step, check whether `leftSum == totalSum - leftSum - nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Update Left Sum After Checking">
+Only add `nums[i]` to `leftSum` after checking index `i`, since `nums[i]` itself is excluded from both the left and right sums. This achieves `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

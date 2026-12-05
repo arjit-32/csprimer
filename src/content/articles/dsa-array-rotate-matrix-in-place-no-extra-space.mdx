@@ -1,0 +1,63 @@
+---
+title: "Rotate matrix in-place (no extra space)"
+description: "Rotate a square matrix 90 degrees clockwise in place using layer-by-layer four-way cyclic swaps."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 269
+leetcode_url: https://leetcode.com/problems/rotate-image/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `n x n` 2D integer matrix `matrix`, rotate it by **90 degrees clockwise** strictly **in-place** using `O(1)` extra memory (without creating a copy of the matrix).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
+Explanation: Concentric rings of the matrix are rotated clockwise in place using O(1) extra space.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2], [3, 4]]
+Output: [[3, 1], [4, 2]]
+```
+
+**Constraints:**
+- `1 <= n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Four-Way Cyclic Cell Swap">
+Consider concentric layers from `left = 0, right = n - 1` inward (`while (left < right)`). Within each layer, every group of four corresponding cells forms a 4-cycle that can be rotated using a single `temp` variable.
+</Accordion>
+
+<Accordion title="Hint 2: Mapping the 4-Cycle Indices">
+For offset `i` from `0` to `right - left - 1` with `top = left` and `bottom = right`: save `temp = matrix[top][left + i]`, copy `matrix[bottom - i][left]` into `matrix[top][left + i]`, `matrix[bottom][right - i]` into `matrix[bottom - i][left]`, `matrix[top + i][right]` into `matrix[bottom][right - i]`, and finally place `temp` into `matrix[top + i][right]`.
+</Accordion>
+
+<Accordion title="Hint 3: Transpose + Row Reverse Alternative">
+Alternatively, transpose the matrix in place (`swap(matrix[r][c], matrix[c][r])` for `c > r`) and reverse each row. Both methods achieve `O(n^2)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

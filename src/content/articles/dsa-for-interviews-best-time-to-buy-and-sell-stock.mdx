@@ -4,7 +4,8 @@ description: "Maximize profit by choosing a single day to buy a stock and a futu
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 37
 leetcode_url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
 draft: false
 featured: false
@@ -47,15 +48,15 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 
 ## Hints
 
-<Accordion title="Hint 1 — Track the Best Buying Price So Far">
+<Accordion title="Hint 1: Track the Best Buying Price So Far">
 If you decide to sell on day `i`, the best day to have bought is the day with the lowest price among days `0 ... i - 1`.
 </Accordion>
 
-<Accordion title="Hint 2 — Single-Pass Greedy">
+<Accordion title="Hint 2: Single-Pass Greedy">
 Maintain `minPrice` seen so far and `maxProfit = 0`. At each day `i`, update `minPrice = Math.min(minPrice, prices[i])` and `maxProfit = Math.max(maxProfit, prices[i] - minPrice)`.
 </Accordion>
 
-<Accordion title="Hint 3 — Connection to Kadane's Algorithm">
+<Accordion title="Hint 3: Connection to Kadane's Algorithm">
 Notice that selling on day `j` after buying on day `i` equals the sum of daily price differences `(prices[k] - prices[k - 1])` from `i + 1` to `j`, which is identical to finding the maximum subarray sum of daily differences.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Partition a string into as many parts as possible so that each let
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 182
 leetcode_url: https://leetcode.com/problems/partition-labels/
 draft: false
 featured: false
@@ -48,16 +49,16 @@ Output: [10]
 
 ## Hints
 
-<Accordion title="Hint 1 — Last Occurrence of Each Character">
+<Accordion title="Hint 1: Last Occurrence of Each Character">
 If a character `c` appears inside the current partition, then the partition cannot end before the very last occurrence of `c` in `s`.
 </Accordion>
 
-<Accordion title="Hint 2 — Precompute Last Indices">
+<Accordion title="Hint 2: Precompute Last Indices">
 Do one pass over `s` to record `lastIndex[c - 'a']` for every character `'a'..'z'`.
 </Accordion>
 
-<Accordion title="Hint 3 — Greedy Interval Expansion">
-Maintain `start` and `end` of the current partition. As you iterate `i` from `0` to `s.length() - 1`, extend `end = Math.max(end, lastIndex[s.charAt(i) - 'a'])`. Whenever `i == end`, you have enclosed all occurrences of every character seen since `start` — record `end - start + 1` and set `start = i + 1`.
+<Accordion title="Hint 3: Greedy Interval Expansion">
+Maintain `start` and `end` of the current partition. As you iterate `i` from `0` to `s.length() - 1`, extend `end = Math.max(end, lastIndex[s.charAt(i) - 'a'])`. Whenever `i == end`, you have enclosed all occurrences of every character seen since `start` - record `end - start + 1` and set `start = i + 1`.
 </Accordion>
 
 ---

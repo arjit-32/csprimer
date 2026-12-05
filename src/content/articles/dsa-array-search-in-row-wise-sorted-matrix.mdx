@@ -1,0 +1,66 @@
+---
+title: "Search in row-wise sorted matrix"
+description: "Search for a target value in a matrix where each individual row is sorted in non-decreasing order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 273
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix` where each row is sorted in non-decreasing order from left to right, and an integer `target`, return `true` if `target` is present in `matrix`, or `false` otherwise.
+
+Note that columns are not necessarily sorted, and the first element of a row is not necessarily greater than the last element of the previous row.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[3,12,9],[5,2,89],[90,45,22]] -> sorted rows: [[3,9,12],[2,5,89],[22,45,90]], target = 45
+Output: true
+Explanation: 45 is present in row 2.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1,4,7],[2,5,8],[3,6,9]], target = 10
+Output: false
+Explanation: 10 is not found in any row.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^6 <= matrix[i][j], target <= 10^6`
+- Every row `matrix[i]` is sorted in non-decreasing order.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Leverage Sorted Rows">
+Since columns have no guaranteed order, you still need to check each row, but you do not need to linearly scan within a row.
+</Accordion>
+
+<Accordion title="Hint 2: Quick Range Check + Binary Search">
+For each row `i`, first check if `matrix[i][0] <= target && target <= matrix[i][n - 1]`. Only if this holds, run binary search on `matrix[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Time Complexity">
+Running binary search on each of the `m` rows of length `n` takes `O(m log n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

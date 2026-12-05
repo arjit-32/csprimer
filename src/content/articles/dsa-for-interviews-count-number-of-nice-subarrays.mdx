@@ -4,7 +4,8 @@ description: "Given an array of integers nums and an integer k, return the numbe
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 16
 leetcode_url: https://leetcode.com/problems/count-number-of-nice-subarrays/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: 0
 
 ## Hints
 
-<Accordion title="Hint 1 — Reduce to Binary Array">
+<Accordion title="Hint 1: Reduce to Binary Array">
 Replace each number with `nums[i] % 2` (`1` if odd, `0` if even). Now the problem asks for the number of subarrays with sum equal to `k`.
 </Accordion>
 
-<Accordion title="Hint 2 — Prefix Odd Count">
+<Accordion title="Hint 2: Prefix Odd Count">
 Track `oddCount` as you scan the array and record how many times each `oddCount` value has appeared. Add `freq[oddCount - k]` to the result at each index.
 </Accordion>
 
-<Accordion title="Hint 3 — Alternative O(1) Space Sliding Window">
+<Accordion title="Hint 3: Alternative O(1) Space Sliding Window">
 Because transformed values are non-negative (`0` or `1`), you can also compute `atMost(k) - atMost(k - 1)` with a sliding window in `O(n)` time and `O(1)` extra space.
 </Accordion>
 

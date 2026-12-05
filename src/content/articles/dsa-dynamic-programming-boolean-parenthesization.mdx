@@ -1,0 +1,70 @@
+---
+title: "Boolean Parenthesization"
+description: "Count the number of ways to parenthesize a boolean expression so that it evaluates to true."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 682
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a boolean expression `s` of length `n` containing symbols `'T'` (true) and `'F'` (false) alternating with operators `'&'` (AND), `'|'` (OR), and `'^'` (XOR), count the number of ways to parenthesize the expression so that its value evaluates to `true`.
+
+Since the answer can be large, return it modulo `1003` (or `10^9 + 7` depending on the problem variant; state clearly if modular arithmetic is applied).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "T|T&F^T"
+Output: 4
+Explanation: The expression evaluates to true in 4 ways: ((T|T)&(F^T)), (T|(T&(F^T))), (((T|T)&F)^T), and (T|((T&F)^T)).
+```
+
+### Example 2
+
+```text
+Input:  s = "T^F|F"
+Output: 2
+Explanation: ((T^F)|F) and (T^(F|F)) both evaluate to true.
+```
+
+**Constraints:**
+- `1 <= s.length <= 200`
+- `s.length` is odd
+- Characters at even indices are `'T'` or `'F'`
+- Characters at odd indices are `'&'`, `'|'`, or `'^'`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track both True and False counts">
+An operator like `'^'` (XOR) can produce `true` from `T ^ F` or `F ^ T`, and `'&'`/`'|'` also depend on `false` subexpressions. Store both `dp[i][j][1]` (ways to evaluate to `true`) and `dp[i][j][0]` (ways to evaluate to `false`).
+</Accordion>
+
+<Accordion title="Hint 2: Split at every operator index">
+For an interval `[i, j]` where `i` and `j` are operand indices, iterate over every operator index `k` (`i + 1 <= k <= j - 1`, stepping by `2`) to split into left `[i, k - 1]` and right `[k + 1, j]`.
+</Accordion>
+
+<Accordion title="Hint 3: Apply operator truth tables">
+Combine `(leftTrue, leftFalse)` and `(rightTrue, rightFalse)` according to `s[k]`:
+- For `'&'`: `true += lt * rt`
+- For `'|'`: `true += lt * rt + lt * rf + lf * rt`
+- For `'^'`: `true += lt * rf + lf * rt`
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

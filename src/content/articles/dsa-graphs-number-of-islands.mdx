@@ -1,0 +1,76 @@
+---
+title: "Number of islands"
+description: "Count the number of distinct 4-directionally connected land islands in a 2D binary grid."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 580
+leetcode_url: https://leetcode.com/problems/number-of-islands/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` 2D binary grid `grid` which represents a map of `'1'`s (land) and `'0'`s (water), return the number of islands.
+
+An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [
+  ["1","1","1","1","0"],
+  ["1","1","0","1","0"],
+  ["1","1","0","0","0"],
+  ["0","0","0","0","0"]
+]
+Output: 1
+```
+
+### Example 2
+
+```text
+Input:  grid = [
+  ["1","1","0","0","0"],
+  ["1","1","0","0","0"],
+  ["0","0","1","0","0"],
+  ["0","0","0","1","1"]
+]
+Output: 3
+```
+
+**Constraints:**
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m, n <= 300`
+- `grid[i][j]` is `'0'` or `'1'`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: View the grid as an implicit graph">
+Each cell `(r, c)` with value `'1'` is a vertex, and edges connect horizontally or vertically adjacent `'1'` cells. Counting islands is equivalent to counting connected components of `'1'`s.
+</Accordion>
+
+<Accordion title="Hint 2: Traverse and sink each discovered island">
+Scan every cell in the grid. When you find an unvisited `'1'`, increment your island counter and start a DFS or BFS from `(r, c)` to visit every cell in that island.
+</Accordion>
+
+<Accordion title="Hint 3: Mark visited cells to avoid double-counting">
+Either maintain a `visited` matrix or mark visited land cells in-place as `'0'` during traversal so each cell is processed at most once (`O(m * n)` time).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

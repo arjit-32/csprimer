@@ -1,0 +1,64 @@
+---
+title: "Modify matrix using first row/column as marker"
+description: "Achieve O(1) extra space matrix marking by reusing the first row and first column as state flags."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 287
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, zero out the entire row `i` and column `j` for every cell `(i, j)` that originally contains `0`.
+
+Unlike the standard `O(m + n)` space solution that allocates separate marker arrays, implement the transformation in `O(1)` auxiliary space by using row `0` and column `0` of `matrix` itself as the row and column markers.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,3],[4,0,6],[7,8,9]]
+Output: [[1,0,3],[0,0,0],[7,0,9]]
+Explanation: matrix[1][1] is 0, so markers are stored at matrix[1][0] and matrix[0][1] before filling.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[0,2,3],[4,5,6],[7,8,0]]
+Output: [[0,0,0],[0,5,0],[0,0,0]]
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^6 <= matrix[i][j] <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle the Overlapping Corner (0, 0)">
+`matrix[0][0]` sits in both row `0` and column `0`. To avoid ambiguity, track `firstRowZero` and `firstColZero` in two separate boolean variables (or use `matrix[0][0]` for row `0` and one boolean `col0` for column `0`).
+</Accordion>
+
+<Accordion title="Hint 2: Mark Phase">
+First check whether row `0` or column `0` originally contain any `0`. Then scan `1 <= i < m` and `1 <= j < n`: if `matrix[i][j] == 0`, set `matrix[i][0] = 0` and `matrix[0][j] = 0`.
+</Accordion>
+
+<Accordion title="Hint 3: Update Inner Cells Before Boundaries">
+Update `matrix[i][j] = 0` for `1 <= i < m, 1 <= j < n` whenever `matrix[i][0] == 0 || matrix[0][j] == 0`. Finally, zero out row `0` if `firstRowZero` is `true`, and column `0` if `firstColZero` is `true`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

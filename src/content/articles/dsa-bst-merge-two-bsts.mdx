@@ -1,0 +1,64 @@
+---
+title: "Merge two BSTs"
+description: "Merge two Binary Search Trees into a single sorted sequence or balanced Binary Search Tree."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 530
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the roots `root1` and `root2` of two Binary Search Trees (BSTs), merge them into a single sorted list (or a single height-balanced BST containing all nodes from both trees).
+
+For the standard output representation, return all elements from both BSTs in ascending sorted order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root1 = [2, 1, 4], root2 = [1, 0, 3]
+Output: [0, 1, 1, 2, 3, 4]
+Explanation: Combining all keys from both BSTs in sorted order produces [0, 1, 1, 2, 3, 4].
+```
+
+### Example 2
+
+```text
+Input:  root1 = [5, 3, 8], root2 = [4, 2, 6]
+Output: [2, 3, 4, 5, 6, 8]
+```
+
+**Constraints:**
+- `0 <= number of nodes in each tree <= 5000`
+- `-10^5 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use inorder traversals">
+Performing an inorder traversal on `root1` gives a sorted list `A`, and on `root2` gives a sorted list `B`.
+</Accordion>
+
+<Accordion title="Hint 2: Merge two sorted arrays">
+Merge `A` and `B` in linear time using the standard two-pointer merge step from Merge Sort. If a balanced BST is desired afterward, build it recursively from the merged array by picking the middle element.
+</Accordion>
+
+<Accordion title="Hint 3: One-pass iterative stack merge">
+Alternatively, maintain two BST iterator stacks simultaneously and repeatedly pop the smaller stack top to produce the merged order in `O(n + m)` time and `O(h1 + h2)` auxiliary space (excluding output).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Longest Increasing Subsequence — O(n²)"
+description: "Find the length of the longest strictly increasing subsequence in an integer array using quadratic Dynamic Programming."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 669
+leetcode_url: https://leetcode.com/problems/longest-increasing-subsequence/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums`, return the length of the longest **strictly increasing subsequence**.
+
+A subsequence is derived from `nums` by deleting some or no elements without changing the order of the remaining elements.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 9, 2, 5, 3, 7, 101, 18]
+Output: 4
+Explanation: The longest increasing subsequence is [2, 3, 7, 101], so its length is 4.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0, 1, 0, 3, 2, 3]
+Output: 4
+```
+
+**Constraints:**
+- `1 <= nums.length <= 2500`
+- `-10^4 <= nums[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Define LIS Ending at Index i">
+Let `dp[i]` be the length of the longest strictly increasing subsequence that **ends** at `nums[i]`. Every single element forms an increasing subsequence of length `1`, so initialize all `dp[i] = 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Quadratic Transition">
+For each `i` from `0` to `n - 1`, check every earlier index `j < i`. Whenever `nums[j] < nums[i]`, `nums[i]` can extend the subsequence ending at `j`: `dp[i] = max(dp[i], dp[j] + 1)`.
+</Accordion>
+
+<Accordion title="Hint 3: Answer and Complexity">
+The final answer is `max(dp[0 ... n - 1])`. This takes `O(n^2)` time and `O(n)` space, and it is also the simplest way to reconstruct the actual subsequence via a `parent` array.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,63 @@
+---
+title: "Print all primes up to N"
+description: "Generate and return all prime numbers less than or equal to a given integer N."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 197
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, return a list of all **prime numbers** from `2` up to `n` (inclusive), in ascending order.
+
+If `n < 2`, return an empty list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 10
+Output: [2, 3, 5, 7]
+Explanation: The prime numbers less than or equal to 10 are 2, 3, 5, and 7.
+```
+
+### Example 2
+
+```text
+Input:  n = 1
+Output: []
+```
+
+**Constraints:**
+- `0 <= n <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Not Check Every Number Independently?">
+Running an `O(sqrt(i))` primality test for every `i` from `2` to `n` takes `O(n * sqrt(n))` time, which can be slow when `n` reaches `10^6`.
+</Accordion>
+
+<Accordion title="Hint 2: Mark Multiples Instead">
+Maintain a boolean array `isPrime[0..n]` initialized to `true` (with `0` and `1` set to `false`). Whenever you encounter a prime `p`, mark all multiples `p * p, p * (p + 1), ... <= n` as `false`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Using the Sieve of Eratosthenes generates all primes up to `n` in `O(n log log n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

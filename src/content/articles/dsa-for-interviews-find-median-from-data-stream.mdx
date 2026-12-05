@@ -4,7 +4,8 @@ description: "Design a data structure that supports adding integers from a data 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 112
 leetcode_url: https://leetcode.com/problems/find-median-from-data-stream/
 draft: false
 featured: false
@@ -62,15 +63,15 @@ Output:
 
 ## Hints
 
-<Accordion title="Hint 1 — Split the Stream into Two Halves">
+<Accordion title="Hint 1: Split the Stream into Two Halves">
 To compute the median quickly, you only need immediate access to the largest element of the smaller half and the smallest element of the larger half.
 </Accordion>
 
-<Accordion title="Hint 2 — Two Heaps Invariant">
+<Accordion title="Hint 2: Two Heaps Invariant">
 Maintain a **max-heap** `low` for the smaller half of numbers and a **min-heap** `high` for the larger half. Keep their sizes balanced so that `low.size() == high.size()` or `low.size() == high.size() + 1`, and every element in `low` is `<=` every element in `high`.
 </Accordion>
 
-<Accordion title="Hint 3 — Rebalancing on Insertion">
+<Accordion title="Hint 3: Rebalancing on Insertion">
 On `addNum(num)`, first offer `num` into `low`, then move `low.poll()` to `high` to preserve ordering, and finally if `high.size() > low.size()`, move `high.poll()` back to `low`. Then `findMedian()` is `O(1)`: either `low.peek()` or `(low.peek() + high.peek()) / 2.0`.
 </Accordion>
 

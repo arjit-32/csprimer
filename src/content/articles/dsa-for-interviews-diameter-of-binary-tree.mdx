@@ -4,7 +4,8 @@ description: "Given the root of a binary tree, return the length of the diameter
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 93
 leetcode_url: https://leetcode.com/problems/diameter-of-binary-tree/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Longest Path Through a Node">
+<Accordion title="Hint 1: Longest Path Through a Node">
 Any simple path in a binary tree has a unique highest node (lowest common ancestor of its two endpoints). If a path's highest node is `node`, its length in edges equals `height(node.left) + height(node.right)`.
 </Accordion>
 
-<Accordion title="Hint 2 — Avoid Recomputing Heights">
+<Accordion title="Hint 2: Avoid Recomputing Heights">
 Computing subtree heights separately at every node takes `O(n^2)` time in a skewed tree. Instead, compute the height bottom-up in a single post-order DFS and update a global `maxDiameter` variable at each node.
 </Accordion>
 
-<Accordion title="Hint 3 — Post-Order Return Value">
+<Accordion title="Hint 3: Post-Order Return Value">
 Have your DFS helper return the height of the current subtree (`1 + max(leftHeight, rightHeight)`), while updating `diameter = max(diameter, leftHeight + rightHeight)` before returning. This achieves `O(n)` time and `O(h)` space.
 </Accordion>
 

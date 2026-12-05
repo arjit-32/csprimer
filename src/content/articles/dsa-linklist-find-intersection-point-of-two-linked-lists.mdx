@@ -1,0 +1,66 @@
+---
+title: "Find intersection point of two linked lists"
+description: "Find the first shared node where two singly linked lists merge in O(n + m) time and O(1) space."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 399
+leetcode_url: https://leetcode.com/problems/intersection-of-two-linked-lists/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the heads of two singly linked lists `headA` and `headB`, return the node at which the two lists intersect. If the two linked lists have no intersection at all, return `null`.
+
+Intersection is defined by reference equality (sharing the exact same `ListNode` object in memory), not merely having equal node values. The lists must retain their original structure after the function returns.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  listA = [4, 1, 8, 4, 5], listB = [5, 6, 1, 8, 4, 5] (intersecting at node with value 8)
+Output: Intersected at node with value 8
+Explanation: After nodes [4, 1] in A and [5, 6, 1] in B, both lists share the exact same suffix [8, 4, 5].
+```
+
+### Example 2
+
+```text
+Input:  listA = [2, 6, 4], listB = [1, 5]
+Output: null
+```
+
+**Constraints:**
+- `1 <= length of listA, listB <= 3 * 10^4`
+- `1 <= Node.val <= 10^5`
+- Neither list contains a cycle
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Equalize Path Lengths">
+If the two lists have different lengths `lenA` and `lenB`, two pointers starting at `headA` and `headB` will reach the intersection at different times.
+</Accordion>
+
+<Accordion title="Hint 2: Two-Pointer Switch Trick">
+Initialize `pA = headA` and `pB = headB`. Advance both one step at a time. When `pA` reaches `null`, redirect it to `headB`; when `pB` reaches `null`, redirect it to `headA`.
+</Accordion>
+
+<Accordion title="Hint 3: Guaranteed Convergence">
+Both pointers travel at most `lenA + lenB` steps. If the lists intersect, `pA == pB` at the intersection node; if they do not intersect, both become `null` simultaneously and the loop exits returning `null`. Time: `O(n + m)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Count ways to reach nth stair"
+description: "Count the number of distinct ways to climb to the nth stair taking 1 or 2 steps at a time."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 472
+leetcode_url: https://leetcode.com/problems/climbing-stairs/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are climbing a staircase that takes `n` steps to reach the top. Each time you can either climb `1` or `2` steps.
+
+Return the total number of distinct ways you can climb to the top (`n`th stair).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 3
+Output: 3
+Explanation: There are three ways to climb to the top: (1 + 1 + 1), (1 + 2), and (2 + 1).
+```
+
+### Example 2
+
+```text
+Input:  n = 2
+Output: 2
+```
+
+**Constraints:**
+- `1 <= n <= 45`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Last Step Recurrence">
+To reach stair `n`, your last jump must have been either from stair `n - 1` (a 1-step jump) or from stair `n - 2` (a 2-step jump).
+</Accordion>
+
+<Accordion title="Hint 2: Base Cases">
+There is `1` way to reach stair `0` (do nothing) and `1` way to reach stair `1` (one 1-step jump). Thus `ways(n) = ways(n - 1) + ways(n - 2)`.
+</Accordion>
+
+<Accordion title="Hint 3: Avoiding Repeated Work">
+Plain recursion takes `O(2^n)` time due to overlapping subproblems. Adding memoization or converting to an iterative `O(1)`-space loop solves it in `O(n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

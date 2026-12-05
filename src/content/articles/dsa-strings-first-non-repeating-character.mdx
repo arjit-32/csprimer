@@ -1,0 +1,63 @@
+---
+title: "First non-repeating character"
+description: "Find the index of the first character in a string that appears only once."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 360
+leetcode_url: https://leetcode.com/problems/first-unique-character-in-a-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, find the first non-repeating character in it and return its zero-based index. If it does not exist, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "leetcode"
+Output: 0
+Explanation: The character 'l' at index 0 is the first character that occurs only once in the string.
+```
+
+### Example 2
+
+```text
+Input:  s = "aabb"
+Output: -1
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^5`
+- `s` consists of only lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why One Pass Alone Isn't Enough">
+You cannot know whether a character at index `i` will repeat later in the string until you have scanned the whole string.
+</Accordion>
+
+<Accordion title="Hint 2: Two-Pass Frequency Count">
+In the first pass, count the frequency of each character in an array `freq[26]`. In the second pass, iterate `i` from `0` to `s.length() - 1` and return the first `i` where `freq[s.charAt(i) - 'a'] == 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Both passes are linear, so the solution runs in `O(n)` time and `O(1)` space (for the 26 lowercase letters). If no character has count `1`, return `-1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

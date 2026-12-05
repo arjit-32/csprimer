@@ -1,0 +1,66 @@
+---
+title: "Articulation points"
+description: "Identify all cut vertices in an undirected graph whose removal increases the number of connected components."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 586
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an undirected graph with `V` vertices (numbered `0` to `V - 1`) and an adjacency list `adj`, find all articulation points (cut vertices) in the graph.
+
+A vertex is an articulation point if removing that vertex along with all its incident edges increases the number of connected components in the graph. Return the sorted list of articulation points, or `[-1]` if none exist.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 5, edges = [[0, 1], [1, 4], [4, 2], [4, 3], [2, 3]]
+Output: [1, 4]
+Explanation: Removing vertex 1 separates {0} from {2, 3, 4}; removing vertex 4 separates {0, 1} from {2, 3}.
+```
+
+### Example 2
+
+```text
+Input:  V = 3, edges = [[0, 1], [1, 2], [2, 0]]
+Output: [-1]
+Explanation: Removing any single vertex still leaves the remaining two vertices connected.
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 2 * 10^5`
+- `0 <= u, v < V`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Adapt Tarjan's tin and low arrays">
+Just like bridge finding, maintain `tin[u]` (DFS discovery time) and `low[u]` (minimum discovery time reachable from `u`'s subtree via a single back edge).
+</Accordion>
+
+<Accordion title="Hint 2: Condition for non-root vertices">
+For a non-root vertex `u` (`parent != -1`), `u` is an articulation point if it has at least one DFS child `v` such that `low[v] >= tin[u]`. Note `>=` instead of `>`: even reaching `u` itself does not bypass removing `u`.
+</Accordion>
+
+<Accordion title="Hint 3: Special case for the DFS root">
+The starting root of a DFS tree (`parent == -1`) is an articulation point if and only if it has `2` or more independent DFS children (`children > 1`). Store results in a boolean array or set to avoid adding the same vertex multiple times.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

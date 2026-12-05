@@ -4,7 +4,8 @@ description: "Given an integer array nums and an integer k, return the kth large
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 109
 leetcode_url: https://leetcode.com/problems/kth-largest-element-in-an-array/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: 4
 
 ## Hints
 
-<Accordion title="Hint 1 — Min-Heap of Size k">
+<Accordion title="Hint 1: Min-Heap of Size k">
 Keep a min-heap of at most `k` elements as you iterate through `nums`. Whenever the heap size exceeds `k`, remove the smallest element. At the end, `heap.peek()` is the `kth` largest element in `O(n log k)` time.
 </Accordion>
 
-<Accordion title="Hint 2 — Quickselect Average Linear Time">
+<Accordion title="Hint 2: Quickselect Average Linear Time">
 Think about Quicksort's partition step: placing a pivot at its final sorted index `p` tells you whether the `(n - k)th` smallest element lies to the left or right of `p`. Recursing into only one side gives `O(n)` average time.
 </Accordion>
 
-<Accordion title="Hint 3 — Handle Duplicates in Quickselect or Counting">
+<Accordion title="Hint 3: Handle Duplicates in Quickselect or Counting">
 With many duplicate values, standard 2-way Lomuto partitioning can degrade to `O(n^2)`. Use 3-way partitioning (Dutch National Flag) or a counting/bucket array over `[-10^4, 10^4]` to stay fast even on adversarial duplicate inputs.
 </Accordion>
 

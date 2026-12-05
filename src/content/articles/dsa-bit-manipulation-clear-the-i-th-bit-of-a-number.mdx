@@ -1,0 +1,63 @@
+---
+title: "Clear the i-th bit of a number"
+description: "Turn off (set to 0) the bit at 0-based index i in the binary representation of a given integer."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 207
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n` and a 0-based bit position `i` (from the least significant bit), clear the `i`-th bit of `n` (set it to `0`) and return the resulting integer. If the `i`-th bit is already `0`, the number remains unchanged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 13, i = 2
+Output: 9
+Explanation: 13 in binary is 1101. Clearing bit 2 produces 1001, which is 9.
+```
+
+### Example 2
+
+```text
+Input:  n = 9, i = 2
+Output: 9
+Explanation: Bit 2 of 9 (1001) is already 0, so the result stays 9.
+```
+
+**Constraints:**
+- `0 <= n <= 2^31 - 1`
+- `0 <= i <= 30`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Think about bitwise AND properties">
+With bitwise AND (`&`), `x & 1 = x` leaves a bit unchanged, while `x & 0 = 0` forces a bit to `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Construct an inverted mask">
+First build `1 << i`, which has `1` only at bit `i`. Taking its bitwise NOT `~(1 << i)` creates a mask that has `0` at bit `i` and `1` at every other position.
+</Accordion>
+
+<Accordion title="Hint 3: Apply the mask">
+Return `n & ~(1 << i)`. Every bit except `i` is ANDed with `1` (preserved), and bit `i` is ANDed with `0` (cleared).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

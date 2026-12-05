@@ -23,6 +23,7 @@ const blogCollection = defineCollection({
     project: z.boolean().optional(),
     part: z.number().optional(),
     difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced', 'Easy', 'Medium', 'Hard']).optional(),
+    problem_code: z.union([z.number(), z.string()]).optional(),
     leetcode_url: z.string().optional(),
     github_url: z.string().optional(),
     live_url: z.string().optional(),

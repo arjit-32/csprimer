@@ -1,0 +1,61 @@
+---
+title: "Find LCM of two numbers"
+description: "Compute the Least Common Multiple (LCM) of two positive integers using their GCD."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 194
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two positive integers `a` and `b`, return their **Least Common Multiple (LCM)**, which is the smallest positive integer that is divisible by both `a` and `b`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = 12, b = 18
+Output: 36
+Explanation: Multiples of 12 are 12, 24, 36, ... and multiples of 18 are 18, 36, ...; the smallest common one is 36.
+```
+
+### Example 2
+
+```text
+Input:  a = 7, b = 5
+Output: 35
+```
+
+**Constraints:**
+- `1 <= a, b <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Relationship Between GCD and LCM">
+For any two positive integers `a` and `b`, `a * b = gcd(a, b) * lcm(a, b)`.
+</Accordion>
+
+<Accordion title="Hint 2: Prevent Multiplication Overflow">
+Computing `(a * b) / gcd(a, b)` directly can overflow a 32-bit or even 64-bit integer if `a * b` is large. Instead, divide first: `(a / gcd(a, b)) * b` (and use `long` for the result).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Computing `gcd(a, b)` via the Euclidean algorithm takes `O(log(min(a, b)))` time and `O(1)` space, so finding the LCM has the exact same complexity.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

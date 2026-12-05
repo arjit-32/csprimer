@@ -1,0 +1,66 @@
+---
+title: "Equal Partition"
+description: "Determine whether an array of positive integers can be partitioned into two subsets with equal sums."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 657
+leetcode_url: https://leetcode.com/problems/partition-equal-subset-sum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums`, return `true` if you can partition the array into two subsets such that the sum of the elements in both subsets is equal, or `false` otherwise.
+
+Every element of `nums` must belong to exactly one of the two subsets.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 5, 11, 5]
+Output: true
+Explanation: The array can be partitioned as [1, 5, 5] and [11], both summing to 11.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3, 5]
+Output: false
+Explanation: The array cannot be partitioned into equal sum subsets.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 200`
+- `1 <= nums[i] <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Parity Check">
+Compute `totalSum` of all elements. If `totalSum` is odd, it is impossible to split it into two equal integer halves - immediately return `false`.
+</Accordion>
+
+<Accordion title="Hint 2: Reduce to Subset Sum">
+If `totalSum` is even, finding two equal-sum subsets reduces directly to checking whether there exists a subset summing to `target = totalSum / 2`.
+</Accordion>
+
+<Accordion title="Hint 3: 1D Boolean DP">
+Use a 1D boolean array `dp` of size `target + 1` with `dp[0] = true`. For each `num` in `nums`, loop `s` from `target` down to `num` and update `dp[s] = dp[s] || dp[s - num]`. Early-exit if `dp[target]` becomes `true`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

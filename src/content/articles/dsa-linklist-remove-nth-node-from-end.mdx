@@ -1,0 +1,66 @@
+---
+title: "Remove Nth node from end"
+description: "Remove the nth node from the end of a singly linked list in a single pass using two pointers."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 392
+leetcode_url: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, remove the `n`th node from the end of the list and return its head.
+
+Try to accomplish this in a single pass over the list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4, 5], n = 2
+Output: [1, 2, 3, 5]
+Explanation: The 2nd node from the end is 4, so removing it leaves [1, 2, 3, 5].
+```
+
+### Example 2
+
+```text
+Input:  head = [1], n = 1
+Output: []
+```
+
+**Constraints:**
+- `1 <= sz <= 30` (where `sz` is the number of nodes in the list)
+- `0 <= Node.val <= 100`
+- `1 <= n <= sz`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a Dummy Head Node">
+Create a `dummy` node pointing to `head`. This eliminates special cases when the node to be removed is the original `head` itself.
+</Accordion>
+
+<Accordion title="Hint 2: Maintain a Fixed Gap of n">
+Place both `slow` and `fast` at `dummy`. Advance `fast` by `n + 1` steps so there are `n` nodes between `slow` and `fast`.
+</Accordion>
+
+<Accordion title="Hint 3: Advance Together to the Predecessor">
+Move `slow` and `fast` together until `fast == null`. At that moment, `slow` sits right before the target node, so perform `slow.next = slow.next.next` and return `dummy.next`. Time: `O(sz)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

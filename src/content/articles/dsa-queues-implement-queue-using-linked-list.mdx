@@ -1,0 +1,68 @@
+---
+title: "Implement queue using linked list"
+description: "Implement a dynamic FIFO queue using a singly linked list with head and tail pointers."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 435
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement an unbounded First-In, First-Out (FIFO) **Queue** using a singly linked list.
+
+Your implementation should support:
+- `enqueue(x)`: Append a new node with value `x` to the rear of the queue.
+- `dequeue()`: Remove and return the value at the front of the queue, or `-1` if the queue is empty.
+- `peek()`: Return the value at the front without removing it, or `-1` if the queue is empty.
+- `isEmpty()`: Return `true` if the queue contains no elements, otherwise `false`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  enqueue(5), enqueue(15), peek(), dequeue(), dequeue(), dequeue()
+Output: [5, 5, 15, -1]
+Explanation: 5 is dequeued before 15; the third dequeue on an empty queue returns -1.
+```
+
+### Example 2
+
+```text
+Input:  isEmpty(), enqueue(42), isEmpty(), peek()
+Output: [true, false, 42]
+```
+
+**Constraints:**
+- `-10^5 <= x <= 10^5`
+- At most `10^5` operations will be performed
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Maintain Both Head and Tail Pointers">
+If you only keep a `head` pointer, `enqueue` must traverse the entire list (`O(n)`). Keeping both `front` (`head`) and `rear` (`tail`) pointers allows `O(1)` insertion and deletion.
+</Accordion>
+
+<Accordion title="Hint 2: Empty Queue Transitions">
+When inserting into an empty queue (`front == null`), set both `front` and `rear` to the new node. When dequeuing the last element (`front == null` after moving `front = front.next`), remember to also reset `rear = null`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each operation (`enqueue`, `dequeue`, `peek`, `isEmpty`) runs in `O(1)` worst-case time, and total space is `O(n)` where `n` is the number of elements currently in the queue.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

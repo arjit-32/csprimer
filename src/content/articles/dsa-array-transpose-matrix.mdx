@@ -1,0 +1,68 @@
+---
+title: "Transpose matrix"
+description: "Flip a matrix over its main diagonal by switching its row and column indices."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 252
+leetcode_url: https://leetcode.com/problems/transpose-matrix/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a 2D integer array `matrix` of size `m x n`, return the **transpose** of `matrix`.
+
+The transpose of a matrix is the matrix flipped over its main diagonal, switching the matrix's row and column indices so that `result[j][i] = matrix[i][j]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+Explanation: Rows of the original matrix become columns of the transposed matrix.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6]]
+Output: [[1, 4], [2, 5], [3, 6]]
+```
+
+**Constraints:**
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= m, n <= 1000`
+- `1 <= m * n <= 10^5`
+- `-10^9 <= matrix[i][j] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Output Dimensions">
+If the input matrix has `m` rows and `n` columns, its transpose has `n` rows and `m` columns.
+</Accordion>
+
+<Accordion title="Hint 2: Mapping Coordinates">
+Create a new matrix `res` of size `n x m` and assign `res[c][r] = matrix[r][c]` for every `0 <= r < m` and `0 <= c < n`.
+</Accordion>
+
+<Accordion title="Hint 3: In-Place Note for Square Matrices">
+When `m == n`, you can transpose in place by swapping `matrix[r][c]` with `matrix[c][r]` only for `c > r` (the upper triangle), avoiding double swaps.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

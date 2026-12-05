@@ -1,0 +1,65 @@
+---
+title: "Subsets II — handle duplicates"
+description: "Return all unique subsets (the power set) of an integer array that may contain duplicate elements."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 616
+leetcode_url: https://leetcode.com/problems/subsets-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` that may contain duplicates, return all possible subsets (the power set).
+
+The solution set must not contain duplicate subsets. Return the solution in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1,2,2]
+Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
+Explanation: Duplicate subsets like [1,2] formed by picking different 2s are excluded.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0]
+Output: [[],[0]]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10`
+- `-10 <= nums[i] <= 10`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Group identical elements together">
+Sort `nums` before starting backtracking. Sorting places duplicate numbers adjacent to one another so they are easy to detect.
+</Accordion>
+
+<Accordion title="Hint 2: Skip duplicates at the same recursion level">
+Inside your loop from `i = start` to `nums.length - 1`, if `i > start && nums[i] == nums[i - 1]`, skip `nums[i]`. This prevents choosing the same value twice as the next element at the same depth.
+</Accordion>
+
+<Accordion title="Hint 3: Why i > start instead of i > 0">
+Checking `i > start` allows the duplicate value to still be chosen in deeper recursive calls (forming `[2,2]`), while avoiding duplicate branches at the current level.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

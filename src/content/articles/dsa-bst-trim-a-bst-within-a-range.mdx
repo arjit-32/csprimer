@@ -1,0 +1,67 @@
+---
+title: "Trim a BST within a range"
+description: "Trim a Binary Search Tree so that all remaining node values lie within a given inclusive range."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 527
+leetcode_url: https://leetcode.com/problems/trim-a-binary-search-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree and two integers `low` and `high`, trim the tree so that all its elements lie in the inclusive range `[low, high]`.
+
+Trimming the tree should not change the relative structure of the elements that remain in the tree (any node's descendant should remain a descendant). Return the `root` of the trimmed Binary Search Tree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 0, 2], low = 1, high = 2
+Output: [1, null, 2]
+Explanation: Node 0 is less than low = 1, so it is removed.
+```
+
+### Example 2
+
+```text
+Input:  root = [3, 0, 4, null, 2, null, null, 1], low = 1, high = 3
+Output: [3, 2, null, 1]
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^4`
+- `0 <= Node.val <= 10^4`
+- `0 <= low <= high <= 10^4`
+- All values in the tree are unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Discard entire out-of-range subtrees">
+If `node.val < low`, then `node` and its entire left subtree are strictly less than `low` and must be discarded; only `node.right` can contain valid nodes.
+</Accordion>
+
+<Accordion title="Hint 2: Symmetric case for high">
+If `node.val > high`, then `node` and its entire right subtree are greater than `high` and must be discarded; return `trimBST(node.left, low, high)`.
+</Accordion>
+
+<Accordion title="Hint 3: When node is inside the range">
+When `low <= node.val <= high`, keep `node`, recursively set `node.left = trimBST(node.left, low, high)` and `node.right = trimBST(node.right, low, high)`, and return `node`. Time complexity is `O(n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

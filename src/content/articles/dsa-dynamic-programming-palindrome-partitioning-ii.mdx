@@ -1,0 +1,65 @@
+---
+title: "Palindrome Partitioning II"
+description: "Find the minimum number of cuts needed to partition a string so that every substring is a palindrome."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 680
+leetcode_url: https://leetcode.com/problems/palindrome-partitioning-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, partition `s` such that every substring of the partition is a palindrome.
+
+Return the minimum cuts needed for a palindrome partitioning of `s`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aab"
+Output: 1
+Explanation: The palindrome partitioning ["aa","b"] could be produced using 1 cut.
+```
+
+### Example 2
+
+```text
+Input:  s = "a"
+Output: 0
+```
+
+**Constraints:**
+- `1 <= s.length <= 2000`
+- `s` consists of lowercase English letters only
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Precompute all palindromic substrings">
+Build a boolean 2D table `isPal[i][j]` indicating whether `s[i..j]` is a palindrome in `O(n^2)` time, or expand around centers.
+</Accordion>
+
+<Accordion title="Hint 2: Use 1D DP for minimum cuts">
+Let `cuts[i]` be the minimum cuts needed for the prefix `s[0..i]`. If `isPal[0][i]` is true, then `cuts[i] = 0`.
+</Accordion>
+
+<Accordion title="Hint 3: Transition over valid suffix palindromes">
+For each `j` from `1` to `i`, if `isPal[j][i]` is true, update `cuts[i] = Math.min(cuts[i], cuts[j - 1] + 1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

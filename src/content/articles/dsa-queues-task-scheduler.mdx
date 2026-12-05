@@ -1,0 +1,71 @@
+---
+title: "Task Scheduler"
+description: "Compute the minimum number of CPU intervals required to execute all tasks given a cooldown period n between identical tasks."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 446
+leetcode_url: https://leetcode.com/problems/task-scheduler/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of CPU `tasks`, each represented by an uppercase English letter from `'A'` to `'Z'`, and an integer `n` representing the cooling interval between two identical tasks.
+
+In each interval, the CPU can either execute one task or remain idle. However, there must be at least `n` intervals between any two executions of the same task.
+
+Return the minimum number of intervals the CPU needs to finish all the given tasks.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  tasks = ["A", "A", "A", "B", "B", "B"], n = 2
+Output: 8
+Explanation:
+A possible optimal schedule is: A -> B -> idle -> A -> B -> idle -> A -> B.
+```
+
+### Example 2
+
+```text
+Input:  tasks = ["A", "C", "A", "B", "D", "B"], n = 1
+Output: 6
+Explanation:
+One valid schedule without any idle time is: A -> B -> C -> A -> D -> B.
+```
+
+**Constraints:**
+- `1 <= tasks.length <= 10^4`
+- `tasks[i]` is an uppercase English letter.
+- `0 <= n <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Greedy Priority Choice">
+To minimize idle slots, always schedule the available task with the highest remaining frequency first.
+</Accordion>
+
+<Accordion title="Hint 2: Max-Heap Plus Cooldown Queue">
+Use a max-heap of remaining task counts and a FIFO queue storing `(remainingCount, readyTime)` pairs. At each tick `time`, pop the most frequent ready task from the heap, decrement its count, and if still `> 0`, push `(count - 1, time + n)` into the cooldown queue. Move tasks from the queue back to the heap once `readyTime == time`.
+</Accordion>
+
+<Accordion title="Hint 3: Closed-Form Math Alternative">
+If `maxFreq` is the highest frequency and `countMax` is how many tasks share `maxFreq`, the minimum length is `Math.max(tasks.length, (maxFreq - 1) * (n + 1) + countMax)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

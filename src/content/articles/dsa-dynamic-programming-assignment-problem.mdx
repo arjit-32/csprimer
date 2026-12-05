@@ -1,0 +1,65 @@
+---
+title: "Assignment problem"
+description: "Assign n workers to n tasks in a one-to-one matching to minimize the total assignment cost using bitmask DP."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 686
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` workers and `n` tasks along with an `n x n` cost matrix `cost`, where `cost[i][j]` is the cost of assigning worker `i` to task `j`.
+
+Each worker must be assigned to exactly one task, and each task must be assigned to exactly one worker. Find the minimum total cost of an assignment.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  cost = [[9,2,7,8],[6,4,3,7],[5,8,1,8],[7,6,9,4]]
+Output: 13
+Explanation: Assign worker 0 -> task 1 (2), worker 1 -> task 0 (6), worker 2 -> task 2 (1), worker 3 -> task 3 (4). Total = 2 + 6 + 1 + 4 = 13.
+```
+
+### Example 2
+
+```text
+Input:  cost = [[1,5],[4,2]]
+Output: 3
+Explanation: Assign worker 0 -> task 0 (1) and worker 1 -> task 1 (2), totaling 3.
+```
+
+**Constraints:**
+- `1 <= n <= 16`
+- `0 <= cost[i][j] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Notice that mask popcount tells you the current worker">
+If `mask` represents the subset of tasks already assigned, then `k = Integer.bitCount(mask)` automatically tells you that workers `0` through `k - 1` have been assigned and worker `k` is next!
+</Accordion>
+
+<Accordion title="Hint 2: Collapse the DP dimension to 1D">
+Because the worker index is uniquely determined by `popcount(mask)`, you only need a 1D array `dp[1 << n]` where `dp[mask]` is the minimum cost to assign the first `popcount(mask)` workers to the tasks in `mask`.
+</Accordion>
+
+<Accordion title="Hint 3: Transition over unassigned tasks">
+For each `mask` from `0` to `(1 << n) - 1`, let `worker = Integer.bitCount(mask)`. For every task `j` not in `mask`, update `dp[mask | (1 << j)] = min(..., dp[mask] + cost[worker][j])`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Subarray with equal number of 0s and 1s"
+description: "Find the maximum length of a contiguous binary subarray containing an equal count of 0s and 1s."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 342
+leetcode_url: https://leetcode.com/problems/contiguous-array/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a binary array `nums` containing only `0`s and `1`s, return the maximum length of a contiguous subarray with an equal number of `0` and `1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [0, 1]
+Output: 2
+Explanation: [0, 1] is the longest contiguous subarray with an equal number of 0 and 1.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0, 1, 0, 1, 1, 0, 0]
+Output: 6
+Explanation: Subarray [0, 1, 0, 1, 1, 0] (or [1, 0, 1, 1, 0, 0]) has three 0s and three 1s.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `nums[i]` is either `0` or `1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Transform 0s to -1s">
+If you treat every `0` as `-1` and every `1` as `+1`, an equal number of `0`s and `1`s in a subarray means its sum is `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Reduce to longest zero-sum subarray">
+Track a running balance `count` (add `+1` for `1`, `-1` for `0`). Whenever the same `count` appears at two indices `j` and `i`, the subarray `(j + 1 .. i)` has equal `0`s and `1`s.
+</Accordion>
+
+<Accordion title="Hint 3: Record the first occurrence of each balance">
+Initialize a `HashMap` with `{0: -1}`. For each index `i`, if `map.containsKey(count)`, update `maxLen = Math.max(maxLen, i - map.get(count))`; otherwise store `map.put(count, i)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

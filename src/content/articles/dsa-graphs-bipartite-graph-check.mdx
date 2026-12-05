@@ -1,0 +1,68 @@
+---
+title: "Bipartite Graph Check"
+description: "Determine whether an undirected graph can be 2-colored so that no two adjacent vertices share the same color."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 584
+leetcode_url: https://leetcode.com/problems/is-graph-bipartite/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an undirected graph with `n` vertices numbered from `0` to `n - 1` represented by an adjacency list `graph`, determine whether the graph is bipartite.
+
+A graph is bipartite if its vertices can be divided into two disjoint sets `A` and `B` such that every edge connects a vertex in `A` to a vertex in `B` (equivalently, the graph can be colored with two colors so no adjacent vertices have the same color). The graph may be disconnected.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  graph = [[1, 3], [0, 2], [1, 3], [0, 2]]
+Output: true
+Explanation: Vertices {0, 2} can be colored 0 and vertices {1, 3} can be colored 1.
+```
+
+### Example 2
+
+```text
+Input:  graph = [[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]]
+Output: false
+Explanation: Vertices 0, 1, and 2 form an odd-length cycle of length 3, so 2-coloring is impossible.
+```
+
+**Constraints:**
+- `1 <= graph.length <= 100`
+- `0 <= graph[u].length < n`
+- `0 <= graph[u][i] <= n - 1`
+- No self-loops or duplicate edges
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use graph 2-coloring">
+Maintain a `color` array initialized to `-1` (uncolored). Try assigning colors `0` and `1` alternately as you traverse the graph.
+</Accordion>
+
+<Accordion title="Hint 2: Check every connected component">
+Since the graph might not be fully connected, iterate over all vertices `0` to `n - 1` and start BFS or DFS from any vertex whose color is still `-1`.
+</Accordion>
+
+<Accordion title="Hint 3: Detect color conflicts">
+When exploring an edge `(u, v)`, if `color[v] == -1`, assign `color[v] = 1 - color[u]` and continue traversal. If `color[v] == color[u]`, a conflict (odd cycle) exists, so return `false`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Repeatedly smash the two heaviest stones together until at most on
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 107
 leetcode_url: https://leetcode.com/problems/last-stone-weight/
 draft: false
 featured: false
@@ -53,15 +54,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Efficiently Fetch the Two Maximums">
+<Accordion title="Hint 1: Efficiently Fetch the Two Maximums">
 At every step, you need to extract the two largest weights and possibly insert their difference `y - x` back into the collection. What data structure supports fast max extraction and insertion?
 </Accordion>
 
-<Accordion title="Hint 2 — Use a Max-Heap">
+<Accordion title="Hint 2: Use a Max-Heap">
 Insert all stone weights into a max-heap (`new PriorityQueue<>(Collections.reverseOrder())` in Java). While `heap.size() > 1`, poll `y` then `x`. If `y != x`, offer `y - x` back into the heap.
 </Accordion>
 
-<Accordion title="Hint 3 — Handle Empty Heap at the End">
+<Accordion title="Hint 3: Handle Empty Heap at the End">
 When the loop finishes, return `heap.isEmpty() ? 0 : heap.peek()`. This runs in `O(n log n)` time and `O(n)` space.
 </Accordion>
 

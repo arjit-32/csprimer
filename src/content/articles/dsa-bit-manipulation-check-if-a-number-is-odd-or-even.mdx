@@ -1,0 +1,64 @@
+---
+title: "Check if a number is odd or even"
+description: "Determine whether a given integer is odd or even using bitwise operators without modulo or division."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 204
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, determine whether `n` is **odd** or **even** using bitwise operations (without using the modulo `%` or division `/` operators).
+
+Return `"Even"` if `n` is even, or `"Odd"` if `n` is odd (or a boolean indicating whether it is odd).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 14
+Output: Even
+Explanation: In binary, 14 is 1110. Its least significant bit (LSB) is 0, so it is even.
+```
+
+### Example 2
+
+```text
+Input:  n = 7
+Output: Odd
+Explanation: In binary, 7 is 0111. Its least significant bit (LSB) is 1, so it is odd.
+```
+
+**Constraints:**
+- `-10^9 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Look at the least significant bit">
+Every power of 2 except `2^0 = 1` is even. Therefore, in binary representation, the parity of an integer depends solely on its `0`-th bit (least significant bit).
+</Accordion>
+
+<Accordion title="Hint 2: Use bitwise AND with 1">
+Evaluate `n & 1`. If the result is `1`, the `0`-th bit is set and `n` is odd; if the result is `0`, `n` is even.
+</Accordion>
+
+<Accordion title="Hint 3: Negative numbers in two's complement">
+Does `n & 1` also work for negative integers in two's complement representation? Yes - because `-1` is all `1`s (LSB `1`, odd) and `-2` ends in `0` (LSB `0`, even), `(n & 1) != 0` works reliably for both positive and negative numbers.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Given an integer array nums, return an array answer where answer[i
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 7
 leetcode_url: https://leetcode.com/problems/product-of-array-except-self/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: [0,0,9,0,0]
 
 ## Hints
 
-<Accordion title="Hint 1 — Split Into Left and Right Products">
+<Accordion title="Hint 1: Split Into Left and Right Products">
 The product of all elements except `nums[i]` equals `(product of elements to the left of i) * (product of elements to the right of i)`.
 </Accordion>
 
-<Accordion title="Hint 2 — Prefix and Suffix Arrays">
+<Accordion title="Hint 2: Prefix and Suffix Arrays">
 You can precompute a prefix product array and a suffix product array in two `O(n)` passes.
 </Accordion>
 
-<Accordion title="Hint 3 — O(1) Extra Space">
+<Accordion title="Hint 3: O(1) Extra Space">
 Store the prefix products directly in the `answer` array during a left-to-right pass, then multiply each `answer[i]` by a running `suffix` variable in a right-to-left pass.
 </Accordion>
 

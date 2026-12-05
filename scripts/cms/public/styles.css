@@ -1060,6 +1060,84 @@ body {
   border-color: var(--accent);
 }
 
+.course-banner-status-ctrl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.course-banner-status-ctrl label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bulk-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.bulk-status-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bulk-status-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.bulk-status-summary {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.bulk-status-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.bulk-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.bulk-checkbox-label input {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.module-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.section-status-select {
+  margin-right: 0.2rem;
+  background: var(--bg);
+}
+
 .badge-diff-easy {
   background: rgba(16, 185, 129, 0.14);
   color: #34d399;

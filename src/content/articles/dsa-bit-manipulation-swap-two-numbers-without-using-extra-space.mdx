@@ -1,0 +1,63 @@
+---
+title: "Swap two numbers without using extra space"
+description: "Swap the values of two integer variables in-place using bitwise XOR without a temporary variable."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 218
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integers `a` and `b`, swap their values **in-place** without allocating a temporary third variable. Return or print the swapped pair `[b, a]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = 5, b = 9
+Output: a = 9, b = 5
+```
+
+### Example 2
+
+```text
+Input:  a = -12, b = 42
+Output: a = 42, b = -12
+```
+
+**Constraints:**
+- `-2^31 <= a, b <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Recall XOR self-inverse property">
+For any integers `x` and `y`, `(x ^ y) ^ y = x` because `y ^ y = 0` and `x ^ 0 = x`.
+</Accordion>
+
+<Accordion title="Hint 2: Three XOR assignments">
+Perform:
+1. `a = a ^ b`
+2. `b = a ^ b` (now `b = (a ^ b) ^ b = original a`)
+3. `a = a ^ b` (now `a = (a ^ b) ^ original a = original b`)
+</Accordion>
+
+<Accordion title="Hint 3: Guard against aliasing">
+If `a` and `b` refer to the exact same memory location (for example, swapping `arr[i]` and `arr[j]` when `i == j`), XORing an element with itself zeroes it out! Always check `i != j` when swapping array elements in-place.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

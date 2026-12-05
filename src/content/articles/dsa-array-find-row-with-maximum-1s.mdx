@@ -1,0 +1,66 @@
+---
+title: "Find row with maximum 1s"
+description: "Find the 0-based index of the row containing the maximum number of 1s in a binary matrix with sorted rows."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 277
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a boolean `m x n` matrix `matrix` containing only `0`s and `1`s, where each row is sorted in non-decreasing order (all `0`s appear before all `1`s), find the `0`-based index of the row that has the maximum number of `1`s.
+
+If multiple rows have the same maximum number of `1`s, return the smallest row index. If no row contains any `1`, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[0,1,1,1],[0,0,1,1],[1,1,1,1],[0,0,0,0]]
+Output: 2
+Explanation: Row 2 contains four 1s, which is more than any other row.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[0,0],[0,0]]
+Output: -1
+Explanation: No row contains a 1.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `matrix[i][j]` is either `0` or `1`
+- Every row is sorted in non-decreasing order.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Binary Search Each Row">
+Since each row is sorted, the count of `1`s in row `i` is `n - firstOneIndex`. Finding the first `1` with binary search gives an `O(m log n)` solution.
+</Accordion>
+
+<Accordion title="Hint 2: Optimize With a Top-Right Pointer">
+Start at `(r = 0, c = n - 1)`. While `c >= 0 && matrix[r][c] == 1`, move left (`c--`) and record `bestRow = r`.
+</Accordion>
+
+<Accordion title="Hint 3: Move Down Without Resetting Column">
+After stepping left as far as possible in row `r`, move down to `r + 1` keeping the same `c`. If `matrix[r + 1][c] == 0`, that row has fewer or equal `1`s than `bestRow`, so you can skip it; `c` only ever moves left, yielding `O(m + n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

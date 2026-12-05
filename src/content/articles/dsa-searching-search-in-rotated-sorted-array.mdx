@@ -1,0 +1,66 @@
+---
+title: "Search in rotated sorted array"
+description: "Find the index of a target value in a rotated sorted array of distinct integers in O(log n) time."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 305
+leetcode_url: https://leetcode.com/problems/search-in-rotated-sorted-array/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There is an integer array `nums` sorted in ascending order with **distinct** values that has possibly been rotated at an unknown pivot index.
+
+Given the array `nums` after the possible rotation and an integer `target`, return the index of `target` if it is in `nums`, or `-1` if it is not in `nums`. Your algorithm must run in `O(log n)` time.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 5, 6, 7, 0, 1, 2], target = 0
+Output: 4
+Explanation: Target 0 is located at index 4.
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 5, 6, 7, 0, 1, 2], target = 3
+Output: -1
+```
+
+**Constraints:**
+- `1 <= nums.length <= 5000`
+- `-10^4 <= nums[i], target <= 10^4`
+- All values in `nums` are unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: One Half Is Always Sorted">
+At any `mid`, either the left subarray `[low, mid]` is sorted (`nums[low] <= nums[mid]`) or the right subarray `[mid, high]` is sorted (`nums[mid] <= nums[high]`).
+</Accordion>
+
+<Accordion title="Hint 2: Check Whether Target Lies in the Sorted Half">
+If the left half is sorted, check whether `nums[low] <= target && target < nums[mid]`. If so, search left (`high = mid - 1`); otherwise search right (`low = mid + 1`).
+</Accordion>
+
+<Accordion title="Hint 3: Symmetric Right Half Case">
+If the right half is sorted, check whether `nums[mid] < target && target <= nums[high]`. If so, move `low = mid + 1`; otherwise move `high = mid - 1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

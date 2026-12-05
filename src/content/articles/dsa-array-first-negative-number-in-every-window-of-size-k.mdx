@@ -1,0 +1,68 @@
+---
+title: "First negative number in every window of size K"
+description: "Find the first negative integer in each contiguous subarray of length k using a sliding window."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 230
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n` and a positive integer `k`, find the **first negative integer** in every contiguous subarray (window) of size `k`.
+
+If a window does not contain any negative integer, output `0` for that window. Return an array containing the result for each of the `n - k + 1` windows from left to right.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [-8, 2, 3, -6, 10], k = 2
+Output: [-8, 0, -6, -6]
+Explanation:
+  Window [-8, 2]  -> -8
+  Window [2, 3]   -> 0 (no negative)
+  Window [3, -6]  -> -6
+  Window [-6, 10] -> -6
+```
+
+### Example 2
+
+```text
+Input:  nums = [12, -1, -7, 8, -15, 30, 16, 28], k = 3
+Output: [-1, -1, -7, -15, -15, 0]
+```
+
+**Constraints:**
+- `1 <= k <= nums.length <= 10^5`
+- `-10^5 <= nums[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Only Negative Numbers Matter">
+Positive numbers and zeros can never be the answer for any window. You only need to keep track of the negative numbers currently inside the active window `[i - k + 1, i]`.
+</Accordion>
+
+<Accordion title="Hint 2: Use a Deque or Queue of Indices">
+Maintain a queue (`ArrayDeque<Integer>`) storing indices of negative elements seen in the current window. When `nums[right] < 0`, append `right` to the queue.
+</Accordion>
+
+<Accordion title="Hint 3: Evict Out-of-Window Indices">
+Before reading the answer for window ending at `right` (once `right >= k - 1`), remove indices from the front of the queue that are `< right - k + 1`. The front index then points to the first negative element, or `0` if the queue is empty.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

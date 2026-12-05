@@ -1,0 +1,65 @@
+---
+title: "Maximum sum of non-adjacent elements"
+description: "Find the maximum possible sum of a subsequence such that no two chosen elements are adjacent in the array."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 647
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, return the maximum sum of a subsequence such that no two selected elements are adjacent (i.e., if you pick `nums[i]`, you cannot pick `nums[i - 1]` or `nums[i + 1]`).
+
+An empty subsequence has a sum of `0`, though when all numbers are positive, at least one element will be chosen.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, 1, 4, 9]
+Output: 11
+Explanation: Pick nums[0] = 2 and nums[3] = 9 for a total sum of 11.
+```
+
+### Example 2
+
+```text
+Input:  nums = [5, 5, 10, 100, 10, 5]
+Output: 110
+Explanation: Pick 5 + 100 + 5 = 110.
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= nums[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Define the Choice at Index i">
+At each index `i`, you have two options: pick `nums[i]` (which forces you to skip `i - 1` and take the best sum up to `i - 2`) or skip `nums[i]` (and keep the best sum up to `i - 1`).
+</Accordion>
+
+<Accordion title="Hint 2: Recurrence Relation">
+Let `dp[i]` be the maximum non-adjacent sum from `nums[0 ... i]`. Then `dp[i] = max(dp[i - 1], nums[i] + dp[i - 2])`, with base cases `dp[0] = nums[0]` and `dp[1] = max(nums[0], nums[1])`.
+</Accordion>
+
+<Accordion title="Hint 3: Space Optimization">
+Since `dp[i]` only depends on `dp[i - 1]` and `dp[i - 2]`, you can track just two variables `prev1` and `prev2` to achieve `O(n)` time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

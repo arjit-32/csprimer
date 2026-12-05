@@ -1,22 +1,176 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 10,
-  "title": "#9 Stacks",
-  "image": "../../assets/images/thumbnails/dsa-stacks.webp",
-  "subtitle": "Master stack operations and algorithms for efficient problem-solving.",
-  "description": "This series explores the fundamentals and advanced concepts of stacks, covering stack operations, applications, and problem-solving techniques to handle real-world challenges effectively.",
+  "weight": 12,
+  "title": "Stacks",
+  "subtitle": "Stack patterns and monotonic stacks",
+  "description": "Practice stack implementation, expression handling and monotonic stack problems.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-stacks.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Stacks",
+      "subheading": "Stack Implementation",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-stacks-introduction",
-          "title": "What is a Stack?"
+          "url": "dsa-stacks-implement-stack-using-array",
+          "title": "Implement stack using array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-implement-stack-using-linked-list",
+          "title": "Implement stack using linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-implement-stack-using-two-queues",
+          "title": "Implement stack using two queues",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-implement-two-stacks-in-one-array",
+          "title": "Implement two stacks in one array",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Parentheses & Expression Problems (Very Common)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-stacks-valid-parentheses",
+          "title": "Valid parentheses",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-longest-valid-parentheses",
+          "title": "Longest valid parentheses",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-min-add-to-make-parentheses-valid",
+          "title": "Min add to make parentheses valid",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-infix-to-postfix-conversion",
+          "title": "Infix to Postfix conversion",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-evaluate-postfix-expression",
+          "title": "Evaluate Postfix expression",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-evaluate-infix-expression",
+          "title": "Evaluate Infix expression",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Monotonic Stack (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-stacks-next-greater-element",
+          "title": "Next Greater Element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-next-smaller-element",
+          "title": "Next Smaller Element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-previous-greater-element",
+          "title": "Previous Greater Element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-stock-span-problem",
+          "title": "Stock Span Problem",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-daily-temperatures",
+          "title": "Daily Temperatures",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-largest-rectangle-in-histogram",
+          "title": "Largest Rectangle in Histogram",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Stack + Array Hybrid Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-stacks-trapping-rain-water",
+          "title": "Trapping Rain Water",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-remove-k-digits-to-form-smallest-number",
+          "title": "Remove K digits to form smallest number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-decode-string",
+          "title": "Decode String",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-simplify-path",
+          "title": "Simplify Path",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced / Design",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-stacks-min-stack-getmin-in-o-1",
+          "title": "Min Stack — getMin in O(1)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-design-stack-with-getmax-in-o-1",
+          "title": "Design stack with getMax in O(1)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-stacks-implement-stack-using-recursion-only",
+          "title": "Implement Stack using recursion only",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

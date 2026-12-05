@@ -1,0 +1,70 @@
+---
+title: "Burst Balloons"
+description: "Maximize the total coins earned by bursting balloons in an optimal order where adjacent balloons determine the reward."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 681
+leetcode_url: https://leetcode.com/problems/burst-balloons/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` balloons, indexed from `0` to `n - 1`. Each balloon is painted with a number on it represented by an array `nums`. You are asked to burst all the balloons.
+
+If you burst the `i`-th balloon, you will get `nums[i - 1] * nums[i] * nums[i + 1]` coins. If `i - 1` or `i + 1` goes out of bounds of the array, then treat it as if there is a balloon with a `1` painted on it.
+
+Return the maximum coins you can collect by bursting the balloons wisely.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3,1,5,8]
+Output: 167
+Explanation:
+nums = [3,1,5,8] -> [3,5,8] -> [3,8] -> [8] -> []
+coins = 3*1*5 + 3*5*8 + 1*3*8 + 1*8*1 = 15 + 120 + 24 + 8 = 167
+```
+
+### Example 2
+
+```text
+Input:  nums = [1,5]
+Output: 10
+```
+
+**Constraints:**
+- `n == nums.length`
+- `1 <= n <= 300`
+- `0 <= nums[i] <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Pad the boundaries with 1">
+Create a new array `arr` of length `n + 2` with `arr[0] = 1`, `arr[n + 1] = 1`, and the original values in between so boundary checks become unnecessary.
+</Accordion>
+
+<Accordion title="Hint 2: Think about the LAST balloon burst in a range">
+If you decide which balloon `i` is burst first, the left and right subarrays become dependent because their neighbors change. Instead, fix `k` as the last balloon burst inside an open interval `(left, right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Combine independent subintervals">
+When `k` is burst last in `(left, right)`, its neighbors are guaranteed to be `arr[left]` and `arr[right]`. Transition with `dp[left][right] = max(dp[left][k] + arr[left]*arr[k]*arr[right] + dp[k][right])` for all `left < k < right`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

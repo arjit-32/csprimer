@@ -1,0 +1,64 @@
+---
+title: "Bubble Sort"
+description: "Sort an integer array in ascending order by repeatedly swapping adjacent elements that are out of order."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 312
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, sort the array in non-decreasing order using the Bubble Sort algorithm and return the sorted array.
+
+In each pass, compare adjacent elements and swap them if the left element is strictly greater than the right element.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [5, 1, 4, 2, 8]
+Output: [1, 2, 4, 5, 8]
+Explanation: Adjacent inversions are swapped across passes until the array is sorted in ascending order.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, -1, 0, 3, -5]
+Output: [-5, -1, 0, 3, 3]
+```
+
+**Constraints:**
+- `0 <= n <= 10^4`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Bubbling the Largest Element">
+After pass `i` (0-indexed), the largest `i + 1` elements are already in their final positions at the end of the array, so the inner loop only needs to scan up to `n - 1 - i`.
+</Accordion>
+
+<Accordion title="Hint 2: Early Exit Optimization">
+Track a boolean `swapped` flag during each pass. If no swaps occur during a full pass, the array is already sorted and you can terminate early for `O(n)` best-case time.
+</Accordion>
+
+<Accordion title="Hint 3: Stability and Complexity">
+Only swap when `nums[j] > nums[j + 1]` (strictly greater) to preserve stability. Worst-case and average-case time complexity is `O(n^2)` with `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

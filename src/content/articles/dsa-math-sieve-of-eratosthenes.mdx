@@ -1,0 +1,63 @@
+---
+title: "Sieve of Eratosthenes"
+description: "Implement the Sieve of Eratosthenes algorithm to efficiently find all prime numbers up to N."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 198
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, implement the **Sieve of Eratosthenes** to identify and return all prime numbers in the range `[2, n]`.
+
+The Sieve of Eratosthenes works by iteratively marking the multiples of each prime number starting from `2` as composite.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 20
+Output: [2, 3, 5, 7, 11, 13, 17, 19]
+Explanation: Starting with 2, multiples 4, 6, 8, ... are crossed out; next unmarked 3 crosses out 9, 15, ... and so on.
+```
+
+### Example 2
+
+```text
+Input:  n = 2
+Output: [2]
+```
+
+**Constraints:**
+- `1 <= n <= 10^7`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Stop the Outer Loop at sqrt(n)">
+Any composite number `x <= n` has at least one prime factor `p <= sqrt(n)`. Thus, you only need to sieve primes `p` where `p * p <= n`.
+</Accordion>
+
+<Accordion title="Hint 2: Start Inner Loop at p * p">
+All smaller multiples `2 * p, 3 * p, ..., (p - 1) * p` have already been marked by smaller primes, so start marking from `j = p * p` in increments of `p`. Watch out for `p * p` integer overflow if `n` is large (cast `p` to `long` or stop at `p <= Math.sqrt(n)`).
+</Accordion>
+
+<Accordion title="Hint 3: Time and Space Complexity">
+The sum of `n / p` over all primes `p <= n` is `O(n log log n)`, making this algorithm nearly linear in time with `O(n)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

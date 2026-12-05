@@ -4,7 +4,8 @@ description: "Design a key-value store that supports setting timestamped values 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 65
 leetcode_url: https://leetcode.com/problems/time-based-key-value-store/
 draft: false
 featured: false
@@ -63,15 +64,15 @@ Explanation: At timestamp 5 there is no entry with timestamp <= 5, so return "".
 
 ## Hints
 
-<Accordion title="Hint 1 — Leverage Strictly Increasing Timestamps">
+<Accordion title="Hint 1: Leverage Strictly Increasing Timestamps">
 Since timestamps passed to `set` are strictly increasing, appending `(timestamp, value)` pairs into a list per key in a `HashMap` automatically keeps each key's list sorted by `timestamp` in `O(1)` time per `set`.
 </Accordion>
 
-<Accordion title="Hint 2 — Upper-Bound Binary Search on get">
+<Accordion title="Hint 2: Upper-Bound Binary Search on get">
 When `get(key, timestamp)` is called, look up the list for `key`. If the key does not exist or its earliest timestamp exceeds `timestamp`, return `""`. Otherwise, binary search for the rightmost entry with `entry.timestamp <= timestamp`.
 </Accordion>
 
-<Accordion title="Hint 3 — Track the Best Candidate">
+<Accordion title="Hint 3: Track the Best Candidate">
 During binary search (`left = 0`, `right = list.size() - 1`), whenever `list.get(mid).timestamp <= timestamp`, save `list.get(mid).value` as the candidate answer and move `left = mid + 1`; otherwise move `right = mid - 1`.
 </Accordion>
 

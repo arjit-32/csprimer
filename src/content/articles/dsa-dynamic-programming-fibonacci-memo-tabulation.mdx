@@ -1,0 +1,68 @@
+---
+title: "Fibonacci — memo + tabulation"
+description: "Compute the nth Fibonacci number using both top-down memoization and bottom-up tabulation dynamic programming."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 641
+draft: false
+featured: false
+---
+
+## Problem Description
+
+The **Fibonacci numbers**, commonly denoted `F(n)`, form a sequence such that each number is the sum of the two preceding ones, starting from `0` and `1`:
+
+- `F(0) = 0`, `F(1) = 1`
+- `F(n) = F(n - 1) + F(n - 2)` for `n > 1`
+
+Given `n`, calculate `F(n)` using:
+1. **Top-down Memoization** (recursion + cache array).
+2. **Bottom-up Tabulation** (iterative DP table, and optionally `O(1)` space optimization).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 4
+Output: 3
+Explanation: F(4) = F(3) + F(2) = 2 + 1 = 3.
+```
+
+### Example 2
+
+```text
+Input:  n = 10
+Output: 55
+```
+
+**Constraints:**
+- `0 <= n <= 45`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why plain recursion is slow">
+Plain recursion recomputes overlapping subproblems like `F(n - 2)` and `F(n - 3)` exponentially many times (`O(2^n)`).
+</Accordion>
+
+<Accordion title="Hint 2: Top-down memoization">
+Allocate `memo` of size `n + 1` initialized to `-1`. Before computing `fib(k)`, return `memo[k]` if it is not `-1`; otherwise compute, store in `memo[k]`, and return it. Time drops to `O(n)` with `O(n)` space.
+</Accordion>
+
+<Accordion title="Hint 3: Bottom-up tabulation and space optimization">
+Fill `dp[0] = 0`, `dp[1] = 1`, and loop `i` from `2` to `n` computing `dp[i] = dp[i - 1] + dp[i - 2]`. Notice you only need the previous two states (`prev2`, `prev1`), reducing space to `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

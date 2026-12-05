@@ -4,7 +4,8 @@ description: "Given a non-empty binary tree, find the maximum path sum across an
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 104
 leetcode_url: https://leetcode.com/problems/binary-tree-maximum-path-sum/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Explanation: The optimal path is 15 -> 20 -> 7 with a path sum of 15 + 20 + 7 = 
 
 ## Hints
 
-<Accordion title="Hint 1 — Split Path vs Extendable Branch">
+<Accordion title="Hint 1: Split Path vs Extendable Branch">
 At any node `u`, a path whose highest node is `u` can take at most one downward branch into `u.left` and at most one into `u.right` (forming an inverted V). However, when returning a value up to `u`'s parent, `u` can only extend a single branch.
 </Accordion>
 
-<Accordion title="Hint 2 — Clamp Negative Subtree Contributions to Zero">
+<Accordion title="Hint 2: Clamp Negative Subtree Contributions to Zero">
 If a child subtree's best downward path sum is negative, including it would decrease the total sum. Use `leftGain = max(0, dfs(node.left))` and `rightGain = max(0, dfs(node.right))`.
 </Accordion>
 
-<Accordion title="Hint 3 — Update Global Maximum at Every Node">
+<Accordion title="Hint 3: Update Global Maximum at Every Node">
 Initialize `maxSum = Integer.MIN_VALUE` (since all node values might be negative). At each node, update `maxSum = max(maxSum, node.val + leftGain + rightGain)` and return `node.val + max(leftGain, rightGain)` to the parent.
 </Accordion>
 

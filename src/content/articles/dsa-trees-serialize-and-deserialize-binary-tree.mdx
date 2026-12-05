@@ -1,0 +1,73 @@
+---
+title: "Serialize and deserialize binary tree"
+description: "Design an algorithm to encode a binary tree into a string and reconstruct the exact tree back from that string."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 504
+leetcode_url: https://leetcode.com/problems/serialize-and-deserialize-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Serialization is the process of converting a data structure or object into a sequence of bits or characters so that it can be stored or transmitted and reconstructed later.
+
+Design an algorithm to **serialize** and **deserialize** a binary tree. There is no restriction on how your serialization/deserialization algorithm should work - you just need to ensure that a binary tree can be serialized to a `String` and this string can be deserialized to the original tree structure.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 3, null, null, 4, 5]
+          1
+         / \
+        2   3
+           / \
+          4   5
+
+Output: [1, 2, 3, null, null, 4, 5]
+Explanation: serialize(root) produces a string representation, and deserialize(data) reconstructs an identical binary tree.
+```
+
+### Example 2
+
+```text
+Input:  root = []
+Output: []
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 10^4`
+- `-1000 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Include Explicit Null Markers">
+A standard preorder or level-order traversal without null markers is ambiguous because different tree shapes can yield the same sequence of values. Recording a sentinel token like `"#"` or `"null"` for every `null` child makes the representation unambiguous.
+</Accordion>
+
+<Accordion title="Hint 2: Preorder DFS Serialization & Queue/Index Deserialization">
+In preorder DFS:
+- `serialize`: append `node.val + ","`, then recurse left and right; for `null`, append `"#,"`.
+- `deserialize`: split by `","`, keep a cursor index `idx` (or queue of tokens). Read the next token: if `"#"`, return `null`; otherwise create `TreeNode`, then recursively assign `node.left` and `node.right`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each of the `n` nodes and `n + 1` null pointers is written and read once, giving `O(n)` time and `O(n)` space for both `serialize` and `deserialize`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

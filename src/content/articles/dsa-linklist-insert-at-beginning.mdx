@@ -1,0 +1,64 @@
+---
+title: "Insert at beginning"
+description: "Insert a new node with a given value at the head of a singly linked list in O(1) time."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 379
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list and an integer `val`, create a new node containing `val`, insert it at the **beginning** (front) of the linked list, and return the new head of the list.
+
+If the linked list is initially empty (`head == null`), the new node becomes the only node in the list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [2, 3, 4], val = 1
+Output: [1, 2, 3, 4]
+Explanation: A new node with value 1 points to the old head 2, becoming the new head.
+```
+
+### Example 2
+
+```text
+Input:  head = [], val = 5
+Output: [5]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^5`
+- `-10^9 <= Node.val, val <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Allocate the New Node">
+Create `newNode = new ListNode(val)`. No traversal is needed because you already hold a reference to `head`.
+</Accordion>
+
+<Accordion title="Hint 2: Link Before Updating Head">
+Set `newNode.next = head`, then update `head = newNode` and return `head`. Setting `newNode.next` first avoids losing the reference to the rest of the list.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Inserting at the head takes `O(1)` time and `O(1)` auxiliary space regardless of the list length.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

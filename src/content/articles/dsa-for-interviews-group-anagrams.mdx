@@ -4,7 +4,8 @@ description: "Given an array of strings strs, group the anagrams together in any
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 4
 leetcode_url: https://leetcode.com/problems/group-anagrams/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: [[""]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Canonical Representation">
+<Accordion title="Hint 1: Canonical Representation">
 Two strings are anagrams if and only if they share the exact same canonical representation.
 </Accordion>
 
-<Accordion title="Hint 2 — Sorting Key vs. Frequency Key">
+<Accordion title="Hint 2: Sorting Key vs. Frequency Key">
 You can sort each string (`O(k log k)` per string of length `k`) or build a character-frequency signature of length `26` (`O(k)` per string).
 </Accordion>
 
-<Accordion title="Hint 3 — Hash Map Grouping">
+<Accordion title="Hint 3: Hash Map Grouping">
 Use a `HashMap<String, List<String>>` keyed by the canonical signature (e.g., delimited counts like `#1#0#2...`), then return all values of the map.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Traverse an m by n matrix in clockwise spiral order and return all
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 54
 leetcode_url: https://leetcode.com/problems/spiral-matrix/
 draft: false
 featured: false
@@ -43,17 +44,17 @@ Output: [1,2,3,4,8,12,11,10,9,5,6,7]
 
 ## Hints
 
-<Accordion title="Hint 1 — Maintain Four Shrinking Boundaries">
+<Accordion title="Hint 1: Maintain Four Shrinking Boundaries">
 Define four boundary indices: `top = 0`, `bottom = m - 1`, `left = 0`, and `right = n - 1`. Each complete spiral layer walks along these four edges and shrinks the boundaries inward.
 </Accordion>
 
-<Accordion title="Hint 2 — Order of Edge Traversals">
+<Accordion title="Hint 2: Order of Edge Traversals">
 While `top <= bottom` and `left <= right`:
 1. Traverse `top` row from `left` to `right`, then increment `top`.
 2. Traverse `right` column from `top` to `bottom`, then decrement `right`.
 </Accordion>
 
-<Accordion title="Hint 3 — Guard Against Duplicate Traversals on Thin Matrices">
+<Accordion title="Hint 3: Guard Against Duplicate Traversals on Thin Matrices">
 Before traversing the `bottom` row (from `right` down to `left`), verify `top <= bottom`. Similarly, before traversing the `left` column (from `bottom` up to `top`), verify `left <= right`. This prevents revisiting elements when only a single row or column remains.
 </Accordion>
 

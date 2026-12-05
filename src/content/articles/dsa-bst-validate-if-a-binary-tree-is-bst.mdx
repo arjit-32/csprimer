@@ -1,0 +1,69 @@
+---
+title: "Validate if a binary tree is BST"
+description: "Determine whether a given binary tree satisfies the strict Binary Search Tree ordering property at every node."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 514
+leetcode_url: https://leetcode.com/problems/validate-binary-search-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, determine if it is a valid Binary Search Tree (BST).
+
+A valid BST is defined as follows:
+- The left subtree of a node contains only nodes with keys strictly less than (`<`) the node's key.
+- The right subtree of a node contains only nodes with keys strictly greater than (`>`) the node's key.
+- Both the left and right subtrees must also be binary search trees.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [2, 1, 3]
+Output: true
+Explanation: The left child 1 < 2 and the right child 3 > 2, so the tree is a valid BST.
+```
+
+### Example 2
+
+```text
+Input:  root = [5, 1, 4, null, null, 3, 6]
+Output: false
+Explanation: The root node's value is 5, but its right child's value is 4.
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^4`
+- `-2^31 <= Node.val <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Local parent checks are not enough">
+Checking only `left.val < node.val < right.val` fails when a descendant violates an ancestor's bound (for example, a node in the right subtree having a value smaller than the root).
+</Accordion>
+
+<Accordion title="Hint 2: Pass valid value bounds down">
+Track the allowed open interval `(minVal, maxVal)` for each subtree. When moving left, update `maxVal = node.val`; when moving right, update `minVal = node.val`. Use 64-bit integers (`long`) to handle edge values like `Integer.MIN_VALUE` and `Integer.MAX_VALUE`.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative inorder traversal">
+An inorder traversal of a valid BST produces a strictly increasing sequence. You can perform an inorder traversal while keeping track of the previously visited value and verify `prev < curr` at each step in `O(n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Insertion Sort"
+description: "Sort an integer array in ascending order by inserting each element into its proper position within the sorted prefix."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 314
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, sort the array in non-decreasing order using the Insertion Sort algorithm and return the sorted array.
+
+Iterate from index `1` to `n - 1`, and insert each element `key = nums[i]` into the already sorted prefix `nums[0..i-1]` by shifting larger elements one position to the right.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [12, 11, 13, 5, 6]
+Output: [5, 6, 11, 12, 13]
+Explanation: Each element is shifted left past larger values in the sorted prefix until it lands in sorted order.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 1, 2, 0]
+Output: [0, 1, 2, 2]
+```
+
+**Constraints:**
+- `0 <= n <= 10^4`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Shift Instead of Repeated Swaps">
+Save `key = nums[i]` and shift elements `nums[j]` right to `nums[j + 1]` while `j >= 0` and `nums[j] > key`. Place `key` at `nums[j + 1]` once the loop ends.
+</Accordion>
+
+<Accordion title="Hint 2: Preserve Stability">
+Use the strict condition `nums[j] > key` rather than `>=` so equal elements retain their original relative order.
+</Accordion>
+
+<Accordion title="Hint 3: Adaptive Performance">
+Insertion Sort runs in `O(n)` time when the array is already sorted or nearly sorted, and `O(n^2)` in the worst case with `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

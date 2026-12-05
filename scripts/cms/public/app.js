@@ -261,24 +261,53 @@ function closeCourseWorkspace() {
   fetchSeriesList().then(() => renderSeriesGrid());
 }
 
+function getStatusBadgeClass(status) {
+  if (status === 'in-progress' || status === 're-visiting') return 'badge-status-progress';
+  if (status === 'planned') return 'badge-status-planned';
+  return 'badge-status-live';
+}
+
+function getStatusLabel(status) {
+  if (status === 'in-progress') return 'In Progress';
+  if (status === 're-visiting') return 'Re-visiting';
+  if (status === 'planned') return 'Planned';
+  return 'Live';
+}
+
+function getUniformStatus(links) {
+  if (!Array.isArray(links) || links.length === 0) return '__empty__';
+  const first = links[0].status || '';
+  return links.every(l => (l.status || '') === first) ? first : '__mixed__';
+}
+
 function renderCourseWorkspace() {
   const data = state.activeSeriesData;
   if (!data) return;
 
   const headerBox = document.getElementById('workspace-course-header');
   const isProj = data.type === 'project' || data.category === 'Project';
+  const courseStatus = data.status || '';
 
   headerBox.innerHTML = `
     <div class="banner-info">
       <div class="course-badges" style="margin-bottom: 0.6rem;">
         <span class="badge badge-track">${data.category || 'General'}</span>
         <span class="badge ${isProj ? 'badge-project' : 'badge-track'}">${isProj ? '🛠️ Hands-on Project' : '📚 Curriculum Course'}</span>
-        <span class="badge badge-status-progress">${data.status || 'Active'}</span>
+        <span class="badge ${getStatusBadgeClass(courseStatus)}">${getStatusLabel(courseStatus)}</span>
       </div>
       <h2>${escapeHtml(data.title)}</h2>
       <p>${escapeHtml(data.description || '')}</p>
     </div>
     <div class="banner-meta">
+      <div class="course-banner-status-ctrl">
+        <label for="workspace-course-status-select">Course Status</label>
+        <select id="workspace-course-status-select" class="lesson-status-select" onchange="changeCourseStatus(this.value)" title="Change course-level status">
+          <option value="" ${courseStatus === '' ? 'selected' : ''}>✅ Live</option>
+          <option value="in-progress" ${courseStatus === 'in-progress' ? 'selected' : ''}>🔄 In Progress</option>
+          <option value="re-visiting" ${courseStatus === 're-visiting' ? 'selected' : ''}>🔁 Re-visiting</option>
+          <option value="planned" ${courseStatus === 'planned' ? 'selected' : ''}>🕐 Planned (Locked)</option>
+        </select>
+      </div>
       <div style="text-align: right;">
         <div style="font-size: 0.8rem; color: var(--text-dim);">Estimated Duration</div>
         <div style="font-weight: 700; color: #fff;">${escapeHtml(data.time || 'Flexible')}</div>
@@ -286,9 +315,42 @@ function renderCourseWorkspace() {
     </div>
   `;
 
+  // Render Bulk Course Status Bar
+  const navbar = Array.isArray(data.navbar) ? data.navbar : [];
+  const allLinks = navbar.flatMap(sec => (Array.isArray(sec.link) ? sec.link : []));
+  const bulkBar = document.getElementById('course-bulk-status-bar');
+  const bulkSelect = document.getElementById('course-bulk-status-select');
+  const bulkSummary = document.getElementById('course-bulk-status-summary');
+
+  if (bulkBar && bulkSelect && bulkSummary) {
+    if (allLinks.length === 0) {
+      bulkBar.style.display = 'none';
+    } else {
+      bulkBar.style.display = 'flex';
+      const uniformCourseLessonStatus = getUniformStatus(allLinks);
+      bulkSelect.value = uniformCourseLessonStatus;
+
+      const counts = { live: 0, 'in-progress': 0, 're-visiting': 0, planned: 0 };
+      allLinks.forEach(l => {
+        const key = l.status || 'live';
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      const breakdown = [
+        counts.live ? `${counts.live} Live` : '',
+        counts['in-progress'] ? `${counts['in-progress']} In Progress` : '',
+        counts['re-visiting'] ? `${counts['re-visiting']} Re-visiting` : '',
+        counts.planned ? `${counts.planned} Planned` : ''
+      ].filter(Boolean).join(' · ');
+
+      const lockHint = courseStatus === 'planned'
+        ? ' · ⚠️ Course is Planned (locks lessons on site)'
+        : '';
+      bulkSummary.textContent = `${allLinks.length} lesson${allLinks.length === 1 ? '' : 's'} across ${navbar.length} section${navbar.length === 1 ? '' : 's'} (${breakdown})${lockHint}`;
+    }
+  }
+
   // Render Modules & Lessons
   const modulesContainer = document.getElementById('syllabus-modules-container');
-  const navbar = Array.isArray(data.navbar) ? data.navbar : [];
   const articleBySlug = new Map(state.allArticles.map(a => [a.slug, a]));
 
   if (navbar.length === 0) {
@@ -301,6 +363,7 @@ function renderCourseWorkspace() {
   } else {
     modulesContainer.innerHTML = navbar.map((sec, secIdx) => {
       const lessons = Array.isArray(sec.link) ? sec.link : [];
+      const secStatus = getUniformStatus(lessons);
 
       return `
         <div class="module-card" data-sec-idx="${secIdx}">
@@ -310,7 +373,16 @@ function renderCourseWorkspace() {
               <input type="text" value="${escapeHtml(sec.subheading || 'Module ' + (secIdx + 1))}" 
                 onchange="updateSectionTitle(${secIdx}, this.value)" title="Click to rename module">
             </div>
-            <div style="display: flex; gap: 0.4rem;">
+            <div class="module-header-actions">
+              ${lessons.length > 0 ? `
+                <select class="lesson-status-select section-status-select" onchange="changeSectionStatus(${secIdx}, this.value)" title="Set status for all ${lessons.length} lesson(s) in this section">
+                  <option value="__mixed__" disabled ${secStatus === '__mixed__' ? 'selected' : ''}>⚡ Section: Mixed (${lessons.length})</option>
+                  <option value="" ${secStatus === '' ? 'selected' : ''}>✅ Section: All Live</option>
+                  <option value="in-progress" ${secStatus === 'in-progress' ? 'selected' : ''}>🔄 Section: All In Progress</option>
+                  <option value="re-visiting" ${secStatus === 're-visiting' ? 'selected' : ''}>🔁 Section: All Re-visiting</option>
+                  <option value="planned" ${secStatus === 'planned' ? 'selected' : ''}>🕐 Section: All Planned</option>
+                </select>
+              ` : ''}
               <button class="btn-icon-xs" onclick="moveSection(${secIdx}, -1)" title="Move Module Up">▲</button>
               <button class="btn-icon-xs" onclick="moveSection(${secIdx}, 1)" title="Move Module Down">▼</button>
               <button class="btn-icon-xs" onclick="deleteSection(${secIdx})" title="Delete Module" style="color: var(--error);">✕</button>
@@ -329,7 +401,7 @@ function renderCourseWorkspace() {
                   <div class="lesson-row-left">
                     <span class="drag-handle">⋮⋮</span>
                     <span style="font-size: 0.8rem; color: var(--text-dim);">${lIdx + 1}.</span>
-                    <span class="lesson-title-link" onclick="openLessonEditor('${slug}')">${escapeHtml(lesson.title)}</span>
+                    <span class="lesson-title-link" onclick="openLessonEditor('${slug}')">${artMeta?.problem_code ? `<span style="color: var(--text-dim); font-weight: 700;">${escapeHtml(artMeta.problem_code)}.</span> ` : ''}${escapeHtml(lesson.title)}</span>
                     ${difficulty ? `<span class="badge ${diffCls}">${escapeHtml(difficulty)}</span>` : ''}
                     ${artMeta?.draft ? `<span class="badge badge-status-progress">Draft</span>` : ''}
                   </div>
@@ -471,13 +543,65 @@ async function changeLessonStatus(secIdx, lIdx, newStatus) {
     });
     const data = await res.json();
     if (res.ok && data.success) {
-      showToast(`Updated "${lesson.title}" status to ${newStatus || 'Live'}`);
+      renderCourseWorkspace();
+      showToast(`Updated "${lesson.title}" status to ${getStatusLabel(newStatus)}`);
     } else {
       showToast(data.error || 'Failed to update status', 'error');
     }
   } catch (err) {
     showToast('Failed to update status: ' + err.message, 'error');
   }
+}
+
+async function applyBulkSeriesStatus({ scope, sectionIndex = null, status, includeCourse = false }) {
+  if (!state.activeSeriesId || !state.activeSeriesData) return;
+  try {
+    const res = await fetch('/api/series/bulk-status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        seriesId: state.activeSeriesId,
+        scope,
+        sectionIndex,
+        status,
+        includeCourse,
+        navbar: state.activeSeriesData.navbar
+      })
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      if (Array.isArray(data.navbar)) {
+        state.activeSeriesData.navbar = data.navbar;
+      }
+      if (scope === 'course-only' || includeCourse) {
+        if (data.courseStatus) state.activeSeriesData.status = data.courseStatus;
+        else delete state.activeSeriesData.status;
+      }
+      renderCourseWorkspace();
+      showToast(data.message || `Updated status to ${getStatusLabel(status)}`);
+    } else {
+      renderCourseWorkspace();
+      showToast(data.error || 'Failed to update bulk status', 'error');
+    }
+  } catch (err) {
+    renderCourseWorkspace();
+    showToast('Failed to update bulk status: ' + err.message, 'error');
+  }
+}
+
+function changeSectionStatus(secIdx, newStatus) {
+  if (newStatus === '__mixed__') return;
+  applyBulkSeriesStatus({ scope: 'section', sectionIndex: secIdx, status: newStatus });
+}
+
+function changeAllCourseLessonsStatus(newStatus) {
+  if (newStatus === '__mixed__') return;
+  const includeCourse = Boolean(document.getElementById('bulk-include-course-status')?.checked);
+  applyBulkSeriesStatus({ scope: 'all-articles', status: newStatus, includeCourse });
+}
+
+function changeCourseStatus(newStatus) {
+  applyBulkSeriesStatus({ scope: 'course-only', status: newStatus });
 }
 
 async function attachExistingArticleToSection(slug, secIdxStr) {
@@ -720,10 +844,11 @@ async function openLessonEditor(slug, title) {
     const navMatch = findLessonInActiveSeries(art.slug);
     const syllabusStatus = navMatch?.link?.status || '';
 
-    document.getElementById('editor-article-title').textContent = title || fm.title || art.title || slug;
+    document.getElementById('editor-article-title').textContent = title || (fm.problem_code ? `${fm.problem_code}. ${fm.title}` : fm.title) || art.title || slug;
     document.getElementById('editor-article-path').textContent = `src/content/articles/${art.filename}`;
 
     document.getElementById('editor-meta-title').value = fm.title || '';
+    document.getElementById('editor-meta-problem-code').value = fm.problem_code ?? '';
     document.getElementById('editor-meta-difficulty').value = fm.difficulty || '';
     document.getElementById('editor-meta-status').value = syllabusStatus;
     document.getElementById('editor-meta-description').value = fm.description || '';
@@ -732,6 +857,7 @@ async function openLessonEditor(slug, title) {
     document.getElementById('editor-meta-featured').checked = Boolean(fm.featured);
 
     const summaryParts = [
+      fm.problem_code ? `#${fm.problem_code}` : '',
       fm.series ? `series: ${fm.series}` : '',
       Array.isArray(fm.categories) && fm.categories.length ? fm.categories.join(', ') : '',
       fm.difficulty || '',
@@ -766,6 +892,7 @@ async function saveActiveArticleContent() {
   const updatedFrontmatter = {
     ...(state.activeArticle.frontmatter || {}),
     title: document.getElementById('editor-meta-title').value.trim() || state.activeArticle.frontmatter?.title || state.activeArticle.slug,
+    problem_code: document.getElementById('editor-meta-problem-code').value.trim(),
     difficulty: document.getElementById('editor-meta-difficulty').value || '',
     description: document.getElementById('editor-meta-description').value.trim(),
     leetcode_url: document.getElementById('editor-meta-leetcode-url').value.trim(),
@@ -801,6 +928,7 @@ async function saveActiveArticleContent() {
       const cachedArt = state.allArticles.find(a => a.slug === state.activeArticle.slug);
       if (cachedArt) {
         cachedArt.title = updatedFrontmatter.title;
+        cachedArt.problem_code = updatedFrontmatter.problem_code || null;
         cachedArt.difficulty = updatedFrontmatter.difficulty;
         cachedArt.draft = updatedFrontmatter.draft;
       }

@@ -1,22 +1,335 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 19,
-  "title": "#18 Dynamic Programming",
-  "image": "../../assets/images/thumbnails/dsa-dp.webp",
-  "subtitle": "Master dynamic programming to solve complex optimization problems.",
-  "description": "This series explores the principles and applications of dynamic programming, covering problem-solving techniques, optimization strategies, and real-world use cases for solving complex problems efficiently.",
+  "weight": 21,
+  "title": "Dynamic Programming",
+  "subtitle": "From recursion to tabulation",
+  "description": "Work through 1D, 2D, knapsack, string, tree, interval and bitmask DP problems.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-dp.webp",
   "navbar": [
     {
-      "subheading": "Introduction",
+      "subheading": "1D DP (Linear DP Foundation)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-dynamic-programming-introduction",
-          "title": "What is Dynamic Programming?"
+          "url": "dsa-dynamic-programming-fibonacci-memo-tabulation",
+          "title": "Fibonacci — memo + tabulation",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-climbing-stairs",
+          "title": "Climbing Stairs",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-min-cost-climbing-stairs",
+          "title": "Min Cost Climbing Stairs",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-house-robber",
+          "title": "House Robber",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-house-robber-ii",
+          "title": "House Robber II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-decode-ways",
+          "title": "Decode Ways",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-maximum-sum-of-non-adjacent-elements",
+          "title": "Maximum sum of non-adjacent elements",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-jump-game-dp-version",
+          "title": "Jump Game — DP version",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "2D Grid DP",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-unique-paths",
+          "title": "Unique Paths",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-unique-paths-ii-with-obstacles",
+          "title": "Unique Paths II — with obstacles",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-minimum-path-sum",
+          "title": "Minimum Path Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-maximum-path-sum-in-grid",
+          "title": "Maximum path sum in grid",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-triangle-minimum-path-sum",
+          "title": "Triangle minimum path sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-cherry-pickup",
+          "title": "Cherry Pickup",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Knapsack Pattern (Very Important)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-0-1-knapsack",
+          "title": "0/1 Knapsack",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-subset-sum",
+          "title": "Subset Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-equal-partition",
+          "title": "Equal Partition",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-target-sum",
+          "title": "Target Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-count-subsets-with-given-sum",
+          "title": "Count subsets with given sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-coin-change-minimum-coins",
+          "title": "Coin Change — minimum coins",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-coin-change-ii-count-ways",
+          "title": "Coin Change II — count ways",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "DP on Strings",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-longest-common-subsequence",
+          "title": "Longest Common Subsequence",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-longest-common-substring",
+          "title": "Longest Common Substring",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-edit-distance",
+          "title": "Edit Distance",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-longest-palindromic-subsequence",
+          "title": "Longest Palindromic Subsequence",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-longest-palindromic-substring",
+          "title": "Longest Palindromic Substring",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-wildcard-matching",
+          "title": "Wildcard Matching",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-regular-expression-matching",
+          "title": "Regular Expression Matching",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "LIS & Sequence Pattern",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-longest-increasing-subsequence-o-n",
+          "title": "Longest Increasing Subsequence — O(n²)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-lis-binary-search-optimization",
+          "title": "LIS — binary search optimization",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-number-of-lis",
+          "title": "Number of LIS",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-russian-doll-envelopes",
+          "title": "Russian Doll Envelopes",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-maximum-chain-length-pairs",
+          "title": "Maximum chain length pairs",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "DP on Trees",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-diameter-of-tree-dp-view",
+          "title": "Diameter of tree — DP view",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-binary-tree-maximum-path-sum",
+          "title": "Binary Tree Maximum Path Sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-house-robber-iii",
+          "title": "House Robber III",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-count-number-of-subtrees",
+          "title": "Count number of subtrees",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-tree-dp-maximum-independent-set",
+          "title": "Tree DP — Maximum independent set",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Partition / Interval DP",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-matrix-chain-multiplication",
+          "title": "Matrix Chain Multiplication",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-palindrome-partitioning-ii",
+          "title": "Palindrome Partitioning II",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-burst-balloons",
+          "title": "Burst Balloons",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-boolean-parenthesization",
+          "title": "Boolean Parenthesization",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-minimum-cost-to-cut-a-stick",
+          "title": "Minimum cost to cut a stick",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Bitmask DP (Advanced)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-traveling-salesman-problem-bitmask-dp",
+          "title": "Traveling Salesman Problem — bitmask DP",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-partition-to-k-equal-subsets-dp-version",
+          "title": "Partition to K equal subsets — DP version",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-assignment-problem",
+          "title": "Assignment problem",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-dynamic-programming-shortest-superstring",
+          "title": "Shortest superstring",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

@@ -1,0 +1,68 @@
+---
+title: "Find inorder predecessor and successor"
+description: "Locate the inorder predecessor and inorder successor of a given target key in a Binary Search Tree."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 516
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) with unique keys and an integer `key`, find its **inorder predecessor** and **inorder successor**.
+
+- The **inorder predecessor** is the node with the largest key strictly smaller than `key` (`node.val < key`), or `null` if no such node exists.
+- The **inorder successor** is the node with the smallest key strictly greater than `key` (`node.val > key`), or `null` if no such node exists.
+
+Note that `key` does not necessarily have to exist in the BST.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [50, 30, 70, 20, 40, 60, 80], key = 65
+Output: predecessor = 60, successor = 70
+Explanation: Inorder sequence is [20, 30, 40, 50, 60, 70, 80]. Around 65, the closest smaller value is 60 and closest larger value is 70.
+```
+
+### Example 2
+
+```text
+Input:  root = [50, 30, 70, 20, 40, 60, 80], key = 50
+Output: predecessor = 40, successor = 60
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^5`
+- `-10^9 <= Node.val, key <= 10^9`
+- All node values in the BST are distinct
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Search iteratively from the root">
+Maintain two pointers `predecessor = null` and `successor = null` while walking down from `root` comparing `curr.val` with `key`.
+</Accordion>
+
+<Accordion title="Hint 2: Update candidates as you branch">
+If `curr.val < key`, `curr` is a candidate for `predecessor`, so set `predecessor = curr` and move to `curr.right`. If `curr.val > key`, `curr` is a candidate for `successor`, so set `successor = curr` and move to `curr.left`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle when key is found">
+If `curr.val == key`, the predecessor is the rightmost node of `curr.left` (if non-null) and the successor is the leftmost node of `curr.right` (if non-null). Total time is `O(h)` with `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

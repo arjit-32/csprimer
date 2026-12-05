@@ -1,0 +1,69 @@
+---
+title: "Combination lock problem"
+description: "Explore all valid dial combinations or find the shortest sequence of wheel turns to reach a target code while avoiding blocked states."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 635
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Consider a combination lock with `n` rotating dials, where each dial displays a digit from `0` to `9` (initially set to `"00...0"`). You are given a `target` combination string of length `n` and a list of forbidden `deadends` combinations that lock the mechanism if reached.
+
+In one move, you can rotate a single dial one slot forward (`'9'` wraps to `'0'`) or one slot backward (`'0'` wraps to `'9'`), or you may be asked to generate all valid combinations of length `n` satisfying given constraints (such as avoiding `deadends`).
+
+Given `target` and `deadends`, determine the minimum number of turns required to open the lock from `"00...0"`, or return `-1` if it is impossible.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  deadends = ["0201","0101","0102","1212","2002"], target = "0202"
+Output: 6
+Explanation: A sequence of 6 single-dial turns reaches "0202" without hitting any deadend.
+```
+
+### Example 2
+
+```text
+Input:  deadends = ["8888"], target = "0009"
+Output: 1
+Explanation: Turn the last dial backward once from '0' to '9'.
+```
+
+**Constraints:**
+- `1 <= deadends.length <= 500`
+- `deadends[i].length == 4`
+- `target.length == 4`
+- `target` and `deadends[i]` consist of digits `'0'` through `'9'`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: View lock states as a graph">
+Each 4-digit string is a node with 8 neighbors (turning each of the 4 dials `+1` or `-1` modulo 10).
+</Accordion>
+
+<Accordion title="Hint 2: Shortest path favors BFS while enumeration uses backtracking">
+To generate all candidate codes of length `n`, recurse dial by dial trying `'0'-'9'`. To find the minimum number of turns avoiding `deadends`, run Breadth-First Search (BFS) starting from `"0000"`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle edge cases immediately">
+If `"0000"` is inside `deadends`, return `-1` right away. If `target` equals `"0000"`, return `0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

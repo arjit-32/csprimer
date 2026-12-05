@@ -1,0 +1,62 @@
+---
+title: "Remove duplicate characters"
+description: "Remove repeated characters from a string while preserving the order of first appearance."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 358
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, remove all duplicate characters from it while preserving the original relative order of the first occurrence of each character. Return the resulting string.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "programming"
+Output: "progamin"
+Explanation: The second 'r', second 'g', and second 'm' are skipped, keeping each character's first appearance.
+```
+
+### Example 2
+
+```text
+Input:  s = "aaaa"
+Output: "a"
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^5`
+- `s` consists of lowercase English letters (or ASCII characters)
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track Characters Already Seen">
+To decide in `O(1)` time whether the current character has appeared earlier, maintain a `boolean[26]` (or `boolean[256]` for ASCII / `HashSet` for Unicode) called `seen`.
+</Accordion>
+
+<Accordion title="Hint 2: Append Only First Occurrences">
+Iterate through `s` from left to right. If `!seen[ch]`, mark `seen[ch] = true` and append `ch` to a `StringBuilder`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Since each character is checked and appended at most once, the algorithm runs in `O(n)` time and uses `O(1)` extra space for a fixed alphabet (plus `O(n)` for the output string).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Count nodes in given range"
+description: "Count the number of nodes in a Binary Search Tree whose values fall within an inclusive range."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 531
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and two integers `low` and `high`, return the count of nodes in the BST whose values lie within the inclusive range `[low, high]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [10, 5, 50, 1, null, 40, 100], low = 5, high = 45
+Output: 3
+Explanation: The nodes whose values lie in [5, 45] are 5, 10, and 40.
+```
+
+### Example 2
+
+```text
+Input:  root = [5, 4, 6, 3, null, null, 7], low = 2, high = 8
+Output: 5
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^5`
+- `0 <= Node.val <= 10^5`
+- `0 <= low <= high <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Prune branches using BST bounds">
+Do not blindly traverse the whole tree when subtrees can be proven outside `[low, high]`.
+</Accordion>
+
+<Accordion title="Hint 2: Three cases at each node">
+If `node == null`, return `0`.
+- If `node.val < low`, all nodes in `node.left` are also `< low`, so recurse only on `node.right`.
+- If `node.val > high`, all nodes in `node.right` are also `> high`, so recurse only on `node.left`.
+- Otherwise, `node` is in range: return `1 + count(node.left) + count(node.right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Worst-case time is `O(n)` when the range covers most nodes, and `O(h + k)` in practice where `k` is the number of nodes inside the range.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

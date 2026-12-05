@@ -1,0 +1,65 @@
+---
+title: "Sort each column"
+description: "Sort the elements of every individual column in a 2D matrix in ascending order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 283
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, sort each column independently in non-decreasing (ascending) order from top to bottom and return the modified matrix.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[7,8,9],[1,5,3],[4,2,6]]
+Output: [[1,2,3],[4,5,6],[7,8,9]]
+Explanation:
+Col 0: [7,1,4] -> [1,4,7]
+Col 1: [8,5,2] -> [2,5,8]
+Col 2: [9,3,6] -> [3,6,9]
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[5,2],[1,9]]
+Output: [[1,2],[5,9]]
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Columns Are Not Contiguous">
+Unlike rows, elements in a column `j` are spread across `matrix[0][j], matrix[1][j], ..., matrix[m - 1][j]`, so you cannot pass a column directly to `Arrays.sort()`.
+</Accordion>
+
+<Accordion title="Hint 2: Extract, Sort, and Write Back">
+For each column `j` from `0` to `n - 1`, copy the `m` elements into a temporary `int[m]` buffer, sort the buffer, and write the sorted values back into column `j`.
+</Accordion>
+
+<Accordion title="Hint 3: Transpose Alternative">
+Alternatively, for square matrices or if you create a transposed matrix, sorting rows of the transpose and transposing back achieves the same result. Extraction takes `O(n * m log m)` time and `O(m)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

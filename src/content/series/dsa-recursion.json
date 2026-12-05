@@ -1,22 +1,170 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 12,
-  "title": "#11 Recursion",
-  "image": "../../assets/images/thumbnails/dsa-recursion.webp",
-  "subtitle": "Master the art of solving problems with recursion.",
-  "description": "This series explores the fundamentals and advanced concepts of recursion, covering its principles, applications, and problem-solving techniques to tackle complex computational challenges effectively.",
+  "weight": 14,
+  "title": "Recursion",
+  "subtitle": "Thinking in subproblems and stacks",
+  "description": "Build recursive thinking from base cases to divide and conquer and tree-style recursion.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-recursion.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Recursion",
+      "subheading": "Fundamentals (Stack Understanding)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-recursion-introduction",
-          "title": "What is Recursion?"
+          "url": "dsa-recursion-print-numbers-from-1-to-n",
+          "title": "Print numbers from 1 to N",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-print-numbers-from-n-to-1",
+          "title": "Print numbers from N to 1",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-sum-of-first-n-natural-numbers",
+          "title": "Sum of first N natural numbers",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-factorial-of-a-number",
+          "title": "Factorial of a number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-count-digits-in-a-number",
+          "title": "Count digits in a number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-reverse-a-number-using-recursion",
+          "title": "Reverse a number using recursion",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Recursive Thinking Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-recursion-check-if-array-is-sorted-recursive",
+          "title": "Check if array is sorted — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-find-maximum-element-in-array-recursive",
+          "title": "Find maximum element in array — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-linear-search-using-recursion",
+          "title": "Linear search using recursion",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-binary-search-using-recursion",
+          "title": "Binary search using recursion",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Recursion with Choices (Backtracking Foundation)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-recursion-print-all-subsequences-of-a-string",
+          "title": "Print all subsequences of a string",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-generate-all-subsets-of-an-array",
+          "title": "Generate all subsets of an array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-generate-all-permutations-of-a-string",
+          "title": "Generate all permutations of a string",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-generate-all-binary-strings-of-length-n",
+          "title": "Generate all binary strings of length N",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-generate-parentheses-combinations",
+          "title": "Generate parentheses combinations",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Divide and Conquer",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-recursion-merge-sort-recursive",
+          "title": "Merge Sort — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-quick-sort-recursive",
+          "title": "Quick Sort — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-find-power-using-fast-exponentiation",
+          "title": "Find power using fast exponentiation",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-tower-of-hanoi",
+          "title": "Tower of Hanoi",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Recursion (Tree-Style Thinking)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-recursion-find-all-paths-in-a-grid-right-and-down",
+          "title": "Find all paths in a grid — right and down",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-count-ways-to-reach-nth-stair",
+          "title": "Count ways to reach nth stair",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-recursion-print-combinations-of-dice-rolls-summing-to-n",
+          "title": "Print combinations of dice rolls summing to N",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

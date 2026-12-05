@@ -1,0 +1,65 @@
+---
+title: "Reverse a linked list — iterative"
+description: "Reverse a singly linked list in-place by iteratively flipping next pointers using three pointers."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 385
+leetcode_url: https://leetcode.com/problems/reverse-linked-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, reverse the list iteratively in-place and return the new head of the reversed list.
+
+You should modify the `next` pointers directly without allocating new nodes or copying values into an auxiliary array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4, 5]
+Output: [5, 4, 3, 2, 1]
+Explanation: Every node's next pointer is reversed so 5 becomes the new head and 1 points to null.
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2]
+Output: [2, 1]
+```
+
+**Constraints:**
+- `0 <= length of list <= 5000`
+- `-5000 <= Node.val <= 5000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track Previous and Current Nodes">
+Maintain two pointers: `prev = null` and `curr = head`. `prev` represents the already-reversed prefix.
+</Accordion>
+
+<Accordion title="Hint 2: Save Next Before Re-linking">
+Before changing `curr.next = prev`, store `ListNode nextTemp = curr.next` so you do not lose the rest of the list.
+</Accordion>
+
+<Accordion title="Hint 3: Advance Pointers">
+After flipping `curr.next = prev`, set `prev = curr` and `curr = nextTemp`. When `curr` becomes `null`, `prev` is the new head. Runs in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

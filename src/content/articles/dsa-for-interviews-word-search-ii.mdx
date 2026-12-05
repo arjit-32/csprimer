@@ -4,7 +4,8 @@ description: "Given a 2D board of characters and a list of words, return all wor
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 115
 leetcode_url: https://leetcode.com/problems/word-search-ii/
 draft: false
 featured: false
@@ -49,15 +50,15 @@ Output: []
 
 ## Hints
 
-<Accordion title="Hint 1 — Search All Words Simultaneously with a Trie">
+<Accordion title="Hint 1: Search All Words Simultaneously with a Trie">
 Running a separate grid DFS for each of the `3 * 10^4` words is far too slow. Instead, insert all words from `words` into a `Trie` so a single DFS from each board cell checks all candidate prefixes at once.
 </Accordion>
 
-<Accordion title="Hint 2 — Store the Complete Word at Terminal Trie Nodes">
+<Accordion title="Hint 2: Store the Complete Word at Terminal Trie Nodes">
 Instead of rebuilding the string with a `StringBuilder` during DFS, store `String word` directly at the terminal `TrieNode`. Once matched, add `node.word` to the answer and set `node.word = null` to prevent duplicate results.
 </Accordion>
 
-<Accordion title="Hint 3 — Prune Exhausted Trie Branches">
+<Accordion title="Hint 3: Prune Exhausted Trie Branches">
 Mark visited board cells in-place (e.g., `'#'`) during DFS and restore them on backtrack. For critical speedups on large word lists, prune leaf `TrieNode` entries (or track remaining child counts) once all words beneath them have been found so dead branches are never revisited.
 </Accordion>
 

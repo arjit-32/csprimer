@@ -4,7 +4,8 @@ description: "Find the maximum area (number of connected 1-cells) of an island i
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 128
 leetcode_url: https://leetcode.com/problems/max-area-of-island/
 draft: false
 featured: false
@@ -56,15 +57,15 @@ Output: 0
 
 ## Hints
 
-<Accordion title="Hint 1 — Return Component Size from DFS">
+<Accordion title="Hint 1: Return Component Size from DFS">
 Write a helper `dfs(r, c)` that returns the area of the island reachable from `(r, c)`. If `(r, c)` is out of bounds or `grid[r][c] == 0`, return `0`.
 </Accordion>
 
-<Accordion title="Hint 2 — Mark Visited and Sum Neighbors">
+<Accordion title="Hint 2: Mark Visited and Sum Neighbors">
 When `grid[r][c] == 1`, set `grid[r][c] = 0` so it isn't counted twice, and return `1 + dfs(r + 1, c) + dfs(r - 1, c) + dfs(r, c + 1) + dfs(r, c - 1)`.
 </Accordion>
 
-<Accordion title="Hint 3 — Track Global Maximum">
+<Accordion title="Hint 3: Track Global Maximum">
 Loop over every cell `(r, c)` in the grid; if `grid[r][c] == 1`, update `maxArea = Math.max(maxArea, dfs(r, c))`. Total time is `O(m * n)` and recursion space is `O(m * n)` in the worst case.
 </Accordion>
 

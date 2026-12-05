@@ -4,7 +4,8 @@ description: "Find the length of the longest strictly increasing subsequence wit
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 157
 leetcode_url: https://leetcode.com/problems/longest-increasing-subsequence/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: 4
 
 ## Hints
 
-<Accordion title="Hint 1 — O(n^2) Dynamic Programming">
+<Accordion title="Hint 1: O(n^2) Dynamic Programming">
 Let `dp[i]` be the length of the longest strictly increasing subsequence ending at index `i`. For every `j < i` with `nums[j] < nums[i]`, update `dp[i] = max(dp[i], dp[j] + 1)`.
 </Accordion>
 
-<Accordion title="Hint 2 — Patience Sorting / Tails Array">
+<Accordion title="Hint 2: Patience Sorting / Tails Array">
 To achieve `O(n log n)` time, maintain an array `tails` where `tails[k]` stores the smallest possible ending value of any strictly increasing subsequence of length `k + 1`.
 </Accordion>
 
-<Accordion title="Hint 3 — Binary Search Placement">
+<Accordion title="Hint 3: Binary Search Placement">
 Since `tails` remains strictly increasing, for each `x` in `nums`, use binary search (`lower_bound`) to find the first element in `tails` that is `>= x` and replace it (or append `x` if all elements are smaller). The final length of `tails` is the answer.
 </Accordion>
 

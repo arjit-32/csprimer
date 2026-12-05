@@ -1,0 +1,64 @@
+---
+title: "K closest numbers to target"
+description: "Find the k numbers in an array with the smallest absolute difference from a given target value."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 542
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `arr` (not necessarily sorted), an integer `k`, and an integer `target`, find the `k` elements in `arr` that are closest to `target`.
+
+Distance between an element `x` and `target` is measured by `|x - target|`. If two elements are equally close to `target`, prefer the smaller value. You may return the `k` elements in sorted order or any order as required by the caller.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [5, 6, 7, 8, 9], k = 3, target = 7
+Output: [6, 7, 8]
+Explanation: Distances from 7 are [2, 1, 0, 1, 2]. The 3 closest numbers are 7, 6, and 8.
+```
+
+### Example 2
+
+```text
+Input:  arr = [10, 2, 14, 4, 7, 6], k = 3, target = 5
+Output: [4, 6, 7]
+```
+
+**Constraints:**
+- `1 <= k <= arr.length <= 10^5`
+- `-10^9 <= arr[i], target <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Custom Distance Comparator">
+Define the closeness of each number `x` as the pair `(Math.abs(x - target), x)`. A number `a` is considered farther than `b` if its distance is larger, or if distances tie and `a > b`.
+</Accordion>
+
+<Accordion title="Hint 2: Max Heap of Size K">
+Use a **max-heap** ordered so the farthest element sits at the top. Push each element of `arr` into the heap; whenever `heap.size() > k`, pop the top (the farthest element).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Scanning all `n` elements while keeping the heap size bounded by `k` runs in `O(n log k)` time and `O(k)` space. (If `arr` is sorted, binary search + two pointers can reduce this further to `O(log n + k)`.)
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

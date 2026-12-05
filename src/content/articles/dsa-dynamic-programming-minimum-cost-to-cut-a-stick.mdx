@@ -1,0 +1,71 @@
+---
+title: "Minimum cost to cut a stick"
+description: "Find the minimum total cost to perform all specified cuts on a wooden stick of length n."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 683
+leetcode_url: https://leetcode.com/problems/minimum-cost-to-cut-a-stick/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a wooden stick of length `n` units, labeled from `0` to `n`, and an integer array `cuts` where `cuts[i]` denotes a position you should perform a cut at.
+
+You should perform the cuts in order, or you can change the order of cuts as you wish. The cost of one cut is the length of the stick to be cut, and the total cost is the sum of costs of all cuts. When you cut a stick, it splits into two smaller sticks whose lengths sum to the length of the original stick.
+
+Return the minimum total cost of the cuts.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 7, cuts = [1,3,4,5]
+Output: 16
+Explanation: Using cuts order [3, 5, 1, 4]:
+First cut at 3 costs 7, leaving [0,3] and [3,7].
+Cut at 5 costs 4, cut at 1 costs 3, cut at 4 costs 2. Total = 7 + 4 + 3 + 2 = 16.
+```
+
+### Example 2
+
+```text
+Input:  n = 9, cuts = [5,6,1,4,2]
+Output: 22
+```
+
+**Constraints:**
+- `2 <= n <= 10^6`
+- `1 <= cuts.length <= min(n - 1, 100)`
+- `1 <= cuts[i] <= n - 1`
+- All integers in `cuts` are distinct
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sort cuts and include endpoints 0 and n">
+Since `n` can be `10^6` while `cuts.length <= 100`, do not use `n` as a DP dimension. Sort `cuts` and prepend `0` and append `n` to form an array `c` of size `m + 2`.
+</Accordion>
+
+<Accordion title="Hint 2: Define interval DP over cut indices">
+Let `dp[i][j]` be the minimum cost to perform all cuts strictly between `c[i]` and `c[j]`. If `j - i <= 1`, there are no cuts inside, so `dp[i][j] = 0`.
+</Accordion>
+
+<Accordion title="Hint 3: Pick the first cut in the segment">
+Try each intermediate cut `k` (`i < k < j`) as the first cut made in `[c[i], c[j]]`: `dp[i][j] = min(dp[i][k] + dp[k][j] + (c[j] - c[i]))`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

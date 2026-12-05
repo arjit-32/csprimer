@@ -4,7 +4,8 @@ description: "Implement regular expression matching supporting '.' and '*' acros
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 166
 leetcode_url: https://leetcode.com/problems/regular-expression-matching/
 draft: false
 featured: false
@@ -49,15 +50,15 @@ Explanation: ".*" means "zero or more (*) of any character (.)".
 
 ## Hints
 
-<Accordion title="Hint 1 — Handle '*' as a Two-Character Unit">
+<Accordion title="Hint 1: Handle '*' as a Two-Character Unit">
 A `'*'` never stands alone; it always modifies the character right before it (`x*`). When `p[j - 1] == '*'`, consider two possibilities: using `x*` zero times or using it at least once.
 </Accordion>
 
-<Accordion title="Hint 2 — DP State Definition">
+<Accordion title="Hint 2: DP State Definition">
 Let `dp[i][j]` be whether `s[0..i-1]` matches `p[0..j-1]`. Initialize `dp[0][0] = true`, and for `i = 0`, `dp[0][j] = dp[0][j - 2]` whenever `p[j - 1] == '*'` (matching zero occurrences).
 </Accordion>
 
-<Accordion title="Hint 3 — Transition Formulas">
+<Accordion title="Hint 3: Transition Formulas">
 If `p[j - 1]` is a letter or `'.'`, `dp[i][j] = dp[i - 1][j - 1]` when `s[i - 1]` matches `p[j - 1]`. If `p[j - 1] == '*'`, `dp[i][j]` is `dp[i][j - 2]` (zero occurrences) OR (`dp[i - 1][j]` if `s[i - 1]` matches `p[j - 2]`, consuming one more matching character).
 </Accordion>
 

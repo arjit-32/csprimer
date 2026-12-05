@@ -1,0 +1,70 @@
+---
+title: "Unique Paths II — with obstacles"
+description: "Count the unique paths from top-left to bottom-right in a grid containing obstacles."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 650
+leetcode_url: https://leetcode.com/problems/unique-paths-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `m x n` integer matrix `obstacleGrid`. A robot starts at the top-left corner `(0, 0)` and wants to reach the bottom-right corner `(m - 1, n - 1)`. The robot can only move either **down** or **right** at any step.
+
+An obstacle is marked as `1` and an empty space is marked as `0` in `obstacleGrid`. A path cannot include any cell that is an obstacle. Return the number of possible unique paths to reach the bottom-right corner.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]
+Output: 2
+Explanation: There is one obstacle in the middle of the 3x3 grid.
+There are two ways to reach the bottom-right corner:
+1. Right -> Right -> Down -> Down
+2. Down -> Down -> Right -> Right
+```
+
+### Example 2
+
+```text
+Input:  obstacleGrid = [[0,1],[0,0]]
+Output: 1
+```
+
+**Constraints:**
+- `m == obstacleGrid.length`
+- `n == obstacleGrid[i].length`
+- `1 <= m, n <= 100`
+- `obstacleGrid[i][j]` is `0` or `1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle Blocked Cells">
+If `obstacleGrid[r][c] == 1`, no path can pass through `(r, c)`, so `dp[r][c] = 0`. Check `(0, 0)` first - if the start itself is blocked, immediately return `0`.
+</Accordion>
+
+<Accordion title="Hint 2: First Row and Column Base Cases">
+Unlike the obstacle-free version, cells in row `0` or column `0` do not automatically equal `1`. Once an obstacle appears in the first row or first column, all subsequent cells along that border also have `0` paths.
+</Accordion>
+
+<Accordion title="Hint 3: Transition and Space Reduction">
+For unblocked cells `(r, c)`, `dp[r][c] = dp[r - 1][c] + dp[r][c - 1]`. You can compress this into a 1D array `dp[0 ... n - 1]` where `dp[c] = 0` when `obstacleGrid[r][c] == 1`, and `dp[c] += dp[c - 1]` otherwise.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,67 @@
+---
+title: "Insert interval"
+description: "Insert a new interval into a sorted list of non-overlapping intervals and merge any overlapping intervals."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 593
+leetcode_url: https://leetcode.com/problems/insert-interval/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of non-overlapping intervals `intervals` where `intervals[i] = [start_i, end_i]` is sorted in ascending order by `start_i`. You are also given a `newInterval = [start, end]`.
+
+Insert `newInterval` into `intervals` such that `intervals` remains sorted in ascending order by start time and still has no overlapping intervals (merge overlapping intervals if necessary). Return the resulting array of intervals.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  intervals = [[1, 3], [6, 9]], newInterval = [2, 5]
+Output: [[1, 5], [6, 9]]
+Explanation: [2, 5] overlaps with [1, 3], so they merge into [1, 5].
+```
+
+### Example 2
+
+```text
+Input:  intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], newInterval = [4, 8]
+Output: [[1, 2], [3, 10], [12, 16]]
+```
+
+**Constraints:**
+- `0 <= intervals.length <= 10^4`
+- `intervals[i].length == 2`
+- `0 <= start_i <= end_i <= 10^5`
+- `newInterval.length == 2` and `0 <= start <= end <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Three Phases">
+Split the scan into three parts: intervals strictly before `newInterval`, intervals overlapping `newInterval`, and intervals strictly after `newInterval`.
+</Accordion>
+
+<Accordion title="Hint 2: Merge Overlapping Intervals">
+An interval `[s, e]` overlaps `newInterval` as long as `s <= newInterval[1]` (after skipping intervals with `e < newInterval[0]`). Update `newInterval` using `min` for the start and `max` for the end.
+</Accordion>
+
+<Accordion title="Hint 3: Append Remaining Intervals">
+Once `s > newInterval[1]`, add the merged `newInterval` and copy all remaining intervals directly to the result.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

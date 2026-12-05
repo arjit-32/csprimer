@@ -1,0 +1,76 @@
+---
+title: "Flood fill"
+description: "Recolor a connected 4-directional region of matching pixels starting from a given coordinate in a 2D image."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 293
+leetcode_url: https://leetcode.com/problems/flood-fill/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an image represented by an `m x n` grid of integers `image`, where `image[i][j]` represents the pixel value of the image. You are also given three integers `sr`, `sc`, and `color`. Your task is to perform a **flood fill** on the image starting from the pixel `image[sr][sc]`.
+
+To perform a flood fill:
+1. Begin with the starting pixel and change its color to `color`.
+2. Perform the same process for each pixel that is directly adjacent (pixels that share a side with the original pixel, either horizontally or vertically) and shares the same original color as the starting pixel.
+3. Keep repeating this process by checking neighboring pixels of the updated pixels and modifying their color if it matches the original color of the starting pixel.
+4. The process stops when there are no more adjacent pixels of the original color to update.
+
+Return the modified image after performing the flood fill.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2
+Output: [[2,2,2],[2,2,0],[2,0,1]]
+Explanation: From the center of the image (sr = 1, sc = 1), all pixels connected by a path of the same color (1) are colored with 2. Note the bottom corner is not colored 2 because it is not 4-directionally connected.
+```
+
+### Example 2
+
+```text
+Input:  image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0
+Output: [[0,0,0],[0,0,0]]
+Explanation: The starting pixel is already colored with 0, so no changes are made.
+```
+
+**Constraints:**
+- `m == image.length`
+- `n == image[i].length`
+- `1 <= m, n <= 50`
+- `0 <= image[i][j], color < 2^16`
+- `0 <= sr < m`
+- `0 <= sc < n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Guard Against Infinite Recursion">
+Save `oldColor = image[sr][sc]`. If `oldColor == color`, immediately return `image`! Without this check, DFS would revisit already-recolored cells forever.
+</Accordion>
+
+<Accordion title="Hint 2: 4-Directional DFS or BFS">
+From cell `(r, c)`, verify bounds (`0 <= r < m` and `0 <= c < n`) and check `image[r][c] == oldColor`. If true, set `image[r][c] = color` and recurse (or enqueue) for `(r + 1, c)`, `(r - 1, c)`, `(r, c + 1)`, and `(r, c - 1)`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each pixel is visited at most once, so both DFS and BFS run in `O(m * n)` time and `O(m * n)` worst-case recursion/queue space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

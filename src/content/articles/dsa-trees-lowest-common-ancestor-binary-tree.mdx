@@ -1,0 +1,78 @@
+---
+title: "Lowest Common Ancestor — binary tree"
+description: "Find the lowest common ancestor of two given nodes in a general binary tree."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 495
+leetcode_url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a binary tree and two nodes `p` and `q` in the tree, find their **Lowest Common Ancestor (LCA)**.
+
+The lowest common ancestor is defined between two nodes `p` and `q` as the lowest node `T` in the tree that has both `p` and `q` as descendants (where we allow a node to be a descendant of itself).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 1
+            3
+          /   \
+         5     1
+        / \   / \
+       6   2 0   8
+          / \
+         7   4
+
+Output: 3
+Explanation: The LCA of nodes 5 and 1 is 3.
+```
+
+### Example 2
+
+```text
+Input:  root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 4
+Output: 5
+Explanation: Node 5 is an ancestor of node 4, and a node can be a descendant of itself.
+```
+
+**Constraints:**
+- `2 <= Number of nodes <= 10^5`
+- `-10^9 <= Node.val <= 10^9`
+- All `Node.val` are unique
+- `p != q`, and both `p` and `q` exist in the tree
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case When Hitting p, q, or Null">
+In a postorder DFS `lca(root, p, q)`, if `root == null || root == p || root == q`, immediately return `root`. Notice that if `p` is an ancestor of `q`, returning `p` immediately still yields the correct LCA because `q` lies inside `p`'s subtree.
+</Accordion>
+
+<Accordion title="Hint 2: Combine Results from Left and Right Subtrees">
+Recurse on `left = lca(root.left, p, q)` and `right = lca(root.right, p, q)`.
+- If both `left != null` and `right != null`, `p` and `q` lie in opposite subtrees, so `root` is their LCA.
+- Otherwise, return whichever of `left` or `right` is non-null (or `null` if both are `null`).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+The postorder search visits each node at most once, running in `O(n)` time and `O(h)` recursion stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

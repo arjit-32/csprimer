@@ -1,0 +1,60 @@
+---
+title: "Print numbers from N to 1"
+description: "Print all integers from N down to 1 in descending order using recursion."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 453
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, print all integers from `n` down to `1` in decreasing order using recursion (without using loops).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5
+Output: 5 4 3 2 1
+```
+
+### Example 2
+
+```text
+Input:  n = 3
+Output: 3 2 1
+```
+
+**Constraints:**
+- `1 <= n <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case">
+Stop the recursion when `n == 0` (or `n < 1`) by returning immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Print Before Recursing">
+Unlike printing `1` to `N`, here `n` must appear first. Print `n`, then make the recursive call for `n - 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Tail Recursion Structure">
+Because the recursive call is the very last operation in the function, `printNTo1(n)` prints on the way down the call stack, giving `O(n)` time and `O(n)` stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

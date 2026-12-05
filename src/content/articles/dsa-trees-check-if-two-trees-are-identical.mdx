@@ -1,0 +1,75 @@
+---
+title: "Check if two trees are identical"
+description: "Determine whether two binary trees have the exact same structure and matching node values."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 486
+leetcode_url: https://leetcode.com/problems/same-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the roots of two binary trees `p` and `q`, write a function to check if they are **identical** (the same tree).
+
+Two binary trees are considered identical if they are structurally identical and the corresponding nodes have the same value.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  p = [1, 2, 3], q = [1, 2, 3]
+        1         1
+       / \       / \
+      2   3     2   3
+
+Output: true
+```
+
+### Example 2
+
+```text
+Input:  p = [1, 2], q = [1, null, 2]
+        1         1
+       /           \
+      2             2
+
+Output: false
+Explanation: The structures differ because 2 is a left child in p and a right child in q.
+```
+
+**Constraints:**
+- `0 <= Number of nodes in each tree <= 100`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle Null Base Cases">
+Compare `p` and `q` simultaneously:
+- If `p == null && q == null`, both subtrees are empty, so return `true`.
+- If only one of `p` or `q` is `null`, structures differ, so return `false`.
+</Accordion>
+
+<Accordion title="Hint 2: Compare Values and Subtrees">
+When both nodes are non-null, verify `p.val == q.val`, and recursively check `isSameTree(p.left, q.left) && isSameTree(p.right, q.right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each pair of corresponding nodes is visited at most once, giving `O(min(n, m))` time and `O(min(h1, h2))` stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

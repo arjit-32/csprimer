@@ -1,0 +1,66 @@
+---
+title: "Partition list around a value"
+description: "Partition a singly linked list around a pivot value x while preserving the relative order of nodes in each partition."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 398
+leetcode_url: https://leetcode.com/problems/partition-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a linked list and an integer `x`, partition the list so that all nodes with values less than `x` come before nodes with values greater than or equal to `x`.
+
+You must preserve the original relative order of the nodes in each of the two partitions.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 4, 3, 2, 5, 2], x = 3
+Output: [1, 2, 2, 4, 3, 5]
+Explanation: Nodes strictly less than 3 ([1, 2, 2]) precede nodes >= 3 ([4, 3, 5]), preserving relative order.
+```
+
+### Example 2
+
+```text
+Input:  head = [2, 1], x = 2
+Output: [1, 2]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 200`
+- `-100 <= Node.val <= 100`
+- `-200 <= x <= 200`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Maintain Two Separate Lists">
+Create two dummy heads: `lessDummy` for nodes with `val < x` and `greaterDummy` for nodes with `val >= x`, along with tail pointers `less` and `greater`.
+</Accordion>
+
+<Accordion title="Hint 2: Route Each Node">
+Walk `curr` through the original list. If `curr.val < x`, append `curr` to `less`; otherwise append it to `greater`.
+</Accordion>
+
+<Accordion title="Hint 3: Terminate and Concatenate">
+Crucially, set `greater.next = null` so the new tail does not retain a stale pointer back into the `less` partition (which would form a cycle). Then connect `less.next = greaterDummy.next` and return `lessDummy.next`. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

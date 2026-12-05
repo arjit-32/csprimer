@@ -1,0 +1,65 @@
+---
+title: "DFS traversal — recursive"
+description: "Perform a recursive Depth-First Search traversal on a graph starting from a given source vertex."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 559
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an undirected (or directed) graph with `V` vertices (`0` to `V - 1`) represented as an adjacency list `adj`, return the Depth-First Search (DFS) traversal order starting from vertex `0` (or a given source `start`).
+
+Explore each branch as deeply as possible before backtracking, visiting neighbors in the order they appear in `adj[u]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 5, adj = [[1,2],[0,3],[0,4],[1],[2]], start = 0
+Output: [0, 1, 3, 2, 4]
+Explanation: Starting at 0, visit 1 -> 3, backtrack to 0, then visit 2 -> 4.
+```
+
+### Example 2
+
+```text
+Input:  V = 4, adj = [[1,3],[0,2],[1],[0]], start = 0
+Output: [0, 1, 2, 3]
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 2 * 10^5`
+- `0 <= adj[u][i] < V`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track visited vertices to avoid cycles">
+Maintain a `boolean[] visited` array of size `V`. Mark a vertex `u` as visited immediately when entering `dfs(u)` so cycles do not cause infinite recursion.
+</Accordion>
+
+<Accordion title="Hint 2: Record and recurse">
+Append `u` to the `result` list on entry, then iterate through every `v` in `adj.get(u)`. If `!visited[v]`, recursively call `dfs(v)`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle disconnected graphs if required">
+If the problem asks to traverse all vertices even when the graph is disconnected, wrap the DFS call in a loop over `i = 0..V-1` whenever `!visited[i]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

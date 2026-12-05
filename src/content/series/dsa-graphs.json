@@ -1,22 +1,263 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 16,
-  "title": "#15 Graphs",
-  "image": "../../assets/images/thumbnails/dsa-graph.webp",
-  "subtitle": "Master graph theory and algorithms for solving complex network problems.",
-  "description": "This series explores the fundamentals and advanced concepts of graph theory, covering graph representations, traversal techniques, and algorithms to solve real-world network problems efficiently.",
+  "weight": 18,
+  "title": "Graphs",
+  "subtitle": "Traversals, paths and spanning trees",
+  "description": "Learn graph representation, traversals, shortest paths, MST and union-find problems.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-graph.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Graphs",
+      "subheading": "Graph Representation (Must Implement)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-graphs-introduction",
-          "title": "What is a Graph?"
+          "url": "dsa-graphs-represent-graph-using-adjacency-list",
+          "title": "Represent graph using adjacency list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-represent-graph-using-adjacency-matrix",
+          "title": "Represent graph using adjacency matrix",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-convert-edge-list-to-adjacency-list",
+          "title": "Convert edge list to adjacency list",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Traversals (Foundation)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-graphs-dfs-traversal-recursive",
+          "title": "DFS traversal — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-dfs-traversal-iterative",
+          "title": "DFS traversal — iterative",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-bfs-traversal",
+          "title": "BFS traversal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-count-connected-components",
+          "title": "Count connected components",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-number-of-provinces",
+          "title": "Number of provinces",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-flood-fill",
+          "title": "Flood fill",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Cycle Detection",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-graphs-detect-cycle-in-undirected-graph-dfs",
+          "title": "Detect cycle in undirected graph — DFS",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-detect-cycle-in-undirected-graph-union-find",
+          "title": "Detect cycle in undirected graph — Union-Find",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-detect-cycle-in-directed-graph-dfs-recursion-stack",
+          "title": "Detect cycle in directed graph — DFS + recursion stack",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-course-schedule-cycle-detection",
+          "title": "Course Schedule — cycle detection",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Topological Sorting",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-graphs-topological-sort-dfs-based",
+          "title": "Topological sort — DFS based",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-topological-sort-kahns-algorithm-bfs",
+          "title": "Topological sort — Kahn’s Algorithm / BFS",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-alien-dictionary",
+          "title": "Alien Dictionary",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Shortest Path Algorithms",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-graphs-shortest-path-in-unweighted-graph-bfs",
+          "title": "Shortest path in unweighted graph — BFS",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-dijkstras-algorithm",
+          "title": "Dijkstra’s Algorithm",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-bellman-ford-algorithm",
+          "title": "Bellman-Ford Algorithm",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-shortest-path-in-dag",
+          "title": "Shortest path in DAG",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-network-delay-time",
+          "title": "Network Delay Time",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Minimum Spanning Tree",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-graphs-kruskals-algorithm",
+          "title": "Kruskal’s Algorithm",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-prims-algorithm",
+          "title": "Prim’s Algorithm",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-minimum-cost-to-connect-all-points",
+          "title": "Minimum cost to connect all points",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Graph Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-graphs-number-of-islands",
+          "title": "Number of islands",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-rotten-oranges",
+          "title": "Rotten oranges",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-word-ladder",
+          "title": "Word Ladder",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-clone-graph",
+          "title": "Clone Graph",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-bipartite-graph-check",
+          "title": "Bipartite Graph Check",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-bridge-in-a-graph-tarjans-algorithm",
+          "title": "Bridge in a graph — Tarjan’s Algorithm",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-articulation-points",
+          "title": "Articulation points",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Union-Find (Disjoint Set)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-graphs-implement-disjoint-set-union-by-rank-path-compression",
+          "title": "Implement Disjoint Set — union by rank + path compression",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-redundant-connection",
+          "title": "Redundant connection",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-accounts-merge",
+          "title": "Accounts merge",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-graphs-number-of-connected-components-using-dsu",
+          "title": "Number of connected components using DSU",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

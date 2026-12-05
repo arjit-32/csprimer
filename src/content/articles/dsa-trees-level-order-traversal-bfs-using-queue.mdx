@@ -1,0 +1,70 @@
+---
+title: "Level order traversal — BFS using queue"
+description: "Return the level order traversal of a binary tree's nodes level by level from left to right using a queue."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 480
+leetcode_url: https://leetcode.com/problems/binary-tree-level-order-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **level order traversal** of its nodes' values (that is, from left to right, level by level) as a list of lists.
+
+If `root` is `null`, return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+
+Output: [[3], [9, 20], [15, 7]]
+```
+
+### Example 2
+
+```text
+Input:  root = [1]
+Output: [[1]]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 2000`
+- `-1000 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a FIFO queue for Breadth-First Search">
+Initialize an `ArrayDeque<TreeNode>` queue and enqueue `root` (if `root != null`). Process nodes in FIFO order so shallower levels are always visited before deeper levels.
+</Accordion>
+
+<Accordion title="Hint 2: Snapshot queue.size() at the start of each level">
+Before looping through the nodes of the current level, store `int levelSize = queue.size();`. Loop exactly `levelSize` times, polling one node per iteration, adding `node.val` to the current level list, and enqueuing `node.left` and `node.right` (when non-null) for the next level.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity analysis">
+Each node is enqueued and dequeued once, giving `O(n)` time complexity. The queue holds at most one full level at a time, so auxiliary space is `O(w)` where `w` is the maximum width of the tree (`O(n)` in the worst case).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

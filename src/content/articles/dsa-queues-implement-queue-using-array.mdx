@@ -1,0 +1,73 @@
+---
+title: "Implement queue using array"
+description: "Design and implement a FIFO queue backed by a fixed-size array supporting enqueue, dequeue, peek, and status operations."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 433
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a First-In, First-Out (FIFO) **Queue** data structure using a fixed-capacity array of size `capacity`.
+
+Your queue should support the following operations:
+- `enqueue(x)`: Insert integer `x` at the rear of the queue. Return `true` if successful, or `false` if the queue is full.
+- `dequeue()`: Remove and return the front element, or `-1` if the queue is empty.
+- `peek()` / `front()`: Return the front element without removing it, or `-1` if the queue is empty.
+- `isEmpty()`: Return `true` if the queue has no elements, otherwise `false`.
+- `isFull()`: Return `true` if the queue has reached `capacity`, otherwise `false`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  capacity = 3
+        enqueue(10), enqueue(20), peek(), dequeue(), dequeue(), isEmpty()
+Output: [true, true, 10, 10, 20, true]
+Explanation: 10 is inserted first so peek() and the first dequeue() return 10, followed by 20, leaving the queue empty.
+```
+
+### Example 2
+
+```text
+Input:  capacity = 2
+        enqueue(1), enqueue(2), enqueue(3), dequeue()
+Output: [true, true, false, 1]
+Explanation: The third enqueue fails because capacity 2 is already full.
+```
+
+**Constraints:**
+- `1 <= capacity <= 10^4`
+- `-10^5 <= x <= 10^5`
+- At most `10^4` operations will be performed
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Linear Shifting vs. Wrapping Indices">
+In a naive array queue where `front = 0` and `rear` advances, `dequeue()` either wastes space at the front or takes `O(n)` time to shift all elements left.
+</Accordion>
+
+<Accordion title="Hint 2: Track Size or Use Modulo Arithmetic">
+Maintain `front`, `rear`, and `size` (initialized to `0`, `0`, `0`). On `enqueue`, place the item at `arr[rear]` and advance `rear = (rear + 1) % capacity`, incrementing `size`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+On `dequeue`, read `arr[front]`, advance `front = (front + 1) % capacity`, and decrement `size`. Every operation runs in `O(1)` time with `O(capacity)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

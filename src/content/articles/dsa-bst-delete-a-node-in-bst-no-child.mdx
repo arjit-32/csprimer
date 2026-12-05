@@ -1,0 +1,67 @@
+---
+title: "Delete a node in BST — no child"
+description: "Remove a leaf node (a node with zero children) from a Binary Search Tree and return the updated root."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 511
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and a target integer `key` that corresponds to a **leaf node** (a node with both `left == null` and `right == null`), delete the node with value `key` from the BST and return the updated root.
+
+If `key` is not present in the BST, return the original tree unchanged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [5, 3, 7, 2, 4], key = 4
+Output: [5, 3, 7, 2]
+Explanation: Node 4 is a leaf node (left = null, right = null). Removing it detaches it from its parent 3.
+```
+
+### Example 2
+
+```text
+Input:  root = [10], key = 10
+Output: []
+Explanation: Node 10 is the only node (a leaf root). Deleting it leaves an empty tree (null).
+```
+
+**Constraints:**
+- The number of nodes in the tree is in the range `[0, 10^4]`
+- `-10^5 <= Node.val <= 10^5`
+- All values in the BST are unique
+- If `key` exists in the BST, it has no children
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Locate the target node using BST comparisons">
+Traverse down from `root`: if `key < root.val`, recurse/move left; if `key > root.val`, recurse/move right.
+</Accordion>
+
+<Accordion title="Hint 2: Removing a leaf requires no restructuring">
+When you reach the node with `node.val == key` and confirm `node.left == null && node.right == null`, returning `null` to its parent removes the node cleanly while keeping the rest of the BST valid.
+</Accordion>
+
+<Accordion title="Hint 3: Remember the single-node tree edge case">
+If the tree consists only of the root node and `root.val == key`, returning `null` directly handles emptying the tree without needing a parent pointer.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

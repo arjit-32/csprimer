@@ -1,0 +1,62 @@
+---
+title: "Print secondary diagonal"
+description: "Extract all elements lying on the anti-diagonal from top-right to bottom-left of a square matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 248
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `n x n` square integer matrix `matrix`, print or return all elements on its **secondary (anti) diagonal**, running from the top-right corner `matrix[0][n - 1]` down to the bottom-left corner `matrix[n - 1][0]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [3, 5, 7]
+Explanation: The secondary diagonal consists of matrix[0][2]=3, matrix[1][1]=5, and matrix[2][0]=7.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[4, 8], [12, 16]]
+Output: [8, 12]
+```
+
+**Constraints:**
+- `1 <= n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Index Relationship">
+For an `n x n` matrix (0-indexed), elements on the secondary diagonal satisfy `row + col == n - 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Single Loop Formula">
+Iterate `i` from `0` to `n - 1` and access `matrix[i][n - 1 - i]` directly without scanning the whole matrix.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+This direct indexing approach runs in `O(n)` time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

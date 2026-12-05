@@ -4,7 +4,8 @@ description: "Find all unique quadruplets in an integer array whose elements sum
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 34
 leetcode_url: https://leetcode.com/problems/4sum/
 draft: false
 featured: false
@@ -47,15 +48,15 @@ Output: [[2,2,2,2]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Sort and Fix Two Elements">
+<Accordion title="Hint 1: Sort and Fix Two Elements">
 Sort `nums` first. Use two nested loops for indices `i` and `j`, then solve the remaining two-sum problem in `[j + 1, n - 1]` with two pointers `left` and `right`.
 </Accordion>
 
-<Accordion title="Hint 2 — Watch Out for Integer Overflow">
+<Accordion title="Hint 2: Watch Out for Integer Overflow">
 Since `nums[i]` can be up to `10^9`, the sum of four elements can reach `4 * 10^9`, which overflows a 32-bit signed `int`. Use `long` when computing sums!
 </Accordion>
 
-<Accordion title="Hint 3 — Deduplication and Pruning">
+<Accordion title="Hint 3: Deduplication and Pruning">
 Skip duplicate values for `i` (`i > 0 && nums[i] == nums[i - 1]`), for `j` (`j > i + 1 && nums[j] == nums[j - 1]`), and for `left`/`right` after finding a match. You can also prune early using minimum and maximum possible sums in the sorted array.
 </Accordion>
 

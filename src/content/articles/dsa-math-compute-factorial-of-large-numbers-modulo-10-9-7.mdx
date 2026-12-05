@@ -1,0 +1,64 @@
+---
+title: "Compute factorial of large numbers modulo 10^9+7"
+description: "Compute n! modulo 10^9 + 7 efficiently for large values of n without integer overflow."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 191
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a non-negative integer `n`, compute `n! % (10^9 + 7)`.
+
+Because factorials grow faster than exponential functions, even `21!` overflows a 64-bit integer. Using modular arithmetic at each multiplication step keeps intermediate values within bounds.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5
+Output: 120
+Explanation: 5! = 120, and 120 % (10^9 + 7) = 120.
+```
+
+### Example 2
+
+```text
+Input:  n = 25
+Output: 245050046
+Explanation: 25! % 1000000007 = 245050046.
+```
+
+**Constraints:**
+- `0 <= n <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Distributive Property of Modulo">
+Modular multiplication satisfies `(a * b) % MOD = ((a % MOD) * (b % MOD)) % MOD`. You do not need `BigInteger` when taking modulo at every step.
+</Accordion>
+
+<Accordion title="Hint 2: Prevent Intermediate Overflow">
+With `MOD = 1_000_000_007`, the product of two values less than `MOD` can be up to `~10^18`, which overflows a 32-bit `int` but fits comfortably inside a 64-bit `long`.
+</Accordion>
+
+<Accordion title="Hint 3: Precomputation for Multiple Queries">
+If answering multiple factorial queries, precompute an array `fact[i] = (fact[i - 1] * i) % MOD` in `O(n)` time so each query is `O(1)`. For a single query, an `O(n)` loop uses `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

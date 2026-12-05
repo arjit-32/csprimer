@@ -4,7 +4,8 @@ description: "Reverse a singly linked list and return the new head node."
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 80
 leetcode_url: https://leetcode.com/problems/reverse-linked-list/
 draft: false
 featured: false
@@ -40,15 +41,15 @@ Output: [2,1]
 
 ## Hints
 
-<Accordion title="Hint 1 — Save the Next Node Before Rewiring">
+<Accordion title="Hint 1: Save the Next Node Before Rewiring">
 Reversing `curr.next = prev` overwrites the forward pointer, so store `nextTemp = curr.next` first before modifying `curr.next`.
 </Accordion>
 
-<Accordion title="Hint 2 — Three-Pointer Iterative Loop">
+<Accordion title="Hint 2: Three-Pointer Iterative Loop">
 Start with `prev = null` and `curr = head`. In each step, save `curr.next`, point `curr.next` to `prev`, then advance `prev = curr` and `curr = nextTemp`.
 </Accordion>
 
-<Accordion title="Hint 3 — Recursive Alternative">
+<Accordion title="Hint 3: Recursive Alternative">
 Recursively reverse `head.next` to get `newHead`, then set `head.next.next = head` and `head.next = null` to place `head` at the tail.
 </Accordion>
 

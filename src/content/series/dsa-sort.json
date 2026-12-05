@@ -1,22 +1,169 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 7,
-  "title": "#5 Sorting",
-  "image": "../../assets/images/thumbnails/dsa-sort.webp",
-  "subtitle": "Master sorting algorithms to organize data efficiently.",
-  "description": "This series covers a wide range of sorting algorithms, from basic techniques like Bubble Sort and Selection Sort to advanced methods like Quick Sort and Merge Sort, enabling you to handle data with precision and speed.",
+  "weight": 8,
+  "title": "Sorting",
+  "subtitle": "Sorting algorithms and patterns",
+  "description": "Learn core sorting algorithms and the problem patterns built on sorting.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-sort.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Sorting",
+      "subheading": "Basic Sorting Algorithms (Must Implement Once)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-sort-introduction",
-          "title": "What is Sorting?"
+          "url": "dsa-sorting-bubble-sort",
+          "title": "Bubble Sort",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-selection-sort",
+          "title": "Selection Sort",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-insertion-sort",
+          "title": "Insertion Sort",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Efficient Sorting Algorithms",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-sorting-merge-sort",
+          "title": "Merge Sort",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-quick-sort",
+          "title": "Quick Sort",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-heap-sort",
+          "title": "Heap Sort",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Rearrangement / Ordering",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-sorting-sort-array-of-0s-1s-and-2s-dutch-national-flag",
+          "title": "Sort array of 0s, 1s, and 2s — Dutch National Flag",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-sort-array-by-parity",
+          "title": "Sort array by parity",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-rearrange-array-to-form-largest-number-custom-comparator",
+          "title": "Rearrange array to form largest number — custom comparator",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Interval Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-sorting-merge-overlapping-intervals",
+          "title": "Merge overlapping intervals",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-insert-interval",
+          "title": "Insert interval",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Searching After Sorting",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-sorting-two-sum-after-sorting",
+          "title": "Two Sum (after sorting)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-count-pairs-with-given-sum",
+          "title": "Count pairs with given sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-find-pair-with-minimum-difference",
+          "title": "Find pair with minimum difference",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Greedy via Sorting",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-sorting-minimum-number-of-platforms",
+          "title": "Minimum number of platforms",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-job-sequencing-problem",
+          "title": "Job sequencing problem",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-fractional-knapsack",
+          "title": "Fractional knapsack",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Special Sorting Techniques",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-sorting-counting-sort",
+          "title": "Counting Sort",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-radix-sort",
+          "title": "Radix Sort",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-sorting-bucket-sort",
+          "title": "Bucket Sort",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": [],
+  "ongoing": false
 }

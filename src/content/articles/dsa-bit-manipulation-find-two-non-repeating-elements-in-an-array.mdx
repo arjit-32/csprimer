@@ -1,0 +1,66 @@
+---
+title: "Find two non-repeating elements in an array"
+description: "Find the two unique elements in an array where all other elements appear exactly twice."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 212
+leetcode_url: https://leetcode.com/problems/single-number-iii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums`, in which exactly two elements appear only once and all the other elements appear **exactly twice**, find the two elements that appear only once. You can return the answer in any order.
+
+Your algorithm should run in linear runtime complexity `O(n)` and use only constant extra space `O(1)`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 1, 3, 2, 5]
+Output: [3, 5]
+Explanation: [5, 3] is also a valid answer.
+```
+
+### Example 2
+
+```text
+Input:  nums = [-1, 0]
+Output: [-1, 0]
+```
+
+**Constraints:**
+- `2 <= nums.length <= 3 * 10^4`
+- `-2^31 <= nums[i] <= 2^31 - 1`
+- Each integer in `nums` will appear twice, except for two integers that appear once
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: XOR everything first">
+Let the two unique numbers be `a` and `b`. XORing all elements in `nums` cancels all pairs and leaves `xorAll = a ^ b`. Since `a != b`, `xorAll != 0`.
+</Accordion>
+
+<Accordion title="Hint 2: Find a bit where a and b differ">
+Any set bit in `xorAll` is a bit position where `a` and `b` have opposite values (one has `1`, the other has `0`). You can isolate the rightmost set bit using `diffBit = xorAll & (-xorAll)` (be careful with `Integer.MIN_VALUE`, though `-xorAll` works in two's complement).
+</Accordion>
+
+<Accordion title="Hint 3: Partition the array into two groups">
+Split all elements of `nums` into two buckets based on `(num & diffBit) == 0` versus `(num & diffBit) != 0`. Duplicate pairs always fall into the same bucket and cancel out, while `a` and `b` land in separate buckets - XORing each bucket gives `a` and `b`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

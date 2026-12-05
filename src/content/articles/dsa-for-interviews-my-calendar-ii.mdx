@@ -4,7 +4,8 @@ description: "Implement MyCalendarTwo to allow double bookings while rejecting a
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 23
 leetcode_url: https://leetcode.com/problems/my-calendar-ii/
 draft: false
 featured: false
@@ -59,15 +60,15 @@ Output:
 
 ## Hints
 
-<Accordion title="Hint 1 — Track Single and Double Overlaps">
+<Accordion title="Hint 1: Track Single and Double Overlaps">
 Maintain two lists of intervals: `bookings` (all accepted events) and `overlaps` (all regions already covered by two events).
 </Accordion>
 
-<Accordion title="Hint 2 — Two-Step Check">
+<Accordion title="Hint 2: Two-Step Check">
 When `book(start, end)` is called, first check if `[start, end)` intersects any interval in `overlaps`. If so, adding it would create a triple booking, so return `false`.
 </Accordion>
 
-<Accordion title="Hint 3 — Line Sweep Alternative with TreeMap">
+<Accordion title="Hint 3: Line Sweep Alternative with TreeMap">
 Alternatively, use a `TreeMap` storing boundary deltas (`+1` at `startTime`, `-1` at `endTime`). Tentatively add the new event's deltas and sweep in sorted order; if the running count ever reaches `3`, roll back the deltas and return `false`.
 </Accordion>
 

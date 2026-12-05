@@ -1,0 +1,69 @@
+---
+title: "Boundary in clockwise order"
+description: "Traverse and output the outer perimeter of a 2D matrix in clockwise order starting from top-left."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 259
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, return the elements on its outer boundary in **clockwise order**, starting at the top-left corner `matrix[0][0]`.
+
+The clockwise order visits:
+1. Top row from left to right
+2. Rightmost column from top to bottom (excluding the already-visited top-right cell)
+3. Bottom row from right to left (if `m > 1`, excluding the bottom-right cell)
+4. Leftmost column from bottom to top (if `n > 1`, excluding both corners)
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]
+Output: [1, 2, 3, 4, 8, 12, 16, 15, 14, 13, 9, 5]
+Explanation: Tracing clockwise around the border gives top row, right edge, bottom row reversed, and left edge upward.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[7], [8], [9]]
+Output: [7, 8, 9]
+Explanation: With only 1 column, we visit top-left to bottom-right along that column and stop.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Four Separate Loops">
+Break the boundary walk into four simple `for` loops corresponding to Top, Right, Bottom, and Left edges, using strict index ranges so corners are never duplicated.
+</Accordion>
+
+<Accordion title="Hint 2: Degenerate Matrices">
+Guard the Bottom loop with `if (m > 1)` and the Left loop with `if (n > 1)` to prevent re-visiting cells on single-row or single-column inputs.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Only outer cells are visited, yielding `O(m + n)` time complexity and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

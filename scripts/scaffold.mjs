@@ -104,6 +104,7 @@ export function listAllArticles() {
         project: Boolean(parsed.data.project),
         part: parsed.data.part || null,
         difficulty: parsed.data.difficulty || '',
+        problem_code: parsed.data.problem_code ?? null,
         leetcode_url: parsed.data.leetcode_url || ''
       });
     } catch {}
@@ -591,6 +592,103 @@ export function saveSeriesResources(seriesId, resources) {
   return { success: true, message: `Resources for "${seriesId}" updated successfully.` };
 }
 
+const VALID_SERIES_STATUSES = new Set(['', 'live', 'in-progress', 're-visiting', 'planned']);
+
+export function normalizeSeriesStatus(status) {
+  const raw = status === undefined || status === null ? '' : String(status).trim();
+  if (!VALID_SERIES_STATUSES.has(raw)) {
+    throw new Error(`Invalid status "${status}". Expected one of: live (empty), in-progress, re-visiting, planned.`);
+  }
+  return raw === 'live' ? '' : raw;
+}
+
+export function bulkUpdateSeriesStatus({
+  seriesId,
+  scope = 'all-articles',
+  sectionIndex = null,
+  status = '',
+  includeCourse = false,
+  navbar = null
+}) {
+  if (!seriesId) throw new Error('Series ID is required.');
+  const seriesFilePath = path.join(SERIES_DIR, `${seriesId}.json`);
+  if (!fs.existsSync(seriesFilePath)) {
+    throw new Error(`Series "${seriesId}" not found.`);
+  }
+
+  const normalizedStatus = normalizeSeriesStatus(status);
+  const sData = JSON.parse(fs.readFileSync(seriesFilePath, 'utf8'));
+
+  if (Array.isArray(navbar)) {
+    sData.navbar = navbar;
+  }
+  if (!Array.isArray(sData.navbar)) {
+    sData.navbar = [];
+  }
+
+  let updatedCount = 0;
+
+  const applyStatusToLink = (link) => {
+    if (!link || typeof link !== 'object') return;
+    if (normalizedStatus) {
+      link.status = normalizedStatus;
+    } else {
+      delete link.status;
+    }
+    updatedCount++;
+  };
+
+  if (scope === 'section') {
+    const idx = Number(sectionIndex);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= sData.navbar.length) {
+      throw new Error(`Section index "${sectionIndex}" is out of range for series "${seriesId}".`);
+    }
+    const links = Array.isArray(sData.navbar[idx].link) ? sData.navbar[idx].link : [];
+    links.forEach(applyStatusToLink);
+  } else if (scope === 'all-articles' || scope === 'course') {
+    for (const sec of sData.navbar) {
+      if (Array.isArray(sec.link)) {
+        sec.link.forEach(applyStatusToLink);
+      }
+    }
+    if (includeCourse) {
+      if (normalizedStatus) {
+        sData.status = normalizedStatus;
+      } else {
+        delete sData.status;
+      }
+    }
+  } else if (scope === 'course-only') {
+    if (normalizedStatus) {
+      sData.status = normalizedStatus;
+    } else {
+      delete sData.status;
+    }
+  } else {
+    throw new Error(`Invalid scope "${scope}". Expected "section", "all-articles", or "course-only".`);
+  }
+
+  fs.writeFileSync(seriesFilePath, JSON.stringify(sData, null, 2) + '\n', 'utf8');
+
+  const statusLabel = normalizedStatus || 'live';
+  const message = scope === 'section'
+    ? `Updated ${updatedCount} lesson(s) in section "${sData.navbar[Number(sectionIndex)].subheading || Number(sectionIndex) + 1}" to ${statusLabel}.`
+    : scope === 'course-only'
+      ? `Updated course "${sData.title || seriesId}" status to ${statusLabel}.`
+      : `Updated ${updatedCount} lesson(s) across ${sData.navbar.length} section(s) to ${statusLabel}${includeCourse ? ' (including course status)' : ''}.`;
+
+  return {
+    success: true,
+    seriesId,
+    scope,
+    status: normalizedStatus,
+    courseStatus: sData.status || '',
+    updatedCount,
+    navbar: sData.navbar,
+    message
+  };
+}
+
 export function updateSeriesMetadata(seriesId, metadata) {
   const seriesFilePath = path.join(SERIES_DIR, `${seriesId}.json`);
   if (!fs.existsSync(seriesFilePath)) {
@@ -1038,6 +1136,7 @@ export function getArticleDetails(slug) {
       ...(parsed.data.project !== undefined ? { project: Boolean(parsed.data.project) } : {}),
       ...(parsed.data.part !== undefined ? { part: parsed.data.part } : {}),
       ...(parsed.data.difficulty ? { difficulty: parsed.data.difficulty } : {}),
+      ...(parsed.data.problem_code !== undefined ? { problem_code: parsed.data.problem_code } : {}),
       ...(parsed.data.leetcode_url ? { leetcode_url: parsed.data.leetcode_url } : {}),
       ...(parsed.data.github_url ? { github_url: parsed.data.github_url } : {}),
       ...(parsed.data.live_url ? { live_url: parsed.data.live_url } : {})
@@ -1125,6 +1224,10 @@ export function saveArticleContent({ slug, oldSlug, frontmatter, content, isMdx,
   if (fm.project !== undefined) cleanFrontmatter.project = Boolean(fm.project);
   if (fm.part !== undefined && fm.part !== '') cleanFrontmatter.part = Number(fm.part);
   if (fm.difficulty) cleanFrontmatter.difficulty = fm.difficulty;
+  if (fm.problem_code !== undefined && fm.problem_code !== '') {
+    const numCode = Number(fm.problem_code);
+    cleanFrontmatter.problem_code = Number.isNaN(numCode) ? fm.problem_code : numCode;
+  }
   if (fm.leetcode_url) cleanFrontmatter.leetcode_url = fm.leetcode_url;
   if (fm.github_url) cleanFrontmatter.github_url = fm.github_url;
   if (fm.live_url) cleanFrontmatter.live_url = fm.live_url;

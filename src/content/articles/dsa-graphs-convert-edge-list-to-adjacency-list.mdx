@@ -1,0 +1,70 @@
+---
+title: "Convert edge list to adjacency list"
+description: "Convert a list of weighted or unweighted graph edges into an adjacency list structure for fast neighbor lookups."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 558
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `n` vertices (numbered `0` to `n - 1`) and a weighted edge list `edges` where each entry is `[u, v, w]` representing an undirected edge between `u` and `v` with weight `w`, convert the edge list into an adjacency list where each vertex maps to a list of `(neighbor, weight)` pairs.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 4, edges = [[0,1,4],[0,2,2],[1,3,5]]
+Output:
+0 -> [(1, 4), (2, 2)]
+1 -> [(0, 4), (3, 5)]
+2 -> [(0, 2)]
+3 -> [(1, 5)]
+```
+
+### Example 2
+
+```text
+Input:  n = 3, edges = [[0,1,10]]
+Output:
+0 -> [(1, 10)]
+1 -> [(0, 10)]
+2 -> []
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= edges.length <= 2 * 10^5`
+- `0 <= u, v < n`
+- `1 <= w <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Allocate adjacency buckets for all vertices">
+Create an array or `List` of size `n`, initializing an empty list for every vertex `0..n-1` before scanning `edges`.
+</Accordion>
+
+<Accordion title="Hint 2: Store neighbor and weight together">
+Represent each adjacency entry as an `int[]{neighbor, weight}` or a small `Edge` record/class so weights stay attached to their target vertex.
+</Accordion>
+
+<Accordion title="Hint 3: Handle undirected vs. directed cleanly">
+For undirected edges `[u, v, w]`, add `{v, w}` to `adj[u]` and `{u, w}` to `adj[v]`. For directed graphs, only add `{v, w}` to `adj[u]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

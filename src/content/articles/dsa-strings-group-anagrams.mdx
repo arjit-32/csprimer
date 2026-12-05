@@ -1,0 +1,69 @@
+---
+title: "Group anagrams"
+description: "Group an array of strings into sublists where each sublist contains words that are anagrams of each other."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 362
+leetcode_url: https://leetcode.com/problems/group-anagrams/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of strings `strs`, group the **anagrams** together. You can return the groups in **any order**.
+
+Two strings are **anagrams** if they contain the exact same characters with the exact same frequencies, possibly in a different order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
+Output: [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
+Explanation:
+- "eat", "tea", and "ate" all contain 'a', 'e', and 't'.
+- "tan" and "nat" both contain 'a', 'n', and 't'.
+- "bat" has no other anagrams in the input.
+```
+
+### Example 2
+
+```text
+Input:  strs = [""]
+Output: [[""]]
+```
+
+**Constraints:**
+- `1 <= strs.length <= 10^4`
+- `0 <= strs[i].length <= 100`
+- `strs[i]` consists of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Define a canonical key for every anagram group">
+Two strings belong to the same anagram group if and only if they produce the exact same canonical representation. Use a `HashMap<String, List<String>>` keyed by that canonical form.
+</Accordion>
+
+<Accordion title="Hint 2: Sorted string vs. character count signature">
+Sorting each string of length `k` yields a canonical key in `O(k log k)` time. Alternatively, build a 26-element frequency array and encode it as a delimiter-separated string (e.g., `"1#0#2#..."`) in `O(k)` time.
+</Accordion>
+
+<Accordion title="Hint 3: Watch out for delimiter ambiguity">
+If you build a frequency-key string without a separator, counts like `1` and `11` could collide (`"1" + "11"` vs `"11" + "1"`). Always insert a delimiter such as `'#'` between counts. Total time complexity is `O(n * k)` using count signatures or `O(n * k log k)` using sorting.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Linear search in matrix"
+description: "Search for a target value in an unsorted 2D matrix and return its coordinates or presence."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 272
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix` (not necessarily sorted) and an integer `target`, determine whether `target` exists in `matrix`.
+
+If `target` is found, return its `[row, col]` coordinates (using 0-based indexing; if multiple occurrences exist, return the first one in row-major order). Otherwise, return `[-1, -1]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[10,20,30],[40,50,60],[70,80,90]], target = 50
+Output: [1,1]
+Explanation: 50 is located at row 1, column 1.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1,3,5],[7,9,11]], target = 4
+Output: [-1,-1]
+Explanation: 4 does not appear anywhere in the matrix.
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^6 <= matrix[i][j], target <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: No Ordering Assumption">
+Because the matrix is not guaranteed to be sorted, you cannot skip rows or columns without inspecting them; every cell may hold `target`.
+</Accordion>
+
+<Accordion title="Hint 2: Row-Major Traversal">
+Use a nested loop: outer loop `i` from `0` to `m - 1`, inner loop `j` from `0` to `n - 1`. Return `[i, j]` as soon as `matrix[i][j] == target`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+If the target is absent, all `m * n` elements are checked once, resulting in `O(m * n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

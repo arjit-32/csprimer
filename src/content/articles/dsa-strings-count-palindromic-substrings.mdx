@@ -1,0 +1,66 @@
+---
+title: "Count palindromic substrings"
+description: "Count the total number of contiguous substrings in a given string that are palindromes."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 375
+leetcode_url: https://leetcode.com/problems/palindromic-substrings/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, return the number of **palindromic substrings** in it.
+
+A string is a **palindrome** when it reads the same backward as forward. A **substring** is a contiguous sequence of characters within the string. Substrings with different start or end indices are counted as different substrings even if they consist of the same characters.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abc"
+Output: 3
+Explanation: Three palindromic substrings: "a", "b", "c".
+```
+
+### Example 2
+
+```text
+Input:  s = "aaa"
+Output: 6
+Explanation: Six palindromic substrings: "a", "a", "a", "aa", "aa", "aaa".
+```
+
+**Constraints:**
+- `1 <= s.length() <= 1000`
+- `s` consists of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Count palindromes by expanding from centers">
+For every index `i`, expand outward from `(i, i)` (odd lengths) and `(i, i + 1)` (even lengths). Each successful expansion step where `s.charAt(left) == s.charAt(right)` identifies one distinct palindromic substring.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid substring allocation">
+You only need the count, not the substrings themselves. Increment a counter inside the expansion `while` loop whenever the outer characters match.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity check">
+There are `2n - 1` centers and each expansion takes at most `O(n)` steps, yielding `O(n^2)` time and `O(1)` space (matching or beating 2D DP space).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

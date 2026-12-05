@@ -1,0 +1,65 @@
+---
+title: "Implement Min Heap — extractMin"
+description: "Implement the extractMin operation on a binary Min Heap to remove and return the smallest element."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 534
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design and implement the `extractMin()` operation for a `0`-indexed array-backed binary Min Heap.
+
+`extractMin()` removes and returns the minimum element (located at the root, index `0`) and restores the Min Heap property across the remaining elements. If the heap is empty, return `-1` (or throw an exception as appropriate).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  heap = [2, 3, 8, 10, 12, 5]
+Output: min = 2, remaining heap = [3, 5, 8, 10, 12]
+Explanation: 2 is removed, 5 moves to index 0, and sifts down by swapping with its smaller child 3, then 5 settles above 10 and 12.
+```
+
+### Example 2
+
+```text
+Input:  heap = [1, 4, 9, 7]
+Output: min = 1, remaining heap = [4, 7, 9]
+```
+
+**Constraints:**
+- `0 <= heap.size() <= 10^5`
+- `-10^9 <= heap[i] <= 10^9`
+- `extractMin()` must run in `O(log n)` time
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Do not shift the whole array left">
+Removing index `0` and shifting all elements left takes `O(n)` time and breaks the tree structure. Instead, move the LAST element of the array into index `0` and shrink the heap size by `1`.
+</Accordion>
+
+<Accordion title="Hint 2: Sift down (heapify down)">
+At index `i`, compare `heap[i]` with its existing left child `2 * i + 1` and right child `2 * i + 2`. Find the index `smallest` among `{i, left, right}`.
+</Accordion>
+
+<Accordion title="Hint 3: Stop condition">
+If `smallest != i`, swap `heap[i]` with `heap[smallest]`, set `i = smallest`, and repeat. Stop when `smallest == i` (or when `i` becomes a leaf).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

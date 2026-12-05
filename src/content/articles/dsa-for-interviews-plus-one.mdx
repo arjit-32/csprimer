@@ -4,7 +4,8 @@ description: "Increment a large non-negative integer represented as an array of 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 52
 leetcode_url: https://leetcode.com/problems/plus-one/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Explanation: The array represents the integer 9. Incrementing by one gives 9 + 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Simulate Grade-School Addition">
+<Accordion title="Hint 1: Simulate Grade-School Addition">
 Converting the array to an integer and adding `1` will overflow 64-bit integers when `digits.length` reaches `100`. Instead, simulate addition starting from the rightmost digit.
 </Accordion>
 
-<Accordion title="Hint 2 — Early Return When No Carry Propagates">
+<Accordion title="Hint 2: Early Return When No Carry Propagates">
 Iterate from `i = digits.length - 1` down to `0`. If `digits[i] < 9`, simply increment `digits[i]` by `1` and return `digits` immediately. Otherwise, set `digits[i] = 0` and continue propagating the carry to the left.
 </Accordion>
 
-<Accordion title="Hint 3 — All Nines Edge Case">
+<Accordion title="Hint 3: All Nines Edge Case">
 If the loop finishes without returning, every digit was `9` (such as `[9, 9, 9]`). Create a new array of length `digits.length + 1`, set index `0` to `1`, and leave all remaining positions as `0`.
 </Accordion>
 

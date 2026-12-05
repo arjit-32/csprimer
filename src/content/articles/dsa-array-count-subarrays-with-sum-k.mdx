@@ -1,0 +1,67 @@
+---
+title: "Count subarrays with sum = K"
+description: "Count the total number of contiguous subarrays whose elements sum to k using prefix sums and a hash map."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 239
+leetcode_url: https://leetcode.com/problems/subarray-sum-equals-k/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of integers `nums` and an integer `k`, return the **total number of contiguous subarrays** whose sum equals `k`.
+
+Note that `nums` may contain negative numbers and zeros, so a sliding window alone is not sufficient.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 1, 1], k = 2
+Output: 2
+Explanation: The subarrays [1, 1] (indices 0..1) and [1, 1] (indices 1..2) both sum to 2.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3], k = 3
+Output: 2
+Explanation: The subarrays [1, 2] and [3] sum to 3.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 2 * 10^4`
+- `-1000 <= nums[i] <= 1000`
+- `-10^7 <= k <= 10^7`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Sliding Window Fails">
+Because `nums` can contain negative numbers and `0`, expanding a window does not guarantee the sum increases, and shrinking does not guarantee the sum decreases.
+</Accordion>
+
+<Accordion title="Hint 2: Prefix Sum Difference">
+Let `prefixSum` be the sum from index `0` to `i`. A subarray `(j + 1)..i` has sum `k` if and only if `prefixSum - prevPrefixSum == k`, i.e., `prevPrefixSum == prefixSum - k`.
+</Accordion>
+
+<Accordion title="Hint 3: Frequency Hash Map">
+Maintain a map `count` recording how many times each prefix sum has occurred so far, initialized with `count.put(0, 1)` for subarrays starting at index `0`. At each element, add `count.getOrDefault(prefixSum - k, 0)` to the answer, then increment `count` for `prefixSum`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

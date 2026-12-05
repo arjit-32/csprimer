@@ -4,7 +4,8 @@ description: "Given an array of integers nums and an integer target, return indi
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 3
 leetcode_url: https://leetcode.com/problems/two-sum/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: [1,2]
 
 ## Hints
 
-<Accordion title="Hint 1 — Brute Force Baseline">
+<Accordion title="Hint 1: Brute Force Baseline">
 Checking every pair `(i, j)` with `i < j` works in `O(n^2)` time, but we can do much better by trading space for time.
 </Accordion>
 
-<Accordion title="Hint 2 — Look for the Complement">
+<Accordion title="Hint 2: Look for the Complement">
 As you visit `nums[i]`, you need to know whether `target - nums[i]` has already appeared at an earlier index.
 </Accordion>
 
-<Accordion title="Hint 3 — One-Pass Hash Map">
+<Accordion title="Hint 3: One-Pass Hash Map">
 Maintain a hash map mapping each seen value to its index. Before inserting `nums[i]`, check if `target - nums[i]` is already in the map; if so, return both indices in `O(n)` total time.
 </Accordion>
 

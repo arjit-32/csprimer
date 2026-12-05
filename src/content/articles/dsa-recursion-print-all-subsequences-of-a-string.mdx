@@ -1,0 +1,64 @@
+---
+title: "Print all subsequences of a string"
+description: "Generate and print all subsequences of a given string using pick-and-not-pick recursion."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 462
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, generate and print (or return) all subsequences of `s` using recursion.
+
+A subsequence of a string is a new string generated from the original string with zero or more characters deleted without changing the relative order of the remaining characters. Note that the empty string `""` is also a valid subsequence (there are `2^n` subsequences in total for a string of length `n`, including duplicates if `s` has repeated characters).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abc"
+Output: ["", "c", "b", "bc", "a", "ac", "ab", "abc"]
+Explanation: Every character can either be included or excluded, yielding 2^3 = 8 subsequences.
+```
+
+### Example 2
+
+```text
+Input:  s = "ab"
+Output: ["", "b", "a", "ab"]
+```
+
+**Constraints:**
+- `0 <= s.length <= 15`
+- `s` consists of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Include or Exclude Choice">
+At each character index `i`, you have two choices: either include `s.charAt(i)` in the current subsequence or exclude it.
+</Accordion>
+
+<Accordion title="Hint 2: Base Case">
+When `i == s.length()`, all characters have been considered. Print or add the accumulated string `current` to your output list and return.
+</Accordion>
+
+<Accordion title="Hint 3: Backtracking with StringBuilder">
+If you use a mutable `StringBuilder` instead of string concatenation, append `s.charAt(i)` before the include branch, recurse, and call `deleteCharAt(sb.length() - 1)` afterward before the exclude branch.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

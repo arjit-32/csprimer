@@ -1,0 +1,66 @@
+---
+title: "Find middle of linked list"
+description: "Find the middle node of a singly linked list in one pass using fast and slow pointers."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 387
+leetcode_url: https://leetcode.com/problems/middle-of-the-linked-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, return the middle node of the list.
+
+If the list has an even number of nodes (so there are two middle nodes), return the **second** middle node.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4, 5]
+Output: [3, 4, 5]
+Explanation: The middle node of the list is node 3.
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2, 3, 4, 5, 6]
+Output: [4, 5, 6]
+Explanation: Since the list has two middle nodes (values 3 and 4), we return the second one (4).
+```
+
+**Constraints:**
+- `1 <= length of list <= 100`
+- `1 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Avoid Two Passes">
+While you could count the length first and then walk `length / 2` steps, you can find the middle in a single traversal.
+</Accordion>
+
+<Accordion title="Hint 2: Fast and Slow Pointers">
+Initialize `slow = head` and `fast = head`. In each iteration, move `slow` by `1` step (`slow = slow.next`) and `fast` by `2` steps (`fast = fast.next.next`).
+</Accordion>
+
+<Accordion title="Hint 3: Stopping Condition">
+Continue while `fast != null && fast.next != null`. When the loop terminates, `slow` points directly to the middle node (the second middle when length is even). Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Find square root of a number"
+description: "Compute the integer floor of the square root of a non-negative integer using binary search."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 302
+leetcode_url: https://leetcode.com/problems/sqrtx/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a non-negative integer `x`, return the square root of `x` rounded down to the nearest integer. The returned integer should be non-negative as well.
+
+You must not use any built-in exponent function or operator such as `Math.sqrt(x)` or `x ** 0.5`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  x = 8
+Output: 2
+Explanation: The square root of 8 is 2.82842..., and rounding down to the nearest integer gives 2.
+```
+
+### Example 2
+
+```text
+Input:  x = 16
+Output: 4
+```
+
+**Constraints:**
+- `0 <= x <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Monotonic Search Space">
+The function `f(k) = k * k` is strictly increasing for `k >= 0`. You are looking for the largest integer `k` in `[0, x]` such that `k * k <= x`.
+</Accordion>
+
+<Accordion title="Hint 2: Prevent Integer Overflow">
+When computing `mid * mid` in Java, `mid` can be up to `2^30`, causing 32-bit `int` overflow. Either use `long` for `mid * mid` or compare `mid <= x / mid` (for `mid > 0`).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Binary searching the range `[1, x]` takes `O(log x)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,67 @@
+---
+title: "Find duplicate characters in a string"
+description: "Identify all characters that appear more than once in a given string along with their frequencies."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 361
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, find all characters that appear **more than once** in `s` and return them along with their frequency counts (or in order of first appearance).
+
+Character comparisons are case-sensitive (`'A'` and `'a'` are treated as distinct characters), and all characters present in the string (including spaces or punctuation if present) should be considered unless specified otherwise.
+
+If no character appears more than once, return an empty result.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "programming"
+Output: {'r': 2, 'g': 2, 'm': 2}
+Explanation: 'r', 'g', and 'm' each appear twice; all other characters appear once.
+```
+
+### Example 2
+
+```text
+Input:  s = "abcdef"
+Output: {}
+Explanation: Every character in the string is unique.
+```
+
+**Constraints:**
+- `0 <= s.length() <= 10^5`
+- `s` consists of printable ASCII characters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Count frequencies first">
+A brute-force nested loop checks every pair of indices in `O(n^2)` time. Instead, count how many times each character appears in a single pass.
+</Accordion>
+
+<Accordion title="Hint 2: Choose between a fixed array or hash map">
+If the string only contains ASCII characters, a fixed-size integer array `freq[256]` (or `freq[128]`) gives `O(1)` lookup and update without hashing overhead. For arbitrary Unicode characters, use a `HashMap<Character, Integer>`.
+</Accordion>
+
+<Accordion title="Hint 3: Filter characters with count greater than 1">
+After populating the frequency table, iterate over the characters (or entries in a `LinkedHashMap` to preserve first-appearance order) and collect every character with `count > 1`. Time complexity is `O(n)` and auxiliary space is `O(k)` where `k` is the alphabet size.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "KMP algorithm"
+description: "Find all occurrences of a pattern in a text in O(n + m) worst-case time using the Knuth-Morris-Pratt LPS table."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 372
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a text string `text` of length `n` and a pattern string `pattern` of length `m`, implement the **Knuth-Morris-Pratt (KMP)** string matching algorithm to find all `0`-indexed starting positions where `pattern` occurs in `text`.
+
+If `pattern` does not occur in `text`, return an empty list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  text = "onionionspl", pattern = "onions"
+Output: [3]
+Explanation: "onions" matches starting at index 3.
+```
+
+### Example 2
+
+```text
+Input:  text = "abababa", pattern = "aba"
+Output: [0, 2, 4]
+Explanation: Notice how overlapping occurrences at indices 0, 2, and 4 are all found without backtracking in text.
+```
+
+**Constraints:**
+- `1 <= m <= n <= 10^5`
+- `text` and `pattern` consist of lowercase English letters (or printable ASCII characters).
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Never move the text pointer backward">
+Naive matching resets both `text` and `pattern` pointers after a mismatch. KMP keeps the text pointer `i` moving strictly forward and uses precomputed information about `pattern` to shift the pattern pointer `j`.
+</Accordion>
+
+<Accordion title="Hint 2: Build the LPS (Longest Proper Prefix which is also Suffix) array">
+For each index `k` in `pattern`, `lps[k]` stores the length of the longest proper prefix of `pattern[0..k]` that is also a suffix of `pattern[0..k]`. Compute `lps` in `O(m)` time using two pointers `len` and `k`.
+</Accordion>
+
+<Accordion title="Hint 3: Reuse LPS on mismatch and after full matches">
+During the search, if `text.charAt(i) == pattern.charAt(j)`, advance both `i` and `j`. On a mismatch when `j > 0`, jump `j = lps[j - 1]` (instead of `0`); if `j == 0`, increment `i`. When `j == m`, record match index `i - m` and set `j = lps[j - 1]` to continue finding overlapping matches. Total time and space: `O(n + m)` time and `O(m)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

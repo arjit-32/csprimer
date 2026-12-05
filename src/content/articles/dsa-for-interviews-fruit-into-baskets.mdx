@@ -4,7 +4,8 @@ description: "Find the length of the longest contiguous subarray containing at m
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 42
 leetcode_url: https://leetcode.com/problems/fruit-into-baskets/
 draft: false
 featured: false
@@ -60,15 +61,15 @@ If we had started at the first tree, we would only pick from trees [1,2].
 
 ## Hints
 
-<Accordion title="Hint 1 — Translate Into Subarray Language">
+<Accordion title="Hint 1: Translate Into Subarray Language">
 Since you cannot skip trees once you start picking, the problem asks for the length of the longest contiguous subarray containing at most `2` distinct values.
 </Accordion>
 
-<Accordion title="Hint 2 — Sliding Window with a Frequency Map">
+<Accordion title="Hint 2: Sliding Window with a Frequency Map">
 Maintain a `HashMap` (or frequency array) mapping each fruit type in the current window `[left, right]` to its count. Add `fruits[right]` on each step.
 </Accordion>
 
-<Accordion title="Hint 3 — Shrink When Distinct Types Exceed 2">
+<Accordion title="Hint 3: Shrink When Distinct Types Exceed 2">
 While `map.size() > 2`, decrement the count of `fruits[left]` in the map, remove it if its count reaches `0`, and increment `left`. Update `maxFruits = Math.max(maxFruits, right - left + 1)`.
 </Accordion>
 

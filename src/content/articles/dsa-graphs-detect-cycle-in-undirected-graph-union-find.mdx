@@ -1,0 +1,65 @@
+---
+title: "Detect cycle in undirected graph — Union-Find"
+description: "Determine whether an undirected graph contains a cycle using the Disjoint Set Union (Union-Find) data structure."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 566
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an undirected graph with `V` vertices (numbered `0` to `V - 1`) and a list of `E` edges `edges`, where `edges[i] = [u, v]` represents an undirected edge between `u` and `v`, determine whether the graph contains a cycle using the Union-Find (Disjoint Set Union) algorithm.
+
+Return `true` if the graph contains a cycle, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 4, edges = [[0, 1], [1, 2], [2, 0], [2, 3]]
+Output: true
+Explanation: When processing edge [2, 0], vertices 2 and 0 already belong to the same connected component.
+```
+
+### Example 2
+
+```text
+Input:  V = 4, edges = [[0, 1], [1, 2], [2, 3]]
+Output: false
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 10^5`
+- `0 <= u, v < V` and `u != v`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Think in terms of connected components">
+Initially, every vertex is in its own disjoint set of size `1`. Adding an undirected edge `[u, v]` merges the components of `u` and `v`.
+</Accordion>
+
+<Accordion title="Hint 2: When does an edge create a cycle?">
+If `find(u) == find(v)` before merging, then `u` and `v` are already reachable from each other via previously processed edges, so adding `[u, v]` closes a cycle.
+</Accordion>
+
+<Accordion title="Hint 3: Optimize with path compression and union by rank">
+Use path compression in `find` and union by rank (or size) in `union` so each edge is processed in nearly `O(1)` amortized time, giving `O(E * alpha(V))` total time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

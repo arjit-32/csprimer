@@ -1,0 +1,73 @@
+---
+title: "Print all subarrays"
+description: "Generate and print every contiguous non-empty subarray of a given integer array."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 238
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, print (or return) all possible **contiguous non-empty subarrays** of `nums`.
+
+A subarray is defined by a start index `i` and an end index `j` where `0 <= i <= j < n`, consisting of the elements `nums[i..j]`. An array of length `n` has `n * (n + 1) / 2` such subarrays.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3]
+Output:
+  [1]
+  [1, 2]
+  [1, 2, 3]
+  [2]
+  [2, 3]
+  [3]
+Explanation: There are 3 * 4 / 2 = 6 contiguous subarrays.
+```
+
+### Example 2
+
+```text
+Input:  nums = [5, 7]
+Output:
+  [5]
+  [5, 7]
+  [7]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^3`
+- `-10^4 <= nums[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Define Each Subarray by Endpoints">
+Every contiguous subarray is uniquely determined by its starting index `start` and ending index `end` with `0 <= start <= end < n`.
+</Accordion>
+
+<Accordion title="Hint 2: Nested Loops Structure">
+Use an outer loop for `start` from `0` to `n - 1`, and a middle loop for `end` from `start` to `n - 1`. An inner loop (or growing list) iterates from `start` to `end` to print or collect the subarray.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity Note">
+Enumerating and printing every element of all `n * (n + 1) / 2` subarrays takes `O(n^3)` time overall (or `O(n^2)` if only computing subarray sums incrementally rather than printing all elements).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Delete from circular linked list"
+description: "Delete a node at a given 0-based position from a circular singly linked list and maintain the circular tail link."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 407
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a circular singly linked list (where the tail node's `next` points back to `head`) and a `0`-based index `pos`, delete the node at position `pos` and return the updated `head`.
+
+If the list is empty or `pos` is out of bounds, leave the list unchanged. If the list has only one node and `pos == 0`, return `null`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [10, 20, 30, 40] (40 -> 10), pos = 2
+Output: [10, 20, 40] (40 -> 10)
+Explanation: Node 30 at index 2 is removed by linking 20 directly to 40.
+```
+
+### Example 2
+
+```text
+Input:  head = [10] (10 -> 10), pos = 0
+Output: []
+```
+
+**Constraints:**
+- `0 <= length of list <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+- `-10^4 <= pos <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Single-Node Edge Case">
+If `head == null` or `pos < 0`, return `head`. If `head.next == head` and `pos == 0`, the only node is deleted, so return `null`.
+</Accordion>
+
+<Accordion title="Hint 2: Deleting the Head Node">
+When `pos == 0` in a multi-node circular list, walk to `tail` (where `tail.next == head`), set `tail.next = head.next`, and return `head.next` as the new `head`.
+</Accordion>
+
+<Accordion title="Hint 3: Deleting at Positive Positions">
+Walk `curr` forward `pos - 1` steps, stopping if `curr.next == head` before reaching `pos - 1` (meaning `pos` is out of bounds). Otherwise, unlink with `curr.next = curr.next.next`. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

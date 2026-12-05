@@ -1,0 +1,73 @@
+---
+title: "Letter Combinations of Phone Number"
+description: "Return all possible letter combinations that a string of digits 2 through 9 could represent on a telephone keypad."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 630
+leetcode_url: https://leetcode.com/problems/letter-combinations-of-a-phone-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string containing digits from `2-9` inclusive, return all possible letter combinations that the number could represent. Return the answer in any order.
+
+A mapping of digits to letters (just like on the telephone buttons) is given below. Note that `1` does not map to any letters:
+- `2`: `"abc"`
+- `3`: `"def"`
+- `4`: `"ghi"`
+- `5`: `"jkl"`
+- `6`: `"mno"`
+- `7`: `"pqrs"`
+- `8`: `"tuv"`
+- `9`: `"wxyz"`
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  digits = "23"
+Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+Explanation: Digit '2' maps to "abc" and digit '3' maps to "def", yielding 3 * 3 = 9 combinations.
+```
+
+### Example 2
+
+```text
+Input:  digits = ""
+Output: []
+```
+
+**Constraints:**
+- `0 <= digits.length <= 4`
+- `digits[i]` is a digit in the range `['2', '9']`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle empty input first">
+If `digits` is empty (`digits.length() == 0`), immediately return an empty list rather than `[""]`.
+</Accordion>
+
+<Accordion title="Hint 2: Recurse by digit index">
+At index `idx`, look up the mapped letters for `digits.charAt(idx)`. Loop over each letter, append it to a `StringBuilder`, recurse for `idx + 1`, and remove the last character afterward.
+</Accordion>
+
+<Accordion title="Hint 3: Time complexity">
+With at most `4` letters per digit, there are at most `4^n` combinations, giving `O(n * 4^n)` time complexity.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

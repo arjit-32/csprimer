@@ -1,0 +1,64 @@
+---
+title: "Check if two arrays are equal — same elements and frequency"
+description: "Determine whether two arrays contain the exact same multiset of elements with matching frequencies."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 335
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integer arrays `a` and `b`, determine whether they are equal. Two arrays are considered equal if they have the same length and every distinct value appears the exact same number of times in both arrays, regardless of element order.
+
+Return `true` if the two arrays are equal, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = [1, 2, 5, 4, 0], b = [2, 4, 5, 0, 1]
+Output: true
+Explanation: Both arrays contain 0, 1, 2, 4, and 5 once each.
+```
+
+### Example 2
+
+```text
+Input:  a = [1, 2, 2], b = [1, 1, 2]
+Output: false
+```
+
+**Constraints:**
+- `1 <= a.length, b.length <= 10^5`
+- `-10^9 <= a[i], b[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Quick length check">
+If `a.length != b.length`, the two arrays cannot possibly be equal, so you can return `false` immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Frequency table with one map">
+Count the occurrences of every element in `a` using a hash map, then iterate through `b` and decrement the count for each element.
+</Accordion>
+
+<Accordion title="Hint 3: Detect mismatches early">
+While scanning `b`, if an element is missing from the map or its count is already `0`, return `false`. Because both arrays have the same length, passing all elements of `b` guarantees equality.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

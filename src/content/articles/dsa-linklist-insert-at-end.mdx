@@ -1,0 +1,64 @@
+---
+title: "Insert at end"
+description: "Append a new node with a given value to the tail of a singly linked list."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 380
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list and an integer `val`, create a new node with value `val`, append it at the **end** (tail) of the linked list, and return the head of the modified list.
+
+Be sure to handle the edge case where the input list is empty (`head == null`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3], val = 4
+Output: [1, 2, 3, 4]
+Explanation: Traverse to node 3 (whose next is null) and point its next reference to the new node 4.
+```
+
+### Example 2
+
+```text
+Input:  head = [], val = 10
+Output: [10]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^5`
+- `-10^9 <= Node.val, val <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle an Empty List">
+If `head == null`, return `new ListNode(val)` directly since the new node is both the head and the tail.
+</Accordion>
+
+<Accordion title="Hint 2: Walk to the Last Node">
+Use a pointer `curr = head` and advance `while (curr.next != null) curr = curr.next;` so `curr` stops at the last node rather than falling off to `null`.
+</Accordion>
+
+<Accordion title="Hint 3: Attach and Return Head">
+Set `curr.next = new ListNode(val)` and return `head`. Traversing to the tail takes `O(n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

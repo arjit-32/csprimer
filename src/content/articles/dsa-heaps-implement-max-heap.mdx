@@ -1,0 +1,69 @@
+---
+title: "Implement Max Heap"
+description: "Design and implement a Max Heap data structure supporting insert, peek, and extractMax operations using a dynamic array."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 536
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a **Max Heap** data structure backed by a `0`-indexed array or dynamic list, supporting the following core operations:
+
+- `insert(val)`: Adds `val` to the heap while preserving the max-heap property.
+- `peek()`: Returns the maximum element (the root) without removing it, or indicates empty if the heap has no elements.
+- `extractMax()`: Removes and returns the maximum element from the heap, restoring the max-heap property.
+- `size()`: Returns the number of elements currently in the heap.
+
+In a max-heap, every parent node at index `i` must be greater than or equal to its children at `2 * i + 1` and `2 * i + 2`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  operations = ["insert(10)", "insert(4)", "insert(15)", "peek()", "extractMax()", "peek()"]
+Output: [15, 15, 10]
+Explanation: After inserting 10, 4, and 15, the maximum is 15. Extracting 15 leaves 10 at the root.
+```
+
+### Example 2
+
+```text
+Input:  operations = ["insert(7)", "insert(20)", "insert(12)", "extractMax()", "extractMax()", "size()"]
+Output: [20, 12, 1]
+```
+
+**Constraints:**
+- `1 <= number of operations <= 10^5`
+- `-10^9 <= val <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sift-Up on Insertion">
+Append the new value to the end of the array, then repeatedly compare it with its parent at `(idx - 1) / 2`. While `idx > 0` and `heap[idx] > heap[parent]`, swap them and move `idx` up to `parent`.
+</Accordion>
+
+<Accordion title="Hint 2: Sift-Down on extractMax">
+Save `heap[0]` as the maximum. Move the last element `heap[size - 1]` to index `0`, shrink the heap size by `1`, and sift down from index `0` by swapping with the larger of the two children until the max-heap property is restored.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity Analysis">
+Both `insert` and `extractMax` travel at most the height of the complete binary tree, giving `O(log n)` time per operation, while `peek` and `size` run in `O(1)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

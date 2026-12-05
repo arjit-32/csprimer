@@ -4,7 +4,8 @@ description: "Given a binary search tree and two nodes p and q, find their lowes
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 97
 leetcode_url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
 draft: false
 featured: false
@@ -54,15 +55,15 @@ Output: 2
 
 ## Hints
 
-<Accordion title="Hint 1 — Use the BST Ordering Property">
+<Accordion title="Hint 1: Use the BST Ordering Property">
 Unlike a general binary tree, every node in a BST partitions values cleanly: all values in `curr.left` are smaller than `curr.val`, and all values in `curr.right` are larger than `curr.val`.
 </Accordion>
 
-<Accordion title="Hint 2 — When Do Both Nodes Go the Same Way?">
+<Accordion title="Hint 2: When Do Both Nodes Go the Same Way?">
 If both `p.val < curr.val` and `q.val < curr.val`, the LCA must lie in the left subtree. Similarly, if both `p.val > curr.val` and `q.val > curr.val`, the LCA must lie in the right subtree.
 </Accordion>
 
-<Accordion title="Hint 3 — The Split Point Is the Answer">
+<Accordion title="Hint 3: The Split Point Is the Answer">
 The first node where `p` and `q` no longer lie on the same side (either they diverge into left and right subtrees, or `curr` equals `p` or `q`) is their lowest common ancestor. An iterative walk achieves `O(h)` time and `O(1)` extra space.
 </Accordion>
 

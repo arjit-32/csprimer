@@ -4,7 +4,8 @@ description: "Find the minimum number of scalar multiplications needed to multip
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 168
 leetcode_url: https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1
 draft: false
 featured: false
@@ -47,15 +48,15 @@ Optimal parenthesization ((M1 x M2) x M3) x M4 yields 1*2*3 + 1*3*4 + 1*4*3 = 6 
 
 ## Hints
 
-<Accordion title="Hint 1 — Interval DP State">
+<Accordion title="Hint 1: Interval DP State">
 There are `n - 1` matrices where `n = arr.length`. Let `dp[i][j]` be the minimum multiplication cost to compute the product of matrices from index `i` to `j` (`1 <= i <= j < n`). For a single matrix (`i == j`), `dp[i][i] = 0`.
 </Accordion>
 
-<Accordion title="Hint 2 — Splitting at Every Possible Pivot">
+<Accordion title="Hint 2: Splitting at Every Possible Pivot">
 To multiply matrices `i..j`, try every split point `k` (`i <= k < j`), partitioning into `(i..k)` and `(k+1..j)`. Multiplying the two resulting matrices costs `arr[i - 1] * arr[k] * arr[j]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Iteration Order">
+<Accordion title="Hint 3: Iteration Order">
 Iterate over chain length `len` from `2` to `n - 1`, then start index `i` from `1` to `n - len`, setting `j = i + len - 1`, and compute `dp[i][j] = min(dp[i][k] + dp[k + 1][j] + arr[i - 1] * arr[k] * arr[j])` over `i <= k < j`.
 </Accordion>
 

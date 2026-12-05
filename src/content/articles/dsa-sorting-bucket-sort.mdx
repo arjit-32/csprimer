@@ -1,0 +1,64 @@
+---
+title: "Bucket Sort"
+description: "Sort floating-point numbers distributed in a range by scattering elements into buckets, sorting each bucket, and concatenating them."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 331
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of `n` floating-point numbers (for example uniformly distributed in `[0.0, 1.0)`), sort the array in non-decreasing order using the Bucket Sort algorithm and return the sorted array.
+
+Distribute elements into `n` buckets based on their value range, sort each non-empty bucket individually, and concatenate all buckets in order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [0.78, 0.17, 0.39, 0.26, 0.72, 0.94, 0.21, 0.12, 0.23, 0.68]
+Output: [0.12, 0.17, 0.21, 0.23, 0.26, 0.39, 0.68, 0.72, 0.78, 0.94]
+Explanation: Each value x in [0, 1) maps to bucket floor(n * x), each bucket is sorted (e.g., via Insertion Sort), and buckets are merged sequentially.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0.42, 0.32, 0.33, 0.52, 0.37, 0.47, 0.51]
+Output: [0.32, 0.33, 0.37, 0.42, 0.47, 0.51, 0.52]
+```
+
+**Constraints:**
+- `0 <= n <= 10^5`
+- `0.0 <= nums[i] < 1.0` (or arbitrary finite numbers normalized into `[minVal, maxVal]`)
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Mapping Values to Buckets">
+Create `n` empty buckets. For values in `[0.0, 1.0)`, compute `idx = (int) (n * nums[i])`. If inputs span an arbitrary range `[minVal, maxVal]`, normalize using `(int) ((nums[i] - minVal) / (maxVal - minVal) * (n - 1))`.
+</Accordion>
+
+<Accordion title="Hint 2: Sorting Inside Each Bucket">
+Because each bucket receives only a small number of elements on uniform input, Insertion Sort (or the built-in sort) sorts each bucket quickly.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+For uniformly distributed inputs, Bucket Sort achieves `O(n)` average time and `O(n)` space. If all elements land in a single bucket, worst-case time degrades to `O(n^2)` with Insertion Sort or `O(n log n)` with a comparison sort.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

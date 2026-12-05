@@ -1,0 +1,62 @@
+---
+title: "GCD of an array of numbers"
+description: "Find the Greatest Common Divisor (GCD) across all elements of an integer array."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 195
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `nums` of `n` positive integers, find and return the **Greatest Common Divisor (GCD)** of the entire array - that is, the largest positive integer that divides every element in `nums`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [24, 36, 60]
+Output: 12
+Explanation: 12 is the largest integer that divides 24, 36, and 60.
+```
+
+### Example 2
+
+```text
+Input:  nums = [7, 14, 21, 10]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Associativity of GCD">
+GCD is associative: `gcd(a, b, c) = gcd(gcd(a, b), c)`. You can fold the array left-to-right starting with `ans = nums[0]`.
+</Accordion>
+
+<Accordion title="Hint 2: Early Exit Optimization">
+If at any point `ans == 1`, you can immediately break and return `1`, because `gcd(1, x)` is always `1`.
+</Accordion>
+
+<Accordion title="Hint 3: Time and Space Complexity">
+The GCD can only decrease (at least halving) whenever it changes, so the total Euclidean steps across the entire array are `O(n + log(max(nums)))` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

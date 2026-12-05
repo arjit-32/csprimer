@@ -1,0 +1,66 @@
+---
+title: "Find starting node of cycle"
+description: "Locate the exact entry node where a cycle begins in a singly linked list in constant extra space."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 389
+leetcode_url: https://leetcode.com/problems/linked-list-cycle-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, return the node where the cycle begins. If there is no cycle, return `null`.
+
+There is a cycle in a linked list if some node can be reached again by continuously following the `next` pointer. Do not modify the linked list, and aim for `O(1)` auxiliary space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [3, 2, 0, -4], pos = 1 (tail connects to index 1)
+Output: node with value 2
+Explanation: The cycle begins at the second node (index 1, value 2).
+```
+
+### Example 2
+
+```text
+Input:  head = [1], pos = -1
+Output: null
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+- `pos` is `-1` or a valid index in the linked list
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Phase 1: Detect the Meeting Point">
+Run Floyd's cycle detection (`slow` moves `1` step, `fast` moves `2` steps). If `fast == null || fast.next == null`, there is no cycle, so return `null`.
+</Accordion>
+
+<Accordion title="Hint 2: Distance Equation">
+Let `L1` be the distance from `head` to the cycle start, `L2` the distance from the cycle start to the meeting point, and `C` the cycle length. Since `fast` travels twice as far as `slow`, `2 * (L1 + L2) = L1 + L2 + k * C`, which simplifies to `L1 = k * C - L2`.
+</Accordion>
+
+<Accordion title="Hint 3: Phase 2: Find the Entry Node">
+Reset `slow` (or a new pointer `entry`) to `head`, keep `fast` at the meeting point, and move both `1` step at a time. The node where they meet is the cycle start. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Find the maximum possible sum of a non-empty contiguous subarray i
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 28
 leetcode_url: https://leetcode.com/problems/maximum-sum-circular-subarray/
 draft: false
 featured: false
@@ -55,15 +56,15 @@ Explanation: Subarray [-2] has maximum sum -2.
 
 ## Hints
 
-<Accordion title="Hint 1 — Two Cases for a Circular Subarray">
+<Accordion title="Hint 1: Two Cases for a Circular Subarray">
 Any valid subarray either lies completely inside the non-circular array (Case 1) or wraps around from the end of the array to the beginning (Case 2).
 </Accordion>
 
-<Accordion title="Hint 2 — Complement of the Minimum Subarray">
+<Accordion title="Hint 2: Complement of the Minimum Subarray">
 In Case 2, a wrap-around subarray is equivalent to taking the entire array and removing a contiguous non-wrap-around middle segment. Maximizing the wrap-around sum is therefore equivalent to computing `totalSum - minSubarraySum`.
 </Accordion>
 
-<Accordion title="Hint 3 — All-Negative Edge Case">
+<Accordion title="Hint 3: All-Negative Edge Case">
 If all numbers in `nums` are negative, `minSubarraySum` equals `totalSum`, making `totalSum - minSubarraySum` equal to `0` (representing an empty subarray, which is disallowed). Check `if (maxSum < 0) return maxSum;` before returning `Math.max(maxSum, totalSum - minSum)`.
 </Accordion>
 

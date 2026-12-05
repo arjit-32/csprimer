@@ -1,0 +1,65 @@
+---
+title: "Longest palindromic substring"
+description: "Find the longest contiguous substring in a string that reads the same forward and backward."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 374
+leetcode_url: https://leetcode.com/problems/longest-palindromic-substring/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, return the **longest palindromic substring** in `s`.
+
+If multiple palindromic substrings share the maximum length, returning any one of them is valid.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "babad"
+Output: "bab"
+Explanation: "aba" is also a valid answer.
+```
+
+### Example 2
+
+```text
+Input:  s = "cbbd"
+Output: "bb"
+```
+
+**Constraints:**
+- `1 <= s.length() <= 1000`
+- `s` consists of only digits and English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Expand around every possible center">
+Every palindrome mirrors around its center. Instead of checking all `O(n^2)` substrings in `O(n)` each (`O(n^3)` total), expand outward from each candidate center.
+</Accordion>
+
+<Accordion title="Hint 2: Handle both odd and even palindrome lengths">
+For each index `i` from `0` to `n - 1`, there are two centers to expand from: `(i, i)` for odd-length palindromes (single-character center) and `(i, i + 1)` for even-length palindromes (between two characters).
+</Accordion>
+
+<Accordion title="Hint 3: Track best boundaries in O(1) space">
+A helper `expand(s, left, right)` walks outward while `left >= 0 && right < n && s.charAt(left) == s.charAt(right)`, returning the palindrome length `right - left - 1` (or `[start, end]`). Time complexity is `O(n^2)` and extra space is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

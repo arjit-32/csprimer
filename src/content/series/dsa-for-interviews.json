@@ -1,5 +1,5 @@
 {
-  "weight": 2,
+  "weight": 3,
   "title": "DSA for Interviews",
   "subtitle": "Pattern based problems",
   "description": "Practice common interview style pattern questions to ace the next DSA interview",
@@ -14,7 +14,8 @@
         {
           "type": "articles",
           "url": "dsa-for-interviews-contains-duplicate",
-          "title": "Contains Duplicate"
+          "title": "Contains Duplicate",
+          "status": "planned"
         },
         {
           "type": "articles",

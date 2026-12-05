@@ -1,0 +1,70 @@
+---
+title: "Candy distribution"
+description: "Distribute the minimum total number of candies to children in a line so higher-rated neighbors receive more."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 609
+leetcode_url: https://leetcode.com/problems/candy/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There are `n` children standing in a line. Each child is assigned a rating value given in the integer array `ratings`.
+
+You are giving candies to these children subjected to the following requirements:
+- Each child must have at least one candy.
+- Children with a higher rating get more candies than their immediate neighbors.
+
+Return the minimum number of candies you need to have to distribute the candies to the children.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  ratings = [1, 0, 2]
+Output: 5
+Explanation: Allocate candies [2, 1, 2], giving a total of 5 candies.
+```
+
+### Example 2
+
+```text
+Input:  ratings = [1, 2, 2]
+Output: 4
+```
+
+**Constraints:**
+- `n == ratings.length`
+- `1 <= n <= 2 * 10^4`
+- `0 <= ratings[i] <= 2 * 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Separate Left and Right Constraints">
+Checking both neighbors at the same time is tricky, so satisfy the left-neighbor constraint and right-neighbor constraint independently.
+</Accordion>
+
+<Accordion title="Hint 2: Two Greedy Passes">
+Initialize `candies[i] = 1`. In a left-to-right pass, if `ratings[i] > ratings[i - 1]`, set `candies[i] = candies[i - 1] + 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Combine with Right-to-Left Pass">
+In a right-to-left pass, if `ratings[i] > ratings[i + 1]`, update `candies[i] = max(candies[i], candies[i + 1] + 1)`. Sum `candies` for the answer.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

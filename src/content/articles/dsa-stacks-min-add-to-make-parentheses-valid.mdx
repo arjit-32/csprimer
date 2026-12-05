@@ -1,0 +1,68 @@
+---
+title: "Min add to make parentheses valid"
+description: "Compute the minimum number of parentheses insertions required to make a string valid."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 416
+leetcode_url: https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A parentheses string `s` is valid if and only if:
+- It is the empty string,
+- It can be written as `AB` (`A` concatenated with `B`), where `A` and `B` are valid strings, or
+- It can be written as `(A)`, where `A` is a valid string.
+
+You are given a parentheses string `s`. In one move, you can insert a parenthesis `'('` or `')'` at any position of the string. Return the minimum number of moves required to make `s` valid.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "())"
+Output: 1
+Explanation: Inserting one '(' at the beginning yields "(())", which is valid.
+```
+
+### Example 2
+
+```text
+Input:  s = "((("
+Output: 3
+```
+
+**Constraints:**
+- `1 <= s.length <= 1000`
+- `s[i]` is either `'('` or `')'`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Cancel Matched Pairs">
+Any `'('` followed later by a matching `')'` cancels out and needs zero insertions. Using a stack, pop whenever a `')'` finds a `'('` on top, and otherwise push the unmatched bracket.
+</Accordion>
+
+<Accordion title="Hint 2: Count Unmatched Opens and Closes">
+You do not even need an explicit stack because there is only one type of bracket. Track `openNeeded` (unmatched `'('` seen so far) and `additions` (unmatched `')'` that had no preceding `'('`).
+</Accordion>
+
+<Accordion title="Hint 3: Final Answer Formula">
+For each `'('`, increment `openNeeded`. For each `')'`, if `openNeeded > 0` decrement `openNeeded`, else increment `additions`. Return `openNeeded + additions` in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

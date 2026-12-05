@@ -1,0 +1,66 @@
+---
+title: "Task Scheduler"
+description: "Compute the minimum CPU intervals required to execute all tasks with a mandatory cooldown between identical tasks."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 604
+leetcode_url: https://leetcode.com/problems/task-scheduler/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array of CPU `tasks`, each represented by a capital letter from `'A'` to `'Z'`, and a non-negative integer `n` representing the cooling interval between two identical tasks.
+
+In each time interval, the CPU can complete either one task or stay idle. However, there must be at least `n` intervals separating any two executions of the same task. Return the minimum number of CPU intervals required to complete all given tasks.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  tasks = ["A", "A", "A", "B", "B", "B"], n = 2
+Output: 8
+Explanation: One optimal schedule is A -> B -> idle -> A -> B -> idle -> A -> B, taking 8 intervals.
+```
+
+### Example 2
+
+```text
+Input:  tasks = ["A", "C", "A", "B", "D", "B"], n = 1
+Output: 6
+```
+
+**Constraints:**
+- `1 <= tasks.length <= 10^4`
+- `tasks[i]` is an uppercase English letter
+- `0 <= n <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Most Frequent Task Sets the Frame">
+Let `maxFreq` be the highest frequency among all tasks. Its occurrences create `maxFreq - 1` gaps of length `n` between consecutive executions.
+</Accordion>
+
+<Accordion title="Hint 2: Count Tasks Tied at Max Frequency">
+If `maxCount` distinct tasks all share frequency `maxFreq`, they occupy the final slot together, giving `(maxFreq - 1) * (n + 1) + maxCount`.
+</Accordion>
+
+<Accordion title="Hint 3: No Idle Time Needed Case">
+When there are plenty of distinct tasks to fill every cooldown slot, the answer is simply `max(tasks.length, (maxFreq - 1) * (n + 1) + maxCount)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

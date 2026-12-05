@@ -4,7 +4,8 @@ description: "Rotate an n by n 2D matrix 90 degrees clockwise in-place without a
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 53
 leetcode_url: https://leetcode.com/problems/rotate-image/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Track Where Each Coordinate Moves">
+<Accordion title="Hint 1: Track Where Each Coordinate Moves">
 Under a 90-degree clockwise rotation, an element at `(r, c)` moves to `(c, n - 1 - r)`. Notice that every cell belongs to a cycle of four symmetric positions.
 </Accordion>
 
-<Accordion title="Hint 2 — Transpose and Reverse">
+<Accordion title="Hint 2: Transpose and Reverse">
 Rotating 90 degrees clockwise is mathematically equivalent to two simpler in-place operations: first transpose the matrix (swap `matrix[r][c]` with `matrix[c][r]` for `r < c`), and then reverse every row.
 </Accordion>
 
-<Accordion title="Hint 3 — Layer-by-Layer Four-Way Swap Alternative">
+<Accordion title="Hint 3: Layer-by-Layer Four-Way Swap Alternative">
 Alternatively, process the matrix from the outermost ring inward (`left` to `right`, `top` to `bottom`). For each offset `i` along the edge, rotate the four corresponding cells around the ring using a single temporary variable.
 </Accordion>
 

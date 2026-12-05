@@ -4,7 +4,8 @@ description: "Find the shortest contiguous substring of s that contains every ch
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 43
 leetcode_url: https://leetcode.com/problems/minimum-window-substring/
 draft: false
 featured: false
@@ -55,15 +56,15 @@ Since the largest window of s only has one 'a', return empty string.
 
 ## Hints
 
-<Accordion title="Hint 1 — Expand to Satisfy, Shrink to Minimize">
+<Accordion title="Hint 1: Expand to Satisfy, Shrink to Minimize">
 Use two pointers `left` and `right`. Expand `right` until the window `[left, right]` contains all required characters of `t`, then contract `left` as much as possible while keeping the window valid.
 </Accordion>
 
-<Accordion title="Hint 2 — Counting Required Characters in O(1)">
+<Accordion title="Hint 2: Counting Required Characters in O(1)">
 Build a frequency table `need[128]` for `t` and track `required = t.length()` (or the number of unique characters yet to be satisfied). When including `s.charAt(right)` satisfies a needed occurrence (`need[c] > 0`), decrement `required`.
 </Accordion>
 
-<Accordion title="Hint 3 — Recording the Best Window">
+<Accordion title="Hint 3: Recording the Best Window">
 While `required == 0`, update the best window length and starting index `(minLen, bestStart)`, then remove `s.charAt(left)` from the window (`need[leftChar]++`; if `need[leftChar] > 0`, increment `required`) and advance `left`.
 </Accordion>
 

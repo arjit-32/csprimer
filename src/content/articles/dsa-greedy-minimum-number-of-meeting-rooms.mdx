@@ -1,0 +1,64 @@
+---
+title: "Minimum number of meeting rooms"
+description: "Determine the minimum number of conference rooms required to schedule all given meeting time intervals."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 595
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array of meeting time intervals `intervals` where `intervals[i] = [start_i, end_i]`, find the minimum number of conference rooms required so that every meeting can take place without conflict.
+
+A room becomes free immediately at `end_i`, meaning a meeting starting at `end_i` can reuse that same room.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  intervals = [[0, 30], [5, 10], [15, 20]]
+Output: 2
+Explanation: [0, 30] overlaps with both [5, 10] and [15, 20], whereas [5, 10] and [15, 20] can share the second room.
+```
+
+### Example 2
+
+```text
+Input:  intervals = [[7, 10], [2, 4]]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= intervals.length <= 10^4`
+- `0 <= start_i < end_i <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Maximum Simultaneous Meetings">
+The minimum number of rooms needed equals the maximum number of meetings overlapping at any single moment in time.
+</Accordion>
+
+<Accordion title="Hint 2: Min-Heap Approach">
+Sort meetings by `start_i` and push `end_i` into a min-heap. Before allocating a room for the current meeting, pop all meetings whose end time is `<= start_i`.
+</Accordion>
+
+<Accordion title="Hint 3: Two-Pointer Sweep Line">
+Alternatively, sort start times and end times in separate arrays and sweep two pointers to count active rooms in `O(n log n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

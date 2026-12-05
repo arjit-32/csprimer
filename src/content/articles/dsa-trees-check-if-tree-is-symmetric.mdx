@@ -1,0 +1,76 @@
+---
+title: "Check if tree is symmetric"
+description: "Check whether a binary tree is a mirror image of itself around its center."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 490
+leetcode_url: https://leetcode.com/problems/symmetric-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, check whether it is a **mirror of itself** (i.e., symmetric around its center).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 2, 3, 4, 4, 3]
+          1
+         / \
+        2   2
+       / \ / \
+      3  4 4  3
+
+Output: true
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 2, null, 3, null, 3]
+          1
+         / \
+        2   2
+         \   \
+          3   3
+
+Output: false
+```
+
+**Constraints:**
+- `1 <= Number of nodes <= 1000`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Mirror Comparison of Two Subtrees">
+A tree is symmetric if `root.left` and `root.right` are mirror images of each other. Write a helper `isMirror(left, right)` that compares two subtrees simultaneously.
+</Accordion>
+
+<Accordion title="Hint 2: Cross-Child Recursion">
+Two subtrees `t1` and `t2` are mirrors if:
+- Both are `null`, or
+- Both are non-null, `t1.val == t2.val`, `isMirror(t1.left, t2.right)` is `true`, and `isMirror(t1.right, t2.left)` is `true`.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative Queue Option & Complexity">
+You can also check symmetry iteratively using a queue pushing pairs `(t1.left, t2.right)` and `(t1.right, t2.left)`. Both approaches take `O(n)` time and `O(n)` worst-case space (`O(h)` recursion stack).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

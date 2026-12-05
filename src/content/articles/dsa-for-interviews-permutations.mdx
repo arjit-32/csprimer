@@ -4,7 +4,8 @@ description: "Given an array of distinct integers, return all possible permutati
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 118
 leetcode_url: https://leetcode.com/problems/permutations/
 draft: false
 featured: false
@@ -42,15 +43,15 @@ Output: [[0, 1], [1, 0]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Track Used Elements">
+<Accordion title="Hint 1: Track Used Elements">
 Unlike subsets or combinations, order matters in permutations and every element must appear exactly once. Maintain a `boolean[] used` array alongside your current path list.
 </Accordion>
 
-<Accordion title="Hint 2 — Backtracking Base Case and Loop">
+<Accordion title="Hint 2: Backtracking Base Case and Loop">
 When the current path length equals `nums.length`, add a copy of the path to the result list. Otherwise, iterate `i` from `0` to `nums.length - 1`: if `!used[i]`, mark `used[i] = true`, add `nums[i]`, recurse, then undo both choices.
 </Accordion>
 
-<Accordion title="Hint 3 — In-Place Swapping Alternative">
+<Accordion title="Hint 3: In-Place Swapping Alternative">
 You can avoid the `used` array by swapping `nums[first]` with `nums[i]` for each `i >= first`, recursing with `first + 1`, and swapping back afterward. There are `n!` permutations, giving `O(n * n!)` total time.
 </Accordion>
 

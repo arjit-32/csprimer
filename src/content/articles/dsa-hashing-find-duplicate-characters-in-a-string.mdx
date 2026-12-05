@@ -1,0 +1,62 @@
+---
+title: "Find duplicate characters in a string"
+description: "Identify all characters that appear more than once in a string along with their counts."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 347
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, find all characters that appear more than once in `s` and return each duplicate character along with its frequency.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "programming"
+Output: {'r': 2, 'g': 2, 'm': 2}
+Explanation: 'r', 'g', and 'm' each appear twice; all other characters appear once.
+```
+
+### Example 2
+
+```text
+Input:  s = "abcdef"
+Output: {}
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^5`
+- `s` consists of printable ASCII characters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track character counts">
+Scan the string from left to right and record how many times each character appears.
+</Accordion>
+
+<Accordion title="Hint 2: Array vs. HashMap">
+If `s` contains only ASCII characters, an `int[128]` or `int[256]` array works in `O(1)` extra space. For general Unicode characters, use a `HashMap<Character, Integer>`.
+</Accordion>
+
+<Accordion title="Hint 3: Filter entries with frequency > 1">
+After counting all characters in `O(n)` time, iterate through the map or frequency array and collect every character whose count is strictly greater than `1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

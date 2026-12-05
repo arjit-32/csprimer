@@ -4,7 +4,8 @@ description: "Find the minimum number of days to wait so that you can form m bou
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 69
 leetcode_url: https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Output: 12
 
 ## Hints
 
-<Accordion title="Hint 1 — Impossible Case Check">
+<Accordion title="Hint 1: Impossible Case Check">
 Before searching, notice that if `m * k > n` (using 64-bit multiplication to avoid overflow), there are not enough flowers in total, so you can immediately return `-1`.
 </Accordion>
 
-<Accordion title="Hint 2 — Greedy Bouquet Counting for a Given Day">
+<Accordion title="Hint 2: Greedy Bouquet Counting for a Given Day">
 For a candidate day `d`, scan the array and count consecutive flowers with `bloomDay[i] <= d`. Whenever the consecutive count reaches `k`, increment the bouquet count and reset the streak to `0`.
 </Accordion>
 
-<Accordion title="Hint 3 — Binary Search on Days">
+<Accordion title="Hint 3: Binary Search on Days">
 Because waiting longer never decreases the number of bouquets you can form, binary search on `d` in `[min(bloomDay), max(bloomDay)]` for the smallest day that yields at least `m` bouquets.
 </Accordion>
 

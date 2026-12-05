@@ -1,22 +1,258 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 13,
-  "title": "#12 Binary Trees",
-  "image": "../../assets/images/thumbnails/dsa-binary-tree.webp",
-  "subtitle": "Master tree data structures and algorithms for hierarchical problem-solving.",
-  "description": "This series explores the fundamentals and advanced concepts of trees, covering types of trees, traversal techniques, and problem-solving strategies to handle hierarchical data efficiently.",
+  "weight": 15,
+  "title": "Trees",
+  "subtitle": "Traversals, views and bottom-up DFS",
+  "description": "Master binary tree traversals, properties, paths, views and construction.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-binary-tree.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Trees",
+      "subheading": "Traversals (Absolute Foundation)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-trees-introduction",
-          "title": "What is a Tree?"
+          "url": "dsa-trees-inorder-traversal-recursive",
+          "title": "Inorder traversal — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-preorder-traversal-recursive",
+          "title": "Preorder traversal — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-postorder-traversal-recursive",
+          "title": "Postorder traversal — recursive",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-inorder-traversal-iterative-using-stack",
+          "title": "Inorder traversal — iterative using stack",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-preorder-traversal-iterative",
+          "title": "Preorder traversal — iterative",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-postorder-traversal-iterative-2-stack-1-stack",
+          "title": "Postorder traversal — iterative — 2 stack / 1 stack",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-level-order-traversal-bfs-using-queue",
+          "title": "Level order traversal — BFS using queue",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-level-order-traversal-line-by-line",
+          "title": "Level order traversal — line by line",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Basic Structural Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-trees-find-height-of-binary-tree",
+          "title": "Find height of binary tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-count-number-of-nodes",
+          "title": "Count number of nodes",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-count-number-of-leaf-nodes",
+          "title": "Count number of leaf nodes",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-find-maximum-value-in-binary-tree",
+          "title": "Find maximum value in binary tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-check-if-two-trees-are-identical",
+          "title": "Check if two trees are identical",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Tree Properties (Very Important)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-trees-check-if-tree-is-balanced",
+          "title": "Check if tree is balanced",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-diameter-of-binary-tree",
+          "title": "Diameter of binary tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-maximum-path-sum",
+          "title": "Maximum path sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-check-if-tree-is-symmetric",
+          "title": "Check if tree is symmetric",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-invert-mirror-a-binary-tree",
+          "title": "Invert / Mirror a binary tree",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Path-Based Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-trees-root-to-leaf-paths",
+          "title": "Root to leaf paths",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-path-sum-exists",
+          "title": "Path sum — exists?",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-path-sum-ii-all-paths",
+          "title": "Path Sum II — all paths",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-lowest-common-ancestor-binary-tree",
+          "title": "Lowest Common Ancestor — binary tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-sum-of-left-leaves",
+          "title": "Sum of left leaves",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "View Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-trees-left-view-of-binary-tree",
+          "title": "Left view of binary tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-right-view-of-binary-tree",
+          "title": "Right view of binary tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-top-view",
+          "title": "Top view",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-bottom-view",
+          "title": "Bottom view",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-vertical-order-traversal",
+          "title": "Vertical order traversal",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Tree Construction",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-trees-construct-tree-from-inorder-and-preorder",
+          "title": "Construct tree from inorder & preorder",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-construct-tree-from-inorder-and-postorder",
+          "title": "Construct tree from inorder & postorder",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-serialize-and-deserialize-binary-tree",
+          "title": "Serialize and deserialize binary tree",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Structural Transformations",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-trees-flatten-binary-tree-to-linked-list",
+          "title": "Flatten binary tree to linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-convert-binary-tree-to-doubly-linked-list",
+          "title": "Convert binary tree to doubly linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-boundary-traversal",
+          "title": "Boundary traversal",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-trees-zigzag-level-order-traversal",
+          "title": "Zigzag level order traversal",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

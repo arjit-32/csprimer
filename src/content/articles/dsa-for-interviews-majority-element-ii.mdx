@@ -4,7 +4,8 @@ description: "Find all elements in an integer array that appear strictly more th
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 26
 leetcode_url: https://leetcode.com/problems/majority-element-ii/
 draft: false
 featured: false
@@ -47,15 +48,15 @@ Output: [1,2]
 
 ## Hints
 
-<Accordion title="Hint 1 — Upper Bound on Answers">
+<Accordion title="Hint 1: Upper Bound on Answers">
 How many distinct elements can appear strictly more than `⌊n / 3⌋` times in an array of length `n`? At most two!
 </Accordion>
 
-<Accordion title="Hint 2 — Extended Boyer-Moore Voting">
+<Accordion title="Hint 2: Extended Boyer-Moore Voting">
 Maintain two candidates (`cand1`, `cand2`) and two counters (`count1`, `count2`). When an element differs from both candidates and both counts are non-zero, decrement both counters (equivalent to cancelling three distinct elements).
 </Accordion>
 
-<Accordion title="Hint 3 — Verification Pass">
+<Accordion title="Hint 3: Verification Pass">
 Unlike the `n / 2` version, a candidate surviving the first pass is not guaranteed to exceed `⌊n / 3⌋` occurrences. Perform a second pass to count the exact frequencies of the surviving candidates.
 </Accordion>
 

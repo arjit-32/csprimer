@@ -1,0 +1,65 @@
+---
+title: "Detect circular linked list"
+description: "Determine whether a singly linked list is circular, meaning its tail node points back to the head node."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 408
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, determine whether the linked list is **circular**.
+
+A linked list is considered circular if there is no `null` terminator and traversing from `head` via `next` pointers eventually returns to `head` (an empty list is also conventionally considered circular or non-circular depending on the specification; here, assume an empty list returns `false` unless stated otherwise, and check whether the traversal reaches `head` again).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1 -> 2 -> 3 -> 4 -> 5 -> (back to 1)]
+Output: true
+Explanation: Starting from node 1 and following next pointers leads back to node 1.
+```
+
+### Example 2
+
+```text
+Input:  head = [10 -> 20 -> 30 -> null]
+Output: false
+Explanation: Traversal reaches null, so the list is not circular.
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 10^5`
+- `-10^5 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Empty List Edge Case">
+If `head == null`, there are no nodes to form a loop back to the head, so return `false`.
+</Accordion>
+
+<Accordion title="Hint 2: Single Traversal From Head">
+Start a pointer `curr` at `head.next`. Advance `curr = curr.next` while `curr != null` and `curr != head`.
+</Accordion>
+
+<Accordion title="Hint 3: Detecting Arbitrary Cycles Too">
+If a list could contain a cycle that does not return to `head` (a rho-shaped list), a simple `curr != head` check could loop forever. Using Floyd's slow and fast pointers first ensures termination in `O(n)` time and `O(1)` space, and you can verify whether `curr == head`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Find missing number in array (1 to n)"
+description: "Find the single missing integer in an array containing n - 1 distinct numbers from 1 to n."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 242
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array `nums` of length `n - 1` containing distinct integers taken from the range `1` to `n` inclusive. Because one number is missing, find and return that **missing number**.
+
+Aim for an `O(n)` time and `O(1)` extra space solution.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 4, 5], n = 5
+Output: 3
+Explanation: Numbers from 1 to 5 are [1, 2, 3, 4, 5]. Only 3 is missing.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 3, 1, 5], n = 5
+Output: 4
+```
+
+**Constraints:**
+- `2 <= n <= 10^5`
+- `nums.length == n - 1`
+- `1 <= nums[i] <= n`
+- All elements in `nums` are distinct.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Gauss Sum Formula">
+The sum of all integers from `1` to `n` is `n * (n + 1) / 2`. Subtracting the sum of elements in `nums` directly reveals the missing integer (use `long` to prevent 32-bit integer overflow when `n` is large).
+</Accordion>
+
+<Accordion title="Hint 2: XOR Trick (Overflow-Free)">
+Recall that `x ^ x = 0` and `x ^ 0 = x`. If you XOR all integers from `1` to `n` together with all elements of `nums`, every present number cancels out in pairs.
+</Accordion>
+
+<Accordion title="Hint 3: Single Pass XOR">
+Initialize `xor = n`, and for `i` from `0` to `n - 2`, update `xor ^= (i + 1) ^ nums[i]`. The final value of `xor` is the missing number in `O(n)` time and `O(1)` space with zero risk of overflow.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

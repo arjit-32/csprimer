@@ -1,0 +1,74 @@
+---
+title: "Tower of Hanoi"
+description: "Solve the classic Tower of Hanoi puzzle by moving n disks between three rods recursively."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 470
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` disks of distinct sizes stacked in increasing order of size (largest at the bottom, smallest at the top) on a source rod `A`, along with an auxiliary rod `B` and a destination rod `C`.
+
+Move all `n` disks from rod `A` to rod `C` following these rules:
+1. Only one disk may be moved at a time.
+2. Only the top disk of any rod may be moved.
+3. No larger disk may ever be placed on top of a smaller disk.
+
+Print each move and return the total number of moves required.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 2, source = 'A', auxiliary = 'B', destination = 'C'
+Output:
+Move disk 1 from A to B
+Move disk 2 from A to C
+Move disk 1 from B to C
+Total moves = 3
+Explanation: Move the top disk out of the way, move the bottom disk to C, then move the top disk onto C.
+```
+
+### Example 2
+
+```text
+Input:  n = 1, source = 'A', auxiliary = 'B', destination = 'C'
+Output:
+Move disk 1 from A to C
+Total moves = 1
+```
+
+**Constraints:**
+- `1 <= n <= 20`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Break Down into Subproblems">
+To move `n` disks from `src` to `dest` using `aux`, first move the top `n - 1` disks from `src` to `aux` (using `dest` as helper).
+</Accordion>
+
+<Accordion title="Hint 2: Recursive Steps">
+After moving the `n - 1` smaller disks to `aux`, move disk `n` directly from `src` to `dest`, then recursively move the `n - 1` disks from `aux` to `dest` (using `src` as helper).
+</Accordion>
+
+<Accordion title="Hint 3: Move Count Formula">
+The recurrence `T(n) = 2 * T(n - 1) + 1` with `T(1) = 1` solves to `2^n - 1` total moves and `O(2^n)` time, with `O(n)` recursion stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Determine whether s3 can be formed by interleaving the characters 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 162
 leetcode_url: https://leetcode.com/problems/interleaving-string/
 draft: false
 featured: false
@@ -53,15 +54,15 @@ Explanation: Notice how it is impossible to interleave s2 with any other string 
 
 ## Hints
 
-<Accordion title="Hint 1 — Length Check and State Definition">
+<Accordion title="Hint 1: Length Check and State Definition">
 First verify that `s1.length + s2.length == s3.length`. If not, return `false` immediately. Think of the state `(i, j)` representing whether the prefix `s1[0..i-1]` and `s2[0..j-1]` can form `s3[0..i+j-1]`.
 </Accordion>
 
-<Accordion title="Hint 2 — DP Transition">
+<Accordion title="Hint 2: DP Transition">
 At state `(i, j)`, the last character `s3[i + j - 1]` must match either `s1[i - 1]` (if `i > 0` and `dp[i - 1][j]` is true) or `s2[j - 1]` (if `j > 0` and `dp[i][j - 1]` is true).
 </Accordion>
 
-<Accordion title="Hint 3 — Space Optimization">
+<Accordion title="Hint 3: Space Optimization">
 Since `dp[i][j]` only depends on `dp[i - 1][j]` and `dp[i][j - 1]`, you can optimize the 2D table down to a 1D boolean array of size `s2.length + 1` in `O(n * m)` time and `O(min(n, m))` space.
 </Accordion>
 

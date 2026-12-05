@@ -1,0 +1,66 @@
+---
+title: "Rotate linked list by k positions"
+description: "Rotate a singly linked list to the right by k places by connecting the tail to the head and breaking at the new tail."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 397
+leetcode_url: https://leetcode.com/problems/rotate-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, rotate the list to the right by `k` places and return the new head.
+
+Notice that `k` can be larger than the length of the linked list, so rotating by a multiple of the list's length brings it back to the original order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4, 5], k = 2
+Output: [4, 5, 1, 2, 3]
+Explanation: Rotating right by 2 moves the last 2 nodes [4, 5] to the front.
+```
+
+### Example 2
+
+```text
+Input:  head = [0, 1, 2], k = 4
+Output: [2, 0, 1]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 500`
+- `-100 <= Node.val <= 100`
+- `0 <= k <= 2 * 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Compute Length and Reduce k">
+Handle edge cases (`head == null || head.next == null || k == 0`). Traverse to the tail to find the length `n` of the list, and compute `k = k % n`. If `k == 0`, return `head`.
+</Accordion>
+
+<Accordion title="Hint 2: Form a Temporary Ring">
+Connect the last node `tail` back to `head` (`tail.next = head`), turning the list into a circular ring.
+</Accordion>
+
+<Accordion title="Hint 3: Break at the New Tail">
+The new tail is located at index `n - k - 1` (i.e., `n - k` steps from `tail`). Move to `newTail`, set `newHead = newTail.next`, and break the circle with `newTail.next = null`. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

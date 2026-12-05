@@ -1,0 +1,67 @@
+---
+title: "Delete a node in BST — two children / inorder successor"
+description: "Delete a node with two children from a Binary Search Tree using its inorder successor."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 513
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and an integer `key`, delete the node with value `key` from the BST (handling the general case, especially when the target node has **two non-null children**) and return the root reference of the updated BST.
+
+When the deleted node has two children, replace its value with its **inorder successor** (the smallest node in its right subtree) and remove that inorder successor node from the right subtree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [5, 3, 6, 2, 4, null, 7], key = 3
+Output: [5, 4, 6, 2, null, null, 7]
+Explanation: Node 3 has two children (2 and 4). Its inorder successor is 4 (leftmost node in right subtree of 3). Replace 3 with 4 and delete the original 4.
+```
+
+### Example 2
+
+```text
+Input:  root = [5, 3, 8, 2, 4, 6, 9, null, null, null, null, null, 7], key = 5
+Output: [6, 3, 8, 2, 4, 7, 9]
+Explanation: The root 5 has two children. Its inorder successor is 6 (leftmost node of right subtree 8). Replace 5 with 6 and remove 6 from the right subtree (promoting 7).
+```
+
+**Constraints:**
+- The number of nodes in the tree is in the range `[0, 10^4]`
+- `-10^5 <= Node.val <= 10^5`
+- All values in the BST are unique
+- `-10^5 <= key <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Find the inorder successor of a node with two children">
+The inorder successor of `node` is the minimum value in `node.right`, found by starting at `succ = node.right` and walking `while (succ.left != null) succ = succ.left;`.
+</Accordion>
+
+<Accordion title="Hint 2: Why deleting the inorder successor is always simpler">
+Because `succ` is the leftmost node in `node.right`, `succ.left` is guaranteed to be `null`! So `succ` itself has at most one child (`succ.right`), reducing the deletion of `succ` to the 0-child or 1-child case.
+</Accordion>
+
+<Accordion title="Hint 3: Copy value and recurse on the right subtree">
+Set `node.val = succ.val`, and then update `node.right = deleteNode(node.right, succ.val)`. Return `node` at the end.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

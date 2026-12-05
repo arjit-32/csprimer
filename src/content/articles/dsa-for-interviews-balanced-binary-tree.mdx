@@ -4,7 +4,8 @@ description: "Given a binary tree, determine if it is height-balanced so that no
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 94
 leetcode_url: https://leetcode.com/problems/balanced-binary-tree/
 draft: false
 featured: false
@@ -51,15 +52,15 @@ Output: true
 
 ## Hints
 
-<Accordion title="Hint 1 — Top-Down vs Bottom-Up">
+<Accordion title="Hint 1: Top-Down vs Bottom-Up">
 A naive top-down check computes the height of every node's left and right subtrees repeatedly, taking `O(n^2)` time in the worst case. Can you check balance and compute height in a single pass?
 </Accordion>
 
-<Accordion title="Hint 2 — Sentinel Value for Imbalance">
+<Accordion title="Hint 2: Sentinel Value for Imbalance">
 Use a bottom-up post-order DFS that returns the height of the subtree if it is balanced, or `-1` as a sentinel value if an imbalance is detected anywhere inside it.
 </Accordion>
 
-<Accordion title="Hint 3 — Short-Circuiting Early">
+<Accordion title="Hint 3: Short-Circuiting Early">
 In the DFS helper, if `left == -1`, `right == -1`, or `abs(left - right) > 1`, immediately return `-1`. Otherwise return `1 + max(left, right)`. The tree is balanced iff the root call does not return `-1`.
 </Accordion>
 

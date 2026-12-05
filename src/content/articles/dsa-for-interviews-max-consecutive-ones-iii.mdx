@@ -4,7 +4,8 @@ description: "Find the maximum number of consecutive 1s in a binary array if you
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 41
 leetcode_url: https://leetcode.com/problems/max-consecutive-ones-iii/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Bolded numbers were flipped from 0 to 1. The longest subarray is underlined.
 
 ## Hints
 
-<Accordion title="Hint 1 — Rephrase as a Window Constraint">
+<Accordion title="Hint 1: Rephrase as a Window Constraint">
 Flipping at most `k` zeroes to ones is equivalent to finding the longest contiguous subarray that contains at most `k` zeroes.
 </Accordion>
 
-<Accordion title="Hint 2 — Variable-Size Sliding Window">
+<Accordion title="Hint 2: Variable-Size Sliding Window">
 Expand `right` across `nums` and increment `zeroCount` whenever `nums[right] == 0`. While `zeroCount > k`, increment `left` and decrement `zeroCount` when `nums[left] == 0`.
 </Accordion>
 
-<Accordion title="Hint 3 — Constant-Width Optimization">
+<Accordion title="Hint 3: Constant-Width Optimization">
 Every time the window is valid (`zeroCount <= k`), update `maxLen = Math.max(maxLen, right - left + 1)`. You can also maintain a non-shrinking window by advancing `left` at most once per step when `zeroCount > k`.
 </Accordion>
 

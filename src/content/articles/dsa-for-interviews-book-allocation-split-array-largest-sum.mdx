@@ -4,7 +4,8 @@ description: "Partition an array into k contiguous subarrays so that the largest
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 71
 leetcode_url: https://leetcode.com/problems/split-array-largest-sum/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Output: 9
 
 ## Hints
 
-<Accordion title="Hint 1 — Flip the Question into a Decision Problem">
+<Accordion title="Hint 1: Flip the Question into a Decision Problem">
 Instead of directly optimizing the split, ask: given a maximum allowed subarray sum `limit`, can we partition `nums` into at most `k` contiguous subarrays?
 </Accordion>
 
-<Accordion title="Hint 2 — Greedy Partitioning">
+<Accordion title="Hint 2: Greedy Partitioning">
 Scan left to right accumulating a running sum. Whenever adding `nums[i]` would exceed `limit`, start a new subarray and increment the subarray count.
 </Accordion>
 
-<Accordion title="Hint 3 — Binary Search Bounds">
+<Accordion title="Hint 3: Binary Search Bounds">
 The minimum possible answer is `max(nums)` and the maximum is `sum(nums)`. Binary search this range to locate the smallest `limit` that needs at most `k` subarrays.
 </Accordion>
 

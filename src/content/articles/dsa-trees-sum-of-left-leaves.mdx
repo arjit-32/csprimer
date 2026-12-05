@@ -1,0 +1,72 @@
+---
+title: "Sum of left leaves"
+description: "Compute the sum of all leaf nodes that are left children of their parent in a binary tree."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 496
+leetcode_url: https://leetcode.com/problems/sum-of-left-leaves/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **sum of all left leaves**.
+
+A **leaf** is a node with no children. A **left leaf** is a leaf that is the left child of another node.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+
+Output: 24
+Explanation: There are two left leaves in the binary tree, with values 9 and 15 respectively. Their sum is 9 + 15 = 24.
+```
+
+### Example 2
+
+```text
+Input:  root = [1]
+Output: 0
+Explanation: The root has no parent, so it is not a left leaf.
+```
+
+**Constraints:**
+- `1 <= Number of nodes <= 1000`
+- `-1000 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track Whether a Node is a Left Child">
+A node alone does not know if it is a left child or right child. Either pass a boolean flag `isLeft` in your DFS helper `dfs(node, isLeft)`, or inspect `node.left` from the parent `node`.
+</Accordion>
+
+<Accordion title="Hint 2: Check Parent's Left Child Directly">
+From `node`, if `node.left != null` and `node.left.left == null && node.left.right == null`, add `node.left.val` directly; otherwise recurse into `node.left`. Always recurse into `node.right` as well (since a right subtree can contain left leaves, like `15` in Example 1).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Every node is visited once, giving `O(n)` time complexity and `O(h)` space on the recursion stack.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

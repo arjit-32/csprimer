@@ -4,7 +4,8 @@ description: "Compute the minimum time required for a signal sent from node k to
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 141
 leetcode_url: https://leetcode.com/problems/network-delay-time/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Single-Source Shortest Paths">
+<Accordion title="Hint 1: Single-Source Shortest Paths">
 Because signal propagation happens simultaneously along outgoing edges, the earliest time a node receives the signal equals the shortest-path distance from `k` to that node.
 </Accordion>
 
-<Accordion title="Hint 2 — Dijkstra's Algorithm">
+<Accordion title="Hint 2: Dijkstra's Algorithm">
 Since all edge weights `w_i` are non-negative, Dijkstra's algorithm with a min-heap (priority queue) efficiently computes shortest paths from `k` to every reachable node.
 </Accordion>
 
-<Accordion title="Hint 3 — Aggregating the Answer">
+<Accordion title="Hint 3: Aggregating the Answer">
 If fewer than `n` nodes are settled, return `-1`. Otherwise, the answer is the maximum shortest-path distance among all `n` nodes.
 </Accordion>
 

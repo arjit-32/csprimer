@@ -4,7 +4,8 @@ description: "Maximize the total amount robbed from a row of houses without robb
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 148
 leetcode_url: https://leetcode.com/problems/house-robber/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Explanation: Collect from houses 0 (2), 2 (9), and 4 (1) for a total of 12.
 
 ## Hints
 
-<Accordion title="Hint 1 — Binary Choice at Each House">
+<Accordion title="Hint 1: Binary Choice at Each House">
 At house `i`, you have two options: skip house `i` (keeping the best total up to `i - 1`) or rob house `i` (adding `nums[i]` to the best total up to `i - 2`).
 </Accordion>
 
-<Accordion title="Hint 2 — Recurrence">
+<Accordion title="Hint 2: Recurrence">
 Let `dp[i]` be the maximum loot using houses `0..i`. Then `dp[i] = max(dp[i - 1], dp[i - 2] + nums[i])`.
 </Accordion>
 
-<Accordion title="Hint 3 — Rolling Variables">
+<Accordion title="Hint 3: Rolling Variables">
 Maintain just two variables `prev2` and `prev1` while scanning left to right to achieve `O(n)` time and `O(1)` auxiliary space.
 </Accordion>
 

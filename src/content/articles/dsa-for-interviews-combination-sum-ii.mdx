@@ -4,7 +4,8 @@ description: "Find all unique combinations of candidates that sum to target wher
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 120
 leetcode_url: https://leetcode.com/problems/combination-sum-ii/
 draft: false
 featured: false
@@ -46,16 +47,16 @@ Output: [[1, 2, 2], [5]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Sort and Advance Index">
+<Accordion title="Hint 1: Sort and Advance Index">
 Sort `candidates` so duplicate values are adjacent. Because each index can be used at most once, recurse with `i + 1` after choosing `candidates[i]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Deduplicate Within Each Recursion Level">
+<Accordion title="Hint 2: Deduplicate Within Each Recursion Level">
 Inside your loop from `start` to `candidates.length - 1`, skip `candidates[i]` whenever `i > start && candidates[i] == candidates[i - 1]`. This guarantees that duplicate values can still be used together in deeper calls (like `[1, 1, 6]`), while preventing identical branches at the same level.
 </Accordion>
 
-<Accordion title="Hint 3 — Early Pruning">
-Because `candidates` is sorted, if `candidates[i] > remaining`, break immediately out of the loop—no later element can contribute to a valid sum.
+<Accordion title="Hint 3: Early Pruning">
+Because `candidates` is sorted, if `candidates[i] > remaining`, break immediately out of the loop - no later element can contribute to a valid sum.
 </Accordion>
 
 ---

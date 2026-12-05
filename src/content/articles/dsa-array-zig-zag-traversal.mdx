@@ -1,0 +1,63 @@
+---
+title: "Zig-zag traversal"
+description: "Traverse all elements of a 2D matrix diagonally in alternating up-right and down-left zig-zag order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 262
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, return an array of all elements in **diagonal zig-zag order**, starting from `matrix[0][0]` moving up-right, then reversing direction to move down-left along the next diagonal, and alternating direction for every subsequent diagonal.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 2, 4, 7, 5, 3, 6, 8, 9]
+Explanation: Diagonals alternate direction: [1], [2, 4], [7, 5, 3], [6, 8], [9].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2], [3, 4]]
+Output: [1, 2, 3, 4]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `1 <= m * n <= 10^5`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Diagonal Sum Invariant">
+Every cell `(r, c)` on the same anti-diagonal shares the same index sum `d = r + c`, where `d` ranges from `0` to `m + n - 2`.
+</Accordion>
+
+<Accordion title="Hint 2: Direction Flip on Parity or Boundary">
+You can simulate movement directly with `(r, c)` and a `dir` flag (`+1` for up-right, `-1` for down-left). When stepping out of bounds, handle the edge carefully: moving up-right hits either the right border (`c == n - 1`, so move down `r++`) or top border (`r == 0`, so move right `c++`).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Simulating the walk directly visits each cell once in `O(m * n)` time and `O(1)` extra space (excluding the output array).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

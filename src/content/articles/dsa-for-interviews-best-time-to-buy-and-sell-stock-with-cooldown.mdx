@@ -4,7 +4,8 @@ description: "Maximize stock trading profit when selling a share enforces a mand
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 154
 leetcode_url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/
 draft: false
 featured: false
@@ -45,18 +46,18 @@ Output: 0
 
 ## Hints
 
-<Accordion title="Hint 1 — Finite State Machine DP">
+<Accordion title="Hint 1: Finite State Machine DP">
 At the end of each day, your portfolio is in one of three states: `hold` (currently holding a share), `sold` (just sold today, entering cooldown tomorrow), or `rest` (not holding a share and free to buy tomorrow).
 </Accordion>
 
-<Accordion title="Hint 2 — State Transitions">
+<Accordion title="Hint 2: State Transitions">
 On day `i` with price `p = prices[i]`:
 - `nextHold = max(hold, rest - p)`
 - `nextSold = hold + p`
 - `nextRest = max(rest, sold)`
 </Accordion>
 
-<Accordion title="Hint 3 — Initial Values and Final Answer">
+<Accordion title="Hint 3: Initial Values and Final Answer">
 Initialize `hold = -prices[0]`, `sold = 0`, and `rest = 0` (or `hold = -INF`, `sold = 0`, `rest = 0` before day 0). After processing all days, return `max(sold, rest)`.
 </Accordion>
 

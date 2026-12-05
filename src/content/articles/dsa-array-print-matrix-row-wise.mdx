@@ -1,0 +1,62 @@
+---
+title: "Print matrix row-wise"
+description: "Traverse a 2D matrix row by row from left to right and return its elements in order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 245
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a 2D integer matrix `matrix` of dimensions `m x n`, traverse it in **row-major order** (from top row to bottom row, and within each row from left column to right column) and print or return all elements in a single list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Explanation: Row 0 gives [1, 2, 3], Row 1 gives [4, 5, 6], and Row 2 gives [7, 8, 9].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[10, 20], [30, 40]]
+Output: [10, 20, 30, 40]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Loop Ordering">
+To visit elements row by row, the outer loop should control the row index `r` from `0` to `m - 1`, and the inner loop should control the column index `c` from `0` to `n - 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Accessing Elements">
+At each step of the inner loop, access `matrix[r][c]` and append it to the output list or print it directly.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Since every cell is visited exactly once, the time complexity is `O(m * n)` and extra space (excluding output) is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

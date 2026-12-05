@@ -4,7 +4,8 @@ description: "Count the number of connected islands of 1s surrounded by water 0s
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 126
 leetcode_url: https://leetcode.com/problems/number-of-islands/
 draft: false
 featured: false
@@ -55,15 +56,15 @@ Output: 3
 
 ## Hints
 
-<Accordion title="Hint 1 — Flood Fill Each Unvisited Land Cell">
+<Accordion title="Hint 1: Flood Fill Each Unvisited Land Cell">
 Iterate through every cell `(r, c)`. Whenever you encounter `'1'`, increment your island counter and immediately flood-fill the entire connected component so none of its cells are counted again.
 </Accordion>
 
-<Accordion title="Hint 2 — Mark Visited Cells">
+<Accordion title="Hint 2: Mark Visited Cells">
 You can either maintain a `visited` boolean grid or overwrite visited `'1'` cells with `'0'` directly inside `grid` during DFS or BFS. If using BFS, mark a cell as visited when enqueueing it to avoid duplicate queue entries.
 </Accordion>
 
-<Accordion title="Hint 3 — Complexity and Stack Depth">
+<Accordion title="Hint 3: Complexity and Stack Depth">
 Each cell is visited at most a constant number of times, giving `O(m * n)` time. Iterative BFS avoids recursion stack overflow on large grids (`300 x 300` snake-shaped islands), using `O(min(m, n))` to `O(m * n)` space.
 </Accordion>
 

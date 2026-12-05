@@ -1,0 +1,65 @@
+---
+title: "Permutation in string"
+description: "Determine whether one string contains a contiguous substring that is a permutation of another string."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 366
+leetcode_url: https://leetcode.com/problems/permutation-in-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s1` and `s2`, return `true` if `s2` contains a **permutation** of `s1`, or `false` otherwise.
+
+In other words, return `true` if one of `s1`'s permutations is a contiguous substring of `s2`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s1 = "ab", s2 = "eidbaooo"
+Output: true
+Explanation: s2 contains "ba", which is a permutation of "ab".
+```
+
+### Example 2
+
+```text
+Input:  s1 = "ab", s2 = "eidboaoo"
+Output: false
+```
+
+**Constraints:**
+- `1 <= s1.length(), s2.length() <= 10^4`
+- `s1` and `s2` consist of lowercase English letters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Fixed-size sliding window">
+Any permutation of `s1` has the exact same length `n = s1.length()` and the exact same character frequencies as `s1`. Slide a window of fixed size `n` across `s2`.
+</Accordion>
+
+<Accordion title="Hint 2: Compare two 26-element frequency arrays">
+Maintain `count1[26]` for `s1` and `count2[26]` for the current window of length `n` in `s2`. As the window slides right by one character, increment the incoming character and decrement the outgoing character.
+</Accordion>
+
+<Accordion title="Hint 3: Optimize comparison with a matches counter">
+Comparing 26 entries takes `O(26)` per step, which is already `O(m)` overall. To make it even cleaner, track `matches` (how many of the 26 letters currently have `count1[i] == count2[i]`) and return `true` as soon as `matches == 26`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

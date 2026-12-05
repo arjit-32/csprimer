@@ -1,0 +1,64 @@
+---
+title: "Next Smaller Element"
+description: "Find the first strictly smaller element to the right for every element in an array."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 421
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, find the Next Smaller Element (NSE) for each element in the array. For each index `i`, the Next Smaller Element is the first element `nums[j]` with `j > i` such that `nums[j] < nums[i]`.
+
+If there is no smaller element to the right of `nums[i]`, set its answer to `-1`. Return the resulting array of length `n`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 8, 5, 2, 25]
+Output: [2, 5, 2, -1, -1]
+Explanation: For 4 the first smaller to the right is 2; for 8 it is 5; for 5 it is 2; 2 and 25 have none.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3, 4]
+Output: [-1, -1, -1, -1]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Mirror of Next Greater Element">
+Just like Next Greater Element, you can avoid `O(n^2)` scanning by discarding elements on the right that are greater than or equal to the current element, because they can never be the first smaller element for anything further left.
+</Accordion>
+
+<Accordion title="Hint 2: Monotonic Increasing Stack">
+Scan from right to left and keep a stack whose values increase from bottom to top. For `nums[i]`, pop elements while `stack.peek() >= nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Read the Top and Push">
+The top of the stack (if non-empty) is the Next Smaller Element for `nums[i]`; otherwise the answer is `-1`. Push `nums[i]` onto the stack afterward for `O(n)` total time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

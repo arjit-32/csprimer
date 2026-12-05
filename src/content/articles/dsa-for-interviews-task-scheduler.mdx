@@ -4,7 +4,8 @@ description: "Given a list of CPU tasks and a cooldown interval n, find the mini
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 110
 leetcode_url: https://leetcode.com/problems/task-scheduler/
 draft: false
 featured: false
@@ -55,16 +56,16 @@ Explanation: A possible sequence is: A -> B -> idle -> idle -> A -> B -> idle ->
 
 ## Hints
 
-<Accordion title="Hint 1 — Prioritize Most Frequent Remaining Tasks">
+<Accordion title="Hint 1: Prioritize Most Frequent Remaining Tasks">
 Always scheduling the available task with the highest remaining count minimizes forced idle slots at the end. You can simulate this with a max-heap of counts plus a cooldown queue storing `[remainingCount, readyTime]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Frame-Based Counting Formula">
+<Accordion title="Hint 2: Frame-Based Counting Formula">
 Suppose the highest task frequency is `maxFreq`, and `countMax` distinct tasks appear `maxFreq` times. Arrange the `maxFreq - 1` occurrences of the most frequent task as frame anchors spaced `n + 1` intervals apart, then append the `countMax` final occurrences at the end.
 </Accordion>
 
-<Accordion title="Hint 3 — Handle Overflow Beyond Idle Slots">
-The frame length formula gives `(maxFreq - 1) * (n + 1) + countMax`. However, if there are enough distinct tasks to fill every idle slot and more, no idle time is needed—so the answer is `max(tasks.length, (maxFreq - 1) * (n + 1) + countMax)`.
+<Accordion title="Hint 3: Handle Overflow Beyond Idle Slots">
+The frame length formula gives `(maxFreq - 1) * (n + 1) + countMax`. However, if there are enough distinct tasks to fill every idle slot and more, no idle time is needed - so the answer is `max(tasks.length, (maxFreq - 1) * (n + 1) + countMax)`.
 </Accordion>
 
 ---

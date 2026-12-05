@@ -4,7 +4,8 @@ description: "Find the length of the longest contiguous substring that contains 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 38
 leetcode_url: https://leetcode.com/problems/longest-substring-without-repeating-characters/
 draft: false
 featured: false
@@ -51,15 +52,15 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 
 ## Hints
 
-<Accordion title="Hint 1 — Sliding Window Invariant">
+<Accordion title="Hint 1: Sliding Window Invariant">
 Maintain a sliding window `[left, right]` that always contains unique characters. Expand `right` one character at a time.
 </Accordion>
 
-<Accordion title="Hint 2 — Shrinking on Duplicates">
+<Accordion title="Hint 2: Shrinking on Duplicates">
 When `s.charAt(right)` is already in the current window, shrink `left` until the duplicate is removed, or jump `left` directly past the previous occurrence.
 </Accordion>
 
-<Accordion title="Hint 3 — Direct Index Jump">
+<Accordion title="Hint 3: Direct Index Jump">
 Store each character's latest seen index in an `int[128]` array (initialized to `-1`) or hash map. When visiting `right`, set `left = Math.max(left, lastSeen[c] + 1)` so `left` never moves backward, then update `lastSeen[c] = right` and `maxLen = Math.max(maxLen, right - left + 1)`.
 </Accordion>
 

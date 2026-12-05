@@ -4,7 +4,8 @@ description: "Find the contiguous subarray within an integer array that has the 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 25
 leetcode_url: https://leetcode.com/problems/maximum-subarray/
 draft: false
 featured: false
@@ -52,15 +53,15 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
 ## Hints
 
-<Accordion title="Hint 1 — Extending vs. Starting Fresh">
+<Accordion title="Hint 1: Extending vs. Starting Fresh">
 At each index `i`, decide whether it is better to extend the best subarray ending at `i - 1` or start a new subarray at `nums[i]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Kadane's State Transition">
+<Accordion title="Hint 2: Kadane's State Transition">
 Track `currentSum = Math.max(nums[i], currentSum + nums[i])` and update `maxSum = Math.max(maxSum, currentSum)` as you scan from left to right.
 </Accordion>
 
-<Accordion title="Hint 3 — All-Negative Arrays">
+<Accordion title="Hint 3: All-Negative Arrays">
 Initialize both `currentSum` and `maxSum` to `nums[0]` (instead of `0`) so the algorithm still returns the largest single element when all numbers are negative.
 </Accordion>
 

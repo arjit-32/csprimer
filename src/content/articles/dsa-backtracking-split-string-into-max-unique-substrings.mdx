@@ -1,0 +1,66 @@
+---
+title: "Split string into max unique substrings"
+description: "Find the maximum number of unique non-empty substrings into which a given string can be split."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 632
+leetcode_url: https://leetcode.com/problems/split-a-string-into-the-max-number-of-unique-substrings/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, return the maximum number of unique substrings that the given string can be split into.
+
+You can split string `s` into any list of non-empty substrings, where the concatenation of the substrings forms the original string. However, you must split the substrings such that all of them are unique.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "ababccc"
+Output: 5
+Explanation: One optimal split is ['a', 'b', 'ab', 'c', 'cc'], yielding 5 unique substrings.
+```
+
+### Example 2
+
+```text
+Input:  s = "aba"
+Output: 2
+Explanation: Splitting into ['a', 'ba'] or ['ab', 'a'] gives 2 unique substrings, whereas ['a', 'b', 'a'] repeats 'a'.
+```
+
+**Constraints:**
+- `1 <= s.length <= 16`
+- `s` contains only lower case English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Backtrack with a HashSet">
+Maintain a `HashSet<String>` of substrings already chosen in the current split and a starting index `start`.
+</Accordion>
+
+<Accordion title="Hint 2: Try every valid split point">
+From `start`, iterate `end` from `start + 1` to `s.length()`. Let `sub = s.substring(start, end)`. If `!seen.contains(sub)`, insert `sub` into `seen`, recurse from `end`, and remove `sub` afterward.
+</Accordion>
+
+<Accordion title="Hint 3: Prune with upper bound">
+Even if every remaining character became its own single-character substring, the current branch can produce at most `seen.size() + (s.length() - start)` substrings. If this is `<= bestMax`, prune the branch immediately.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

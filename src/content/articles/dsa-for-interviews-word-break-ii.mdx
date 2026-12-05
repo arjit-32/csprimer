@@ -4,7 +4,8 @@ description: "Return all possible sentences formed by inserting spaces into stri
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 170
 leetcode_url: https://leetcode.com/problems/word-break-ii/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Explanation: Note that you are allowed to reuse a dictionary word.
 
 ## Hints
 
-<Accordion title="Hint 1 — Backtracking on Suffixes">
+<Accordion title="Hint 1: Backtracking on Suffixes">
 Put `wordDict` into a `HashSet` for `O(1)` lookups. Recursively try splitting at every index `end` from `start + 1` to `s.length()`: if `s.substring(start, end)` is in the dictionary, recursively solve for `end` and prepend the matched word.
 </Accordion>
 
-<Accordion title="Hint 2 — Memoization to Avoid Recomputing Suffixes">
+<Accordion title="Hint 2: Memoization to Avoid Recomputing Suffixes">
 Many paths may arrive at the same starting index `start`. Cache a map `memo[start]` storing the list of all valid sentences for the suffix `s[start..]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Base Case and Pruning">
+<Accordion title="Hint 3: Base Case and Pruning">
 When `start == s.length()`, return a list containing an empty string `""` (so callers know a complete valid segmentation ended cleanly). You can also run a quick `O(n^2)` Word Break I DP check beforehand to skip impossible inputs or prune dead-end indices.
 </Accordion>
 

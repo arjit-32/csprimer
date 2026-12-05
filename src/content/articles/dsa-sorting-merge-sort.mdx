@@ -1,0 +1,64 @@
+---
+title: "Merge Sort"
+description: "Sort an integer array in ascending order using the divide-and-conquer Merge Sort algorithm."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 315
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, sort the array in non-decreasing order using the Merge Sort algorithm and return the sorted array.
+
+Recursively split the array into two halves, sort each half, and merge the two sorted halves into a single sorted sequence.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [38, 27, 43, 3, 9, 82, 10]
+Output: [3, 9, 10, 27, 38, 43, 82]
+Explanation: The array is repeatedly halved into single-element subarrays and merged back in sorted order.
+```
+
+### Example 2
+
+```text
+Input:  nums = [5, -2, 5, 1]
+Output: [-2, 1, 5, 5]
+```
+
+**Constraints:**
+- `0 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case and Midpoint">
+When `left >= right`, the subarray has at most one element and is already sorted. Compute `mid = left + (right - left) / 2` to avoid integer overflow.
+</Accordion>
+
+<Accordion title="Hint 2: Merging Two Sorted Halves">
+Use a temporary buffer to merge `nums[left..mid]` and `nums[mid+1..right]` in linear time. Prefer `<=` when comparing `leftVal <= rightVal` to keep the sort stable.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Merge Sort guarantees `O(n log n)` time in best, average, and worst cases, using `O(n)` auxiliary space for the temporary merge array.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

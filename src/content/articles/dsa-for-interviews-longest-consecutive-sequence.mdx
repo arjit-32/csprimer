@@ -4,7 +4,8 @@ description: "Given an unsorted array of integers nums, return the length of the
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 9
 leetcode_url: https://leetcode.com/problems/longest-consecutive-sequence/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: 9
 
 ## Hints
 
-<Accordion title="Hint 1 — Fast Membership Lookup">
+<Accordion title="Hint 1: Fast Membership Lookup">
 Insert all numbers into a `HashSet` so you can check whether `x + 1` or `x - 1` exists in `O(1)` average time.
 </Accordion>
 
-<Accordion title="Hint 2 — Only Start From Sequence Beginnings">
+<Accordion title="Hint 2: Only Start From Sequence Beginnings">
 To avoid `O(n^2)` repeated walks, only expand forward (`x + 1, x + 2, ...`) when `x - 1` is **not** in the set.
 </Accordion>
 
-<Accordion title="Hint 3 — Why It Is O(n)">
+<Accordion title="Hint 3: Why It Is O(n)">
 Because each element belongs to at most one consecutive streak and only the smallest element of each streak triggers the inner `while` loop, every element is visited at most twice.
 </Accordion>
 

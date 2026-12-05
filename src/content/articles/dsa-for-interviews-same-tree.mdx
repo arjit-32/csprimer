@@ -4,7 +4,8 @@ description: "Given the roots of two binary trees, determine whether they are st
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 95
 leetcode_url: https://leetcode.com/problems/same-tree/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Output: false
 
 ## Hints
 
-<Accordion title="Hint 1 — Handle Null Base Cases First">
+<Accordion title="Hint 1: Handle Null Base Cases First">
 Compare `p` and `q` simultaneously. If both are `null`, they match (`true`). If only one is `null`, their structures differ (`false`).
 </Accordion>
 
-<Accordion title="Hint 2 — Compare Values and Recurse">
+<Accordion title="Hint 2: Compare Values and Recurse">
 When both nodes are non-null, check `p.val == q.val` and recursively verify that `isSameTree(p.left, q.left)` and `isSameTree(p.right, q.right)` both return `true`.
 </Accordion>
 
-<Accordion title="Hint 3 — Iterative Queue Alternative">
+<Accordion title="Hint 3: Iterative Queue Alternative">
 You can also push pairs `(p, q)` into a queue (or stack) and process them iteratively, checking null mismatches and value equality at each step in `O(n)` time.
 </Accordion>
 

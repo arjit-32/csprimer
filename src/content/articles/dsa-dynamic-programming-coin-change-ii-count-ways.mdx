@@ -1,0 +1,73 @@
+---
+title: "Coin Change II — count ways"
+description: "Count the number of unique coin combinations that sum up to a given amount using unlimited coins of each denomination."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 661
+leetcode_url: https://leetcode.com/problems/coin-change-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money.
+
+Return the number of **combinations** that make up that amount. If that amount of money cannot be made up by any combination of the coins, return `0`.
+
+You may assume that you have an infinite number of each kind of coin. Note that combinations like `[1, 2]` and `[2, 1]` are considered the same combination.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  amount = 5, coins = [1, 2, 5]
+Output: 4
+Explanation: There are four ways to make up the amount:
+5 = 5
+5 = 2 + 2 + 1
+5 = 2 + 1 + 1 + 1
+5 = 1 + 1 + 1 + 1 + 1
+```
+
+### Example 2
+
+```text
+Input:  amount = 3, coins = [2]
+Output: 0
+```
+
+**Constraints:**
+- `1 <= coins.length <= 300`
+- `1 <= coins[i] <= 5000`
+- All values of `coins` are unique
+- `0 <= amount <= 5000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Combinations vs Permutations">
+If you put the `amount` loop on the outside and `coins` loop on the inside, you count **permutations** (`1 + 2` and `2 + 1` counted separately). To count **combinations**, put the `coins` loop on the outside!
+</Accordion>
+
+<Accordion title="Hint 2: Unbounded Knapsack Ordering">
+Processing one coin type at a time guarantees that coins are only added in a fixed canonical order, preventing duplicate orderings of the same multiset of coins.
+</Accordion>
+
+<Accordion title="Hint 3: Forward Inner Loop">
+Initialize `dp[0] = 1`. For each `coin` in `coins`, iterate `a` **forward** from `coin` to `amount` and update `dp[a] += dp[a - coin]`. Forward iteration allows each coin to be reused multiple times.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,73 @@
+---
+title: "Rotten oranges"
+description: "Find the minimum number of minutes until all fresh oranges rot using multi-source Breadth-First Search."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 581
+leetcode_url: https://leetcode.com/problems/rotting-oranges/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `m x n` `grid` where each cell can have one of three values:
+- `0` representing an empty cell,
+- `1` representing a fresh orange, or
+- `2` representing a rotten orange.
+
+Every minute, any fresh orange that is 4-directionally adjacent to a rotten orange becomes rotten.
+
+Return the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return `-1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]
+Output: 4
+Explanation: Each minute, rotting spreads to 4-directionally adjacent fresh oranges; the bottom-right orange rots at minute 4.
+```
+
+### Example 2
+
+```text
+Input:  grid = [[2, 1, 1], [0, 1, 1], [1, 0, 1]]
+Output: -1
+Explanation: The orange in the bottom-left corner (row 2, col 0) is isolated and never rots.
+```
+
+**Constraints:**
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m, n <= 10`
+- `grid[i][j]` is `0`, `1`, or `2`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: All initially rotten oranges spread simultaneously">
+Instead of running a separate BFS from each rotten orange, enqueue all initially rotten cells `(r, c)` together at time `0` for a multi-source BFS.
+</Accordion>
+
+<Accordion title="Hint 2: Track remaining fresh oranges">
+Count `freshCount` during the initial grid scan. If `freshCount == 0` at the start, return `0` immediately.
+</Accordion>
+
+<Accordion title="Hint 3: Process BFS level by level">
+Each BFS layer represents one minute. Whenever a fresh neighbor becomes rotten, mark it `2`, decrement `freshCount`, and enqueue it. After BFS ends, return `minutes` if `freshCount == 0`, else `-1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

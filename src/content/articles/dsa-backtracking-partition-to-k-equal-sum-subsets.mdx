@@ -1,0 +1,66 @@
+---
+title: "Partition to K equal sum subsets"
+description: "Determine if an integer array can be partitioned into k non-empty subsets whose sums are all equal."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 639
+leetcode_url: https://leetcode.com/problems/partition-to-k-equal-sum-subsets/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, return `true` if it is possible to divide `nums` into `k` non-empty subsets whose sums are all equal, and `false` otherwise.
+
+Every element of `nums` must be used in exactly one subset.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 3, 2, 3, 5, 2, 1], k = 4
+Output: true
+Explanation: The array can be divided into 4 subsets with sum 5 each: (5), (1, 4), (2, 3), and (2, 3).
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3, 4], k = 3
+Output: false
+```
+
+**Constraints:**
+- `1 <= k <= nums.length <= 16`
+- `1 <= nums[i] <= 10^4`
+- The frequency of each element is in the range `[1, 4]`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Check basic divisibility first">
+Compute `totalSum`. If `totalSum % k != 0`, partitioning into `k` equal subsets is impossible. Let `target = totalSum / k`. Also, if any element exceeds `target`, return `false` immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Build subsets one at a time in descending order">
+Sort `nums` in descending order so larger numbers are placed first and dead branches fail faster. Fill one subset up to `target` using an index pointer and a `used` boolean array; once `currentSum == target`, recurse to build the remaining `k - 1` subsets starting from index `0`.
+</Accordion>
+
+<Accordion title="Hint 3: Prune duplicate states">
+If `nums[i]` fails to lead to a valid partition at the current step and `nums[i] == nums[i - 1]` with `nums[i - 1]` unused in this subset, skip `nums[i]`. Also, if placing the very first element of a new empty subset fails (`currentSum == 0`), there is no point trying later elements for that empty subset.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

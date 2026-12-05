@@ -1,0 +1,65 @@
+---
+title: "Count occurrences of an element"
+description: "Count how many times a target value appears in a sorted array in logarithmic time."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 299
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a sorted integer array `nums` (in non-decreasing order) and an integer `target`, return the total number of times `target` appears in `nums`.
+
+Your algorithm should run in `O(log n)` time.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 1, 2, 2, 2, 2, 3], target = 2
+Output: 4
+Explanation: The element 2 occurs at indices 2, 3, 4, and 5, for a total count of 4.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3, 4, 5], target = 6
+Output: 0
+```
+
+**Constraints:**
+- `0 <= nums.length <= 10^5`
+- `-10^9 <= nums[i], target <= 10^9`
+- `nums` is sorted in non-decreasing order
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Contiguous Block Property">
+Because `nums` is sorted, all occurrences of `target` form a single contiguous range `[first, last]`.
+</Accordion>
+
+<Accordion title="Hint 2: Two Binary Searches">
+Find `first = firstOccurrence(nums, target)`. If `first == -1`, return `0`. Otherwise find `last = lastOccurrence(nums, target)` and return `last - first + 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Running two binary searches takes `O(log n)` time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

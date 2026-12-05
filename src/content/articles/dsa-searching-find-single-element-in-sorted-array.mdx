@@ -1,0 +1,66 @@
+---
+title: "Find single element in sorted array"
+description: "Find the only element that appears once in a sorted array where every other element appears twice."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 308
+leetcode_url: https://leetcode.com/problems/single-element-in-a-sorted-array/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a sorted integer array `nums` consisting of only integers where every element appears **exactly twice**, except for one element which appears **exactly once**.
+
+Return the single element that appears only once. Your solution must run in `O(log n)` time and `O(1)` space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 1, 2, 3, 3, 4, 4, 8, 8]
+Output: 2
+Explanation: Every number except 2 appears twice in adjacent pairs.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 3, 7, 7, 10, 11, 11]
+Output: 10
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `0 <= nums[i] <= 10^5`
+- `nums.length` is always odd
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Index Parity Pattern">
+Before the single element, every pair starts at an **even** index and ends at an **odd** index (`(even, odd)`). After the single element, pairs shift to `(odd, even)`.
+</Accordion>
+
+<Accordion title="Hint 2: Force Mid to Even Index (or Use XOR)">
+Compare `nums[mid]` with `nums[mid ^ 1]`. Notice `mid ^ 1` gives `mid + 1` when `mid` is even and `mid - 1` when `mid` is odd.
+</Accordion>
+
+<Accordion title="Hint 3: Binary Search Shrink">
+If `nums[mid] == nums[mid ^ 1]`, the pair at `mid` follows the unshifted pattern, so the single element lies strictly to the right (`low = mid + 1`); otherwise set `high = mid` (looping while `low < high`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

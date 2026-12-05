@@ -1,22 +1,182 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 8,
-  "title": "#6 Hashing",
-  "image": "../../assets/images/thumbnails/dsa-hashing.webp",
-  "subtitle": "Unlock the power of hashing for efficient data retrieval.",
-  "description": "This series dives into the fundamentals and advanced concepts of hashing, exploring hash functions, collision resolution techniques, and their applications in solving real-world problems.",
+  "weight": 9,
+  "title": "Hashing",
+  "subtitle": "Hash maps and sets patterns",
+  "description": "Practice frequency counting, prefix sums and lookup patterns with hashing.",
   "category": "DSA",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-hashing.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Hashing",
+      "subheading": "Basics & Frequency Counting",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-hashing-introduction",
-          "title": "What is Hashing?"
+          "url": "dsa-hashing-count-frequency-of-elements-in-an-array",
+          "title": "Count frequency of elements in an array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-find-element-with-maximum-frequency",
+          "title": "Find element with maximum frequency",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-find-first-non-repeating-element",
+          "title": "Find first non-repeating element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-check-if-two-arrays-are-equal-same-elements-and-frequency",
+          "title": "Check if two arrays are equal — same elements and frequency",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Presence / Lookup Pattern",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-hashing-check-if-a-pair-with-given-sum-exists",
+          "title": "Check if a pair with given sum exists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-find-common-elements-in-two-arrays",
+          "title": "Find common elements in two arrays",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-find-intersection-of-two-arrays",
+          "title": "Find intersection of two arrays",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-check-if-subarray-with-zero-sum-exists",
+          "title": "Check if subarray with zero sum exists",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Prefix Sum + Hashing (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-hashing-count-subarrays-with-given-sum",
+          "title": "Count subarrays with given sum",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-longest-subarray-with-sum-k",
+          "title": "Longest subarray with sum = K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-subarray-with-equal-number-of-0s-and-1s",
+          "title": "Subarray with equal number of 0s and 1s",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-longest-consecutive-sequence",
+          "title": "Longest consecutive sequence",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "String Hashing Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-hashing-check-if-two-strings-are-anagrams",
+          "title": "Check if two strings are anagrams",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-group-anagrams",
+          "title": "Group anagrams",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-longest-substring-without-repeating-characters",
+          "title": "Longest substring without repeating characters",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-find-duplicate-characters-in-a-string",
+          "title": "Find duplicate characters in a string",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Hashing Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-hashing-majority-element-n-2",
+          "title": "Majority element (n/2)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-elements-appearing-more-than-n-3-times",
+          "title": "Elements appearing more than n/3 times",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-find-all-elements-that-appear-twice",
+          "title": "Find all elements that appear twice",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-two-sum-hash-map-version",
+          "title": "Two Sum — hash map version",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Hash Set Based Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-hashing-detect-cycle-in-an-array",
+          "title": "Detect cycle in an array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-check-if-array-is-subset-of-another-array",
+          "title": "Check if array is subset of another array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-hashing-remove-duplicates-from-unsorted-array",
+          "title": "Remove duplicates from unsorted array",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": [],
+  "ongoing": false,
+  "status": "planned"
 }

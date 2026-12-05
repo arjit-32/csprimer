@@ -1,0 +1,73 @@
+---
+title: "Count islands (basic version)"
+description: "Count the number of connected components of 1s (islands) surrounded by 0s (water) in a 2D grid."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 294
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` 2D binary grid `grid` where `1` represents land and `0` represents water, return the total number of islands.
+
+An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically (4-directionally). You may assume all four edges of the grid are surrounded by water.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [
+  [1,1,1,1,0],
+  [1,1,0,1,0],
+  [1,1,0,0,0],
+  [0,0,0,0,0]
+]
+Output: 1
+```
+
+### Example 2
+
+```text
+Input:  grid = [
+  [1,1,0,0,0],
+  [1,1,0,0,0],
+  [0,0,1,0,0],
+  [0,0,0,1,1]
+]
+Output: 3
+```
+
+**Constraints:**
+- `1 <= m, n <= 300`
+- `grid[i][j]` is `0` or `1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Scan for Unvisited Land">
+Iterate through every cell `(r, c)` in the grid. Whenever you encounter `grid[r][c] == 1`, you have discovered a new island - increment `islandCount`.
+</Accordion>
+
+<Accordion title="Hint 2: Sink or Mark the Entire Island">
+Immediately launch a 4-directional DFS (or BFS) from `(r, c)` to mark all connected `1`s as visited (either in a `visited[m][n]` array or by overwriting `grid[nr][nc] = 0` in-place).
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Because each cell is marked visited the first time it is reached, every cell is processed a constant number of times, giving `O(m * n)` time and `O(m * n)` worst-case recursion/queue space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

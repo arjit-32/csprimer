@@ -1,0 +1,91 @@
+---
+title: "Design circular deque"
+description: "Design and implement a circular double-ended queue with a fixed maximum capacity supporting O(1) insertions and deletions at both ends."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 438
+leetcode_url: https://leetcode.com/problems/design-circular-deque/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design your implementation of the circular double-ended queue (`MyCircularDeque`).
+
+Implement the `MyCircularDeque` class:
+- `MyCircularDeque(int k)`: Initializes the deque with a maximum size of `k`.
+- `boolean insertFront(int value)`: Adds an item at the front of the deque. Returns `true` if the operation is successful, or `false` otherwise.
+- `boolean insertLast(int value)`: Adds an item at the rear of the deque. Returns `true` if the operation is successful, or `false` otherwise.
+- `boolean deleteFront()`: Deletes an item from the front of the deque. Returns `true` if the operation is successful, or `false` otherwise.
+- `boolean deleteLast()`: Deletes an item from the rear of the deque. Returns `true` if the operation is successful, or `false` otherwise.
+- `int getFront()`: Returns the front item from the deque, or `-1` if the deque is empty.
+- `int getRear()`: Returns the last item from the deque, or `-1` if the deque is empty.
+- `boolean isEmpty()`: Returns `true` if the deque is empty, or `false` otherwise.
+- `boolean isFull()`: Returns `true` if the deque is full, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["MyCircularDeque", "insertLast", "insertLast", "insertFront", "insertFront", "getRear", "isFull", "deleteLast", "insertFront", "getFront"]
+[[3], [1], [2], [3], [4], [], [], [], [4], []]
+Output:
+[null, true, true, true, false, 2, true, true, true, 4]
+Explanation:
+MyCircularDeque circularDeque = new MyCircularDeque(3);
+circularDeque.insertLast(1);  // returns true
+circularDeque.insertLast(2);  // returns true
+circularDeque.insertFront(3); // returns true
+circularDeque.insertFront(4); // returns false, the queue is full
+circularDeque.getRear();      // returns 2
+circularDeque.isFull();       // returns true
+circularDeque.deleteLast();   // returns true
+circularDeque.insertFront(4); // returns true
+circularDeque.getFront();     // returns 4
+```
+
+### Example 2
+
+```text
+Input:
+["MyCircularDeque", "isEmpty", "insertFront", "getFront", "getRear", "deleteFront", "getFront"]
+[[2], [], [10], [], [], [], []]
+Output:
+[null, true, true, 10, 10, true, -1]
+```
+
+**Constraints:**
+- `1 <= k <= 1000`
+- `0 <= value <= 1000`
+- At most `2000` calls will be made to `insertFront`, `insertLast`, `deleteFront`, `deleteLast`, `getFront`, `getRear`, `isEmpty`, and `isFull`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Choosing the Underlying Storage">
+Use a fixed-size array of length `k` along with `front`, `rear`, and `size` variables so every operation runs in `O(1)` time without shifting elements.
+</Accordion>
+
+<Accordion title="Hint 2: Wrapping Indices Circularly">
+To move an index backward circularly, use `(idx - 1 + k) % k`. To move forward circularly, use `(idx + 1) % k`.
+</Accordion>
+
+<Accordion title="Hint 3: Tracking Empty vs. Full States">
+Maintaining an explicit `size` counter avoids the ambiguity between `front == rear` when the deque is empty versus when it is full.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

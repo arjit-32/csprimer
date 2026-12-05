@@ -1,0 +1,70 @@
+---
+title: "Implement Min Heap — heapify"
+description: "Restore the min-heap property at a given node index by sifting the element down to its proper position."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 535
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a `0`-indexed integer array `arr` representing a binary tree of size `n` where the left and right subtrees of index `i` already satisfy the min-heap property, implement the `heapify(arr, n, i)` operation (also known as sift-down or bubble-down).
+
+In a min-heap stored in an array:
+- The left child of index `i` is at `2 * i + 1`.
+- The right child of index `i` is at `2 * i + 2`.
+- Every parent must be less than or equal to both of its children (`arr[parent] <= arr[child]`).
+
+Modify `arr` in-place so that the subtree rooted at index `i` satisfies the min-heap property.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [10, 3, 5, 8, 9, 6, 7], n = 7, i = 0
+Output: [3, 8, 5, 10, 9, 6, 7]
+Explanation: Root 10 is larger than its smallest child 3 (index 1). Swapping 10 and 3 moves 10 to index 1, where it is larger than child 8 (index 3), so they swap again.
+```
+
+### Example 2
+
+```text
+Input:  arr = [2, 12, 5, 6, 8, 7, 9], n = 7, i = 1
+Output: [2, 6, 5, 12, 8, 7, 9]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= i < n`
+- `-10^9 <= arr[j] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Compare With Both Children">
+At index `i`, assume `smallest = i`. Check if `left = 2 * i + 1` is within bounds (`left < n`) and `arr[left] < arr[smallest]`, then update `smallest`. Repeat the same check for `right = 2 * i + 2`.
+</Accordion>
+
+<Accordion title="Hint 2: Swap and Continue Downward">
+If `smallest != i`, swap `arr[i]` and `arr[smallest]`, then continue heapifying from index `smallest` (recursively or iteratively) because the displaced parent may violate the heap invariant further down.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative Sift-Down for O(1) Space">
+Using a `while` loop instead of recursion avoids call-stack overhead, achieving `O(log n)` worst-case time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

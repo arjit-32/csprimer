@@ -1,0 +1,72 @@
+---
+title: "Find maximum value in binary tree"
+description: "Find and return the largest node value across all nodes in a binary tree."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 485
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a non-empty binary tree, return the **maximum value** stored among all nodes in the tree.
+
+Note that the tree is a general binary tree (not necessarily a Binary Search Tree), so values can appear in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [2, 7, 5, 2, 6, null, 9, null, null, 5, 11, 4]
+          2
+         / \
+        7   5
+       / \   \
+      2   6   9
+         / \  /
+        5  11 4
+
+Output: 11
+Explanation: The largest value across all nodes is 11.
+```
+
+### Example 2
+
+```text
+Input:  root = [-10, -3, -20]
+Output: -3
+```
+
+**Constraints:**
+- `1 <= Number of nodes <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle Negative Values Properly">
+Do not return `0` as the base case if nodes can hold negative integers! Use `Integer.MIN_VALUE` for `null` nodes so negative node values are compared accurately.
+</Accordion>
+
+<Accordion title="Hint 2: Divide and Conquer">
+For any non-null `node`, the maximum in its subtree is `Math.max(node.val, Math.max(findMax(node.left), findMax(node.right)))`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Since the tree is unordered, every node must be inspected, yielding `O(n)` time and `O(h)` recursion stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

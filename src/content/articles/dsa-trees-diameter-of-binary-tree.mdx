@@ -1,0 +1,73 @@
+---
+title: "Diameter of binary tree"
+description: "Find the length of the longest path between any two nodes in a binary tree."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 488
+leetcode_url: https://leetcode.com/problems/diameter-of-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the length of the **diameter** of the tree.
+
+The **diameter** of a binary tree is the length of the longest path between any two nodes in a tree. This path may or may not pass through the `root`.
+
+The length of a path between two nodes is represented by the **number of edges** between them.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 3, 4, 5]
+          1
+         / \
+        2   3
+       / \
+      4   5
+
+Output: 3
+Explanation: 3 is the length of the path [4, 2, 1, 3] or [5, 2, 1, 3].
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= Number of nodes <= 10^4`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Longest Path Through a Node">
+Any simple path in a binary tree has a unique highest node (its turning point). For a given node `u`, the longest path that turns at `u` connects the deepest node in `u.left` to the deepest node in `u.right`, giving length `leftHeight + rightHeight` edges.
+</Accordion>
+
+<Accordion title="Hint 2: Track Global Maximum During Height DFS">
+Maintain a global or reference variable `maxDiameter = 0`. In a postorder `height(node)` function, compute `left = height(node.left)` and `right = height(node.right)`, update `maxDiameter = Math.max(maxDiameter, left + right)`, and return `1 + Math.max(left, right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each node is processed once in postorder, resulting in `O(n)` time and `O(h)` call-stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,69 @@
+---
+title: "Implement stack using linked list"
+description: "Design and implement a dynamically sized LIFO stack using a singly linked list."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 411
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a Last-In-First-Out (LIFO) stack using a singly linked list so that the stack grows dynamically without a fixed capacity limit. Support the following operations:
+
+- `push(x)`: Push integer `x` onto the top of the stack.
+- `pop()`: Remove and return the top element (return `-1` if the stack is empty).
+- `peek()`: Return the top element without removing it (return `-1` if the stack is empty).
+- `isEmpty()`: Return `true` if the stack is empty, `false` otherwise.
+- `size()`: Return the number of elements currently in the stack.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  operations = [push(3), push(7), push(1), pop(), peek(), size()]
+Output: [null, null, null, 1, 7, 2]
+Explanation: Inserting at the head keeps 1 on top; popping 1 reveals 7 with 2 elements remaining.
+```
+
+### Example 2
+
+```text
+Input:  operations = [peek(), pop(), push(42), isEmpty()]
+Output: [-1, -1, null, false]
+```
+
+**Constraints:**
+- `0 <= number of operations <= 10^5`
+- `-10^9 <= x <= 10^9`
+- Every operation must run in `O(1)` worst-case time
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Which End Should Be the Top?">
+Maintain a `head` pointer representing the top of the stack. Both insertion and deletion at the head of a singly linked list take `O(1)` time without traversing the list.
+</Accordion>
+
+<Accordion title="Hint 2: Push and Pop Using Head">
+On `push(x)`, create `newNode = new Node(x)`, set `newNode.next = head`, update `head = newNode`, and increment `count`. On `pop()`, if `head == null` return `-1`; otherwise save `head.val`, advance `head = head.next`, decrement `count`, and return the saved value.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Because `head` and `count` are updated directly, every operation runs in strict `O(1)` time with `O(n)` space proportional to the current number of stored elements.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,67 @@
+---
+title: "Alien Dictionary"
+description: "Derive a valid alphabetical order of characters from a sorted list of words in an alien language."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 571
+leetcode_url: https://leetcode.com/problems/alien-dictionary/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given a list of strings `words` from an alien language's dictionary, where the strings in `words` are sorted lexicographically according to the rules of this language.
+
+Return a string of the unique letters in the alien language sorted in lexicographically increasing order according to the alien language's rules. If there is no valid ordering, return `""`. If there are multiple valid solutions, return any of them.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  words = ["wrt", "wrf", "er", "ett", "rftt"]
+Output: "wertf"
+Explanation: Comparing adjacent words gives t -> f, w -> e, r -> t, e -> r, yielding "wertf".
+```
+
+### Example 2
+
+```text
+Input:  words = ["z", "x", "z"]
+Output: ""
+Explanation: The order requires z -> x and x -> z, which is a cycle.
+```
+
+**Constraints:**
+- `1 <= words.length <= 100`
+- `1 <= words[i].length <= 100`
+- `words[i]` consists of only lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Extract ordering constraints from adjacent words">
+Compare each adjacent pair `words[i]` and `words[i + 1]` character by character. At the first index `j` where `words[i][j] != words[i + 1][j]`, add a directed edge `words[i][j] -> words[i + 1][j]` and stop comparing that pair.
+</Accordion>
+
+<Accordion title="Hint 2: Handle the invalid prefix edge case">
+If `words[i].length > words[i + 1].length` and `words[i]` starts with `words[i + 1]` (for example `["abc", "ab"]`), no valid ordering exists; immediately return `""`.
+</Accordion>
+
+<Accordion title="Hint 3: Run topological sort on all unique characters">
+Use Kahn's algorithm (or DFS) over all unique characters present in `words`. If the resulting topological ordering contains fewer characters than the total unique character count, a cycle exists so return `""`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Maximize the total amount robbed from houses arranged in a circle 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 149
 leetcode_url: https://leetcode.com/problems/house-robber-ii/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Explanation: Rob house 0 (1) and house 2 (3) for a total of 4.
 
 ## Hints
 
-<Accordion title="Hint 1 — Breaking the Circle">
+<Accordion title="Hint 1: Breaking the Circle">
 Because house `0` and house `n - 1` cannot both be robbed, any valid selection either excludes house `n - 1` or excludes house `0`.
 </Accordion>
 
-<Accordion title="Hint 2 — Reduction to Linear House Robber">
+<Accordion title="Hint 2: Reduction to Linear House Robber">
 Solve the standard linear House Robber problem twice: once on subarray `nums[0..n - 2]` and once on subarray `nums[1..n - 1]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Edge Case for Single House">
+<Accordion title="Hint 3: Edge Case for Single House">
 Handle `n == 1` directly by returning `nums[0]`, and for `n >= 2` return the maximum of the two linear subproblems.
 </Accordion>
 

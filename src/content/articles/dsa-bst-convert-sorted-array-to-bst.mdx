@@ -1,0 +1,66 @@
+---
+title: "Convert sorted array to BST"
+description: "Build a height-balanced Binary Search Tree from a sorted integer array."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 525
+leetcode_url: https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` where the elements are sorted in strictly ascending order, convert it to a **height-balanced** Binary Search Tree (BST).
+
+A height-balanced binary tree is a binary tree in which the depth of the two subtrees of every node never differs by more than `1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [-10, -3, 0, 5, 9]
+Output: [0, -3, 9, -10, null, 5]
+Explanation: [0, -10, 5, null, -3, null, 9] is also accepted as a valid height-balanced BST.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 3]
+Output: [3, 1]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `-10^4 <= nums[i] <= 10^4`
+- `nums` is sorted in strictly increasing order
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Choose the root to keep the tree balanced">
+Picking the middle element of the array as the root splits the remaining elements evenly between the left and right subtrees, ensuring the height stays balanced.
+</Accordion>
+
+<Accordion title="Hint 2: Divide and conquer on index ranges">
+Define `build(left, right)`: when `left > right`, return `null`. Otherwise compute `mid = left + (right - left) / 2`, create `TreeNode(nums[mid])`, set `node.left = build(left, mid - 1)`, and set `node.right = build(mid + 1, right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each element in `nums` becomes a node exactly once, giving `O(n)` time complexity and `O(log n)` recursion stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

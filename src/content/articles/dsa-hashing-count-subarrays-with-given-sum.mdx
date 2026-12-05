@@ -1,0 +1,66 @@
+---
+title: "Count subarrays with given sum"
+description: "Count the total number of contiguous subarrays whose elements sum to a given target K."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 340
+leetcode_url: https://leetcode.com/problems/subarray-sum-equals-k/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, return the total number of contiguous subarrays whose sum equals `k`. A subarray is a contiguous non-empty sequence of elements within an array.
+
+Note that `nums` can contain negative numbers and zeros, so a sliding window approach does not work in general.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 1, 1], k = 2
+Output: 2
+Explanation: The subarrays [1, 1] at indices [0..1] and [1..2] both sum to 2.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3], k = 3
+Output: 2
+```
+
+**Constraints:**
+- `1 <= nums.length <= 2 * 10^4`
+- `-1000 <= nums[i] <= 1000`
+- `-10^7 <= k <= 10^7`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Rewrite subarray sum with prefix sums">
+The sum of subarray `(l + 1 .. r)` equals `prefixSum[r] - prefixSum[l]`. Setting this equal to `k` gives `prefixSum[l] == prefixSum[r] - k`.
+</Accordion>
+
+<Accordion title="Hint 2: Count how many times each prefix sum appeared">
+Because negative numbers and zeros can produce the same prefix sum multiple times, store `(prefixSum -> frequency)` in a `HashMap` instead of a `HashSet`.
+</Accordion>
+
+<Accordion title="Hint 3: Initialize with 0 -> 1">
+Seed the map with `{0: 1}` before iterating. At each index, add `x` to `runningSum`, add `map.getOrDefault(runningSum - k, 0)` to `count`, and then increment `map[runningSum]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Sort linked list — Merge Sort"
+description: "Sort a singly linked list in ascending order in O(n log n) time using top-down Merge Sort."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 394
+leetcode_url: https://leetcode.com/problems/sort-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, sort the list in ascending order and return the sorted list's head.
+
+Merge Sort is the preferred sorting algorithm for linked lists because splitting at the middle and merging two sorted lists require no random access and need no extra array storage.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [4, 2, 1, 3]
+Output: [1, 2, 3, 4]
+Explanation: Splitting into [4, 2] and [1, 3], sorting each recursively, and merging produces [1, 2, 3, 4].
+```
+
+### Example 2
+
+```text
+Input:  head = [-1, 5, 3, 4, 0]
+Output: [-1, 0, 3, 4, 5]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 5 * 10^4`
+- `-10^5 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case">
+If `head == null || head.next == null`, the list has at most one node and is already sorted.
+</Accordion>
+
+<Accordion title="Hint 2: Split the List in Half">
+Use slow and fast pointers (starting `fast = head.next` so `slow` stops at the end of the first half for even lengths). Save `right = slow.next` and cut the list with `slow.next = null`.
+</Accordion>
+
+<Accordion title="Hint 3: Recursively Sort and Merge">
+Recursively sort `left = sortList(head)` and `right = sortList(right)`, then merge the two sorted halves in linear time. Total time is `O(n log n)` and recursion stack space is `O(log n)` (or `O(1)` with bottom-up merge sort).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,66 @@
+---
+title: "Topological sort — Kahn’s Algorithm / BFS"
+description: "Compute a topological ordering of a Directed Acyclic Graph (DAG) iteratively using in-degrees and a queue."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 570
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a Directed Acyclic Graph (DAG) with `V` vertices (numbered `0` to `V - 1`) and `E` directed edges represented as an adjacency list `adj`, find a topological ordering of the vertices using Kahn's Algorithm (BFS).
+
+For every directed edge `u -> v`, vertex `u` must appear before `v` in the returned ordering. If multiple valid topological sorts exist, return any of them.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 6, edges = [[5, 2], [5, 0], [4, 0], [4, 1], [2, 3], [3, 1]]
+Output: [4, 5, 0, 2, 3, 1]
+Explanation: Vertices 4 and 5 start with in-degree 0 and are processed first.
+```
+
+### Example 2
+
+```text
+Input:  V = 3, edges = [[0, 1], [0, 2]]
+Output: [0, 1, 2]
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 10^5`
+- `0 <= u, v < V`
+- The input graph is guaranteed to be a DAG
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Which vertices can appear first?">
+A vertex with no incoming edges (`inDegree == 0`) has no prerequisites and can safely be placed at the start of the topological order.
+</Accordion>
+
+<Accordion title="Hint 2: Initialize a queue with zero in-degree vertices">
+Compute `inDegree[v]` for every vertex `v`, then enqueue all vertices where `inDegree[v] == 0`.
+</Accordion>
+
+<Accordion title="Hint 3: Peel vertices layer by layer">
+Repeatedly dequeue vertex `u`, add it to the answer, and decrement `inDegree[v]` for each outgoing edge `u -> v`. Whenever `inDegree[v]` becomes `0`, enqueue `v`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

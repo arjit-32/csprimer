@@ -4,7 +4,8 @@ description: "Implement a NumArray class to handle multiple sumRange(left, right
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 11
 leetcode_url: https://leetcode.com/problems/range-sum-query-immutable/
 draft: false
 featured: false
@@ -60,15 +61,15 @@ Output:
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Recomputing Fails">
+<Accordion title="Hint 1: Why Recomputing Fails">
 Summing elements from `left` to `right` on every query takes `O(n)` per query, which is `O(n * q)` overall.
 </Accordion>
 
-<Accordion title="Hint 2 — Precompute Prefix Sums">
+<Accordion title="Hint 2: Precompute Prefix Sums">
 Build an array `prefix` of length `n + 1` where `prefix[0] = 0` and `prefix[i + 1] = prefix[i] + nums[i]`.
 </Accordion>
 
-<Accordion title="Hint 3 — O(1) Query Formula">
+<Accordion title="Hint 3: O(1) Query Formula">
 Using the `n + 1` prefix array avoids special-casing `left == 0`: simply return `prefix[right + 1] - prefix[left]`.
 </Accordion>
 

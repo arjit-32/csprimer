@@ -4,7 +4,8 @@ description: "Reverse the digits of a signed 32-bit integer and return 0 if the 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 185
 leetcode_url: https://leetcode.com/problems/reverse-integer/
 draft: false
 featured: false
@@ -41,15 +42,15 @@ Output: -321
 
 ## Hints
 
-<Accordion title="Hint 1 — Pop and Push Digits">
+<Accordion title="Hint 1: Pop and Push Digits">
 Extract the last digit using `digit = x % 10` and remove it with `x /= 10`. Notice that in Java, `%` preserves the sign of the dividend (e.g., `-123 % 10 == -3`), so negative numbers work automatically without special-casing signs.
 </Accordion>
 
-<Accordion title="Hint 2 — Overflow Check Before Multiplying">
+<Accordion title="Hint 2: Overflow Check Before Multiplying">
 Since 64-bit integers (`long`) are disallowed, check BEFORE computing `rev = rev * 10 + digit`. Positive overflow happens if `rev > Integer.MAX_VALUE / 10` or (`rev == Integer.MAX_VALUE / 10 && digit > 7`).
 </Accordion>
 
-<Accordion title="Hint 3 — Negative Underflow Check">
+<Accordion title="Hint 3: Negative Underflow Check">
 Similarly, negative underflow happens if `rev < Integer.MIN_VALUE / 10` or (`rev == Integer.MIN_VALUE / 10 && digit < -8`), since `Integer.MIN_VALUE` is `-2147483648` and `Integer.MAX_VALUE` is `2147483647`. Return `0` immediately on either condition.
 </Accordion>
 

@@ -4,7 +4,8 @@ description: "Design an algorithm to encode a list of strings to a single string
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 6
 leetcode_url: https://leetcode.com/problems/encode-and-decode-strings/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: [""]
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Plain Delimiters Fail">
+<Accordion title="Hint 1: Why Plain Delimiters Fail">
 Using a special separator like `","` or `"#"` alone fails because any character can appear inside the input strings themselves.
 </Accordion>
 
-<Accordion title="Hint 2 — Length-Prefix Framing">
+<Accordion title="Hint 2: Length-Prefix Framing">
 Prefix each string with its length followed by a fixed delimiter, such as `5#Hello` for `"Hello"`.
 </Accordion>
 
-<Accordion title="Hint 3 — Deterministic Decoding">
+<Accordion title="Hint 3: Deterministic Decoding">
 During decoding, read digits until `#` to parse the length `len`, then slice the next `len` characters directly without inspecting their contents, and advance the pointer past them.
 </Accordion>
 

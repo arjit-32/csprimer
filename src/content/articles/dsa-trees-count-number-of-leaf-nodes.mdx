@@ -1,0 +1,71 @@
+---
+title: "Count number of leaf nodes"
+description: "Count how many leaf nodes exist in a binary tree where a leaf has no children."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 484
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, count and return the total number of **leaf nodes** in the tree.
+
+A **leaf node** is a node with no left child and no right child (`node.left == null && node.right == null`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 3, 4, 5, null, 6]
+          1
+         / \
+        2   3
+       / \   \
+      4   5   6
+
+Output: 3
+Explanation: The leaf nodes are 4, 5, and 6.
+```
+
+### Example 2
+
+```text
+Input:  root = [10]
+Output: 1
+Explanation: A single root node with no children is itself a leaf node.
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 10^4`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Identify a Leaf Node">
+Check `if (node == null) return 0;`. Next, if `node.left == null && node.right == null`, then `node` is a leaf and contributes `1`.
+</Accordion>
+
+<Accordion title="Hint 2: Recurse on Children">
+For internal nodes (at least one non-null child), return `countLeaves(node.left) + countLeaves(node.right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Visiting every node once takes `O(n)` time and `O(h)` space on the recursion stack, where `h` is the height of the tree.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

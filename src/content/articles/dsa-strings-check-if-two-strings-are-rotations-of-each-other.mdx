@@ -1,0 +1,65 @@
+---
+title: "Check if two strings are rotations of each other"
+description: "Check whether one string can be obtained by shifting another string cyclically."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 357
+leetcode_url: https://leetcode.com/problems/rotate-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s` and `goal`, return `true` if and only if `s` can become `goal` after some number of shifts on `s`.
+
+A shift on `s` consists of moving the leftmost character of `s` to the rightmost position (for example, shifting `"abcde"` once produces `"bcdea"`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abcde", goal = "cdeab"
+Output: true
+Explanation: Shifting "abcde" twice moves "ab" to the end, producing "cdeab".
+```
+
+### Example 2
+
+```text
+Input:  s = "abcde", goal = "abced"
+Output: false
+```
+
+**Constraints:**
+- `1 <= s.length, goal.length <= 100`
+- `s` and `goal` consist of lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Length Check First">
+Two strings can only be rotations of each other if they have the exact same length (`s.length() == goal.length()`).
+</Accordion>
+
+<Accordion title="Hint 2: Concatenate s With Itself">
+Notice that every cyclic rotation of `s` appears as a contiguous substring inside `s + s`. For example, `"abcdeabcde"` contains `"cdeab"`.
+</Accordion>
+
+<Accordion title="Hint 3: Substring Search">
+Return `s.length() == goal.length() && (s + s).contains(goal)`. Using KMP or Z-algorithm for the substring check achieves `O(n)` worst-case time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

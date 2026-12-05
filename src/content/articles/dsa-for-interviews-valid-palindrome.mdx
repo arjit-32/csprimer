@@ -4,7 +4,8 @@ description: "Check whether a string reads the same forward and backward after c
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 29
 leetcode_url: https://leetcode.com/problems/valid-palindrome/
 draft: false
 featured: false
@@ -53,15 +54,15 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 
 ## Hints
 
-<Accordion title="Hint 1 — Two Pointers In-Place">
+<Accordion title="Hint 1: Two Pointers In-Place">
 Instead of building a filtered string in extra memory, place one pointer `left` at `0` and another pointer `right` at `s.length() - 1`.
 </Accordion>
 
-<Accordion title="Hint 2 — Skip Non-Alphanumeric Characters">
+<Accordion title="Hint 2: Skip Non-Alphanumeric Characters">
 Inside your loop, advance `left` while `!Character.isLetterOrDigit(s.charAt(left))` (keeping `left < right`) and decrement `right` similarly.
 </Accordion>
 
-<Accordion title="Hint 3 — Case-Insensitive Comparison">
+<Accordion title="Hint 3: Case-Insensitive Comparison">
 Compare `Character.toLowerCase(s.charAt(left))` with `Character.toLowerCase(s.charAt(right))`. If they differ, return `false` immediately.
 </Accordion>
 

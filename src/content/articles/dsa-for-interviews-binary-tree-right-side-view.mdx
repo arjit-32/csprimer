@@ -4,7 +4,8 @@ description: "Given the root of a binary tree, return the values of the nodes vi
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 99
 leetcode_url: https://leetcode.com/problems/binary-tree-right-side-view/
 draft: false
 featured: false
@@ -56,15 +57,15 @@ Output: []
 
 ## Hints
 
-<Accordion title="Hint 1 — One Node Per Level">
+<Accordion title="Hint 1: One Node Per Level">
 Regardless of branching, the right side view contains exactly one node per depth level: the rightmost node existing at that depth.
 </Accordion>
 
-<Accordion title="Hint 2 — Level-Order Traversal">
+<Accordion title="Hint 2: Level-Order Traversal">
 Run BFS level by level using `levelSize = queue.size()`. As you iterate `i` from `0` to `levelSize - 1`, record the value of the last node popped in that level (`i == levelSize - 1`), or push right child before left child and take the first node.
 </Accordion>
 
-<Accordion title="Hint 3 — Right-First DFS">
+<Accordion title="Hint 3: Right-First DFS">
 You can also run a DFS visiting `node.right` before `node.left` while tracking `depth`. The first time you reach a depth where `depth == result.size()`, add `node.val` to `result`.
 </Accordion>
 

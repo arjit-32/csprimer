@@ -15,6 +15,7 @@ import {
   getSeriesDetails,
   saveSeriesNavbar,
   saveSeriesResources,
+  bulkUpdateSeriesStatus,
   updateSeriesMetadata,
   attachArticleToSeries,
   detachArticleFromSeries,
@@ -362,6 +363,11 @@ export async function handleRequest(req, res) {
 
       if (url.pathname === '/api/save-resources' || url.pathname === '/api/series/save-resources') {
         const result = saveSeriesResources(payload.seriesId, payload.resources);
+        return sendJSON(res, 200, result);
+      }
+
+      if (url.pathname === '/api/series/bulk-status') {
+        const result = bulkUpdateSeriesStatus(payload);
         return sendJSON(res, 200, result);
       }
 

@@ -1,0 +1,64 @@
+---
+title: "Reverse a doubly linked list"
+description: "Reverse a doubly linked list in-place by swapping each node's prev and next pointers."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 404
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a doubly linked list, reverse the list in-place and return the new head.
+
+Every node in the reversed list must have both its `next` and `prev` pointers accurately updated so the list can still be traversed cleanly in both directions.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 3, 4]
+Output: [4, 3, 2, 1]
+Explanation: Reversing updates both next and prev links so traversal from 4 goes 4 <-> 3 <-> 2 <-> 1.
+```
+
+### Example 2
+
+```text
+Input:  head = [10]
+Output: [10]
+```
+
+**Constraints:**
+- `0 <= length of list <= 10^4`
+- `-10^5 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Swap prev and next at Every Node">
+In a doubly linked list, reversing simply means flipping the roles of `prev` and `next` for every node.
+</Accordion>
+
+<Accordion title="Hint 2: Careful With the Loop Step">
+For the current node `curr`, swap `curr.prev` and `curr.next` using a temporary pointer `temp = curr.prev`. Because `curr.next` now points to the old `curr.prev`, advance using `curr = curr.prev`!
+</Accordion>
+
+<Accordion title="Hint 3: Track the New Head">
+Keep `newHead = null` (or update `temp = curr.prev` before advancing). When the loop ends, if `temp != null`, the new head is `temp.prev`. Runs in `O(n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

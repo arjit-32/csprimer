@@ -1,0 +1,68 @@
+---
+title: "Reverse words in a string"
+description: "Reverse the order of space-separated words in a string while collapsing extra spaces."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 368
+leetcode_url: https://leetcode.com/problems/reverse-words-in-a-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an input string `s`, reverse the order of the **words**.
+
+A **word** is defined as a sequence of non-space characters. The words in `s` will be separated by at least one space.
+
+Return a string of the words in reverse order concatenated by a **single space**. Note that `s` may contain leading or trailing spaces or multiple spaces between two words; the returned string should only have a single space separating the words and no extra spaces.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "the sky is blue"
+Output: "blue is sky the"
+```
+
+### Example 2
+
+```text
+Input:  s = "  hello   world  "
+Output: "world hello"
+Explanation: Leading, trailing, and duplicate spaces between words are removed.
+```
+
+**Constraints:**
+- `1 <= s.length() <= 10^4`
+- `s` contains English letters (upper-case and lower-case), digits, and spaces `' '`.
+- There is at least one word in `s`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Scan backward to collect words directly">
+Instead of splitting with regex and creating intermediate arrays, scan `s` from right to left. Skip trailing spaces, mark the end of a word, walk backward to its start, and append the word to a `StringBuilder`.
+</Accordion>
+
+<Accordion title="Hint 2: Alternative in-place approach on character arrays">
+If modifying a mutable character array in `O(1)` extra space, reverse the entire array first, then reverse each individual word, and finally compact multiple spaces into single spaces.
+</Accordion>
+
+<Accordion title="Hint 3: Mind the single space between words">
+When appending words to a `StringBuilder` from right to left, only append a `' '` if the builder is non-empty (or trim/delete the final space afterward). Time complexity is `O(n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

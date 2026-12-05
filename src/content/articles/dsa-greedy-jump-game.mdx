@@ -1,0 +1,65 @@
+---
+title: "Jump Game"
+description: "Determine whether you can reach the last index of an array where each element gives the maximum jump length."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 596
+leetcode_url: https://leetcode.com/problems/jump-game/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `nums`. You are initially positioned at the array's first index `0`, and each element `nums[i]` represents your maximum jump length at that position.
+
+Return `true` if you can reach the last index `nums.length - 1`, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, 3, 1, 1, 4]
+Output: true
+Explanation: Jump 1 step from index 0 to 1, then 3 steps to the last index.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 2, 1, 0, 4]
+Output: false
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^4`
+- `0 <= nums[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Track Farthest Reachable Index">
+You do not need to try all jump sizes; only the maximum index reachable so far matters.
+</Accordion>
+
+<Accordion title="Hint 2: Detect Unreachable Positions">
+Iterate `i` from `0` to `n - 1`. If `i > maxReach`, index `i` cannot be reached, so you can return `false` immediately.
+</Accordion>
+
+<Accordion title="Hint 3: Update Greedy Reach">
+At each reachable index `i`, update `maxReach = max(maxReach, i + nums[i])`. If `maxReach >= n - 1`, return `true`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

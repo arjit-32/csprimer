@@ -4,7 +4,8 @@ description: "Count the total number of contiguous substrings in a given string 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 151
 leetcode_url: https://leetcode.com/problems/palindromic-substrings/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Explanation: The six palindromic substrings are "a", "a", "a", "aa", "aa", and "
 
 ## Hints
 
-<Accordion title="Hint 1 — Center Expansion Counting">
+<Accordion title="Hint 1: Center Expansion Counting">
 Every palindrome grows symmetrically from either a single character (odd length) or a pair of adjacent characters (even length).
 </Accordion>
 
-<Accordion title="Hint 2 — Incrementing While Valid">
+<Accordion title="Hint 2: Incrementing While Valid">
 For each index `i` from `0` to `n - 1`, run an expansion helper twice: once starting at `(i, i)` and once at `(i, i + 1)`. Every step where `s[left] == s[right]` reveals one new palindromic substring.
 </Accordion>
 
-<Accordion title="Hint 3 — Alternative 2D DP">
+<Accordion title="Hint 3: Alternative 2D DP">
 You can also compute `isPal[i][j]` bottom-up where `isPal[i][j] = (s[i] == s[j]) && (j - i <= 2 || isPal[i + 1][j - 1])`, though center expansion achieves `O(1)` extra space.
 </Accordion>
 

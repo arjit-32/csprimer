@@ -4,7 +4,8 @@ description: "Given the root of a binary tree, invert the tree by swapping its l
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 91
 leetcode_url: https://leetcode.com/problems/invert-binary-tree/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: []
 
 ## Hints
 
-<Accordion title="Hint 1 — Think About a Single Node">
+<Accordion title="Hint 1: Think About a Single Node">
 At any given node, inverting the tree rooted at that node simply requires swapping its `left` and `right` child pointers, provided both subtrees are also inverted.
 </Accordion>
 
-<Accordion title="Hint 2 — Recursive DFS">
+<Accordion title="Hint 2: Recursive DFS">
 Use a recursive depth-first traversal: if `root == null`, return `null`. Otherwise, recursively invert `root.left` and `root.right`, swap them, and return `root`.
 </Accordion>
 
-<Accordion title="Hint 3 — Iterative BFS Alternative">
+<Accordion title="Hint 3: Iterative BFS Alternative">
 You can also solve this iteratively using a queue (BFS) or a stack (DFS): pop each node, swap its `left` and `right` references, and push any non-null children onto the queue. Both approaches run in `O(n)` time.
 </Accordion>
 

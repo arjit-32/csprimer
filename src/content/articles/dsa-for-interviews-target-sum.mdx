@@ -4,7 +4,8 @@ description: "Count the number of ways to assign + and - signs to array elements
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 161
 leetcode_url: https://leetcode.com/problems/target-sum/
 draft: false
 featured: false
@@ -47,15 +48,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Algebraic Subset Reduction">
+<Accordion title="Hint 1: Algebraic Subset Reduction">
 Split `nums` into the subset `P` assigned `'+'` and the subset `N` assigned `'-'`. Then `sum(P) - sum(N) = target`, and since `sum(P) + sum(N) = totalSum`, adding both equations gives `2 * sum(P) = target + totalSum`.
 </Accordion>
 
-<Accordion title="Hint 2 — Validity Check">
+<Accordion title="Hint 2: Validity Check">
 If `abs(target) > totalSum` or `(target + totalSum)` is odd, no valid sign assignment exists, so return `0`. Otherwise, count subsets of `nums` summing to `subsetTarget = (target + totalSum) / 2`.
 </Accordion>
 
-<Accordion title="Hint 3 — 0/1 Knapsack Counting DP">
+<Accordion title="Hint 3: 0/1 Knapsack Counting DP">
 Initialize `dp[0] = 1` of size `subsetTarget + 1`. For each `num` in `nums`, iterate `s` backward from `subsetTarget` down to `num` and add `dp[s] += dp[s - num]`. Note that `0` elements naturally double the count when processed backward (`dp[s] += dp[s]`).
 </Accordion>
 

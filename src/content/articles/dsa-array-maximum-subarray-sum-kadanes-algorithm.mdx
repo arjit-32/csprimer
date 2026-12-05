@@ -1,0 +1,64 @@
+---
+title: "Maximum subarray sum (Kadane’s Algorithm)"
+description: "Find the contiguous subarray with the largest possible sum using Kadane's linear-time algorithm."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 237
+leetcode_url: https://leetcode.com/problems/maximum-subarray/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, find the **contiguous subarray** (containing at least one number) which has the **largest sum** and return its sum.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+Output: 6
+Explanation: The subarray [4, -1, 2, 1] has the largest sum 6.
+```
+
+### Example 2
+
+```text
+Input:  nums = [-5, -2, -8, -1]
+Output: -1
+Explanation: Every subarray must contain at least one element, so [-1] gives the maximum sum.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^4 <= nums[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Best Subarray Ending at i">
+At each index `i`, ask: what is the maximum sum of a subarray that **must end** at `nums[i]`? Either we extend the best subarray ending at `i - 1`, or we start fresh at `nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 2: Kadane's Recurrence">
+Maintain `currSum` and `bestSum`, both initialized to `nums[0]`. For each `i` from `1` to `n - 1`, compute `currSum = Math.max(nums[i], currSum + nums[i])`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle All-Negative Arrays">
+Update `bestSum = Math.max(bestSum, currSum)` at every step. Initializing both variables to `nums[0]` instead of `0` ensures all-negative arrays return the least negative element rather than `0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,62 @@
+---
+title: "Count number of divisors of a number"
+description: "Count the total number of positive divisors of a given positive integer n."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 200
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, return the total count of its positive divisors (integers `d` such that `1 <= d <= n` and `n % d == 0`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 12
+Output: 6
+Explanation: The positive divisors of 12 are 1, 2, 3, 4, 6, and 12.
+```
+
+### Example 2
+
+```text
+Input:  n = 36
+Output: 9
+Explanation: The divisors are 1, 2, 3, 4, 6, 9, 12, 18, and 36. Note that 6 is counted only once.
+```
+
+**Constraints:**
+- `1 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Divisors Come in Pairs">
+If `d` divides `n`, then `n / d` also divides `n`. At least one of the two factors in the pair `(d, n / d)` is less than or equal to `sqrt(n)`.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid Double-Counting Perfect Squares">
+Loop `d` from `1` while `d * d <= n`. When `n % d == 0`, add `1` to the count if `d == n / d` (a perfect square root), and add `2` otherwise.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative Prime Factorization Formula">
+If `n = p1^a1 * p2^a2 * ... * pk^ak`, the divisor count is `(a1 + 1) * (a2 + 1) * ... * (ak + 1)`. Both trial pairing and prime factorization take `O(sqrt(n))` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

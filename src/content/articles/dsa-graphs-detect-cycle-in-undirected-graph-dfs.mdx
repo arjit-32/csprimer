@@ -1,0 +1,65 @@
+---
+title: "Detect cycle in undirected graph — DFS"
+description: "Determine whether an undirected graph contains a cycle using Depth-First Search."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 565
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an undirected graph with `V` vertices (numbered from `0` to `V - 1`) and `E` edges represented as an adjacency list `adj`, determine whether the graph contains at least one cycle.
+
+The graph may be disconnected, and it contains no self-loops or parallel edges unless explicitly stated. Return `true` if a cycle exists, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 5, edges = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 4]]
+Output: true
+Explanation: The vertices 1 - 2 - 3 - 4 - 1 form a cycle.
+```
+
+### Example 2
+
+```text
+Input:  V = 4, edges = [[0, 1], [1, 2], [2, 3]]
+Output: false
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 10^5`
+- `0 <= u, v < V`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why tracking visited alone is not enough">
+In an undirected graph, every edge `(u, v)` appears in both `adj[u]` and `adj[v]`. Moving from `u` to `v` and immediately seeing `u` in `adj[v]` is just the edge you came from, not a cycle.
+</Accordion>
+
+<Accordion title="Hint 2: Track the parent vertex">
+Pass the `parent` vertex along with the current vertex `node` in your DFS call. When iterating through a neighbor `nei` of `node`, ignore `nei` if `nei == parent`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle disconnected components">
+If you encounter a neighbor `nei` that is already visited and `nei != parent`, a cycle is detected. Run DFS from every unvisited vertex `0` to `V - 1` so disconnected components are checked as well.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

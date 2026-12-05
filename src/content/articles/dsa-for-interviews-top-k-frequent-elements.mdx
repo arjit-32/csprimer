@@ -4,7 +4,8 @@ description: "Given an integer array nums and an integer k, return the k most fr
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 5
 leetcode_url: https://leetcode.com/problems/top-k-frequent-elements/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: [1]
 
 ## Hints
 
-<Accordion title="Hint 1 — Count Frequencies First">
+<Accordion title="Hint 1: Count Frequencies First">
 Start by building a hash map from each distinct number to its frequency in `O(n)` time.
 </Accordion>
 
-<Accordion title="Hint 2 — Min-Heap of Size k">
+<Accordion title="Hint 2: Min-Heap of Size k">
 Push `(frequency, value)` pairs into a min-heap, popping whenever the heap size exceeds `k`. This runs in `O(n log k)` time.
 </Accordion>
 
-<Accordion title="Hint 3 — Bucket Sort for Linear Time">
+<Accordion title="Hint 3: Bucket Sort for Linear Time">
 Since every frequency is between `1` and `n`, create an array of `n + 1` buckets where `bucket[f]` stores numbers appearing `f` times, then scan from `n` down to `1` until you collect `k` elements in `O(n)` time.
 </Accordion>
 

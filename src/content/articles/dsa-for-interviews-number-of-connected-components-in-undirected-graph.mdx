@@ -4,7 +4,8 @@ description: "Count the number of connected components in an undirected graph gi
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 136
 leetcode_url: https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/
 draft: false
 featured: false
@@ -47,15 +48,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Union-Find Decrementing Component Count">
+<Accordion title="Hint 1: Union-Find Decrementing Component Count">
 Initialize `components = n` with each node as its own parent. For every edge `[a, b]`, if `find(a) != find(b)`, union their sets and decrement `components` by `1`.
 </Accordion>
 
-<Accordion title="Hint 2 — Path Compression and Union by Rank">
+<Accordion title="Hint 2: Path Compression and Union by Rank">
 Adding path compression in `find` and union by rank/size keeps each union-find operation nearly `O(1)` amortized (`O(alpha(n))`), giving `O(V + E * alpha(V))` total time.
 </Accordion>
 
-<Accordion title="Hint 3 — DFS or BFS Alternative">
+<Accordion title="Hint 3: DFS or BFS Alternative">
 You can also build an adjacency list and loop `i` from `0` to `n - 1`: whenever `!visited[i]`, increment the component counter and run DFS/BFS from `i` to mark its entire component visited in `O(V + E)` time and space.
 </Accordion>
 

@@ -1,0 +1,65 @@
+---
+title: "Reverse a string"
+description: "Reverse a character array in place using O(1) extra memory."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 355
+leetcode_url: https://leetcode.com/problems/reverse-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Write a function that reverses a string. The input string is given as an array of characters `s`.
+
+You must do this by modifying the input array in-place with `O(1)` extra memory.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = ["h", "e", "l", "l", "o"]
+Output: ["o", "l", "l", "e", "h"]
+Explanation: Swapping symmetric characters from both ends reverses the array in place.
+```
+
+### Example 2
+
+```text
+Input:  s = ["H", "a", "n", "n", "a", "h"]
+Output: ["h", "a", "n", "n", "a", "H"]
+```
+
+**Constraints:**
+- `1 <= s.length <= 10^5`
+- `s[i]` is a printable ASCII character
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Symmetric Positions">
+In a reversed string of length `n`, the character at index `i` swaps places with the character at index `n - 1 - i`.
+</Accordion>
+
+<Accordion title="Hint 2: Two Pointers from Both Ends">
+Initialize `left = 0` and `right = s.length - 1`. While `left < right`, swap `s[left]` and `s[right]`, then increment `left` and decrement `right`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each character is swapped at most once, giving `O(n)` time complexity and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Determine whether repeatedly replacing a number with the sum of sq
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 51
 leetcode_url: https://leetcode.com/problems/happy-number/
 draft: false
 featured: false
@@ -52,15 +53,15 @@ Explanation: The sequence eventually enters a cycle (4 -> 16 -> 37 -> 58 -> 89 -
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Cannot It Grow Forever?">
+<Accordion title="Hint 1: Why Cannot It Grow Forever?">
 Even for large 10-digit numbers, the sum of squares of digits drops below `1000` after a single step (for example, `9,999,999,999` maps to `810`). Therefore the sequence must either reach `1` or repeat a previously visited number.
 </Accordion>
 
-<Accordion title="Hint 2 — Cycle Detection with a Hash Set">
+<Accordion title="Hint 2: Cycle Detection with a Hash Set">
 Write a helper function `nextNumber(x)` that sums the squares of the digits of `x`. Keep track of visited values in a `HashSet`: if `x == 1`, return `true`; if `x` is already in the set, return `false`.
 </Accordion>
 
-<Accordion title="Hint 3 — O(1) Space with Floyd's Tortoise and Hare">
+<Accordion title="Hint 3: O(1) Space with Floyd's Tortoise and Hare">
 You can eliminate the `HashSet` by treating `nextNumber` as a linked list transition. Move `slow = nextNumber(slow)` and `fast = nextNumber(nextNumber(fast))` until `fast == 1` (happy) or `slow == fast` (cycle detected).
 </Accordion>
 

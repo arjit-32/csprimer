@@ -4,7 +4,8 @@ description: "Design a simplified Twitter system supporting posting tweets, foll
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 111
 leetcode_url: https://leetcode.com/problems/design-twitter/
 draft: false
 featured: false
@@ -65,15 +66,15 @@ Explanation: A user's own tweets appear once in their feed even if follow(1, 1) 
 
 ## Hints
 
-<Accordion title="Hint 1 — Assign a Global Monotonic Timestamp">
+<Accordion title="Hint 1: Assign a Global Monotonic Timestamp">
 `tweetId` values are not guaranteed to increase chronologically. Maintain a global incrementing `time` counter so every posted tweet records `(time++, tweetId)`.
 </Accordion>
 
-<Accordion title="Hint 2 — Store Follow Graph and Per-User Tweet Lists">
+<Accordion title="Hint 2: Store Follow Graph and Per-User Tweet Lists">
 Use a `Map` from `userId` to a `Set` of followees, and a `Map` from `userId` to their list (or linked list) of posted tweets ordered chronologically. Make sure a user always sees their own tweets without duplicating if they follow themselves.
 </Accordion>
 
-<Accordion title="Hint 3 — Merge K Sorted Lists with a Max-Heap">
+<Accordion title="Hint 3: Merge K Sorted Lists with a Max-Heap">
 In `getNewsFeed(userId)`, gather the user and all their followees. Push the most recent tweet from each non-empty tweet list into a max-heap keyed by `time`. Pop up to `10` times, each time pushing the previous tweet from the popped user's list into the heap.
 </Accordion>
 

@@ -1,0 +1,65 @@
+---
+title: "Check if rows are equal"
+description: "Check whether all rows in a matrix are identical or whether two specific rows match element-by-element."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 280
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, determine whether all rows in the matrix are identical - meaning for every row `i` (`1 <= i < m`) and every column `j` (`0 <= j < n`), `matrix[i][j] == matrix[0][j]`.
+
+Return `true` if every row matches the first row (including the trivial case `m == 1`), and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,3],[1,2,3],[1,2,3]]
+Output: true
+Explanation: Every row equals [1, 2, 3].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1,2,3],[1,4,3],[1,2,3]]
+Output: false
+Explanation: Row 1 differs from Row 0 at column 1 (4 != 2).
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `-10^6 <= matrix[i][j] <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use Row 0 as the Reference">
+If all rows are equal to each other, then every row `i` (`1 <= i < m`) must be equal to row `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Early Exit on Mismatch">
+Compare `matrix[i][j]` with `matrix[0][j]` for `i` from `1` to `m - 1` and `j` from `0` to `n - 1`. Return `false` immediately upon finding any mismatch.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+In the worst case (when all rows are equal), every element is checked once in `O(m * n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Find the minimum total Manhattan distance required to connect all 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 143
 leetcode_url: https://leetcode.com/problems/min-cost-to-connect-all-points/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Output: 18
 
 ## Hints
 
-<Accordion title="Hint 1 — Minimum Spanning Tree (MST)">
+<Accordion title="Hint 1: Minimum Spanning Tree (MST)">
 Connecting all `n` points with minimum total edge weight and no cycles is the classic Minimum Spanning Tree problem on a complete graph of `n` vertices.
 </Accordion>
 
-<Accordion title="Hint 2 — Prim's Algorithm Without Building All Edges">
+<Accordion title="Hint 2: Prim's Algorithm Without Building All Edges">
 Since the graph is dense (`O(n^2)` edges), Prim's algorithm using an array `minDist[i]` of length `n` runs in `O(n^2)` time and `O(n)` space without explicitly storing all `n * (n - 1) / 2` edges.
 </Accordion>
 
-<Accordion title="Hint 3 — Step-by-Step Selection">
+<Accordion title="Hint 3: Step-by-Step Selection">
 Start at point `0`. Repeatedly pick the unvisited point with the smallest `minDist`, add its cost to the total, mark it visited, and relax `minDist[j]` for every remaining unvisited point `j`.
 </Accordion>
 

@@ -1,0 +1,68 @@
+---
+title: "Rotate array by K positions — Left rotation"
+description: "Rotate the elements of an array to the left by k positions in-place."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 224
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n` and a non-negative integer `k`, rotate the array to the **left** by `k` steps, where each step moves the first element to the end of the array.
+
+Try to perform the rotation **in-place** using `O(1)` extra space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3, 4, 5], k = 2
+Output: [3, 4, 5, 1, 2]
+Explanation:
+  Rotate left 1 step: [2, 3, 4, 5, 1]
+  Rotate left 2 steps: [3, 4, 5, 1, 2]
+```
+
+### Example 2
+
+```text
+Input:  nums = [10, 20, 30], k = 4
+Output: [20, 30, 10]
+Explanation: Rotating by 4 steps on length 3 is equivalent to rotating by 4 % 3 = 1 step.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+- `0 <= k <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reduce K Modulo N">
+Rotating an array of length `n` by `n` positions brings every element back to where it started. Always compute `k = k % n` first; if `k == 0`, no work is needed.
+</Accordion>
+
+<Accordion title="Hint 2: Extra Array Approach">
+With `O(n)` extra space, each element `nums[i]` moves to `(i - k + n) % n` in a new array (or `res[i] = nums[(i + k) % n]`). Can you achieve the same result without extra memory?
+</Accordion>
+
+<Accordion title="Hint 3: Three-Reversal Trick">
+For a left rotation by `k`, reverse the first `k` elements `[0, k - 1]`, reverse the remaining elements `[k, n - 1]`, and finally reverse the entire array `[0, n - 1]`. This takes `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

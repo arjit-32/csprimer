@@ -1,0 +1,64 @@
+---
+title: "N meetings in one room"
+description: "Determine the maximum number of meetings that can be scheduled in a single meeting room without overlap."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 611
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` meetings with their start times `start[i]` and end times `end[i]`. Only one meeting can take place in the single meeting room at any given time.
+
+Find the maximum number of meetings that can be accommodated in the meeting room. Note that the start time of one chosen meeting cannot be equal to the end time of the previous chosen meeting (`currStart > prevEnd`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  start = [1, 3, 0, 5, 8, 5], end = [2, 4, 6, 7, 9, 9]
+Output: 4
+Explanation: Meetings [1, 2], [3, 4], [5, 7], and [8, 9] can be scheduled without conflict.
+```
+
+### Example 2
+
+```text
+Input:  start = [10, 12, 20], end = [20, 25, 30]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= start[i] < end[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Finish Early to Fit More">
+Choosing the meeting that ends earliest maximizes the remaining time available for future meetings.
+</Accordion>
+
+<Accordion title="Hint 2: Sort by End Time">
+Store `(start[i], end[i])` pairs and sort them by ascending `end[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Check Strict Inequality">
+Track `lastEnd` of the last scheduled meeting. Accept the next meeting only if `start > lastEnd`, then increment the count and update `lastEnd`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Longest subarray with sum = K"
+description: "Find the maximum length of a contiguous subarray whose elements sum to K, supporting negative numbers."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 341
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n` (containing positive, negative, or zero values) and an integer `k`, find the length of the longest contiguous subarray whose elements sum to `k`. If no such subarray exists, return `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 5, 2, 7, 1, -10], k = 15
+Output: 6
+Explanation: The entire array sums to 15 and has length 6.
+```
+
+### Example 2
+
+```text
+Input:  nums = [-5, 8, -14, 2, 4, 12], k = -5
+Output: 5
+Explanation: The subarray [-5, 8, -14, 2, 4] sums to -5.
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^5 <= nums[i] <= 10^5`
+- `-10^9 <= k <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Prefix sum lookup">
+If the current prefix sum at index `i` is `sum`, you want the earliest index `j < i` whose prefix sum was `sum - k`, so that `i - j` is maximized.
+</Accordion>
+
+<Accordion title="Hint 2: Store earliest index only">
+Map each prefix sum to the FIRST index where it was seen (`map.putIfAbsent(sum, i)`). Never overwrite an earlier index with a later one, because an earlier start yields a longer subarray.
+</Accordion>
+
+<Accordion title="Hint 3: Handle subarrays starting at index 0">
+Either check `if (sum == k) maxLen = i + 1;` directly, or initialize the map with `{0L: -1}` before starting the loop.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Print prime factors of a number"
+description: "Find and list all prime factors of a positive integer in ascending order."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 199
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, find and return all of its **prime factors** (with multiplicity, or as distinct prime factors as specified; here, return all prime factors in non-decreasing order whose product equals `n`).
+
+For `n = 1`, return an empty list since `1` has no prime factors.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 60
+Output: [2, 2, 3, 5]
+Explanation: 2 * 2 * 3 * 5 = 60, and 2, 3, 5 are all prime.
+```
+
+### Example 2
+
+```text
+Input:  n = 37
+Output: [37]
+Explanation: 37 itself is prime.
+```
+
+**Constraints:**
+- `1 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Divide Out Factors of 2 and 3 First (or Loop From 2)">
+Start with `i = 2`. Whenever `n % i == 0`, add `i` to your result and keep dividing `n /= i` until `i` no longer divides `n`.
+</Accordion>
+
+<Accordion title="Hint 2: Why Does Trial Division Only Need i * i <= n?">
+Because all smaller prime factors are divided out completely as `i` increases, any factor `i` that divides the remaining `n` is guaranteed to be prime.
+</Accordion>
+
+<Accordion title="Hint 3: Do Not Forget the Remaining Prime">
+After the loop finishes (`i * i > n`), if `n > 1`, the remaining value of `n` is itself a prime factor greater than the original `sqrt(n)` - append it to the result. Total time is `O(sqrt(n))` with `O(1)` extra space (excluding the output list).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Determine whether a person can attend all meetings given an array 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 45
 leetcode_url: https://leetcode.com/problems/meeting-rooms/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Explanation: After sorting, [2,4] finishes before [7,10] begins, so there is no 
 
 ## Hints
 
-<Accordion title="Hint 1 — Brute Force Comparison">
+<Accordion title="Hint 1: Brute Force Comparison">
 You could compare every pair of intervals `(i, j)` to check if they overlap, i.e., `max(start_i, start_j) < min(end_i, end_j)`. That takes `O(n^2)` time. Can we avoid comparing every pair?
 </Accordion>
 
-<Accordion title="Hint 2 — Sorting by Start Time">
+<Accordion title="Hint 2: Sorting by Start Time">
 If you sort the intervals by their start time in ascending order, any overlapping meetings must appear adjacent to each other.
 </Accordion>
 
-<Accordion title="Hint 3 — Single Linear Scan">
+<Accordion title="Hint 3: Single Linear Scan">
 After sorting by `start_i`, iterate through consecutive pairs `intervals[i - 1]` and `intervals[i]`. If `intervals[i][0] < intervals[i - 1][1]`, return `false`. If the loop finishes without conflicts, return `true`.
 </Accordion>
 

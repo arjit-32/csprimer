@@ -4,7 +4,8 @@ description: "Determine whether an undirected graph of n nodes and a list of edg
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 135
 leetcode_url: https://leetcode.com/problems/graph-valid-tree/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Explanation: Nodes 1, 2, and 3 form a cycle, so the graph is not a valid tree.
 
 ## Hints
 
-<Accordion title="Hint 1 — Graph Theory Property of Trees">
+<Accordion title="Hint 1: Graph Theory Property of Trees">
 An undirected graph with `n` vertices is a valid tree if and only if it is fully connected and acyclic. Equivalently, it has **exactly `n - 1` edges** AND **no cycles** (or `n - 1` edges AND all `n` nodes are reachable from node `0`).
 </Accordion>
 
-<Accordion title="Hint 2 — Union-Find (Disjoint Set Union)">
+<Accordion title="Hint 2: Union-Find (Disjoint Set Union)">
 First check `if (edges.length != n - 1) return false;`. Then union every edge `[u, v]`: if `find(u) == find(v)`, a cycle exists so return `false`. If all `n - 1` unions succeed without merging two already-connected nodes, the graph must be connected and acyclic.
 </Accordion>
 
-<Accordion title="Hint 3 — DFS or BFS Alternative">
+<Accordion title="Hint 3: DFS or BFS Alternative">
 After verifying `edges.length == n - 1`, run DFS or BFS from node `0` using a `visited` set (ignoring the immediate parent edge in an undirected graph, or simply counting distinct visited nodes). Return `visited.size() == n`. Both approaches run in `O(n)` time once `edges.length == n - 1`.
 </Accordion>
 

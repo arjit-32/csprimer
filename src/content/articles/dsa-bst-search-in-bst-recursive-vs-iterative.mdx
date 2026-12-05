@@ -1,0 +1,66 @@
+---
+title: "Search in BST — recursive vs iterative"
+description: "Search for a target value in a Binary Search Tree and compare recursive and iterative implementations."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 524
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and an integer `val`, find the node in the BST whose value equals `val` and return the subtree rooted at that node. If no such node exists, return `null`.
+
+Implement and compare both approaches:
+1. **Recursive search** using the call stack.
+2. **Iterative search** using a `while` loop for `O(1)` auxiliary space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [4, 2, 7, 1, 3], val = 2
+Output: [2, 1, 3]
+Explanation: Starting at 4, since 2 < 4 we move left and locate node 2.
+```
+
+### Example 2
+
+```text
+Input:  root = [4, 2, 7, 1, 3], val = 5
+Output: null
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^4`
+- `1 <= Node.val, val <= 10^7`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base cases for search">
+If `root == null` or `root.val == val`, return `root` directly.
+</Accordion>
+
+<Accordion title="Hint 2: Recursive branching">
+Because every left descendant is smaller and every right descendant is larger, return `search(root.left, val)` when `val < root.val`, otherwise return `search(root.right, val)`. This uses `O(h)` call-stack space.
+</Accordion>
+
+<Accordion title="Hint 3: Iterative optimization">
+Since the recursive call is tail-recursive, replace it with `while (curr != null && curr.val != val)` updating `curr = val < curr.val ? curr.left : curr.right`. Both run in `O(h)` time, but iterative uses `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

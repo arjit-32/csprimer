@@ -1,0 +1,65 @@
+---
+title: "Check if array is sorted"
+description: "Determine whether an array of integers is sorted in non-decreasing order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 222
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, return `true` if the array is sorted in **non-decreasing** (ascending, duplicates allowed) order, and `false` otherwise.
+
+An array `nums` is sorted in non-decreasing order if `nums[i] <= nums[i + 1]` for every valid index `0 <= i < n - 1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 2, 5, 9]
+Output: true
+Explanation: Every adjacent pair satisfies nums[i] <= nums[i + 1].
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 4, 3, 5]
+Output: false
+Explanation: At index 1, nums[1] = 4 > nums[2] = 3, which violates non-decreasing order.
+```
+
+**Constraints:**
+- `0 <= nums.length <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Adjacent Comparison Property">
+Sortedness is a transitive property: if every adjacent pair satisfies `nums[i] <= nums[i + 1]`, then the entire array is sorted.
+</Accordion>
+
+<Accordion title="Hint 2: Early Exit">
+Loop `i` from `1` to `n - 1`. As soon as you find `nums[i] < nums[i - 1]`, you can immediately return `false`.
+</Accordion>
+
+<Accordion title="Hint 3: Edge Cases">
+An empty array (`n == 0`) or a single-element array (`n == 1`) has no adjacent pairs to violate the condition, so it is considered sorted (`true`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

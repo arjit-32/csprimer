@@ -4,7 +4,8 @@ description: "Find the lowest-cost route between two cities using at most k inte
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 142
 leetcode_url: https://leetcode.com/problems/cheapest-flights-within-k-stops/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: 200
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Standard Dijkstra Needs Care">
+<Accordion title="Hint 1: Why Standard Dijkstra Needs Care">
 Standard Dijkstra tracks only the cheapest cost to a node, which can prune a slightly costlier path that uses fewer stops and would actually reach `dst` within the `k`-stop limit.
 </Accordion>
 
-<Accordion title="Hint 2 — Bellman-Ford / Level-by-Level BFS">
+<Accordion title="Hint 2: Bellman-Ford / Level-by-Level BFS">
 Running `k + 1` iterations of Bellman-Ford edge relaxation (using a copy of the distance array from the previous iteration so paths do not chain within the same round) directly finds the cheapest cost using at most `k + 1` edges.
 </Accordion>
 
-<Accordion title="Hint 3 — Alternative BFS with Pruning">
+<Accordion title="Hint 3: Alternative BFS with Pruning">
 You can also perform a breadth-first search layer by layer up to `k + 1` levels, updating a node's best cost only when a cheaper cost is found at the current layer.
 </Accordion>
 

@@ -1,0 +1,64 @@
+---
+title: "Convert array to heap — Build Heap"
+description: "Transform an unsorted array into a valid binary heap in linear O(n) time using bottom-up heapify."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 537
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an unsorted `0`-indexed integer array `arr` of length `n`, rearrange its elements in-place so that `arr` satisfies the **min-heap** (or max-heap) property: for every index `i`, `arr[i]` is less than or equal to its children at `2 * i + 1` and `2 * i + 2` (for a min-heap).
+
+Aim for the optimal bottom-up construction algorithm that builds the heap in `O(n)` time rather than `O(n log n)`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [9, 5, 6, 2, 3]
+Output: [2, 3, 6, 5, 9]
+Explanation: Every parent satisfies arr[i] <= arr[2*i + 1] and arr[i] <= arr[2*i + 2]. (Other valid min-heap arrangements of the same elements are also acceptable.)
+```
+
+### Example 2
+
+```text
+Input:  arr = [4, 10, 3, 5, 1]
+Output: [1, 4, 3, 5, 10]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= arr[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Skip Leaf Nodes">
+In a complete binary tree of size `n` stored in a `0`-indexed array, all indices from `n / 2` to `n - 1` are leaf nodes. A single-node subtree already satisfies the heap property.
+</Accordion>
+
+<Accordion title="Hint 2: Bottom-Up Heapify">
+Iterate `i` backward from `n / 2 - 1` down to `0`, calling `heapify(arr, n, i)` at each index. Processing bottom-up ensures both child subtrees are already valid heaps before heapifying node `i`.
+</Accordion>
+
+<Accordion title="Hint 3: Why O(n) Instead of O(n log n)?">
+Half the nodes do `0` work (leaves), a quarter do at most `1` swap, an eighth do at most `2` swaps, and so on. Summing `sum(h * n / 2^(h+1))` converges to `O(n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,63 @@
+---
+title: "Add two matrices"
+description: "Compute the element-wise sum of two 2D matrices of identical dimensions."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 254
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two `m x n` integer matrices `A` and `B`, return a new `m x n` matrix `C` where each element is the sum of the corresponding elements in `A` and `B`, i.e., `C[i][j] = A[i][j] + B[i][j]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  A = [[1, 2], [3, 4]], B = [[5, 6], [7, 8]]
+Output: [[6, 8], [10, 12]]
+Explanation: Each cell (i, j) is A[i][j] + B[i][j], such as 1 + 5 = 6 and 4 + 8 = 12.
+```
+
+### Example 2
+
+```text
+Input:  A = [[0, -1, 2]], B = [[3, 1, -2]]
+Output: [[3, 0, 0]]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= A[i][j], B[i][j] <= 10^5`
+- Both matrices have identical dimensions `m x n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Dimension Check">
+Matrix addition is only defined when both matrices have the exact same number of rows `m` and columns `n`.
+</Accordion>
+
+<Accordion title="Hint 2: Element-Wise Loop">
+Allocate `C` of size `m x n` (or update `A` in place if allowed) and loop over `i` from `0` to `m - 1` and `j` from `0` to `n - 1`, setting `C[i][j] = A[i][j] + B[i][j]`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Visiting each cell once takes `O(m * n)` time and `O(m * n)` space for the result matrix (or `O(1)` extra space if modified in place).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,84 @@
+---
+title: "Implement stack using queue"
+description: "Implement a last-in-first-out (LIFO) stack using only standard first-in-first-out (FIFO) queue operations."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 439
+leetcode_url: https://leetcode.com/problems/implement-stack-using-queues/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a last-in-first-out (`LIFO`) stack using only queues. The implemented stack should support all the functions of a normal stack: `push`, `top`, `pop`, and `empty`.
+
+Implement the `MyStack` class:
+- `void push(int x)`: Pushes element `x` to the top of the stack.
+- `int pop()`: Removes the element on the top of the stack and returns it.
+- `int top()`: Returns the element on the top of the stack.
+- `boolean empty()`: Returns `true` if the stack is empty, `false` otherwise.
+
+You may only use standard queue operations: `offer`/`enqueue` to back, `peek`/`front` from front, `poll`/`dequeue` from front, `size`, and `isEmpty`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["MyStack", "push", "push", "top", "pop", "empty"]
+[[], [1], [2], [], [], []]
+Output:
+[null, null, null, 2, 2, false]
+Explanation:
+MyStack myStack = new MyStack();
+myStack.push(1);
+myStack.push(2);
+myStack.top();   // return 2
+myStack.pop();   // return 2
+myStack.empty(); // return false
+```
+
+### Example 2
+
+```text
+Input:
+["MyStack", "push", "pop", "empty"]
+[[], [5], [], []]
+Output:
+[null, null, 5, true]
+```
+
+**Constraints:**
+- `1 <= x <= 9`
+- At most `100` calls will be made to `push`, `pop`, `top`, and `empty`.
+- All calls to `pop` and `top` are valid.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reversing Order on Push">
+When a new element arrives in a queue, it goes to the back. Can you rotate the previously inserted elements behind it so the newest element ends up at the front?
+</Accordion>
+
+<Accordion title="Hint 2: Single Queue Rotation">
+In a single-queue approach, after pushing `x` (when current size becomes `n`), dequeue and re-enqueue the first `n - 1` elements. Now `x` sits at the front of the queue, making `pop` and `top` `O(1)`.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative Two-Queue Trade-off">
+If you prefer `O(1)` `push`, you can keep two queues and transfer `n - 1` elements to the helper queue during `pop` and `top`, then swap queue references.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

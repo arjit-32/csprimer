@@ -17,7 +17,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, meta_title, description, image, series } = post.data;
+const { title, meta_title, description, image, series, problem_code } = post.data;
+const displayTitle = problem_code ? `${problem_code}. ${title}` : title;
 
 // Extract first Cloudinary image from article body as og:image fallback
 function getOgImage(frontmatterImage: string | undefined, body: string): string | undefined {
@@ -31,7 +32,7 @@ const ogImage = getOgImage(image, post.body);
 ---
 
 <Base
-  title={title}
+  title={displayTitle}
   meta_title={meta_title}
   description={description}
   image={ogImage}

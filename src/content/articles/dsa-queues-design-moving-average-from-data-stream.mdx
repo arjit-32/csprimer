@@ -1,0 +1,79 @@
+---
+title: "Design moving average from data stream"
+description: "Calculate the moving average of the last k integers in a continuous stream of numbers using a fixed-size sliding window."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 440
+leetcode_url: https://leetcode.com/problems/moving-average-from-data-stream/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a stream of integers and a window size `size`, calculate the moving average of all integers in the sliding window.
+
+Implement the `MovingAverage` class:
+- `MovingAverage(int size)`: Initializes the object with the size of the window `size`.
+- `double next(int val)`: Returns the moving average of the last `size` values of the stream (or all values seen so far if fewer than `size` values have arrived).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:
+["MovingAverage", "next", "next", "next", "next"]
+[[3], [1], [10], [3], [5]]
+Output:
+[null, 1.0, 5.5, 4.66667, 6.0]
+Explanation:
+MovingAverage movingAverage = new MovingAverage(3);
+movingAverage.next(1);  // return 1.0 = 1 / 1
+movingAverage.next(10); // return 5.5 = (1 + 10) / 2
+movingAverage.next(3);  // return 4.66667 = (1 + 10 + 3) / 3
+movingAverage.next(5);  // return 6.0 = (10 + 3 + 5) / 3
+```
+
+### Example 2
+
+```text
+Input:
+["MovingAverage", "next", "next"]
+[[1], [4], [8]]
+Output:
+[null, 4.0, 8.0]
+```
+
+**Constraints:**
+- `1 <= size <= 1000`
+- `-10^5 <= val <= 10^5`
+- At most `10^4` calls will be made to `next`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Maintain Running Sum">
+Recomputing the sum of the last `size` elements on every call takes `O(size)` time. Instead, keep a running sum variable.
+</Accordion>
+
+<Accordion title="Hint 2: Evicting the Oldest Element">
+Store incoming elements in a FIFO queue (or circular array of length `size`). When the queue already contains `size` items, dequeue the oldest value and subtract it from the running sum before adding the new value.
+</Accordion>
+
+<Accordion title="Hint 3: Watch Integer Overflow">
+Use a `long` or `double` for the running sum so large stream values do not overflow a 32-bit integer, and divide by `queue.size()` to return a `double`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

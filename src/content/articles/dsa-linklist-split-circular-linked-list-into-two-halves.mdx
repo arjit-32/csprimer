@@ -1,0 +1,65 @@
+---
+title: "Split circular linked list into two halves"
+description: "Divide a circular linked list into two separate circular linked lists of equal or nearly equal length."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 409
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a circular singly linked list with at least two nodes, split it into two separate circular linked lists `head1` and `head2`.
+
+If the original list has an odd number of nodes, the first half `head1` should contain one extra node compared to the second half `head2`. Both resulting lists must maintain their circular property, with each tail pointing back to its respective head.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1 -> 2 -> 3 -> 4 -> (back to 1)]
+Output: head1 = [1 -> 2 -> (back to 1)], head2 = [3 -> 4 -> (back to 3)]
+Explanation: Even number of nodes (4) splits into two circular lists of size 2 each.
+```
+
+### Example 2
+
+```text
+Input:  head = [1 -> 2 -> 3 -> 4 -> 5 -> (back to 1)]
+Output: head1 = [1 -> 2 -> 3 -> (back to 1)], head2 = [4 -> 5 -> (back to 4)]
+Explanation: Odd number of nodes (5) gives 3 nodes in the first list and 2 nodes in the second list.
+```
+
+**Constraints:**
+- `2 <= Number of nodes <= 10^5`
+- `-10^5 <= Node.val <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Find the Middle Using Fast and Slow Pointers">
+Initialize `slow = head` and `fast = head`. Move `slow` by 1 step and `fast` by 2 steps while `fast.next != head` and `fast.next.next != head`.
+</Accordion>
+
+<Accordion title="Hint 2: Locate the Tail">
+When the loop ends, `slow` points to the last node of the first half. If the number of nodes is even, `fast.next.next == head`, so advance `fast = fast.next` to land on the tail of the entire list.
+</Accordion>
+
+<Accordion title="Hint 3: Rewire Both Circular Halves">
+Set `head1 = head` and `head2 = slow.next`. Make the second half circular by setting `fast.next = head2`, and make the first half circular by setting `slow.next = head1`. This takes `O(n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

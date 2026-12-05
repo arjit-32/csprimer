@@ -1,0 +1,65 @@
+---
+title: "Longest Common Substring"
+description: "Find the length of the longest contiguous substring common to two given strings."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 663
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s1` and `s2`, find the length of the **longest common substring** - a contiguous sequence of characters that appears in both strings.
+
+Unlike a subsequence, characters in a substring must appear consecutively without gaps.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s1 = "ABCDGH", s2 = "ACDGHR"
+Output: 4
+Explanation: The longest common substring is "CDGH", which has length 4.
+```
+
+### Example 2
+
+```text
+Input:  s1 = "abc", s2 = "def"
+Output: 0
+Explanation: There is no common substring between the two strings.
+```
+
+**Constraints:**
+- `1 <= s1.length, s2.length <= 1000`
+- `s1` and `s2` consist of English letters or digits
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Substring Must End at (i, j)">
+Define `dp[i][j]` as the length of the longest common **suffix** of prefixes `s1[0 ... i - 1]` and `s2[0 ... j - 1]` (i.e., ending right at `s1[i - 1]` and `s2[j - 1]`).
+</Accordion>
+
+<Accordion title="Hint 2: Reset on Mismatch">
+If `s1[i - 1] == s2[j - 1]`, then `dp[i][j] = 1 + dp[i - 1][j - 1]`. If they do not match, contiguity breaks, so `dp[i][j] = 0`.
+</Accordion>
+
+<Accordion title="Hint 3: Track the Global Maximum">
+Because the longest common substring can end anywhere in the table, `dp[m][n]` is not the answer - track `maxLen = max(maxLen, dp[i][j])` across all `(i, j)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

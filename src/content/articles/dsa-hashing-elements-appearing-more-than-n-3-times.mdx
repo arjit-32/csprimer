@@ -1,0 +1,64 @@
+---
+title: "Elements appearing more than n/3 times"
+description: "Find all elements in an integer array that appear strictly more than floor(n/3) times."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 349
+leetcode_url: https://leetcode.com/problems/majority-element-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n`, find all elements that appear more than `floor(n / 3)` times. Return the answer in any order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3, 2, 3]
+Output: [3]
+Explanation: floor(3 / 3) = 1, and 3 appears 2 times.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2]
+Output: [1, 2]
+Explanation: floor(2 / 3) = 0, so both 1 and 2 appear more than 0 times.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 5 * 10^4`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Maximum number of answers">
+How many distinct elements can appear strictly more than `n / 3` times? At most `2`, because `3 * (n / 3 + 1) > n`.
+</Accordion>
+
+<Accordion title="Hint 2: Straightforward HashMap solution">
+Store element frequencies in a `HashMap<Integer, Integer>`, then collect every key whose frequency is strictly greater than `n / 3` in `O(n)` time and `O(n)` space.
+</Accordion>
+
+<Accordion title="Hint 3: Extended Boyer-Moore for O(1) space">
+To achieve `O(1)` extra space, track two candidates and two counters (since at most two elements can exceed `n / 3`), followed by a second verification pass to confirm their actual counts exceed `n / 3`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

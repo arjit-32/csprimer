@@ -4,7 +4,8 @@ description: "Find the area of the largest rectangle that can be formed inside a
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 79
 leetcode_url: https://leetcode.com/problems/largest-rectangle-in-histogram/
 draft: false
 featured: false
@@ -41,15 +42,15 @@ Output: 4
 
 ## Hints
 
-<Accordion title="Hint 1 — Fix Each Bar as the Limiting Height">
+<Accordion title="Hint 1: Fix Each Bar as the Limiting Height">
 Every maximal rectangle has its height equal to at least one bar inside it. For bar `i`, the widest rectangle of height `heights[i]` spans between its previous smaller bar and next smaller bar.
 </Accordion>
 
-<Accordion title="Hint 2 — Monotonic Increasing Stack">
+<Accordion title="Hint 2: Monotonic Increasing Stack">
 Maintain a stack of bar indices in increasing order of height. When a shorter bar at index `i` arrives, it acts as the right boundary for every taller bar popped from the stack.
 </Accordion>
 
-<Accordion title="Hint 3 — Compute Width on Pop">
+<Accordion title="Hint 3: Compute Width on Pop">
 When popping `hIdx`, its height is `heights[hIdx]`. Its right boundary is `i`, and its left boundary is the new `stack.peek()` (or `-1` if empty), so the width is `i - leftBoundary - 1`. Use a sentinel `0` height at the end to flush all bars.
 </Accordion>
 

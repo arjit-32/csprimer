@@ -1,0 +1,68 @@
+---
+title: "Minimum cost to connect ropes"
+description: "Connect n ropes into one single rope with minimum total cost by repeatedly merging the two shortest ropes."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 551
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` ropes of different lengths represented by an integer array `ropes`. You need to connect all the ropes into a single rope.
+
+Connecting two ropes of lengths `a` and `b` incurs a cost of `a + b` and produces a new rope of length `a + b`. Return the **minimum total cost** required to connect all the ropes into one.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  ropes = [4, 3, 2, 6]
+Output: 29
+Explanation:
+1. Connect 2 and 3 (cost 5) -> [4, 5, 6]
+2. Connect 4 and 5 (cost 9) -> [6, 9]
+3. Connect 6 and 9 (cost 15) -> [15]
+Total cost = 5 + 9 + 15 = 29.
+```
+
+### Example 2
+
+```text
+Input:  ropes = [1, 2, 3, 4, 5]
+Output: 33
+```
+
+**Constraints:**
+- `1 <= ropes.length <= 10^5`
+- `1 <= ropes[i] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Greedy Choice Property">
+Early merges contribute their combined length to subsequent merges. To minimize the weighted sum, always merge the **two shortest ropes** available at each step (just like Huffman coding).
+</Accordion>
+
+<Accordion title="Hint 2: Min Heap Simulation">
+Insert all rope lengths into a min-heap. While `heap.size() > 1`, pop the two smallest lengths `first` and `second`, add `first + second` to `totalCost`, and push `first + second` back into the min-heap.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity and Edge Case">
+If `ropes.length <= 1`, no connections are needed so the cost is `0`. With `n` ropes, there are `n - 1` merges, taking `O(n log n)` time and `O(n)` space. Use `long` for `totalCost` to prevent overflow.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

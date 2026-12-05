@@ -1,0 +1,62 @@
+---
+title: "Sum of divisors of a number"
+description: "Compute the sum of all positive divisors of a given positive integer n."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 201
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, return the sum of all its positive divisors (including `1` and `n`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 12
+Output: 28
+Explanation: The divisors of 12 are 1, 2, 3, 4, 6, and 12, and 1 + 2 + 3 + 4 + 6 + 12 = 28.
+```
+
+### Example 2
+
+```text
+Input:  n = 16
+Output: 31
+Explanation: The divisors of 16 are 1, 2, 4, 8, and 16, summing to 31.
+```
+
+**Constraints:**
+- `1 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Pair Divisors Up to sqrt(n)">
+Iterate `d` from `1` while `d * d <= n`. Whenever `n % d == 0`, `d` and `n / d` are both divisors of `n`.
+</Accordion>
+
+<Accordion title="Hint 2: Handle Square Roots Carefully">
+If `d == n / d`, add `d` only once to the running sum; otherwise add both `d` and `n / d`.
+</Accordion>
+
+<Accordion title="Hint 3: Data Type and Complexity">
+Use a 64-bit `long` for the sum since the sum of divisors can exceed `n` (and `int` limits when `n` approaches `10^9`). This runs in `O(sqrt(n))` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

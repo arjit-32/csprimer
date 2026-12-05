@@ -1,0 +1,64 @@
+---
+title: "Check if array is sorted — recursive"
+description: "Determine whether an integer array is sorted in non-decreasing order using recursion."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 458
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `arr` of size `n`, check whether the array is sorted in non-decreasing order (`arr[0] <= arr[1] <= ... <= arr[n - 1]`) using recursion.
+
+Return `true` if it is sorted, and `false` otherwise. An empty array or a single-element array is considered sorted.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [1, 2, 2, 4, 5]
+Output: true
+```
+
+### Example 2
+
+```text
+Input:  arr = [1, 3, 2, 4]
+Output: false
+Explanation: arr[1] = 3 is greater than arr[2] = 2.
+```
+
+**Constraints:**
+- `0 <= arr.length <= 10^4`
+- `-10^9 <= arr[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Index Parameter">
+Pass the current index `idx` into a helper `isSorted(int[] arr, int idx)`. Start with `idx = 0`.
+</Accordion>
+
+<Accordion title="Hint 2: Base Case">
+If `idx >= arr.length - 1`, there are zero or one elements remaining from `idx` onward, so return `true`.
+</Accordion>
+
+<Accordion title="Hint 3: Early Termination">
+If `arr[idx] > arr[idx + 1]`, return `false` immediately without recursing further; otherwise return `isSorted(arr, idx + 1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

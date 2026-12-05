@@ -1,0 +1,62 @@
+---
+title: "Rotate 180°"
+description: "Rotate an m x n 2D matrix by 180 degrees in place by reversing row and element order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 268
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` 2D integer matrix `matrix`, rotate the matrix by **180 degrees** in place so that every element `matrix[r][c]` moves to `matrix[m - 1 - r][n - 1 - c]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [[9, 8, 7], [6, 5, 4], [3, 2, 1]]
+Explanation: Rotating 180 degrees reverses both the row order and the elements within each row.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2, 3, 4], [5, 6, 7, 8]]
+Output: [[8, 7, 6, 5], [4, 3, 2, 1]]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Two Reflections Equal a 180° Rotation">
+A 180-degree rotation is equivalent to reversing every row horizontally and then reversing the order of the rows vertically (or vice versa).
+</Accordion>
+
+<Accordion title="Hint 2: Single-Pass Flattened Swap">
+Alternatively, view the matrix as a 1D array of length `m * n` and swap element `k` with element `m * n - 1 - k` for `0 <= k < (m * n) / 2`, converting `k` via `r = k / n` and `c = k % n`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each element is swapped at most once, taking `O(m * n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

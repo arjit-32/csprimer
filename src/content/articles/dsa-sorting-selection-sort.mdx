@@ -1,0 +1,64 @@
+---
+title: "Selection Sort"
+description: "Sort an integer array in ascending order by repeatedly selecting the minimum element from the unsorted suffix."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 313
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, sort the array in non-decreasing order using the Selection Sort algorithm and return the sorted array.
+
+At each step `i`, find the index of the minimum element in the subarray `nums[i..n-1]` and swap it with `nums[i]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [64, 25, 12, 22, 11]
+Output: [11, 12, 22, 25, 64]
+Explanation: Each pass selects the smallest remaining element (11, then 12, 22, 25, 64) and places it at the front of the unsorted region.
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 1, 3, 1, 2]
+Output: [1, 1, 2, 3, 4]
+```
+
+**Constraints:**
+- `0 <= n <= 10^4`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Maintain Sorted Prefix">
+Divide the array conceptually into a sorted prefix `nums[0..i-1]` and an unsorted suffix `nums[i..n-1]`. Initially the sorted prefix is empty (`i = 0`).
+</Accordion>
+
+<Accordion title="Hint 2: Find Minimum Index">
+Scan `j` from `i + 1` to `n - 1` to track `minIdx`. After the scan finishes, swap `nums[i]` and `nums[minIdx]` only if `minIdx != i`.
+</Accordion>
+
+<Accordion title="Hint 3: Swap Count and Complexity">
+Selection Sort performs at most `n - 1` swaps, making it useful when writes are expensive. Its time complexity is `O(n^2)` in all cases and auxiliary space is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

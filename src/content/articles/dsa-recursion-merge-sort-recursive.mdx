@@ -1,0 +1,64 @@
+---
+title: "Merge Sort — recursive"
+description: "Sort an integer array in ascending order using the recursive divide-and-conquer Merge Sort algorithm."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 467
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n`, sort the array in non-decreasing order using the recursive Merge Sort algorithm.
+
+Merge Sort divides the array into two halves, recursively sorts both halves, and merges the two sorted halves into a single sorted segment.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [38, 27, 43, 3, 9, 82, 10]
+Output: [3, 9, 10, 27, 38, 43, 82]
+Explanation: Recursively split until subarrays of size 1, then merge adjacent sorted subarrays.
+```
+
+### Example 2
+
+```text
+Input:  nums = [5, 1, 1, 2, 0, 0]
+Output: [0, 0, 1, 1, 2, 5]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Divide Step">
+Compute `mid = left + (right - left) / 2`. Recursively sort `[left, mid]` and `[mid + 1, right]`, stopping when `left >= right`.
+</Accordion>
+
+<Accordion title="Hint 2: Merge Two Sorted Halves">
+Use two pointers `i` (starting at `left`) and `j` (starting at `mid + 1`) to copy the smaller element into a temporary array, then append any remaining elements from either half.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+The recursion tree has `O(log n)` levels and each level performs `O(n)` merging work, yielding `O(n log n)` guaranteed time complexity and `O(n)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

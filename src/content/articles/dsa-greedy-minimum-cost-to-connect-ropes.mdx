@@ -1,0 +1,64 @@
+---
+title: "Minimum cost to connect ropes"
+description: "Connect all ropes into a single rope with minimum total cost where merging two ropes costs the sum of their lengths."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 605
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` ropes of different lengths stored in an array `arr`. You need to connect all the ropes into one single rope.
+
+The cost to connect two ropes is equal to the sum of their lengths. Find the minimum total cost required to connect all the ropes together.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [4, 3, 2, 6]
+Output: 29
+Explanation: Merge 2 and 3 (cost 5) -> [4, 5, 6]; merge 4 and 5 (cost 9) -> [9, 6]; merge 9 and 6 (cost 15). Total = 5 + 9 + 15 = 29.
+```
+
+### Example 2
+
+```text
+Input:  arr = [4, 2, 7, 6, 9]
+Output: 62
+```
+
+**Constraints:**
+- `1 <= arr.length <= 10^5`
+- `1 <= arr[i] <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Early Merges Cost More Later">
+Ropes merged earlier contribute their lengths to multiple subsequent merges, so smaller ropes should be combined first.
+</Accordion>
+
+<Accordion title="Hint 2: Use a Min-Heap">
+Insert all rope lengths into a min-heap (priority queue) so you can always retrieve the two shortest ropes in `O(log n)` time.
+</Accordion>
+
+<Accordion title="Hint 3: Repeat Until One Rope Remains">
+While the heap has more than one element, pop the two smallest values `a` and `b`, add `a + b` to `totalCost`, and push `a + b` back into the heap.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

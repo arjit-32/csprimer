@@ -1,0 +1,69 @@
+---
+title: "Implement Disjoint Set — union by rank + path compression"
+description: "Design and implement a Disjoint Set Union (DSU) data structure supporting near-constant-time find and union operations."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 587
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a Disjoint Set Union (Union-Find) data structure for `n` elements labeled `0` through `n - 1` that supports the following operations efficiently:
+
+- `find(x)`: Return the representative (root) of the set containing `x`, applying path compression.
+- `union(x, y)`: Merge the sets containing `x` and `y` using union by rank (or size).
+- `connected(x, y)`: Return `true` if `x` and `y` belong to the same set, and `false` otherwise.
+
+Process a sequence of queries and return the result for each `connected` query.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5, queries = [["union", 0, 1], ["union", 1, 2], ["connected", 0, 2], ["connected", 0, 3]]
+Output: [true, false]
+Explanation: After union(0, 1) and union(1, 2), elements 0 and 2 share the same root, while 3 is in its own set.
+```
+
+### Example 2
+
+```text
+Input:  n = 4, queries = [["union", 2, 3], ["connected", 2, 3], ["union", 0, 2], ["connected", 0, 3]]
+Output: [true, true]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= queries.length <= 10^5`
+- `0 <= x, y < n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Initialize parent and rank arrays">
+Create `parent[i] = i` and `rank[i] = 0` for all `0 <= i < n`. Each element begins as the root of its own single-element tree.
+</Accordion>
+
+<Accordion title="Hint 2: Path compression in find">
+In `find(x)`, if `parent[x] != x`, recursively assign `parent[x] = find(parent[x])` before returning `parent[x]`. This flattens the tree so future lookups are faster.
+</Accordion>
+
+<Accordion title="Hint 3: Union by rank">
+In `union(x, y)`, compute `rx = find(x)` and `ry = find(y)`. If `rx == ry`, do nothing. Otherwise attach the tree with smaller rank under the root with larger rank, incrementing the rank by `1` only when both ranks are equal.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

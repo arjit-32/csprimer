@@ -1,0 +1,64 @@
+---
+title: "Check if a number is prime"
+description: "Determine whether a given integer n is a prime number using O(sqrt(n)) trial division."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 196
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n`, return `true` if `n` is a **prime number**, and `false` otherwise.
+
+A prime number is an integer greater than `1` that has no positive divisors other than `1` and itself.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 29
+Output: true
+Explanation: 29 has no divisors other than 1 and 29.
+```
+
+### Example 2
+
+```text
+Input:  n = 1
+Output: false
+Explanation: 1 is neither prime nor composite.
+```
+
+**Constraints:**
+- `0 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle Small Numbers">
+Any number `n <= 1` is not prime. `2` and `3` are prime. Any number divisible by `2` or `3` (other than `2` and `3` themselves) is composite.
+</Accordion>
+
+<Accordion title="Hint 2: Check Only Up to sqrt(n)">
+If `n` has a factor greater than `sqrt(n)`, the complementary factor must be smaller than `sqrt(n)`. Therefore, testing divisors `i` with `i * i <= n` (using `long` or `i <= n / i` to prevent overflow) is sufficient.
+</Accordion>
+
+<Accordion title="Hint 3: 6k +/- 1 Optimization">
+All primes greater than `3` have the form `6k - 1` or `6k + 1`. Starting from `i = 5` and incrementing by `6` while checking `i` and `i + 2` cuts the work to a third of standard `O(sqrt(n))` trial division, using `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Check if array is subset of another array"
+description: "Verify whether every element of one array is present in another array using a hash set or frequency map."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 353
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two integer arrays `a` and `b` of sizes `m` and `n`, determine whether `b` is a subset of `a` - that is, every element of `b` is present in `a` (accounting for duplicates: if an element appears `k` times in `b`, it must appear at least `k` times in `a`).
+
+Return `true` if `b` is a subset of `a`, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  a = [11, 1, 13, 21, 3, 7], b = [11, 3, 7, 1]
+Output: true
+Explanation: All elements of b (11, 3, 7, and 1) appear in a.
+```
+
+### Example 2
+
+```text
+Input:  a = [10, 5, 2, 23, 19], b = [19, 5, 3]
+Output: false
+Explanation: 3 is present in b but not in a.
+```
+
+**Constraints:**
+- `1 <= m, n <= 10^5`
+- `-10^9 <= a[i], b[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: When elements are distinct vs. with duplicates">
+If all elements were guaranteed unique, a `HashSet` of `a` would suffice. Because duplicates can occur, track counts instead.
+</Accordion>
+
+<Accordion title="Hint 2: Build a frequency map of the superset array">
+Insert all elements of `a` into a `HashMap<Integer, Integer>` storing their frequencies.
+</Accordion>
+
+<Accordion title="Hint 3: Decrement as you check b">
+For each `x` in `b`, check if `map.getOrDefault(x, 0) > 0`. If not, return `false`; otherwise decrement `map.put(x, map.get(x) - 1)`. Return `true` after checking all of `b`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

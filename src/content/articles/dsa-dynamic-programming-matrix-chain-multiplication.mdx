@@ -1,0 +1,66 @@
+---
+title: "Matrix Chain Multiplication"
+description: "Find the minimum number of scalar multiplications needed to multiply a sequence of matrices."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 679
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `arr` of length `n` representing the dimensions of `n - 1` matrices, where the `i`-th matrix (`1 <= i <= n - 1`) has dimensions `arr[i - 1] x arr[i]`, find the minimum number of scalar multiplications required to multiply the entire chain of matrices.
+
+Matrix multiplication is associative, meaning the parenthesization order changes the number of operations even though the final matrix product remains identical.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [40, 20, 30, 10, 30]
+Output: 26000
+Explanation: Matrices are of dimensions 40x20, 20x30, 30x10, 10x30.
+Optimal parenthesization is ((A1 * (A2 * A3)) * A4), costing 20*30*10 + 40*20*10 + 40*10*30 = 26000.
+```
+
+### Example 2
+
+```text
+Input:  arr = [10, 20, 30]
+Output: 6000
+Explanation: There are two matrices 10x20 and 20x30, giving 10 * 20 * 30 = 6000 operations.
+```
+
+**Constraints:**
+- `2 <= arr.length <= 100`
+- `1 <= arr[i] <= 500`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Define interval DP state">
+Let `dp[i][j]` be the minimum multiplication cost for multiplying matrices from index `i` to `j` inclusive (`1 <= i <= j <= n - 1`). When `i == j`, `dp[i][j] = 0`.
+</Accordion>
+
+<Accordion title="Hint 2: Try every split point k">
+To compute `dp[i][j]`, split the chain at every `k` (`i <= k < j`) into `(i..k)` and `(k+1..j)`. Multiplying the two resulting matrices costs `arr[i - 1] * arr[k] * arr[j]`.
+</Accordion>
+
+<Accordion title="Hint 3: Iterate by chain length">
+Fill the DP table in increasing order of chain length `len` from `2` to `n - 1` so smaller sub-intervals are always computed before larger ones, taking `O(n^3)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

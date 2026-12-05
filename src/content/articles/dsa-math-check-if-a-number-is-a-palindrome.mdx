@@ -1,0 +1,65 @@
+---
+title: "Check if a number is a palindrome"
+description: "Determine whether an integer reads the same backward as forward without converting it to a string."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 188
+leetcode_url: https://leetcode.com/problems/palindrome-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `x`, return `true` if `x` is a **palindrome**, and `false` otherwise.
+
+An integer is a palindrome when it reads the same forward and backward. Negative numbers are not palindromes because of the leading `-` sign.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  x = 121
+Output: true
+Explanation: 121 reads as 121 from left to right and from right to left.
+```
+
+### Example 2
+
+```text
+Input:  x = -121
+Output: false
+Explanation: From left to right it reads -121, while from right to left it becomes 121-.
+```
+
+**Constraints:**
+- `-2^31 <= x <= 2^31 - 1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Early Rejections">
+Any negative number (`x < 0`) is immediately `false`. Also, any non-zero number ending in `0` (`x % 10 == 0 && x != 0`) cannot be a palindrome because a valid integer cannot start with `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Reverse Only Half the Digits">
+To avoid integer overflow from reversing the entire number, reverse digits only while `x > reversedHalf`.
+</Accordion>
+
+<Accordion title="Hint 3: Compare Halves">
+When the loop stops, `x` is a palindrome if `x == reversedHalf` (even number of digits) or `x == reversedHalf / 10` (odd number of digits, ignoring the middle digit). This runs in `O(log10(x))` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

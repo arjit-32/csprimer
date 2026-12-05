@@ -1,0 +1,63 @@
+---
+title: "Kth smallest element in BST"
+description: "Find the kth smallest value in a Binary Search Tree using its sorted inorder property."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 518
+leetcode_url: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a Binary Search Tree (BST) and an integer `k` (1-indexed), return the `k`-th smallest value among all node values in the tree.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 1, 4, null, 2], k = 1
+Output: 1
+Explanation: Inorder traversal gives [1, 2, 3, 4], and the 1st smallest element is 1.
+```
+
+### Example 2
+
+```text
+Input:  root = [5, 3, 6, 2, 4, null, null, 1], k = 3
+Output: 3
+```
+
+**Constraints:**
+- `1 <= k <= n <= 10^4` (where `n` is the number of nodes in the BST)
+- `0 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Inorder traversal gives sorted order">
+Visiting a BST in left-root-right order visits nodes in strictly ascending order of their values.
+</Accordion>
+
+<Accordion title="Hint 2: Stop early once k nodes are visited">
+You do not need to store the entire inorder array. Perform an iterative inorder traversal using an explicit stack, decrement `k` each time a node is popped, and return immediately when `k == 0`.
+</Accordion>
+
+<Accordion title="Hint 3: Follow-up optimization">
+The iterative approach runs in `O(h + k)` time and `O(h)` space. If the BST is modified frequently with queries, augmenting each node with its left subtree size allows `O(h)` lookups.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

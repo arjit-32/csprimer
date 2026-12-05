@@ -4,7 +4,8 @@ description: "Sort an array containing only 0s, 1s, and 2s in-place in a single 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 32
 leetcode_url: https://leetcode.com/problems/sort-colors/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: [0,1,2]
 
 ## Hints
 
-<Accordion title="Hint 1 — Two-Pass Counting Sort">
+<Accordion title="Hint 1: Two-Pass Counting Sort">
 You could count the occurrences of `0`, `1`, and `2` and overwrite the array in a second pass. Can you do it in a single pass with `O(1)` extra space?
 </Accordion>
 
-<Accordion title="Hint 2 — Three-Way Partitioning Invariant">
+<Accordion title="Hint 2: Three-Way Partitioning Invariant">
 Maintain three pointers: `low`, `mid`, and `high`. Keep all elements in `[0, low - 1]` equal to `0`, `[low, mid - 1]` equal to `1`, `[mid, high]` unexplored, and `[high + 1, n - 1]` equal to `2`.
 </Accordion>
 
-<Accordion title="Hint 3 — Careful When Swapping with High">
+<Accordion title="Hint 3: Careful When Swapping with High">
 When `nums[mid] == 0`, swap `nums[low]` and `nums[mid]` and advance both `low` and `mid`. When `nums[mid] == 1`, advance `mid`. When `nums[mid] == 2`, swap `nums[mid]` and `nums[high]` and decrement `high`, but do NOT advance `mid` yet because the swapped-in element from `high` has not been inspected.
 </Accordion>
 

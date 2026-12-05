@@ -1,0 +1,72 @@
+---
+title: "Implement queue using two stacks"
+description: "Implement a FIFO queue using only two LIFO stacks with amortized O(1) operations."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 436
+leetcode_url: https://leetcode.com/problems/implement-queue-using-stacks/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a First-In, First-Out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (`push`, `peek`, `pop`, and `empty`).
+
+Implement the `MyQueue` class:
+- `void push(int x)`: Pushes element `x` to the back of the queue.
+- `int pop()`: Removes the element from the front of the queue and returns it.
+- `int peek()`: Returns the element at the front of the queue.
+- `boolean empty()`: Returns `true` if the queue is empty, `false` otherwise.
+
+You must use only standard stack operations (`push` to top, `peek`/`top`, `pop` from top, `size`, and `isEmpty`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  push(1), push(2), peek(), pop(), empty()
+Output: [null, null, 1, 1, false]
+Explanation: Queue becomes [1, 2]; peek() returns 1, pop() removes and returns 1, leaving [2].
+```
+
+### Example 2
+
+```text
+Input:  push(10), pop(), empty()
+Output: [null, 10, true]
+```
+
+**Constraints:**
+- `1 <= x <= 9`
+- At most `100` calls will be made to `push`, `pop`, `peek`, and `empty`
+- All calls to `pop` and `peek` are valid
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use One Input Stack and One Output Stack">
+Maintain two stacks: `inStack` for incoming `push` operations and `outStack` for outgoing `pop`/`peek` operations.
+</Accordion>
+
+<Accordion title="Hint 2: Lazy Transfer">
+Push directly onto `inStack` in `O(1)`. Whenever `pop()` or `peek()` is called and `outStack` is empty, pop all elements from `inStack` and push them onto `outStack` - this reverses their order so the oldest element sits on top of `outStack`.
+</Accordion>
+
+<Accordion title="Hint 3: Amortized O(1) Complexity">
+Each element is pushed to `inStack` once, moved to `outStack` at most once, and popped from `outStack` once. Therefore, `push` is `O(1)` worst-case and `pop`/`peek` are `O(1)` amortized time, using `O(n)` total space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

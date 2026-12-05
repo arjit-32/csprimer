@@ -1,0 +1,76 @@
+---
+title: "Cherry Pickup"
+description: "Maximize the number of cherries collected on a round trip from top-left to bottom-right and back in an n x n grid."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 654
+leetcode_url: https://leetcode.com/problems/cherry-pickup/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `n x n` grid representing a field of cherries, where each cell contains one of three integers:
+- `0` means the cell is empty, so you can pass through.
+- `1` means the cell contains a cherry that you can pick up and pass through.
+- `-1` means the cell contains a thorn that blocks your way.
+
+Return the maximum number of cherries you can collect by following these rules:
+- Start at `(0, 0)` and reach `(n - 1, n - 1)` by moving only **right** or **down** through valid cells.
+- After reaching `(n - 1, n - 1)`, return to `(0, 0)` by moving only **left** or **up** through valid cells.
+- When passing through a cell containing a cherry, you pick it up, and the cell becomes empty (`0`).
+- If there is no valid path between `(0, 0)` and `(n - 1, n - 1)`, return `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [[0,1,-1],[1,0,-1],[1,1,1]]
+Output: 5
+Explanation: The player moves (0,0) -> (0,1) -> (1,1) -> (2,1) -> (2,2),
+then returns (2,2) -> (2,1) -> (2,0) -> (1,0) -> (0,0), collecting all 5 cherries.
+```
+
+### Example 2
+
+```text
+Input:  grid = [[1,1,-1],[1,-1,1],[-1,1,1]]
+Output: 0
+```
+
+**Constraints:**
+- `n == grid.length`
+- `n == grid[i].length`
+- `1 <= n <= 50`
+- `grid[i][j]` is `-1`, `0`, or `1`
+- `grid[0][0] != -1` and `grid[n - 1][n - 1] != -1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reframe as Two Simultaneous Forward Paths">
+Going from `(0, 0)` to `(n - 1, n - 1)` and back is equivalent to two people walking simultaneously from `(0, 0)` to `(n - 1, n - 1)`, each moving only right or down. Why? Because the return path reversed is also a valid forward path, and walking simultaneously lets us easily avoid double-counting shared cells!
+</Accordion>
+
+<Accordion title="Hint 2: Reduce 4D State to 3D">
+Suppose person 1 is at `(r1, c1)` and person 2 is at `(r2, c2)` after `t` steps. Since every step increases `r + c` by `1`, we have `r1 + c1 == r2 + c2 == t`, so `c2 = r1 + c1 - r2`. Thus the DP state is just `(r1, c1, r2)` in `O(n^3)` states.
+</Accordion>
+
+<Accordion title="Hint 3: Handle Shared Cells and Thorns">
+If either cell is out of bounds or equals `-1`, return `-infinity`. Otherwise, collect `grid[r1][c1]` plus `grid[r2][c2]` only if `(r1, c1) != (r2, c2)`, and add the maximum of the 4 next-step combinations: `(down, down)`, `(down, right)`, `(right, down)`, `(right, right)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

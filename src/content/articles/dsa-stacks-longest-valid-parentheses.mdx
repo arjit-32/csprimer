@@ -1,0 +1,65 @@
+---
+title: "Longest valid parentheses"
+description: "Find the length of the longest contiguous substring of well-formed parentheses."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 415
+leetcode_url: https://leetcode.com/problems/longest-valid-parentheses/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s` containing just the characters `'('` and `')'`, return the length of the longest valid (well-formed) parentheses substring.
+
+A substring is contiguous, so disconnected valid segments separated by an unmatched bracket cannot be merged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = ")()())"
+Output: 4
+Explanation: The longest valid parentheses substring is "()()".
+```
+
+### Example 2
+
+```text
+Input:  s = ""
+Output: 0
+```
+
+**Constraints:**
+- `0 <= s.length <= 3 * 10^4`
+- `s[i]` is either `'('` or `')'`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Store Indices, Not Characters">
+Instead of pushing `'('` onto the stack, push the index of each character so you can directly compute the length of a valid substring as `i - stack.peek()`.
+</Accordion>
+
+<Accordion title="Hint 2: Sentinel Base Index">
+Initialize the stack with `-1` to act as a boundary before index `0`. When you see `'('`, push its index `i`. When you see `')'`, pop the top index; if the stack becomes empty, push `i` as the new invalid boundary, otherwise update the answer with `i - stack.peek()`.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative O(1) Space Scan">
+You can also solve this in `O(n)` time and `O(1)` space using two counters (`left` and `right`) in a left-to-right pass followed by a right-to-left pass, resetting whenever the unmatched counter exceeds the other.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

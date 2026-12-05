@@ -1,0 +1,66 @@
+---
+title: "Combination Sum II"
+description: "Find all unique combinations in a candidate array that sum to a target when each element may be used at most once and duplicates may exist."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 618
+leetcode_url: https://leetcode.com/problems/combination-sum-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a collection of candidate numbers `candidates` and a target number `target`, find all unique combinations in `candidates` where the candidate numbers sum to `target`.
+
+Each number in `candidates` may only be used once in each combination. The solution set must not contain duplicate combinations.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  candidates = [10,1,2,7,6,1,5], target = 8
+Output: [[1,1,6],[1,2,5],[1,7],[2,6]]
+Explanation: Each index is used at most once and duplicate combinations from the two 1s are avoided.
+```
+
+### Example 2
+
+```text
+Input:  candidates = [2,5,2,1,2], target = 5
+Output: [[1,2,2],[5]]
+```
+
+**Constraints:**
+- `1 <= candidates.length <= 100`
+- `1 <= candidates[i] <= 50`
+- `1 <= target <= 30`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sort and advance the index">
+Sort `candidates` first. Since each element can be used at most once, recurse with `i + 1` after choosing `candidates[i]`.
+</Accordion>
+
+<Accordion title="Hint 2: Deduplicate at each recursion depth">
+In the loop `for (int i = start; i < candidates.length; i++)`, skip `candidates[i]` whenever `i > start && candidates[i] == candidates[i - 1]`.
+</Accordion>
+
+<Accordion title="Hint 3: Stop when candidates exceed remaining target">
+Because the array is sorted, if `candidates[i] > remaining`, break out of the loop immediately to prune unnecessary branches.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

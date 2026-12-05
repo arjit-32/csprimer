@@ -1,0 +1,65 @@
+---
+title: "Two Sum (after sorting)"
+description: "Determine whether two elements in an array sum to a target value by sorting first and using two pointers."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 323
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n` and an integer `target`, determine whether there exist two distinct indices `i` and `j` (`i != j`) such that `nums[i] + nums[j] == target` (or return the pair of values).
+
+Solve the problem by sorting the array first and applying the two-pointer technique.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [7, 2, 11, 15], target = 9
+Output: true
+Explanation: After sorting, nums becomes [2, 7, 11, 15]. The pair 2 + 7 equals 9.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 2, 4], target = 8
+Output: false
+```
+
+**Constraints:**
+- `2 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+- `-10^9 <= target <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sort First">
+Sorting `nums` in ascending order takes `O(n log n)` time and establishes monotonic sum behavior when moving inward from both ends.
+</Accordion>
+
+<Accordion title="Hint 2: Two Pointers Inward">
+Initialize `left = 0` and `right = n - 1`. Compute `sum = nums[left] + nums[right]`: if `sum == target`, return `true`; if `sum < target`, increment `left`; otherwise decrement `right`.
+</Accordion>
+
+<Accordion title="Hint 3: Preserving Original Indices if Needed">
+If original indices are also required, store `(value, originalIndex)` pairs before sorting so you can recover the original positions in `O(n log n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

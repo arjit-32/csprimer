@@ -1,0 +1,66 @@
+---
+title: "Remove duplicates from sorted array"
+description: "Remove duplicate values in-place from a sorted array and return the number of unique elements."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 233
+leetcode_url: https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` sorted in **non-decreasing order**, remove the duplicates **in-place** such that each unique element appears only **once**. The relative order of the elements should be kept the same.
+
+Return `k`, the number of unique elements in `nums`. After removing duplicates, the first `k` elements of `nums` should hold the unique elements in sorted order; elements beyond index `k - 1` do not matter.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 1, 2]
+Output: 2, nums = [1, 2, _]
+Explanation: Your function should return k = 2, with the first two elements of nums being 1 and 2.
+```
+
+### Example 2
+
+```text
+Input:  nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+Output: 5, nums = [0, 1, 2, 3, 4, _, _, _, _, _]
+```
+
+**Constraints:**
+- `1 <= nums.length <= 3 * 10^4`
+- `-100 <= nums[i] <= 100`
+- `nums` is sorted in non-decreasing order.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Duplicates Are Adjacent">
+Because the array is sorted, identical elements always appear next to each other. You only need to compare each element with the last unique element kept.
+</Accordion>
+
+<Accordion title="Hint 2: Read and Write Pointers">
+Use a slow write pointer `write = 1` (since `nums[0]` is always unique) and a fast read pointer `read` scanning from `1` to `n - 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Copy Only New Values">
+Whenever `nums[read] != nums[write - 1]`, set `nums[write] = nums[read]` and increment `write`. At the end, `write` is the exact count `k` of unique elements.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

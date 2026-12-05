@@ -1,0 +1,69 @@
+---
+title: "Unique Paths"
+description: "Count the number of distinct paths from the top-left corner to the bottom-right corner of an m x n grid moving only down or right."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 649
+leetcode_url: https://leetcode.com/problems/unique-paths/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+There is a robot on an `m x n` grid. The robot is initially located at the top-left corner `grid[0][0]` and tries to move to the bottom-right corner `grid[m - 1][n - 1]`.
+
+The robot can only move either **down** or **right** at any point in time. Given the two integers `m` and `n`, return the number of possible unique paths that the robot can take to reach the bottom-right corner.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  m = 3, n = 7
+Output: 28
+Explanation: There are 28 distinct sequences of 2 down moves and 6 right moves.
+```
+
+### Example 2
+
+```text
+Input:  m = 3, n = 2
+Output: 3
+Explanation: From the top-left corner, there are 3 ways to reach the bottom-right corner:
+1. Right -> Down -> Down
+2. Down -> Down -> Right
+3. Down -> Right -> Down
+```
+
+**Constraints:**
+- `1 <= m, n <= 100`
+- The answer is guaranteed to be less than or equal to `2 * 10^9`.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Ways to Enter Cell (r, c)">
+Since you can only move right or down, you can only enter cell `(r, c)` from `(r - 1, c)` (above) or `(r, c - 1)` (left).
+</Accordion>
+
+<Accordion title="Hint 2: 2D DP Recurrence">
+Let `dp[r][c]` be the number of unique paths to reach `(r, c)`. Every cell in the first row (`r = 0`) and first column (`c = 0`) has exactly `1` path. For all other cells, `dp[r][c] = dp[r - 1][c] + dp[r][c - 1]`.
+</Accordion>
+
+<Accordion title="Hint 3: 1D Space Optimization">
+Because each row only depends on the row directly above it and the cell to its left, you can maintain a single 1D array `dp` of size `n`, updating `dp[c] += dp[c - 1]` for each row in `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

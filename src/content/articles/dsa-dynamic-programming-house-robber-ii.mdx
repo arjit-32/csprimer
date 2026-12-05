@@ -1,0 +1,68 @@
+---
+title: "House Robber II"
+description: "Maximize the total money robbed from houses arranged in a circle without robbing two adjacent houses."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 645
+leetcode_url: https://leetcode.com/problems/house-robber-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, and all houses at this place are **arranged in a circle**, meaning the first house is adjacent to the last one.
+
+Adjacent houses have connected security systems that will trigger an alarm if two adjacent houses are robbed on the same night.
+
+Given an integer array `nums` representing the amount of money in each house, return the maximum amount of money you can rob tonight without alerting the police.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, 3, 2]
+Output: 3
+Explanation: You cannot rob house 0 (money = 2) and house 2 (money = 2) because they are adjacent in the circle.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3, 1]
+Output: 4
+Explanation: Rob house 0 (1) and house 2 (3) for a total of 4.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 100`
+- `0 <= nums[i] <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle single house edge case first">
+If `nums.length == 1`, there are no adjacent conflicts, so simply return `nums[0]`.
+</Accordion>
+
+<Accordion title="Hint 2: Break the circle into two linear subproblems">
+Since house `0` and house `n - 1` cannot both be robbed, any valid plan must either exclude house `n - 1` (consider `nums[0..n-2]`) or exclude house `0` (consider `nums[1..n-1]`).
+</Accordion>
+
+<Accordion title="Hint 3: Reuse linear House Robber">
+Run the `O(1)`-space linear House Robber helper on `[0, n - 2]` and on `[1, n - 1]`, and return the maximum of the two results. Total time is `O(n)` and space is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

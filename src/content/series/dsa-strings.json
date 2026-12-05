@@ -1,22 +1,192 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 7,
-  "title": "#7 Strings",
-  "image": "../../assets/images/thumbnails/dsa-strings.webp",
-  "subtitle": "Master string manipulation and algorithms for efficient problem-solving.",
-  "description": "This series explores the fundamentals and advanced techniques of string manipulation, covering topics like pattern matching, string searching, and efficient algorithms to solve complex string-related problems.",
+  "weight": 10,
+  "title": "Strings",
+  "subtitle": "String patterns and matching",
+  "description": "Practice string problems from sliding window to pattern matching.",
   "category": "DSA",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-strings.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Strings",
+      "subheading": "Basics & Traversal",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-strings-introduction",
-          "title": "What are Strings?"
+          "url": "dsa-strings-reverse-a-string",
+          "title": "Reverse a string",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-check-if-string-is-palindrome",
+          "title": "Check if string is palindrome",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-check-if-two-strings-are-rotations-of-each-other",
+          "title": "Check if two strings are rotations of each other",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-remove-duplicate-characters",
+          "title": "Remove duplicate characters",
+          "status": "in-progress"
+        }
+      ]
+    },
+    {
+      "subheading": "Frequency / Hashing on Strings",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-strings-check-if-two-strings-are-anagrams",
+          "title": "Check if two strings are anagrams",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-first-non-repeating-character",
+          "title": "First non-repeating character",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-find-duplicate-characters-in-a-string",
+          "title": "Find duplicate characters in a string",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-group-anagrams",
+          "title": "Group anagrams",
+          "status": "in-progress"
+        }
+      ]
+    },
+    {
+      "subheading": "Sliding Window (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-strings-longest-substring-without-repeating-characters",
+          "title": "Longest substring without repeating characters",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-longest-substring-with-at-most-k-distinct-characters",
+          "title": "Longest substring with at most K distinct characters",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-minimum-window-substring",
+          "title": "Minimum window substring",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-permutation-in-string",
+          "title": "Permutation in string",
+          "status": "in-progress"
+        }
+      ]
+    },
+    {
+      "subheading": "Two Pointer String Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-strings-valid-palindrome-ignore-non-alphanumeric",
+          "title": "Valid palindrome — ignore non-alphanumeric",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-reverse-words-in-a-string",
+          "title": "Reverse words in a string",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-longest-common-prefix",
+          "title": "Longest common prefix",
+          "status": "in-progress"
+        }
+      ]
+    },
+    {
+      "subheading": "Pattern Matching",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-strings-implement-strstr-index-of-first-occurrence",
+          "title": "Implement strstr() / index of first occurrence",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-rabin-karp-string-matching",
+          "title": "Rabin–Karp string matching",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-kmp-algorithm",
+          "title": "KMP algorithm",
+          "status": "in-progress"
+        }
+      ]
+    },
+    {
+      "subheading": "Subsequence / Substring Logic",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-strings-check-if-one-string-is-subsequence-of-another",
+          "title": "Check if one string is subsequence of another",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-longest-palindromic-substring",
+          "title": "Longest palindromic substring",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-count-palindromic-substrings",
+          "title": "Count palindromic substrings",
+          "status": "in-progress"
+        }
+      ]
+    },
+    {
+      "subheading": "Classic Interview Strings",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-strings-valid-parentheses",
+          "title": "Valid parentheses",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-string-compression",
+          "title": "String compression",
+          "status": "in-progress"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-strings-integer-to-roman-roman-to-integer",
+          "title": "Integer to Roman / Roman to Integer",
+          "status": "in-progress"
         }
       ]
     }
-  ]
+  ],
+  "resources": [],
+  "ongoing": false
 }

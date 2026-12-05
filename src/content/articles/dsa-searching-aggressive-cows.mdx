@@ -1,0 +1,66 @@
+---
+title: "Aggressive cows"
+description: "Place k cows in n stalls to maximize the minimum distance between any two cows."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 307
+leetcode_url: https://www.spoj.com/problems/AGGRCOW/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an array `stalls` representing the positions of `n` stalls along a straight line, and an integer `k` representing the number of aggressive cows.
+
+Assign each cow to a distinct stall such that the **minimum distance** between any two cows is as large as possible. Return the largest possible minimum distance.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  stalls = [1, 2, 8, 4, 9], k = 3
+Output: 3
+Explanation: Sort stalls to [1, 2, 4, 8, 9]. Place cows at 1, 4, and 8 (or 1, 4, and 9) so the minimum distance is 3.
+```
+
+### Example 2
+
+```text
+Input:  stalls = [0, 3, 4, 7, 10, 9], k = 4
+Output: 3
+```
+
+**Constraints:**
+- `2 <= n <= 10^5`
+- `0 <= stalls[i] <= 10^9`
+- `2 <= k <= n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sort Stall Positions First">
+Stall coordinates are not guaranteed to be sorted. Sorting `stalls` in ascending order takes `O(n log n)` and makes greedy placement straightforward.
+</Accordion>
+
+<Accordion title="Hint 2: Monotonic Predicate on Distance">
+If you can place all `k` cows with minimum gap `d`, you can also place them with any smaller gap `< d`. Binary search `d` in `[1, stalls[n - 1] - stalls[0]]`.
+</Accordion>
+
+<Accordion title="Hint 3: Greedy Placement Check">
+Always place the first cow at `stalls[0]`, and place each next cow at the earliest stall `pos` satisfying `pos - lastPlaced >= mid`. If at least `k` cows are placed, `mid` is feasible.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

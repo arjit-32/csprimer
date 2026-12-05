@@ -4,7 +4,8 @@ description: "Given an unsorted integer array nums, return the smallest positive
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 10
 leetcode_url: https://leetcode.com/problems/first-missing-positive/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Explanation: 1 is present in the array, but 2 is missing.
 
 ## Hints
 
-<Accordion title="Hint 1 — Answer Range">
+<Accordion title="Hint 1: Answer Range">
 For an array of length `n`, the smallest missing positive integer must lie in the range `[1, n + 1]`. Any value `<= 0` or `> n` cannot be the answer.
 </Accordion>
 
-<Accordion title="Hint 2 — Cyclic Sort In-Place">
+<Accordion title="Hint 2: Cyclic Sort In-Place">
 Use the array itself as a hash table: every value `x` in `[1, n]` belongs at index `x - 1`. While `1 <= nums[i] <= n` and `nums[nums[i] - 1] != nums[i]`, swap `nums[i]` to its target index.
 </Accordion>
 
-<Accordion title="Hint 3 — First Mismatched Index">
+<Accordion title="Hint 3: First Mismatched Index">
 After placing elements in their target positions, scan from index `0` to `n - 1`. The first index `i` where `nums[i] != i + 1` gives the answer `i + 1`; otherwise return `n + 1`.
 </Accordion>
 

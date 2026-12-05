@@ -1,0 +1,65 @@
+---
+title: "Rearrange array alternately positive and negative"
+description: "Rearrange an array so positive and negative numbers appear in alternating positions while preserving relative order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 241
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` containing positive and negative numbers (treat `0` as non-negative/positive if present), rearrange the elements so that **positive** and **negative** numbers alternate, starting with a positive number (when available), while **preserving the relative order** of positive elements among themselves and negative elements among themselves.
+
+If there are more positive numbers than negative numbers (or vice versa), append the remaining elements at the end in their original relative order.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3, 1, -2, -5, 2, -4]
+Output: [3, -2, 1, -5, 2, -4]
+Explanation: Positive numbers [3, 1, 2] and negative numbers [-2, -5, -4] alternate while keeping their relative order.
+```
+
+### Example 2
+
+```text
+Input:  nums = [-5, -2, 5, 2, 4, 7, 1, 8, 0, -8]
+Output: [5, -5, 2, -2, 4, -8, 7, 1, 8, 0]
+Explanation: After alternating positive and negative pairs, leftover positives [7, 1, 8, 0] remain at the end in order.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^6 <= nums[i] <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Separate Into Two Lists (O(n) Time and Space)">
+Partition the elements into two dynamic arrays `pos` (for `nums[i] >= 0`) and `neg` (for `nums[i] < 0`), preserving the order in which they appear.
+</Accordion>
+
+<Accordion title="Hint 2: Interleave Both Lists">
+Read one element from `pos` and one from `neg` alternately into the result array until one of the lists is exhausted, then copy any leftover elements from the longer list.
+</Accordion>
+
+<Accordion title="Hint 3: Equal Counts Optimization">
+When you are guaranteed equal numbers of positive and negative integers, you can write directly into a result array using two write indices: `posIdx = 0` (step `+2`) and `negIdx = 1` (step `+2`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

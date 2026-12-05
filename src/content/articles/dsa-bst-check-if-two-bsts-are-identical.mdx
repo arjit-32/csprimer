@@ -1,0 +1,64 @@
+---
+title: "Check if two BSTs are identical"
+description: "Determine whether two Binary Search Trees have the exact same structure and identical node values."
+series: dsa-bst
+categories:
+  - DSA
+
+problem_code: 517
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the roots `p` and `q` of two Binary Search Trees, determine whether they are structurally identical and have the same node value at every corresponding position.
+
+Return `true` if they are identical, and `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  p = [4, 2, 6, 1, 3], q = [4, 2, 6, 1, 3]
+Output: true
+Explanation: Both trees share the exact same structure and values at every node.
+```
+
+### Example 2
+
+```text
+Input:  p = [4, 2, 6], q = [4, 2, null, null, 6]
+Output: false
+```
+
+**Constraints:**
+- `0 <= number of nodes in each tree <= 10^4`
+- `-10^9 <= Node.val <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Notice what identical means">
+Two BSTs having the same set of elements (or same inorder traversal) are not necessarily identical - their tree shapes must match as well.
+</Accordion>
+
+<Accordion title="Hint 2: Compare recursively node by node">
+At any pair of nodes `(a, b)`: if both are `null`, return `true`; if only one is `null` or `a.val != b.val`, return `false`. Otherwise recursively verify both left children and both right children.
+</Accordion>
+
+<Accordion title="Hint 3: Time and space complexity">
+Each node is visited once, giving `O(n)` time complexity and `O(h)` stack space (or `O(n)` queue space for an iterative BFS approach).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

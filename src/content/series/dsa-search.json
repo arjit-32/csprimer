@@ -1,22 +1,118 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 6,
-  "title": "#4 Searching",
-  "image": "../../assets/images/thumbnails/dsa-search.webp",
-  "subtitle": "Master the art of searching algorithms and techniques.",
-  "description": "This series delves into various searching algorithms, from basic linear and binary search to advanced search techniques, helping you solve problems efficiently and effectively.",
+  "weight": 7,
+  "title": "Searching",
+  "subtitle": "Binary search and its variants",
+  "description": "Practice binary search on arrays and on answers, including advanced patterns.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-search.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Searching",
+      "subheading": "Binary Search on Sorted Arrays",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-search-introduction",
-          "title": "What is Searching?"
+          "url": "dsa-searching-find-first-occurrence-of-an-element",
+          "title": "Find first occurrence of an element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-find-last-occurrence-of-an-element",
+          "title": "Find last occurrence of an element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-count-occurrences-of-an-element",
+          "title": "Count occurrences of an element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-find-floor-and-ceil-of-an-element",
+          "title": "Find floor and ceil of an element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-find-element-in-infinite-sorted-array-conceptual",
+          "title": "Find element in infinite sorted array (conceptual)",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Binary Search on Answer (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-searching-find-square-root-of-a-number",
+          "title": "Find square root of a number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-find-the-peak-element",
+          "title": "Find the peak element",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-minimum-element-in-rotated-sorted-array",
+          "title": "Minimum element in rotated sorted array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-search-in-rotated-sorted-array",
+          "title": "Search in rotated sorted array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-allocate-minimum-number-of-pages",
+          "title": "Allocate minimum number of pages",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-aggressive-cows",
+          "title": "Aggressive cows",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Binary Search Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-searching-find-single-element-in-sorted-array",
+          "title": "Find single element in sorted array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-median-of-two-sorted-arrays",
+          "title": "Median of two sorted arrays",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-search-in-nearly-sorted-array",
+          "title": "Search in nearly sorted array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-searching-kth-element-in-two-sorted-arrays",
+          "title": "Kth element in two sorted arrays",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

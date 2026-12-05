@@ -1,0 +1,65 @@
+---
+title: "Count pairs with given sum"
+description: "Count the number of pairs of elements in an array whose sum equals a given target K."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 324
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `arr` of size `n` and an integer `k`, find the total number of index pairs `(i, j)` with `0 <= i < j < n` such that `arr[i] + arr[j] == k`.
+
+Note that the array may contain duplicate values, and each distinct pair of indices counts separately.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [1, 5, 7, -1, 5], k = 6
+Output: 3
+Explanation: The valid pairs (i, j) are (0, 1) -> (1, 5), (0, 4) -> (1, 5), and (2, 3) -> (7, -1).
+```
+
+### Example 2
+
+```text
+Input:  arr = [1, 1, 1, 1], k = 2
+Output: 6
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= arr[i] <= 10^9`
+- `-10^9 <= k <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Sorting + Two Pointers">
+If you sort `arr`, use `left` and `right` pointers. When `arr[left] + arr[right] == k`, be careful with duplicates: if `arr[left] == arr[right]`, all `len = right - left + 1` elements are equal, contributing `len * (len - 1) / 2` pairs.
+</Accordion>
+
+<Accordion title="Hint 2: Counting Duplicates at Both Ends">
+When `arr[left] + arr[right] == k` and `arr[left] != arr[right]`, count `c1` copies of `arr[left]` and `c2` copies of `arr[right]`, add `c1 * c2` to the answer, and advance both pointers past those blocks.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative Hash Map Approach">
+For `O(n)` time without sorting, iterate through `arr` with a frequency map: add `freq.getOrDefault(k - x, 0)` to the count before incrementing `freq[x]`. Watch out for `long` overflow in the count.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

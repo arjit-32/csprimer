@@ -1,0 +1,62 @@
+---
+title: "Find pair with minimum difference"
+description: "Find the minimum absolute difference between any two elements in an integer array."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 325
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n` (`n >= 2`), find the minimum absolute difference `|nums[i] - nums[j]|` among all pairs of distinct indices `i != j` (and optionally return the pair achieving it).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 5, 3, 19, 18, 25]
+Output: 1
+Explanation: After sorting to [1, 3, 5, 18, 19, 25], the closest adjacent pair is (18, 19) with difference 1.
+```
+
+### Example 2
+
+```text
+Input:  nums = [30, 5, 20, 9]
+Output: 4
+```
+
+**Constraints:**
+- `2 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Sorting Helps">
+In any sorted sequence `a <= b <= c`, the difference between non-adjacent elements `c - a` is always at least as large as `b - a` and `c - b`.
+</Accordion>
+
+<Accordion title="Hint 2: Adjacent Scan">
+Sort `nums` in ascending order in `O(n log n)` time, then scan `i` from `1` to `n - 1` and compute `nums[i] - nums[i - 1]`.
+</Accordion>
+
+<Accordion title="Hint 3: Overflow Safety">
+If elements can span the full 32-bit signed integer range, cast to `long` when computing `(long) nums[i] - nums[i - 1]`. Total time is `O(n log n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

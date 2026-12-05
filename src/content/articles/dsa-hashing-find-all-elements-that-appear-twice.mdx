@@ -1,0 +1,64 @@
+---
+title: "Find all elements that appear twice"
+description: "Return all integers in an array that appear exactly twice."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 350
+leetcode_url: https://leetcode.com/problems/find-all-duplicates-in-an-array/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n` where all the integers of `nums` are in the range `[1, n]` and each integer appears at most twice, return an array of all the integers that appears twice.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 3, 2, 7, 8, 2, 3, 1]
+Output: [2, 3]
+Explanation: 2 and 3 each appear twice in the array.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 1, 2]
+Output: [1]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= nums[i] <= n`
+- Each element in `nums` appears once or twice
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: HashSet approach">
+Using a `HashSet<Integer>`, iterate through `nums`. If `set.add(x)` returns `false`, `x` is a duplicate - add it to your result list in `O(n)` time and `O(n)` space.
+</Accordion>
+
+<Accordion title="Hint 2: In-place hashing with array indices">
+Because every value satisfies `1 <= nums[i] <= n`, each value `v` maps cleanly to index `v - 1`. Can you use the array itself as a hash table?
+</Accordion>
+
+<Accordion title="Hint 3: Sign-flipping trick for O(1) space">
+For each number, let `idx = Math.abs(nums[i]) - 1`. If `nums[idx] < 0`, `idx + 1` has already been seen once, so add it to the answer; otherwise negate `nums[idx]` to mark it visited.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

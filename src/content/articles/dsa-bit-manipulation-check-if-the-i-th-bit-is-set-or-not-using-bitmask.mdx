@@ -1,0 +1,63 @@
+---
+title: "Check if the i-th bit is set or not using bitmask"
+description: "Check whether the bit at 0-based index i in an integer is 1 using a bitwise mask."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 215
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n` and a 0-based bit index `i` (counting from the least significant bit), return `true` if the `i`-th bit of `n` is set (`1`), and `false` if it is `0`, using a bitmask.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 10, i = 3
+Output: true
+Explanation: 10 in binary is 1010. Bit 3 (8's place) is 1.
+```
+
+### Example 2
+
+```text
+Input:  n = 10, i = 2
+Output: false
+Explanation: 10 in binary is 1010. Bit 2 (4's place) is 0.
+```
+
+**Constraints:**
+- `0 <= n <= 2^31 - 1`
+- `0 <= i <= 30`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Construct the bitmask for position i">
+Create `mask = 1 << i`, which has `1` only at bit position `i` and `0` at all other positions.
+</Accordion>
+
+<Accordion title="Hint 2: Test the bit with bitwise AND">
+Compute `n & mask`. All bits other than `i` become `0`, while bit `i` remains `1` if and only if bit `i` of `n` is `1`.
+</Accordion>
+
+<Accordion title="Hint 3: Convert to a boolean cleanly">
+Return `(n & (1 << i)) != 0`. Notice you must compare with `!= 0` rather than `== 1`, because `1 << i` evaluates to `2^i`, not `1`, when `i > 0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

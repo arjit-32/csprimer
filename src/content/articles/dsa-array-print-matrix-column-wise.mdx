@@ -1,0 +1,62 @@
+---
+title: "Print matrix column-wise"
+description: "Traverse a 2D matrix column by column from top to bottom and return its elements in order."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 246
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a 2D integer matrix `matrix` of dimensions `m x n`, traverse it in **column-major order** (from leftmost column to rightmost column, and within each column from top row to bottom row) and print or return all elements in a single list.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: [1, 4, 7, 2, 5, 8, 3, 6, 9]
+Explanation: Column 0 gives [1, 4, 7], Column 1 gives [2, 5, 8], and Column 2 gives [3, 6, 9].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[10, 20, 30], [40, 50, 60]]
+Output: [10, 40, 20, 50, 30, 60]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Swapping Loop Order">
+Unlike row-wise traversal, keep the column index `c` fixed in the outer loop (`0` to `n - 1`) and iterate the row index `r` in the inner loop (`0` to `m - 1`).
+</Accordion>
+
+<Accordion title="Hint 2: Rectangular Matrices">
+Use `matrix.length` for the number of rows `m` and `matrix[0].length` for the number of columns `n` so non-square matrices work cleanly.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Visiting all `m * n` elements takes `O(m * n)` time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

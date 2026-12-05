@@ -1,0 +1,67 @@
+---
+title: "Submatrix sum — brute force"
+description: "Compute the sum of elements inside a rectangular submatrix defined by top-left and bottom-right coordinates."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 290
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix` and two coordinates representing a rectangular submatrix: top-left `(r1, c1)` and bottom-right `(r2, c2)` (0-based indexing), compute and return the sum of all elements inside the submatrix `[r1..r2] x [c1..c2]`.
+
+Implement the straightforward brute-force summation over the submatrix bounds.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]], r1 = 0, c1 = 1, r2 = 2, c2 = 2
+Output: 33
+Explanation: Sum of [[2,3],[5,6],[8,9]] = 2 + 3 + 5 + 6 + 8 + 9 = 33.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[10,-2,4],[3,7,-1]], r1 = 1, c1 = 0, r2 = 1, c2 = 2
+Output: 9
+Explanation: Sum of row 1 ([3, 7, -1]) = 9.
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `0 <= r1 <= r2 < m`
+- `0 <= c1 <= c2 < n`
+- `-10^4 <= matrix[i][j] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Restrict the Loop Bounds">
+You do not need to scan the entire `m x n` matrix - only iterate over rows `i` from `r1` to `r2` (inclusive) and columns `j` from `c1` to `c2` (inclusive).
+</Accordion>
+
+<Accordion title="Hint 2: Accumulate Carefully">
+Initialize `sum = 0` (use `long` if large sums are possible) and add `matrix[i][j]` inside the nested loop.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity and Follow-Up">
+Brute-force takes `O((r2 - r1 + 1) * (c2 - c1 + 1))` time (worst-case `O(m * n)`) and `O(1)` space. Note that if there are many queries, a 2D prefix sum table answers each query in `O(1)` time after `O(m * n)` preprocessing.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

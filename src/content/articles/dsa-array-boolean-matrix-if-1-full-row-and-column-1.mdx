@@ -1,0 +1,62 @@
+---
+title: "Boolean matrix — if 1, full row & column = 1"
+description: "Modify a binary matrix so that if any cell is 1, every cell in its row and column becomes 1."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 285
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a boolean matrix `matrix` of size `m x n` where each cell is either `0` or `1`, modify the matrix in-place such that if `matrix[i][j] == 1`, then every cell in row `i` and every cell in column `j` becomes `1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,0],[0,0]]
+Output: [[1,1],[1,0]]
+Explanation: Cell (0,0) is 1, so row 0 and column 0 become all 1s.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1,0,0,1],[0,0,1,0],[0,0,0,0]]
+Output: [[1,1,1,1],[1,1,1,1],[1,0,1,1]]
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `matrix[i][j]` is `0` or `1`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Separate Detection From Mutation">
+Just like the Set Matrix Zeros problem, mutating rows/columns during the initial scan creates false positives for cells that were originally `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Marker Arrays Approach">
+Create `rowHasOne[m]` and `colHasOne[n]`. Scan the matrix once to set `rowHasOne[i] = true` and `colHasOne[j] = true` whenever `matrix[i][j] == 1`, then scan again to set `matrix[i][j] = 1` if either flag is `true`.
+</Accordion>
+
+<Accordion title="Hint 3: In-Place O(1) Space Optimization">
+Record whether the first row and first column initially contain any `1` in two booleans (`row0`, `col0`). Use `matrix[i][0]` and `matrix[0][j]` as markers for the rest of the matrix, update the inner submatrix, and finally update row `0` and column `0`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

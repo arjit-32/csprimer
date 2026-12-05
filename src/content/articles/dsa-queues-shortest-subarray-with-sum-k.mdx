@@ -1,0 +1,68 @@
+---
+title: "Shortest subarray with sum ≥ K"
+description: "Find the length of the shortest non-empty contiguous subarray with sum at least K when the array may contain negative integers."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 445
+leetcode_url: https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, return the length of the shortest non-empty contiguous subarray of `nums` with a sum of at least `k`. If there is no such subarray, return `-1`.
+
+Note that `nums` may contain negative integers as well as zero and positive integers.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [2, -1, 2], k = 3
+Output: 3
+Explanation: The entire array [2, -1, 2] sums to 3, which is the shortest subarray with sum >= 3.
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2], k = 4
+Output: -1
+```
+
+**Constraints:**
+- `1 <= nums.length <= 10^5`
+- `-10^5 <= nums[i] <= 10^5`
+- `1 <= k <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Standard Two Pointers Fail">
+With negative numbers in `nums`, expanding the right pointer does not guarantee the subarray sum increases, and shrinking the left pointer does not guarantee the sum decreases.
+</Accordion>
+
+<Accordion title="Hint 2: Prefix Sums and Monotonic Increasing Deque">
+Build a prefix sum array `P` of length `n + 1` where `P[0] = 0` and `P[i + 1] = P[i] + nums[i]`. We want to minimize `j - i` such that `P[j] - P[i] >= k` with `i < j`.
+</Accordion>
+
+<Accordion title="Hint 3: Two Deque Rules">
+Maintain a deque of prefix indices `i` with strictly increasing `P[i]`:
+1. While `deque` is non-empty and `P[j] - P[deque.peekFirst()] >= k`, update `ans = min(ans, j - deque.pollFirst())` (no later `j` can give a shorter length with that popped `i`).
+2. While `deque` is non-empty and `P[deque.peekLast()] >= P[j]`, pop from the back because `j` is both later and has a smaller/equal prefix sum.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

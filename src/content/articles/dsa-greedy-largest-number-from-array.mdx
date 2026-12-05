@@ -1,0 +1,65 @@
+---
+title: "Largest number from array"
+description: "Arrange a list of non-negative integers so that concatenating them forms the largest possible number."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 608
+leetcode_url: https://leetcode.com/problems/largest-number/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a list of non-negative integers `nums`, arrange them such that they form the largest number and return it as a string.
+
+Since the result can be very large, you need to return a string instead of an integer.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 2]
+Output: "210"
+Explanation: Comparing "210" vs "102", "210" is larger.
+```
+
+### Example 2
+
+```text
+Input:  nums = [3, 30, 34, 5, 9]
+Output: "9534330"
+```
+
+**Constraints:**
+- `1 <= nums.length <= 100`
+- `0 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Numeric or Lexicographical Order Alone Fails">
+For `"3"` and `"30"`, `"30" > "3"` lexicographically, yet `"330"` is larger than `"303"`.
+</Accordion>
+
+<Accordion title="Hint 2: Custom Pairwise Concatenation Comparator">
+Convert each number to a string and sort using a custom comparator: `a` should come before `b` if `(a + b)` is lexicographically greater than `(b + a)`.
+</Accordion>
+
+<Accordion title="Hint 3: All-Zeros Edge Case">
+If the largest element after sorting is `"0"`, every element is `"0"`, so return `"0"` instead of `"000..."`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

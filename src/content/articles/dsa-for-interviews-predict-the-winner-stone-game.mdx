@@ -4,7 +4,8 @@ description: "Determine whether Player 1 can secure a score greater than or equa
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 167
 leetcode_url: https://leetcode.com/problems/predict-the-winner/
 draft: false
 featured: false
@@ -50,15 +51,15 @@ Finally, player 1 has more score (234) than player 2 (12), so you need to return
 
 ## Hints
 
-<Accordion title="Hint 1 — Model the Score Difference">
+<Accordion title="Hint 1: Model the Score Difference">
 Instead of tracking both players' absolute scores, track the relative score advantage `current_player_score - opponent_score` over subarray `nums[l..r]`.
 </Accordion>
 
-<Accordion title="Hint 2 — Minimax Recurrence">
+<Accordion title="Hint 2: Minimax Recurrence">
 Let `dp[l][r]` be the maximum net score advantage the current player can achieve on `nums[l..r]`. Choosing `nums[l]` leaves the opponent with advantage `dp[l + 1][r]`, so your net gain is `nums[l] - dp[l + 1][r]`. Similarly, choosing `nums[r]` yields `nums[r] - dp[l][r - 1]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Bottom-Up Interval DP">
+<Accordion title="Hint 3: Bottom-Up Interval DP">
 Fill `dp[l][r] = max(nums[l] - dp[l + 1][r], nums[r] - dp[l][r - 1])` in order of increasing subarray length (or right-to-left for `l`, left-to-right for `r`). Player 1 wins if and only if `dp[0][n - 1] >= 0`.
 </Accordion>
 

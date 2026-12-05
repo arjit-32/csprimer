@@ -1,0 +1,64 @@
+---
+title: "Traveling Salesman Problem — bitmask DP"
+description: "Find the minimum-cost tour that visits every city exactly once and returns to the starting city using bitmask dynamic programming."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 684
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a weighted complete graph of `n` cities represented by an `n x n` matrix `cost`, where `cost[i][j]` is the cost of traveling from city `i` to city `j`, find the minimum total cost of a tour that starts at city `0`, visits every other city exactly once, and returns to city `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  cost = [[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]
+Output: 80
+Explanation: Optimal tour is 0 -> 1 -> 3 -> 2 -> 0 with cost 10 + 25 + 30 + 15 = 80.
+```
+
+### Example 2
+
+```text
+Input:  cost = [[0,5],[5,0]]
+Output: 10
+Explanation: Tour 0 -> 1 -> 0 costs 5 + 5 = 10.
+```
+
+**Constraints:**
+- `1 <= n <= 16`
+- `0 <= cost[i][j] <= 10^4`
+- `cost[i][i] == 0`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Encode visited cities as a bitmask">
+With `n <= 16`, a subset of visited cities fits in a `16`-bit integer `mask` where bit `i` is `1` if city `i` has been visited.
+</Accordion>
+
+<Accordion title="Hint 2: Define the DP state">
+Let `dp[mask][u]` be the minimum cost to start at city `0`, visit the exact set of cities in `mask`, and end at city `u`. Initialize `dp[1][0] = 0` and all other states to infinity.
+</Accordion>
+
+<Accordion title="Hint 3: Transition and close the tour">
+From state `(mask, u)`, try moving to any unvisited city `v` (where `(mask & (1 << v)) == 0`) with `newMask = mask | (1 << v)`. After filling the table, take `min(dp[(1 << n) - 1][u] + cost[u][0])` over all `u`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,71 @@
+---
+title: "Sudoku Solver"
+description: "Fill empty cells in a 9 x 9 Sudoku board so every row, column, and 3 x 3 sub-box contains digits 1 through 9 exactly once."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 625
+leetcode_url: https://leetcode.com/problems/sudoku-solver/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Write a program to solve a Sudoku puzzle by filling the empty cells in a `9 x 9` character matrix `board`.
+
+A Sudoku solution must satisfy all of the following rules:
+- Each of the digits `1-9` must occur exactly once in each row.
+- Each of the digits `1-9` must occur exactly once in each column.
+- Each of the digits `1-9` must occur exactly once in each of the nine `3 x 3` sub-boxes of the grid.
+
+The `'.'` character indicates empty cells. It is guaranteed that the input board has a unique solution.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  board = [["5","3",".",".","7",".",".",".","."],["6",".",".","1","9","5",".",".","."],[".","9","8",".",".",".",".","6","."],["8",".",".",".","6",".",".",".","3"],["4",".",".","8",".","3",".",".","1"],["7",".",".",".","2",".",".",".","6"],[".","6",".",".",".",".","2","8","."],[".",".",".","4","1","9",".",".","5"],[".",".",".",".","8",".",".","7","9"]]
+Output: Solved 9x9 board with all '.' cells filled by valid digits '1'-'9'.
+```
+
+### Example 2
+
+```text
+Input:  Valid partially filled 9x9 board with a single missing cell at (8,8)
+Output: Same board with cell (8,8) filled by the unique missing digit
+```
+
+**Constraints:**
+- `board.length == 9`
+- `board[i].length == 9`
+- `board[i][j]` is a digit `'1'-'9'` or `'.'`
+- The given board is guaranteed to have only one solution
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Find the next empty cell">
+Scan the board for the next `'.'` cell. If none exists, the board is completely solved and your recursive solver can return `true`.
+</Accordion>
+
+<Accordion title="Hint 2: Try digits 1 through 9">
+For an empty cell `(r, c)`, try each digit `'1'` through `'9'`. Check whether the digit already appears in row `r`, column `c`, or the `3 x 3` box starting at `(3 * (r / 3), 3 * (c / 3))`.
+</Accordion>
+
+<Accordion title="Hint 3: Speed up constraint checks">
+Pre-populate boolean arrays `rowUsed[9][10]`, `colUsed[9][10]`, and `boxUsed[9][10]` (where box index is `(r / 3) * 3 + (c / 3)`) so validity checks take `O(1)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

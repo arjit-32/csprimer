@@ -1,0 +1,65 @@
+---
+title: "Delete node by value"
+description: "Delete the first node matching a target value from a singly linked list while preserving node links."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 382
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list and an integer `target`, delete the **first occurrence** of a node with value `target` from the linked list and return the updated `head`.
+
+If `target` does not exist in the list, return `head` unchanged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [4, 5, 1, 9], target = 5
+Output: [4, 1, 9]
+Explanation: Node 4's next pointer is updated to skip node 5 and point directly to node 1.
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2, 3], target = 1
+Output: [2, 3]
+Explanation: Deleting the head node returns the second node as the new head.
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^5`
+- `-10^9 <= Node.val, target <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a Dummy Node to Simplify Head Deletion">
+Create a `dummy` node with `dummy.next = head` and start `prev = dummy`, `curr = head`. This handles deleting the head node without separate `if` branches.
+</Accordion>
+
+<Accordion title="Hint 2: Search and Unlink">
+Traverse `while (curr != null)`: if `curr.val == target`, set `prev.next = curr.next` and break out of the loop; otherwise advance `prev = curr` and `curr = curr.next`.
+</Accordion>
+
+<Accordion title="Hint 3: Return Result and Complexity">
+Return `dummy.next`. This runs in `O(n)` worst-case time and `O(1)` auxiliary space. (If the problem requires deleting *all* matching nodes instead of only the first, remove the `break` and advance `curr` without moving `prev` on a match.)
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

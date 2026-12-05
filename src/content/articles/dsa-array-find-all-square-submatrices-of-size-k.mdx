@@ -1,0 +1,67 @@
+---
+title: "Find all square submatrices of size K"
+description: "Extract or compute statistics (such as sums) for every K x K square submatrix in an m x n matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 291
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix` and an integer `k` (`1 <= k <= min(m, n)`), find all contiguous `k x k` square submatrices and return the sum of each `k x k` submatrix as an `(m - k + 1) x (n - k + 1)` matrix `result`, where `result[i][j]` is the sum of the `k x k` submatrix whose top-left corner is `(i, j)`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,1,1],[1,1,1],[1,1,1]], k = 2
+Output: [[4,4],[4,4]]
+Explanation: There are four 2x2 submatrices, each summing to 4.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]], k = 2
+Output: [[14,18,22],[30,34,38]]
+Explanation:
+Top-left (0,0): 1+2+5+6 = 14
+Top-left (0,1): 2+3+6+7 = 18
+Top-left (0,2): 3+4+7+8 = 22
+```
+
+**Constraints:**
+- `1 <= m, n <= 500`
+- `1 <= k <= min(m, n)`
+- `-10^4 <= matrix[i][j] <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Determine Valid Top-Left Coordinates">
+A `k x k` square starting at `(i, j)` spans rows `i` through `i + k - 1` and columns `j` through `j + k - 1`. Therefore, `0 <= i <= m - k` and `0 <= j <= n - k`.
+</Accordion>
+
+<Accordion title="Hint 2: Brute Force Baseline">
+Looping over every `(i, j)` and summing the `k x k` block takes `O((m - k + 1) * (n - k + 1) * k^2)` time. This is easy to write and verify first.
+</Accordion>
+
+<Accordion title="Hint 3: Optimize With 2D Prefix Sums or Sliding Window">
+Build a 2D prefix sum matrix `pref` of size `(m + 1) x (n + 1)` in `O(m * n)` time. Then each `k x k` sum at `(i, j)` is `pref[i + k][j + k] - pref[i][j + k] - pref[i + k][j] + pref[i][j]` in `O(1)` time, reducing total runtime to `O(m * n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

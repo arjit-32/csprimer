@@ -4,7 +4,8 @@ description: "Given a binary array nums, return the maximum length of a contiguo
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 14
 leetcode_url: https://leetcode.com/problems/contiguous-array/
 draft: false
 featured: false
@@ -41,15 +42,15 @@ Output: 2
 
 ## Hints
 
-<Accordion title="Hint 1 — Transform 0s to -1s">
+<Accordion title="Hint 1: Transform 0s to -1s">
 Treat every `0` as `-1` and every `1` as `+1`. Now a subarray with equal numbers of `0`s and `1`s has sum `0`.
 </Accordion>
 
-<Accordion title="Hint 2 — Equal Prefix Sums Mean Zero-Sum Subarray">
+<Accordion title="Hint 2: Equal Prefix Sums Mean Zero-Sum Subarray">
 If the running balance `sum` at index `j` equals the balance previously seen at index `i`, then the subarray `(i, j]` has net balance `0`.
 </Accordion>
 
-<Accordion title="Hint 3 — Store Earliest Index Only">
+<Accordion title="Hint 3: Store Earliest Index Only">
 Use a `HashMap` storing the **first** index where each running balance occurs, initialized with `map.put(0, -1)`. Whenever `balance` is already in the map, update `maxLen = Math.max(maxLen, i - map.get(balance))`.
 </Accordion>
 

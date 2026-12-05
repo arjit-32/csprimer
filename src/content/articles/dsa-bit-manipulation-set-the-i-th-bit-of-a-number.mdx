@@ -1,0 +1,63 @@
+---
+title: "Set the i-th bit of a number"
+description: "Set the bit at 0-based index i of a given integer to 1 using bitwise operations."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 206
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer `n` and a 0-based bit position `i` (from the least significant bit), set the `i`-th bit of `n` to `1` and return the resulting integer. If the `i`-th bit is already `1`, the number remains unchanged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 9, i = 2
+Output: 13
+Explanation: 9 in binary is 1001. Setting bit 2 gives 1101, which is 13.
+```
+
+### Example 2
+
+```text
+Input:  n = 13, i = 2
+Output: 13
+Explanation: Bit 2 of 13 (1101) is already 1, so the result stays 13.
+```
+
+**Constraints:**
+- `0 <= n <= 2^31 - 1`
+- `0 <= i <= 30`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Build a bitmask with only bit i set">
+Shift `1` left by `i` positions: `mask = 1 << i`. This number has `1` at bit `i` and `0` everywhere else.
+</Accordion>
+
+<Accordion title="Hint 2: Choose the right bitwise operator">
+Remember the truth table for bitwise OR (`|`): `x | 1 = 1` and `x | 0 = x`.
+</Accordion>
+
+<Accordion title="Hint 3: Combine n and mask">
+Compute `n | (1 << i)`. All bits other than `i` are ORed with `0` (left unchanged), while bit `i` is forced to `1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

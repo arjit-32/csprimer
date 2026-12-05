@@ -1,0 +1,65 @@
+---
+title: "Insert in doubly linked list"
+description: "Insert a new node at a specified 0-based position in a doubly linked list while maintaining both prev and next pointers."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 402
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a doubly linked list (where each node has `val`, `prev`, and `next` pointers), an integer `val`, and a `0`-based index `pos`, insert a new node with value `val` at position `pos` and return the updated `head`.
+
+If `pos == 0`, the new node becomes the new head. If `pos` equals the current length of the list, insert the new node at the end. If `pos` is out of bounds (`pos < 0` or `pos > length`), leave the list unchanged.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [10, 20, 30], val = 25, pos = 2
+Output: [10, 20, 25, 30]
+Explanation: The new node 25 is linked with prev = 20 and next = 30, and neighboring pointers are updated.
+```
+
+### Example 2
+
+```text
+Input:  head = [10, 20], val = 5, pos = 0
+Output: [5, 10, 20]
+```
+
+**Constraints:**
+- `0 <= length of list <= 10^4`
+- `-10^5 <= Node.val, val <= 10^5`
+- `-10^4 <= pos <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Handle Empty List and Head Insertion">
+If `pos == 0`, create `newNode`, set `newNode.next = head`, and if `head != null`, set `head.prev = newNode`. Return `newNode`.
+</Accordion>
+
+<Accordion title="Hint 2: Find the Predecessor at pos - 1">
+For `pos > 0`, walk `curr` forward `pos - 1` steps while `curr != null`. If `curr == null`, `pos` exceeds the list length, so return `head` unchanged.
+</Accordion>
+
+<Accordion title="Hint 3: Update Up to Four Links">
+Let `nextNode = curr.next`. Set `newNode.next = nextNode`, `newNode.prev = curr`, and `curr.next = newNode`. If `nextNode != null` (not inserting at the very end), also set `nextNode.prev = newNode`. Time: `O(n)`, Space: `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

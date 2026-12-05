@@ -1,0 +1,65 @@
+---
+title: "Find power using fast exponentiation"
+description: "Compute x raised to the power n efficiently using recursive binary exponentiation."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 469
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a base `x` and an integer exponent `n`, compute `x^n` (i.e., `x` raised to the power `n`) using recursive fast exponentiation (binary exponentiation) in `O(log |n|)` time.
+
+Handle positive, zero, and negative exponents properly when `x` is a floating-point number (or handle non-negative integer exponents for exact integer results).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  x = 2.0, n = 10
+Output: 1024.0
+Explanation: 2^10 = (2^5)^2 = (2 * (2^2)^2)^2 = 1024.
+```
+
+### Example 2
+
+```text
+Input:  x = 2.0, n = -2
+Output: 0.25
+```
+
+**Constraints:**
+- `-100.0 < x < 100.0`
+- `-2^31 <= n <= 2^31 - 1`
+- `x` is not zero when `n <= 0`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Halving the Exponent">
+Notice that `x^n = (x^(n/2))^2` when `n` is even, and `x^n = x * (x^(n/2))^2` when `n` is odd.
+</Accordion>
+
+<Accordion title="Hint 2: Negative Exponents and Overflow">
+If `n < 0`, compute `(1 / x)^(-n)`. Store the exponent in a `long` so negating `Integer.MIN_VALUE` (`-2^31`) does not overflow.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each recursive call halves `n`, so the recursion depth and number of multiplications are `O(log |n|)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

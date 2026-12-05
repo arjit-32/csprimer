@@ -1,22 +1,181 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 15,
-  "title": "#14 Heaps",
-  "image": "../../assets/images/thumbnails/dsa-heap.webp",
-  "subtitle": "Master heap data structures for efficient priority management.",
-  "description": "This series explores the fundamentals and advanced concepts of heaps, covering types of heaps, heap operations, and problem-solving techniques for priority-based data management and optimization.",
+  "weight": 17,
+  "title": "Heaps",
+  "subtitle": "Priority queues and K-based problems",
+  "description": "Implement heaps and solve top-K, merging, running median and greedy problems.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-heap.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Heaps",
+      "subheading": "Heap Fundamentals (Must Implement)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-heaps-introduction",
-          "title": "What is a Heap?"
+          "url": "dsa-heaps-implement-min-heap-insert",
+          "title": "Implement Min Heap — insert",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-implement-min-heap-extractmin",
+          "title": "Implement Min Heap — extractMin",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-implement-min-heap-heapify",
+          "title": "Implement Min Heap — heapify",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-implement-max-heap",
+          "title": "Implement Max Heap",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-convert-array-to-heap-build-heap",
+          "title": "Convert array to heap — Build Heap",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-heap-sort",
+          "title": "Heap Sort",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "K-Based Problems (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-heaps-kth-largest-element-in-array",
+          "title": "Kth largest element in array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-kth-smallest-element-in-array",
+          "title": "Kth smallest element in array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-top-k-frequent-elements",
+          "title": "Top K frequent elements",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-k-closest-numbers-to-target",
+          "title": "K closest numbers to target",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-k-closest-points-to-origin",
+          "title": "K closest points to origin",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Merging / Sorted Structures",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-heaps-merge-k-sorted-arrays",
+          "title": "Merge K sorted arrays",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-merge-k-sorted-linked-lists",
+          "title": "Merge K sorted linked lists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-sort-a-nearly-sorted-array-k-sorted-array",
+          "title": "Sort a nearly sorted array (k-sorted array)",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Running Median / Streaming",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-heaps-find-median-from-data-stream",
+          "title": "Find median from data stream",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-running-median-of-array",
+          "title": "Running median of array",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Greedy + Heap",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-heaps-task-scheduler",
+          "title": "Task Scheduler",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-reorganize-string",
+          "title": "Reorganize string",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-minimum-cost-to-connect-ropes",
+          "title": "Minimum cost to connect ropes",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-last-stone-weight",
+          "title": "Last Stone Weight",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Heap Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-heaps-sliding-window-maximum-heap-version",
+          "title": "Sliding window maximum — heap version",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-smallest-range-covering-elements-from-k-lists",
+          "title": "Smallest range covering elements from K lists",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-heaps-ipo-problem-maximize-capital",
+          "title": "IPO problem — maximize capital",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

@@ -1,0 +1,65 @@
+---
+title: "Job sequencing problem"
+description: "Schedule unit-time jobs before their deadlines to maximize total profit using a greedy strategy."
+series: dsa-sort
+categories:
+  - DSA
+
+problem_code: 327
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given `n` jobs, where each job `i` has an integer `deadline[i]` (`>= 1`) and a positive `profit[i]`. Every job takes exactly `1` unit of time to complete, and only one job can be scheduled at any time slot `[t - 1, t]` (`t >= 1`).
+
+A job earns its profit if and only if it is completed on or before its deadline. Return the maximum number of jobs that can be completed and the maximum total profit achievable.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  jobs = [(id=1, deadline=4, profit=20), (id=2, deadline=1, profit=10), (id=3, deadline=1, profit=40), (id=4, deadline=1, profit=30)]
+Output: count = 2, maxProfit = 60
+Explanation: Schedule job 3 (profit 40) in slot 1 and job 1 (profit 20) in slot 4 for a total profit of 60.
+```
+
+### Example 2
+
+```text
+Input:  jobs = [(id=1, deadline=2, profit=100), (id=2, deadline=1, profit=19), (id=3, deadline=2, profit=27), (id=4, deadline=1, profit=25), (id=5, deadline=1, profit=15)]
+Output: count = 2, maxProfit = 127
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= deadline[i] <= n`
+- `1 <= profit[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Greedy Choice by Profit">
+Always consider jobs in descending order of `profit` so higher-paying jobs get priority for limited time slots.
+</Accordion>
+
+<Accordion title="Hint 2: Schedule as Late as Possible">
+For a chosen job with deadline `d`, assign it to the latest free slot `t <= d`. Scheduling it as late as possible leaves earlier slots open for jobs with tighter deadlines.
+</Accordion>
+
+<Accordion title="Hint 3: Optimizing Slot Lookup">
+A boolean array scan takes `O(n * maxDeadline)` time. For `n <= 10^5`, either use a Disjoint Set Union (DSU) `find(slot)` to jump directly to the latest available slot in nearly `O(n log n)` total time, or sort by deadline and use a min-heap of profits.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

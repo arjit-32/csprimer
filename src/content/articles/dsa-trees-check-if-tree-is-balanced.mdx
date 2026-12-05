@@ -1,0 +1,82 @@
+---
+title: "Check if tree is balanced"
+description: "Determine whether a binary tree is height-balanced so left and right subtree heights differ by at most 1 at every node."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 487
+leetcode_url: https://leetcode.com/problems/balanced-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, determine if it is **height-balanced**.
+
+A binary tree is height-balanced if, for **every** node in the tree, the absolute difference between the heights of its left and right subtrees is at most `1`:
+
+`|height(node.left) - height(node.right)| <= 1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [3, 9, 20, null, null, 15, 7]
+          3
+         / \
+        9   20
+           /  \
+          15   7
+
+Output: true
+Explanation: Every node has left and right subtree heights differing by at most 1.
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 2, 3, 3, null, null, 4, 4]
+            1
+           / \
+          2   2
+         / \
+        3   3
+       / \
+      4   4
+
+Output: false
+Explanation: At root 1, the left subtree has height 3 while the right subtree has height 1 (difference = 2 > 1).
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 5000`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Top-Down Naive Recursion is O(n^2)">
+Computing `height(node.left)` and `height(node.right)` separately at each node re-visits subtrees repeatedly, leading to `O(n^2)` time on skewed trees.
+</Accordion>
+
+<Accordion title="Hint 2: Bottom-Up Sentinel Pattern">
+Write a single postorder helper `checkHeight(node)` that returns the subtree height if balanced, or `-1` immediately if any subtree is unbalanced. If `left == -1`, `right == -1`, or `Math.abs(left - right) > 1`, propagate `-1` upward.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+The bottom-up postorder approach visits each node once, achieving `O(n)` time and `O(h)` recursion stack space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

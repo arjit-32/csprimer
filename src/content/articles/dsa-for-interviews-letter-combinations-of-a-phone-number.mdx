@@ -4,7 +4,8 @@ description: "Return all possible letter combinations that a string of digits fr
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 124
 leetcode_url: https://leetcode.com/problems/letter-combinations-of-a-phone-number/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: []
 
 ## Hints
 
-<Accordion title="Hint 1 — Handle Empty Input First">
+<Accordion title="Hint 1: Handle Empty Input First">
 If `digits` is empty, return an empty list immediately rather than `[""]`. Otherwise, every digit maps to 3 or 4 characters in a fixed lookup array.
 </Accordion>
 
-<Accordion title="Hint 2 — Backtracking Over Digit Positions">
+<Accordion title="Hint 2: Backtracking Over Digit Positions">
 Use recursion with an index `idx` into `digits` and a `StringBuilder` buffer. At depth `idx`, iterate over each character `ch` mapped to `digits.charAt(idx)`, append `ch`, recurse on `idx + 1`, and delete the last character upon return.
 </Accordion>
 
-<Accordion title="Hint 3 — Complexity">
+<Accordion title="Hint 3: Complexity">
 Since each digit maps to at most 4 letters, there are at most `4^n` combinations of length `n`, giving `O(n * 4^n)` time and `O(n)` recursion stack space (excluding output).
 </Accordion>
 

@@ -1,0 +1,67 @@
+---
+title: "Replace surrounded regions"
+description: "Capture all regions of Os that are completely surrounded by Xs on all four sides in a 2D character board."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 296
+leetcode_url: https://leetcode.com/problems/surrounded-regions/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` matrix `board` containing `'X'` and `'O'`, capture all regions that are 4-directionally surrounded by `'X'`.
+
+A region is captured by flipping all `'O'`s into `'X'`s in that surrounded region. Any `'O'` on the border of the board, or connected 4-directionally to an `'O'` on the border, is not surrounded and should remain `'O'`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  board = [["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],["X","O","X","X"]]
+Output: [["X","X","X","X"],["X","X","X","X"],["X","X","X","X"],["X","O","X","X"]]
+Explanation: The 'O' at row 3, col 1 is on the border so it is not flipped; the inner 'O' region is surrounded and flipped to 'X'.
+```
+
+### Example 2
+
+```text
+Input:  board = [["X"]]
+Output: [["X"]]
+```
+
+**Constraints:**
+- `m == board.length`
+- `n == board[i].length`
+- `1 <= m, n <= 200`
+- `board[i][j]` is `'X'` or `'O'`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reverse the perspective">
+Instead of checking whether every `'O'` region touches the border, find all `'O'` cells that can reach the border - those are the only ones that survive.
+</Accordion>
+
+<Accordion title="Hint 2: Start DFS or BFS from the boundary">
+Iterate over the four edges of the matrix. Whenever you find an `'O'`, run DFS or BFS to mark all connected `'O'` cells with a temporary placeholder such as `'#'` or `'T'`.
+</Accordion>
+
+<Accordion title="Hint 3: Finalize the board in one pass">
+After marking all border-connected `'O'`s, traverse the entire board: convert every remaining `'O'` to `'X'` (captured), and restore every temporary `'#'` back to `'O'`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

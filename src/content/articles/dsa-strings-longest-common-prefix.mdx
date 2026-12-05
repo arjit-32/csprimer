@@ -1,0 +1,66 @@
+---
+title: "Longest common prefix"
+description: "Find the longest common prefix string shared among an array of strings."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 369
+leetcode_url: https://leetcode.com/problems/longest-common-prefix/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Write a function to find the **longest common prefix** string amongst an array of strings `strs`.
+
+If there is no common prefix, return an empty string `""`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  strs = ["flower", "flow", "flight"]
+Output: "fl"
+```
+
+### Example 2
+
+```text
+Input:  strs = ["dog", "racecar", "car"]
+Output: ""
+Explanation: There is no common prefix among the input strings.
+```
+
+**Constraints:**
+- `1 <= strs.length <= 200`
+- `0 <= strs[i].length <= 200`
+- `strs[i]` consists of only lowercase English letters if non-empty.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Vertical scanning character by character">
+Pick the first string `strs[0]` as a reference and iterate over each character index `i` from `0` to `strs[0].length() - 1`. Check whether every other string has length greater than `i` and matches `strs[0].charAt(i)`.
+</Accordion>
+
+<Accordion title="Hint 2: Stop immediately at the first mismatch">
+The moment any string ends (`i == strs[j].length()`) or differs (`strs[j].charAt(i) != ch`), return `strs[0].substring(0, i)`. If the loop completes without mismatch, `strs[0]` itself is the longest common prefix.
+</Accordion>
+
+<Accordion title="Hint 3: Alternative sorting shortcut">
+If you sort `strs` lexicographically, the longest common prefix of the whole array is simply the common prefix between `strs[0]` and `strs[n - 1]`. Vertical scanning runs in `O(S)` time (where `S` is the sum of all characters) and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

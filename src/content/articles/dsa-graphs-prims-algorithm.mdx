@@ -1,0 +1,64 @@
+---
+title: "Prim’s Algorithm"
+description: "Compute the total weight of a Minimum Spanning Tree by growing a tree from an arbitrary vertex using a min-heap."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 578
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a connected, undirected, weighted graph with `V` vertices (numbered `0` to `V - 1`) and `E` edges represented as an adjacency list `adj` where each entry `(v, w)` denotes an edge to `v` with weight `w`, find the total weight of its Minimum Spanning Tree (MST) using Prim's Algorithm.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 3, edges = [[0, 1, 5], [1, 2, 3], [0, 2, 1]]
+Output: 4
+Explanation: Starting from vertex 0, pick edge (0, 2) with weight 1, then edge (2, 1) with weight 3. Total weight = 4.
+```
+
+### Example 2
+
+```text
+Input:  V = 4, edges = [[0, 1, 1], [1, 2, 2], [2, 3, 3], [0, 3, 10]]
+Output: 6
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `V - 1 <= E <= 2 * 10^5`
+- `0 <= u, v < V`
+- `0 <= w <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Grow the MST one vertex at a time">
+Maintain a `visited` set (or `inMST` boolean array) representing vertices already included in the spanning tree. Start from vertex `0`.
+</Accordion>
+
+<Accordion title="Hint 2: Use a min-heap for crossing edges">
+Push `(0, 0)` (weight `0`, vertex `0`) into a min-heap ordered by edge weight. Each entry `(weight, node)` represents a candidate edge connecting `node` to the current MST.
+</Accordion>
+
+<Accordion title="Hint 3: Skip already-visited vertices and push neighbors">
+Pop the minimum `(w, u)` from the heap. If `inMST[u]` is already `true`, skip it. Otherwise mark `inMST[u] = true`, add `w` to the MST sum, and push `(edgeWeight, v)` for every unvisited neighbor `v` of `u`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

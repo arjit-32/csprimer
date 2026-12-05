@@ -4,7 +4,8 @@ description: "Design a 2D point data structure that inserts points and counts ax
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 58
 leetcode_url: https://leetcode.com/problems/detect-squares/
 draft: false
 featured: false
@@ -66,15 +67,15 @@ Explanation: Only three distinct corners exist; [2, 1] is missing, so no square 
 
 ## Hints
 
-<Accordion title="Hint 1 — Fix the Diagonal Opposite Corner">
+<Accordion title="Hint 1: Fix the Diagonal Opposite Corner">
 Given a query point `(qx, qy)`, instead of searching over all triples of points, iterate over every candidate diagonal opposite corner `(px, py)` stored in your structure.
 </Accordion>
 
-<Accordion title="Hint 2 — Condition for a Valid Axis-Aligned Square">
+<Accordion title="Hint 2: Condition for a Valid Axis-Aligned Square">
 Two points `(qx, qy)` and `(px, py)` can be opposite corners of a positive-area axis-aligned square if and only if `abs(qx - px) == abs(qy - py)` and `qx != px`.
 </Accordion>
 
-<Accordion title="Hint 3 — Multiply Frequencies of the Remaining Two Corners">
+<Accordion title="Hint 3: Multiply Frequencies of the Remaining Two Corners">
 Once `(px, py)` is fixed as the diagonal corner, the other two corners must be `(qx, py)` and `(px, qy)`. Store point multiplicities in a 2D array `counts[1001][1001]` or hash map, and add `counts[px][py] * counts[qx][py] * counts[px][qy]` (or iterate over points sharing `qx` and multiply by the other two corners).
 </Accordion>
 

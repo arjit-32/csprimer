@@ -4,7 +4,8 @@ description: "Given flight booking intervals with seat counts, return the total 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 21
 leetcode_url: https://leetcode.com/problems/corporate-flight-bookings/
 draft: false
 featured: false
@@ -53,15 +54,15 @@ Output: [10,25]
 
 ## Hints
 
-<Accordion title="Hint 1 — Mind the 1-Based Flight Labels">
+<Accordion title="Hint 1: Mind the 1-Based Flight Labels">
 Flights are numbered `1` to `n`, while the output array is `0`-indexed (`0` to `n - 1`). Adjust `first - 1` and `last - 1` accordingly.
 </Accordion>
 
-<Accordion title="Hint 2 — Difference Array Updates">
+<Accordion title="Hint 2: Difference Array Updates">
 For each booking `[first, last, seats]`, add `seats` to `ans[first - 1]` and, if `last < n`, subtract `seats` from `ans[last]`.
 </Accordion>
 
-<Accordion title="Hint 3 — Accumulate Prefix Sums">
+<Accordion title="Hint 3: Accumulate Prefix Sums">
 Take the running prefix sum across `ans` from index `1` to `n - 1` to obtain the total seats for every flight in `O(n + bookings.length)` time.
 </Accordion>
 

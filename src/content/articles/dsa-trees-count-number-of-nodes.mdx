@@ -1,0 +1,70 @@
+---
+title: "Count number of nodes"
+description: "Count the total number of nodes present in a given binary tree."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 483
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the total number of nodes in the tree.
+
+If the tree is empty (`root == null`), return `0`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 3, 4, 5]
+          1
+         / \
+        2   3
+       / \
+      4   5
+
+Output: 5
+Explanation: The tree contains 5 nodes in total (1, 2, 3, 4, and 5).
+```
+
+### Example 2
+
+```text
+Input:  root = []
+Output: 0
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 10^4`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case">
+An empty subtree (`node == null`) contributes `0` nodes to the total count.
+</Accordion>
+
+<Accordion title="Hint 2: Recursive Counting">
+For a non-null node, the total number of nodes in its subtree is `1 + countNodes(node.left) + countNodes(node.right)`.
+</Accordion>
+
+<Accordion title="Hint 3: Traversal Equivalence & Complexity">
+Any traversal (DFS or BFS) visits every node once, giving `O(n)` time complexity and `O(h)` auxiliary recursion stack space (or `O(w)` queue space for BFS).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

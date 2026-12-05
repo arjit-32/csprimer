@@ -4,7 +4,8 @@ description: "Reconstruct a valid flight itinerary starting at JFK that uses eve
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 145
 leetcode_url: https://leetcode.com/problems/reconstruct-itinerary/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Explanation: Another valid itinerary is ["JFK","SFO","ATL","JFK","ATL","SFO"], w
 
 ## Hints
 
-<Accordion title="Hint 1 — Eulerian Path Problem">
+<Accordion title="Hint 1: Eulerian Path Problem">
 Using every directed edge (ticket) exactly once corresponds to finding an Eulerian path in a directed multigraph starting from `"JFK"`.
 </Accordion>
 
-<Accordion title="Hint 2 — Hierholzer's Algorithm">
+<Accordion title="Hint 2: Hierholzer's Algorithm">
 Sort outgoing destinations for each airport in ascending order (or store them in a min-heap) so that you always attempt the lexicographically smallest destination first.
 </Accordion>
 
-<Accordion title="Hint 3 — Post-Order Recording">
+<Accordion title="Hint 3: Post-Order Recording">
 In Hierholzer's algorithm, recursively consume outgoing edges until stuck at a dead-end airport, then append that airport to the result (or prepend to a linked list). Reversing the post-order list yields the exact Eulerian itinerary.
 </Accordion>
 

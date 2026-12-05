@@ -1,0 +1,68 @@
+---
+title: "Implement two stacks in one array"
+description: "Implement two independent LIFO stacks within a single shared array to maximize space utilization."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 413
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Design a data structure `TwoStacks` that implements two independent stacks (`stack1` and `stack2`) using a single array of capacity `n`. Support the following operations:
+
+- `push1(x)` and `push2(x)`: Push element `x` onto `stack1` or `stack2` respectively (ignore or signal overflow if the array is full).
+- `pop1()` and `pop2()`: Pop and return the top element from `stack1` or `stack2` respectively (return `-1` if that stack is empty).
+
+The two stacks should be able to share the full capacity `n` dynamically without artificially splitting the array in half.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  capacity = 5, operations = [push1(2), push1(3), push2(4), pop1(), pop2(), pop2()]
+Output: [null, null, null, 3, 4, -1]
+Explanation: stack1 pops 3, stack2 pops 4, and a second pop2() on empty stack2 returns -1.
+```
+
+### Example 2
+
+```text
+Input:  capacity = 4, operations = [push1(1), push1(2), push1(3), push2(9), pop1(), pop2()]
+Output: [null, null, null, null, 3, 9]
+```
+
+**Constraints:**
+- `1 <= capacity <= 10^5`
+- `-10^9 <= x <= 10^9`
+- All push and pop operations must run in `O(1)` time
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Not Split at n / 2?">
+Giving each stack a fixed `n / 2` half wastes space when one stack is small and the other needs more than `n / 2` elements.
+</Accordion>
+
+<Accordion title="Hint 2: Grow From Opposite Ends">
+Start `top1 = -1` at the left end (growing rightward with `++top1`) and `top2 = capacity` at the right end (growing leftward with `--top2`).
+</Accordion>
+
+<Accordion title="Hint 3: Full and Empty Conditions">
+The shared array is full if and only if `top1 + 1 == top2`. `stack1` is empty when `top1 == -1`, and `stack2` is empty when `top2 == capacity`. Every operation runs in `O(1)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

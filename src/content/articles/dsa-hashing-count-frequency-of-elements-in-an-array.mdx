@@ -1,0 +1,64 @@
+---
+title: "Count frequency of elements in an array"
+description: "Count how many times each distinct element appears in an integer array using a hash map."
+series: dsa-hashing
+categories:
+  - DSA
+
+problem_code: 332
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of size `n`, count the frequency (number of occurrences) of each distinct element in the array. Return the collection of `(element, frequency)` pairs.
+
+Using a hash map allows you to compute all frequencies in a single pass in `O(n)` average time without sorting the array.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 20, 20, 10, 10, 20, 5, 20]
+Output: {10: 3, 20: 4, 5: 1}
+Explanation: 10 appears 3 times, 20 appears 4 times, and 5 appears once.
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 4, 4]
+Output: {4: 3}
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Brute force vs. extra space">
+Checking how many times each element appears with nested loops takes `O(n^2)` time. Can you trade `O(n)` space to look up and update counts in `O(1)` time?
+</Accordion>
+
+<Accordion title="Hint 2: Choosing the right data structure">
+A hash map (`HashMap<Integer, Integer>` in Java) maps each distinct array value to its running count.
+</Accordion>
+
+<Accordion title="Hint 3: Single-pass update pattern">
+Iterate through `nums` once. For each element `x`, update `map.put(x, map.getOrDefault(x, 0) + 1)` and return or print the entries from `map`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

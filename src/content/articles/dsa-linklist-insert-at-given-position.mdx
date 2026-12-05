@@ -1,0 +1,67 @@
+---
+title: "Insert at given position"
+description: "Insert a new node at a specified 0-indexed or 1-indexed position in a singly linked list."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 381
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, an integer `val`, and a `0`-indexed position `pos`, insert a new node with value `val` at index `pos` and return the head of the updated list.
+
+- If `pos == 0`, the new node becomes the new head.
+- If `pos == length`, the new node is appended at the end.
+- If `pos` is out of bounds (`pos < 0` or `pos > length`), leave the list unchanged (or throw an error according to convention).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [10, 20, 40], val = 30, pos = 2
+Output: [10, 20, 30, 40]
+Explanation: Inserting 30 at index 2 places it between node 20 (index 1) and node 40 (index 2).
+```
+
+### Example 2
+
+```text
+Input:  head = [10, 20], val = 5, pos = 0
+Output: [5, 10, 20]
+```
+
+**Constraints:**
+- `0 <= number of nodes <= 10^5`
+- `0 <= pos <= number of nodes`
+- `-10^9 <= Node.val, val <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Special Case for Position 0 (or Use a Dummy Node)">
+If `pos == 0`, create `newNode`, set `newNode.next = head`, and return `newNode`. Alternatively, attach a `dummy` node before `head` so position `0` is handled uniformly like any other index.
+</Accordion>
+
+<Accordion title="Hint 2: Stop at the Predecessor Node">
+To insert at `pos`, advance a pointer `curr` exactly `pos - 1` times from `head` (checking `curr != null`) so `curr` lands on the node immediately before the insertion point.
+</Accordion>
+
+<Accordion title="Hint 3: Rewire Pointers Carefully">
+Create `newNode = new ListNode(val)`, set `newNode.next = curr.next`, and then set `curr.next = newNode`. Time complexity is `O(pos)` (worst case `O(n)`) with `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

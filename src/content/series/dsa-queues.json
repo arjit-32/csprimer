@@ -1,22 +1,157 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 11,
-  "title": "#10 Queues",
-  "image": "../../assets/images/thumbnails/dsa-queue.webp",
-  "subtitle": "Master queue operations and algorithms for efficient data handling.",
-  "description": "This series dives into the fundamentals and advanced concepts of queues, covering types of queues, operations, and problem-solving techniques to tackle real-world challenges effectively.",
+  "weight": 13,
+  "title": "Queues",
+  "subtitle": "Mastering FIFO and monotonic deques",
+  "description": "Practice queue implementations, deque sliding windows and BFS-style problems.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-queue.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Queues",
+      "subheading": "Queue Implementation",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-queues-introduction",
-          "title": "What is a Queue?"
+          "url": "dsa-queues-implement-queue-using-array",
+          "title": "Implement queue using array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-implement-circular-queue",
+          "title": "Implement circular queue",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-implement-queue-using-linked-list",
+          "title": "Implement queue using linked list",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-implement-queue-using-two-stacks",
+          "title": "Implement queue using two stacks",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Deque (Double-Ended Queue)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-queues-implement-deque-using-array",
+          "title": "Implement deque using array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-design-circular-deque",
+          "title": "Design circular deque",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Queue-Based Design Problems",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-queues-implement-stack-using-queue",
+          "title": "Implement stack using queue",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-design-moving-average-from-data-stream",
+          "title": "Design moving average from data stream",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-design-hit-counter",
+          "title": "Design hit counter",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Sliding Window Using Deque (VERY IMPORTANT)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-queues-maximum-in-every-window-of-size-k",
+          "title": "Maximum in every window of size K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-minimum-in-every-window-of-size-k",
+          "title": "Minimum in every window of size K",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-first-negative-number-in-every-window",
+          "title": "First negative number in every window",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-shortest-subarray-with-sum-k",
+          "title": "Shortest subarray with sum ≥ K",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Queue + Greedy / Simulation",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-queues-task-scheduler",
+          "title": "Task Scheduler",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-rearrange-string-so-no-two-adjacent-are-same",
+          "title": "Rearrange string so no two adjacent are same",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-generate-binary-numbers-from-1-to-n-using-queue",
+          "title": "Generate binary numbers from 1 to N using queue",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "BFS-Style Intro (Preparation for Graphs & Trees)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-queues-level-order-traversal-of-binary-tree",
+          "title": "Level order traversal of binary tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-number-of-islands",
+          "title": "Number of islands",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-queues-rotten-oranges",
+          "title": "Rotten oranges",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

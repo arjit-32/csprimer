@@ -4,7 +4,8 @@ description: "Given a binary tree root, count the number of good nodes where no 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 100
 leetcode_url: https://leetcode.com/problems/count-good-nodes-in-binary-tree/
 draft: false
 featured: false
@@ -54,15 +55,15 @@ Output: 1
 
 ## Hints
 
-<Accordion title="Hint 1 — Track the Path Maximum">
-To decide whether a node `X` is good, you do not need the entire list of ancestors on the path from `root`—you only need the maximum value seen on that path so far.
+<Accordion title="Hint 1: Track the Path Maximum">
+To decide whether a node `X` is good, you do not need the entire list of ancestors on the path from `root` - you only need the maximum value seen on that path so far.
 </Accordion>
 
-<Accordion title="Hint 2 — Pre-Order DFS">
+<Accordion title="Hint 2: Pre-Order DFS">
 Pass `maxSoFar` down in a pre-order DFS starting with `root.val` (or `-infinity`). At each node, if `node.val >= maxSoFar`, count `1` for this node and update `newMax = node.val`.
 </Accordion>
 
-<Accordion title="Hint 3 — Combine Subtree Counts">
+<Accordion title="Hint 3: Combine Subtree Counts">
 Return `(node.val >= maxSoFar ? 1 : 0) + dfs(node.left, newMax) + dfs(node.right, newMax)`. Every node is visited once in `O(n)` time and `O(h)` recursion stack space.
 </Accordion>
 

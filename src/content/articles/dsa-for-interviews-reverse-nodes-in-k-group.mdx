@@ -4,7 +4,8 @@ description: "Reverse nodes of a singly linked list k at a time while leaving tr
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 90
 leetcode_url: https://leetcode.com/problems/reverse-nodes-in-k-group/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: [3,2,1,4,5]
 
 ## Hints
 
-<Accordion title="Hint 1 — Check Availability of k Nodes First">
+<Accordion title="Hint 1: Check Availability of k Nodes First">
 Before reversing a group, advance a probe pointer `k` steps from `groupPrev` to find `kth`. If `kth == null`, fewer than `k` nodes remain, so stop and leave them as is.
 </Accordion>
 
-<Accordion title="Hint 2 — Reverse Exactly Within Group Boundaries">
+<Accordion title="Hint 2: Reverse Exactly Within Group Boundaries">
 Save `groupNext = kth.next`. Reverse the `k` nodes starting at `groupPrev.next` by initializing `prev = groupNext` so the new tail automatically points to the rest of the list.
 </Accordion>
 
-<Accordion title="Hint 3 — Reconnect the Previous Group">
+<Accordion title="Hint 3: Reconnect the Previous Group">
 After reversing, `kth` is the new head of the group and `oldHead = groupPrev.next` is the new tail. Set `groupPrev.next = kth`, then advance `groupPrev = oldHead` for the next group.
 </Accordion>
 

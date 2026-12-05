@@ -1,0 +1,71 @@
+---
+title: "Regular Expression Matching"
+description: "Implement regular expression matching supporting '.' for any single character and '*' for zero or more of the preceding element."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 668
+leetcode_url: https://leetcode.com/problems/regular-expression-matching/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an input string `s` and a pattern `p`, implement regular expression matching with support for `.` and `*` where:
+- `.` matches any single character.
+- `*` matches zero or more of the **preceding** element.
+
+The matching should cover the **entire** input string (not partial).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "aa", p = "a*"
+Output: true
+Explanation: '*' means zero or more of the preceding element, 'a'. Repeating 'a' once gives "aa".
+```
+
+### Example 2
+
+```text
+Input:  s = "ab", p = ".*"
+Output: true
+Explanation: ".*" means "zero or more (*) of any character (.)".
+```
+
+**Constraints:**
+- `1 <= s.length <= 20`
+- `1 <= p.length <= 20`
+- `s` contains only lowercase English letters
+- `p` contains only lowercase English letters, `.`, and `*`
+- It is guaranteed for each appearance of `*`, there will be a previous valid character to match
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why '*' Differs from Wildcard Matching">
+Unlike wildcard `*`, regex `*` is coupled to the character right before it (`p[j - 2]`). Together, `x*` can match either `0` occurrences of `x` or `1+` occurrences of `x`.
+</Accordion>
+
+<Accordion title="Hint 2: Base Case for Empty String">
+Even when `s` is empty (`i = 0`), patterns like `"a*b*"` can still match. Specifically, for `j >= 2`, if `p[j - 1] == '*'`, set `dp[0][j] = dp[0][j - 2]`.
+</Accordion>
+
+<Accordion title="Hint 3: Full Transition Rules">
+If `p[j - 1] != '*'`: `dp[i][j] = matches(s[i - 1], p[j - 1]) && dp[i - 1][j - 1]`. If `p[j - 1] == '*'`: you can skip the `x*` pair (`dp[i][j - 2]`), OR if `matches(s[i - 1], p[j - 2])`, consume one character from `s` while keeping `x*` (`dp[i - 1][j]`).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

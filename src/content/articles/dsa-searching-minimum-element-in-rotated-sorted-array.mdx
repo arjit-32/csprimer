@@ -1,0 +1,67 @@
+---
+title: "Minimum element in rotated sorted array"
+description: "Find the minimum element in a sorted array of unique elements that has been rotated."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 304
+leetcode_url: https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Suppose an array of length `n` sorted in ascending order is rotated between `1` and `n` times. For example, `[0, 1, 2, 4, 5, 6, 7]` might become `[4, 5, 6, 7, 0, 1, 2]`.
+
+Given the rotated sorted array `nums` of **unique** elements, return the minimum element of this array in `O(log n)` time.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [3, 4, 5, 1, 2]
+Output: 1
+Explanation: The original array was [1, 2, 3, 4, 5] rotated 3 times.
+```
+
+### Example 2
+
+```text
+Input:  nums = [4, 5, 6, 7, 0, 1, 2]
+Output: 0
+```
+
+**Constraints:**
+- `1 <= nums.length <= 5000`
+- `-5000 <= nums[i] <= 5000`
+- All integers in `nums` are unique
+- `nums` is sorted and rotated between `1` and `n` times
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Compare Mid with Right Boundary">
+Compare `nums[mid]` with `nums[high]`. If `nums[mid] > nums[high]`, the rotation pivot (and minimum element) must lie strictly to the right of `mid`.
+</Accordion>
+
+<Accordion title="Hint 2: When Right Half is Sorted">
+If `nums[mid] <= nums[high]`, the subarray `[mid, high]` is sorted, meaning `nums[mid]` itself could be the minimum or the minimum lies to its left - so set `high = mid`.
+</Accordion>
+
+<Accordion title="Hint 3: Termination">
+Loop while `low < high`. When `low == high`, `nums[low]` is the minimum element in `O(log n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

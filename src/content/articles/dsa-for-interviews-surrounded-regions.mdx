@@ -4,7 +4,8 @@ description: "Capture all regions of Os that are completely surrounded by Xs in 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 130
 leetcode_url: https://leetcode.com/problems/surrounded-regions/
 draft: false
 featured: false
@@ -48,15 +49,15 @@ Output: [["X"]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Which Os Cannot Be Captured?">
+<Accordion title="Hint 1: Which Os Cannot Be Captured?">
 An `'O'` cell survives if and only if it belongs to a connected component of `'O'`s that touches at least one border cell of `board`. Every other `'O'` is guaranteed to be completely surrounded by `'X'`s.
 </Accordion>
 
-<Accordion title="Hint 2 — Mark Border-Connected Os Temporarily">
+<Accordion title="Hint 2: Mark Border-Connected Os Temporarily">
 Run DFS or BFS starting from every `'O'` on the four borders (top row, bottom row, left column, right column) and mark all reachable `'O'`s with a temporary placeholder such as `'T'`.
 </Accordion>
 
-<Accordion title="Hint 3 — Two-Pass Final Transformation">
+<Accordion title="Hint 3: Two-Pass Final Transformation">
 After the border traversal, scan the entire board: turn any remaining `'O'` into `'X'` (captured), and restore every `'T'` back to `'O'` (safe). This takes `O(m * n)` time and `O(1)` extra grid space (aside from traversal stack/queue).
 </Accordion>
 

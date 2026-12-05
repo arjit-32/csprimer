@@ -1,0 +1,64 @@
+---
+title: "Generate all permutations of a string"
+description: "Generate all possible permutations of the characters in a given string using recursion."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 464
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, generate and return all possible permutations of its characters.
+
+If the string contains duplicate characters, ensure you handle or specify unique permutations cleanly (or assume all characters are distinct if generating all `n!` arrangements).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "abc"
+Output: ["abc", "acb", "bac", "bca", "cab", "cba"]
+Explanation: A string of length 3 with distinct characters has 3! = 6 permutations.
+```
+
+### Example 2
+
+```text
+Input:  s = "ab"
+Output: ["ab", "ba"]
+```
+
+**Constraints:**
+- `1 <= s.length <= 8`
+- `s` consists of lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Fixing One Position at a Time">
+At recursion depth `idx`, every character from index `idx` to `n - 1` can be placed at position `idx`.
+</Accordion>
+
+<Accordion title="Hint 2: Swap and Backtrack">
+Convert the string to a character array. Swap `arr[idx]` with `arr[i]` for each `i` from `idx` to `n - 1`, recurse on `idx + 1`, and swap back to restore the state.
+</Accordion>
+
+<Accordion title="Hint 3: Handling Duplicates">
+If `s` may contain duplicate characters, track which characters have already been placed at `idx` using a small `Set` or boolean array so duplicate branches are skipped.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

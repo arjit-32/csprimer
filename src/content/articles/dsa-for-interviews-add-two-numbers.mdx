@@ -4,7 +4,8 @@ description: "Add two non-negative integers represented as reversed singly linke
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 86
 leetcode_url: https://leetcode.com/problems/add-two-numbers/
 draft: false
 featured: false
@@ -44,15 +45,15 @@ Output: [8,9,9,9,0,0,0,1]
 
 ## Hints
 
-<Accordion title="Hint 1 — Digits Are Already Aligned">
+<Accordion title="Hint 1: Digits Are Already Aligned">
 Because digits are stored from least significant to most significant, you can add corresponding nodes directly from head to tail while tracking a `carry`.
 </Accordion>
 
-<Accordion title="Hint 2 — Handle Unequal Lengths and Final Carry">
+<Accordion title="Hint 2: Handle Unequal Lengths and Final Carry">
 Loop while `l1 != null || l2 != null || carry != 0`. Treat missing nodes as having value `0` so both uneven lengths and a final leftover carry are handled uniformly.
 </Accordion>
 
-<Accordion title="Hint 3 — Build Result with a Dummy Tail">
+<Accordion title="Hint 3: Build Result with a Dummy Tail">
 At each step, compute `sum = val1 + val2 + carry`, update `carry = sum / 10`, and append a new node with value `sum % 10` to `curr.next`.
 </Accordion>
 

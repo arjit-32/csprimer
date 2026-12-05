@@ -1,0 +1,65 @@
+---
+title: "Climbing Stairs"
+description: "Count the number of distinct ways to climb a staircase of n steps taking 1 or 2 steps at a time."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 642
+leetcode_url: https://leetcode.com/problems/climbing-stairs/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are climbing a staircase. It takes `n` steps to reach the top.
+
+Each time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 2
+Output: 2
+Explanation: There are two ways to climb to the top: (1 + 1) and (2).
+```
+
+### Example 2
+
+```text
+Input:  n = 3
+Output: 3
+Explanation: There are three ways: (1 + 1 + 1), (1 + 2), and (2 + 1).
+```
+
+**Constraints:**
+- `1 <= n <= 45`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Think from the last step">
+To reach step `i`, your final move must have been either a 1-step jump from step `i - 1` or a 2-step jump from step `i - 2`.
+</Accordion>
+
+<Accordion title="Hint 2: Define the DP recurrence">
+Let `dp[i]` be the number of distinct ways to reach step `i`. Then `dp[i] = dp[i - 1] + dp[i - 2]`, with base cases `dp[1] = 1` and `dp[2] = 2`.
+</Accordion>
+
+<Accordion title="Hint 3: Optimize space to O(1)">
+Because `dp[i]` depends only on the previous two states, you can track two rolling variables (`prev2`, `prev1`) in `O(n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

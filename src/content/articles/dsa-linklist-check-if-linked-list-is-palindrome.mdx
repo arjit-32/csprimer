@@ -1,0 +1,65 @@
+---
+title: "Check if linked list is palindrome"
+description: "Check whether the sequence of node values in a singly linked list reads the same forwards and backwards."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 391
+leetcode_url: https://leetcode.com/problems/palindrome-linked-list/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list, return `true` if it is a palindrome, or `false` otherwise.
+
+Can you solve it in `O(n)` time and `O(1)` extra space without copying the elements into an array?
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [1, 2, 2, 1]
+Output: true
+Explanation: Reading from left to right and right to left both give [1, 2, 2, 1].
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2]
+Output: false
+```
+
+**Constraints:**
+- `1 <= number of nodes <= 10^5`
+- `0 <= Node.val <= 9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Find the Middle">
+Use slow and fast pointers to locate the middle of the linked list (`slow` stops at the middle when `fast` reaches the end).
+</Accordion>
+
+<Accordion title="Hint 2: Reverse the Second Half">
+Reverse the second half of the linked list in-place starting from `slow` (or `slow.next` depending on odd/even stopping condition).
+</Accordion>
+
+<Accordion title="Hint 3: Compare Halves (and Restore)">
+Walk one pointer from `head` and another from the head of the reversed second half, comparing values node by node. Optionally reverse the second half back to restore the original list. Complexity: `O(n)` time, `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

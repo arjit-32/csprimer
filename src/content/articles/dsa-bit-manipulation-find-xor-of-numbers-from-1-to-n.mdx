@@ -1,0 +1,75 @@
+---
+title: "Find XOR of numbers from 1 to n"
+description: "Compute the bitwise XOR of all integers from 1 to n in O(1) time using the mod-4 pattern."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 220
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a positive integer `n`, compute the bitwise XOR of all integers from `1` to `n`:
+
+`1 ^ 2 ^ 3 ^ ... ^ n`
+
+Find an `O(1)` time and `O(1)` space solution without iterating from `1` to `n`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 4
+Output: 4
+Explanation: 1 ^ 2 ^ 3 ^ 4 = 3 ^ 3 ^ 4 = 0 ^ 4 = 4.
+```
+
+### Example 2
+
+```text
+Input:  n = 6
+Output: 7
+Explanation: 1 ^ 2 ^ 3 ^ 4 ^ 5 ^ 6 = 7.
+```
+
+**Constraints:**
+- `1 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Compute small values to spot a pattern">
+Let `f(n) = 1 ^ 2 ^ ... ^ n`. Compute the first few values:
+- `f(1) = 1`
+- `f(2) = 3`
+- `f(3) = 0`
+- `f(4) = 4`
+- `f(5) = 1`, `f(6) = 7`, `f(7) = 0`, `f(8) = 8`.
+</Accordion>
+
+<Accordion title="Hint 2: Group by n mod 4">
+Notice the cycle of length 4:
+- If `n % 4 == 0`, answer is `n`
+- If `n % 4 == 1`, answer is `1`
+- If `n % 4 == 2`, answer is `n + 1`
+- If `n % 4 == 3`, answer is `0`
+</Accordion>
+
+<Accordion title="Hint 3: Why the pattern always holds">
+Every block of 4 consecutive numbers starting at a multiple of 4 (`4k, 4k + 1, 4k + 2, 4k + 3`) differs only in their last two bits (`00, 01, 10, 11`), whose XOR is `0`. Thus each complete group of 4 cancels out!
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

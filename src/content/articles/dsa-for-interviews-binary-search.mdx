@@ -4,7 +4,8 @@ description: "Search for a target integer in an ascending sorted array in logari
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 59
 leetcode_url: https://leetcode.com/problems/binary-search/
 draft: false
 featured: false
@@ -46,15 +47,15 @@ Explanation: 2 does not exist in nums so return -1.
 
 ## Hints
 
-<Accordion title="Hint 1 — Halving the Search Space">
+<Accordion title="Hint 1: Halving the Search Space">
 Maintain two inclusive pointers `left = 0` and `right = nums.length - 1`. At each step, inspect the middle index `mid` to eliminate half of the remaining elements.
 </Accordion>
 
-<Accordion title="Hint 2 — Avoid Midpoint Integer Overflow">
+<Accordion title="Hint 2: Avoid Midpoint Integer Overflow">
 Compute `mid = left + (right - left) / 2` instead of `(left + right) / 2` so that large indices cannot overflow a 32-bit signed integer.
 </Accordion>
 
-<Accordion title="Hint 3 — Three-Way Comparison">
+<Accordion title="Hint 3: Three-Way Comparison">
 While `left <= right`: if `nums[mid] == target`, return `mid`; if `nums[mid] < target`, move `left = mid + 1`; otherwise move `right = mid - 1`. Return `-1` if the loop terminates.
 </Accordion>
 

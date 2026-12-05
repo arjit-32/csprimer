@@ -1,0 +1,64 @@
+---
+title: "Previous Greater Element"
+description: "Find the closest strictly greater element to the left for every element in an array."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 422
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, find the Previous Greater Element (PGE) for every element. For each index `i`, the Previous Greater Element is the nearest element `nums[j]` with `j < i` such that `nums[j] > nums[i]`.
+
+If no greater element exists to the left of `nums[i]`, output `-1` for that position. Return an array of length `n` with the results.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [10, 4, 2, 20, 40, 12, 30]
+Output: [-1, 10, 4, -1, -1, 40, 40]
+Explanation: 10 has nothing to its left; 4 sees 10; 2 sees 4; 20 and 40 are larger than all earlier elements; 12 and 30 see 40.
+```
+
+### Example 2
+
+```text
+Input:  nums = [5, 4, 3, 2, 1]
+Output: [-1, 5, 4, 3, 2]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Left-to-Right Scan">
+Since we are looking to the left of index `i`, traverse the array from left to right (`i = 0` to `n - 1`) and remember useful candidates in a stack.
+</Accordion>
+
+<Accordion title="Hint 2: Pop Smaller or Equal Candidates">
+Any element to the left that is `<= nums[i]` is blocked by `nums[i]` and can never be the previous greater element for any index after `i`. Pop while `!stack.isEmpty() && stack.peek() <= nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Answer Before Pushing">
+If the stack is empty after popping, the Previous Greater Element is `-1`; otherwise it is `stack.peek()`. Then push `nums[i]` onto the stack. Total complexity is `O(n)` time and `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,65 @@
+---
+title: "Check if two strings are anagrams"
+description: "Determine whether two strings contain the exact same characters with identical frequencies."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 359
+leetcode_url: https://leetcode.com/problems/valid-anagram/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.
+
+An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "anagram", t = "nagaram"
+Output: true
+Explanation: Both strings contain three 'a's, one 'g', one 'm', one 'n', and one 'r'.
+```
+
+### Example 2
+
+```text
+Input:  s = "rat", t = "car"
+Output: false
+```
+
+**Constraints:**
+- `1 <= s.length, t.length <= 5 * 10^4`
+- `s` and `t` consist of lowercase English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Quick Length Check">
+If `s.length() != t.length()`, they cannot be anagrams - return `false` immediately.
+</Accordion>
+
+<Accordion title="Hint 2: Frequency Array Balance">
+Instead of sorting both strings in `O(n log n)` time, use an integer array `freq[26]` of size 26. Increment `freq[s.charAt(i) - 'a']` and decrement `freq[t.charAt(i) - 'a']` in one pass.
+</Accordion>
+
+<Accordion title="Hint 3: Verify All Counts Are Zero">
+Check that every entry in `freq` equals `0`. This takes `O(n)` time and `O(1)` extra space (a fixed 26-element array). For arbitrary Unicode characters, substitute a `HashMap`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

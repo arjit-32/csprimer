@@ -1,0 +1,65 @@
+---
+title: "Longest Palindromic Substring"
+description: "Find the longest contiguous substring of a given string that is a palindrome."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 666
+leetcode_url: https://leetcode.com/problems/longest-palindromic-substring/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a string `s`, return the longest palindromic **substring** in `s`.
+
+If multiple palindromic substrings share the maximum length, returning any one of them is valid.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "babad"
+Output: "bab"
+Explanation: "aba" is also a valid answer.
+```
+
+### Example 2
+
+```text
+Input:  s = "cbbd"
+Output: "bb"
+```
+
+**Constraints:**
+- `1 <= s.length <= 1000`
+- `s` consists of only digits and English letters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Boolean Interval DP">
+Let `dp[i][j]` be `true` if `s[i ... j]` is a palindrome. Every single character (`i == j`) is a palindrome, and a length-2 substring `s[i ... i + 1]` is a palindrome if `s[i] == s[i + 1]`.
+</Accordion>
+
+<Accordion title="Hint 2: DP Transition">
+For length `>= 3`, `s[i ... j]` is a palindrome if and only if `s[i] == s[j]` and `dp[i + 1][j - 1]` is `true`. Track the starting index and length of the longest valid `(i, j)` pair.
+</Accordion>
+
+<Accordion title="Hint 3: Expand Around Center (O(1) Space)">
+For an `O(n^2)` time and `O(1)` space alternative, treat each index `i` (odd-length) and each adjacent pair `(i, i + 1)` (even-length) as a center and expand outward while `s[left] == s[right]`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,69 @@
+---
+title: "Search in row & column sorted matrix (staircase search)"
+description: "Efficiently search for a target in a matrix whose rows and columns are both sorted using staircase search."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 274
+leetcode_url: https://leetcode.com/problems/search-a-2d-matrix-ii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Write an efficient algorithm that searches for a value `target` in an `m x n` integer matrix `matrix`. This matrix has the following properties:
+
+- Integers in each row are sorted in ascending order from left to right.
+- Integers in each column are sorted in ascending order from top to bottom.
+
+Return `true` if `target` exists in `matrix`, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5
+Output: true
+Explanation: 5 is located at row 1, column 1.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 20
+Output: false
+```
+
+**Constraints:**
+- `1 <= m, n <= 300`
+- `-10^9 <= matrix[i][j], target <= 10^9`
+- Each row is sorted left-to-right and each column is sorted top-to-bottom.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Choose a Strategic Starting Corner">
+If you start at the top-left corner, both right and down increase. Instead, start at the **top-right** corner `(0, n - 1)` (or bottom-left `(m - 1, 0)`), where one direction strictly decreases and the other strictly increases.
+</Accordion>
+
+<Accordion title="Hint 2: Eliminate a Row or Column at Every Step">
+From `(r, c) = (0, n - 1)`: if `matrix[r][c] == target`, return `true`. If `matrix[r][c] > target`, every element below it in column `c` is also larger, so do `c--`. If `matrix[r][c] < target`, every element to its left in row `r` is smaller, so do `r++`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+At each step, either `r` increases or `c` decreases, so the loop runs at most `m + n` times, giving `O(m + n)` time and `O(1)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Stock Span Problem"
+description: "Calculate the number of consecutive days up to each day where the stock price was less than or equal to today's price."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 423
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an array `prices` of size `n` where `prices[i]` is the price of a stock on day `i`, compute the stock span for every day.
+
+The span of the stock's price on day `i` is defined as the maximum number of consecutive days just before and including day `i` for which the price of the stock was less than or equal to `prices[i]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  prices = [100, 80, 60, 70, 60, 75, 85]
+Output: [1, 1, 1, 2, 1, 4, 6]
+Explanation: On day 5 (price 75), the consecutive prices <= 75 ending at day 5 are [60, 70, 60, 75], so the span is 4.
+```
+
+### Example 2
+
+```text
+Input:  prices = [10, 4, 5, 90, 120, 80]
+Output: [1, 1, 2, 4, 5, 1]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `1 <= prices[i] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Relation to Previous Greater Element">
+The span for day `i` stops immediately after the nearest earlier day `j < i` where `prices[j] > prices[i]`. If such a day `j` exists, the span is `i - j`; otherwise it is `i + 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Store Indices in a Monotonic Decreasing Stack">
+Maintain a stack of day indices whose stock prices are strictly decreasing. For day `i`, pop indices from the stack while `prices[stack.peek()] <= prices[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Compute Span in O(1) Amortized">
+After popping, if the stack is empty then `span[i] = i + 1`; otherwise `span[i] = i - stack.peek()`. Push `i` onto the stack. Total runtime is `O(n)` with `O(n)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

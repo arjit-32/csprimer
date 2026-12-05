@@ -1,0 +1,72 @@
+---
+title: "Unique Paths III"
+description: "Count the number of 4-directional Hamiltonian paths from start to end in a grid that walk over every non-obstacle square exactly once."
+series: dsa-backtracking
+categories:
+  - DSA
+
+problem_code: 634
+leetcode_url: https://leetcode.com/problems/unique-paths-iii/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an `m x n` integer array `grid` where `grid[i][j]` could be:
+
+- `1` representing the starting square (there is exactly one starting square).
+- `2` representing the ending square (there is exactly one ending square).
+- `0` representing empty squares we can walk over.
+- `-1` representing obstacles that we cannot walk over.
+
+Return the number of 4-directional walks from the starting square to the ending square that walk over every non-obstacle square exactly once.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  grid = [[1,0,0,0],[0,0,0,0],[0,0,2,-1]]
+Output: 2
+Explanation: Exactly two paths start at 1, end at 2, and visit all nine walkable 0 cells once.
+```
+
+### Example 2
+
+```text
+Input:  grid = [[1,0,0,0],[0,0,0,0],[0,0,0,2]]
+Output: 4
+```
+
+**Constraints:**
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m, n <= 20`
+- `1 <= m * n <= 20`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Count walkable squares before DFS">
+Scan the grid first to locate the starting cell `(startR, startC)` and count the total number of non-obstacle cells to visit (`emptyCount` + 1 for the start cell).
+</Accordion>
+
+<Accordion title="Hint 2: Check remaining count when reaching the target">
+During DFS, when you land on `2`, only increment the answer if `remainingToVisit == 0`. Otherwise, reaching `2` early is invalid.
+</Accordion>
+
+<Accordion title="Hint 3: Mark visited cells temporarily">
+Temporarily set `grid[r][c] = -1` while exploring its 4 neighbors, and restore `grid[r][c] = 0` (or its original value) when backtracking.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

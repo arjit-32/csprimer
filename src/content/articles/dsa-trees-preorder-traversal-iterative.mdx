@@ -1,0 +1,76 @@
+---
+title: "Preorder traversal — iterative"
+description: "Return the preorder traversal of a binary tree iteratively using an explicit stack."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 478
+leetcode_url: https://leetcode.com/problems/binary-tree-preorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **preorder traversal** (`root -> left -> right`) of its nodes' values **iteratively** using an explicit stack.
+
+If `root` is `null`, return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, null, 2, 3]
+        1
+         \
+          2
+         /
+        3
+
+Output: [1, 2, 3]
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 3, 4, 5]
+          1
+         / \
+        2   3
+       / \
+      4   5
+
+Output: [1, 2, 4, 5, 3]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Start with root on the stack">
+If `root == null`, return `[]` right away. Otherwise push `root` onto a `Deque<TreeNode>` stack and loop while the stack is non-empty.
+</Accordion>
+
+<Accordion title="Hint 2: Push right child before left child">
+Because a stack is Last-In, First-Out (LIFO), after popping `node` and recording `node.val`, push `node.right` (if non-null) **first**, then push `node.left` (if non-null). That ensures the left subtree is popped and processed before the right subtree.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity analysis">
+Every node is pushed and popped once, yielding `O(n)` time and `O(h)` space in the stack (`O(n)` worst-case).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

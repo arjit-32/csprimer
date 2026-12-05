@@ -1,0 +1,75 @@
+---
+title: "Flood fill"
+description: "Recolor a connected 4-directional region of matching pixels in a 2D image grid starting from a given coordinate."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 564
+leetcode_url: https://leetcode.com/problems/flood-fill/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an image represented by an `m x n` grid of integers `image`, where `image[i][j]` represents the pixel value of the image. You are also given three integers `sr`, `sc`, and `color`.
+
+Perform a flood fill on the image starting from the pixel `image[sr][sc]`:
+- Begin with the starting pixel and change its color to `color`.
+- Perform the same process for each pixel that is directly adjacent (horizontally or vertically) to a modified pixel and shares the same original color as the starting pixel.
+- Keep repeating this process until no more adjacent pixels of the original color remain.
+
+Return the modified image after performing the flood fill.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2
+Output: [[2,2,2],[2,2,0],[2,0,1]]
+Explanation: From the center (1, 1) with color 1, all 4-directionally connected pixels of color 1 are changed to 2.
+```
+
+### Example 2
+
+```text
+Input:  image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0
+Output: [[0,0,0],[0,0,0]]
+Explanation: The starting pixel is already colored 0, so no changes are made.
+```
+
+**Constraints:**
+- `m == image.length`
+- `n == image[i].length`
+- `1 <= m, n <= 50`
+- `0 <= image[i][j], color < 2^16`
+- `0 <= sr < m`
+- `0 <= sc < n`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Guard against the same-color infinite loop">
+Save `origColor = image[sr][sc]`. If `origColor == color`, return `image` immediately; otherwise DFS/BFS would revisit already recolored cells endlessly.
+</Accordion>
+
+<Accordion title="Hint 2: Treat the grid as an implicit graph">
+Each cell `(r, c)` has up to 4 neighbors: `(r - 1, c)`, `(r + 1, c)`, `(r, c - 1)`, and `(r, c + 1)`. Only step into neighbors within bounds whose value equals `origColor`.
+</Accordion>
+
+<Accordion title="Hint 3: Recolor in place to mark visited">
+Setting `image[r][c] = color` before recursing (or enqueueing in BFS) doubles as a visited marker without needing an extra `boolean[][]` matrix.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

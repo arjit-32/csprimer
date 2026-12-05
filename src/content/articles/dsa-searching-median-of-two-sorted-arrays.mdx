@@ -1,0 +1,67 @@
+---
+title: "Median of two sorted arrays"
+description: "Find the median of two sorted integer arrays in logarithmic time using binary search partitioning."
+series: dsa-search
+categories:
+  - DSA
+
+problem_code: 309
+leetcode_url: https://leetcode.com/problems/median-of-two-sorted-arrays/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given two sorted arrays `nums1` and `nums2` of sizes `m` and `n` respectively, return the **median** of the two sorted arrays combined.
+
+The overall run time complexity should be `O(log(min(m, n)))` (or `O(log(m + n))`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums1 = [1, 3], nums2 = [2]
+Output: 2.0
+Explanation: Merged array = [1, 2, 3], and the median is 2.
+```
+
+### Example 2
+
+```text
+Input:  nums1 = [1, 2], nums2 = [3, 4]
+Output: 2.5
+Explanation: Merged array = [1, 2, 3, 4], and the median is (2 + 3) / 2 = 2.5.
+```
+
+**Constraints:**
+- `0 <= m, n <= 1000`
+- `1 <= m + n <= 2000`
+- `-10^6 <= nums1[i], nums2[i] <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Partition Instead of Merging">
+Always binary search on the smaller array `A` (with size `m <= n`). Choose a cut `i` in `A` (`0 <= i <= m`), which fixes the cut `j = (m + n + 1) / 2 - i` in `B` so the combined left half has `(m + n + 1) / 2` elements.
+</Accordion>
+
+<Accordion title="Hint 2: Valid Cross-Boundary Condition">
+Let `Aleft = (i == 0) ? -INF : A[i - 1]`, `Aright = (i == m) ? +INF : A[i]`, and similarly `Bleft`, `Bright`. A valid partition satisfies `Aleft <= Bright` and `Bleft <= Aright`.
+</Accordion>
+
+<Accordion title="Hint 3: Binary Search Direction and Median Formula">
+If `Aleft > Bright`, decrease `i` (`high = i - 1`); if `Bleft > Aright`, increase `i` (`low = i + 1`). When valid, return `max(Aleft, Bleft)` if `m + n` is odd, or `(max(Aleft, Bleft) + min(Aright, Bright)) / 2.0` if even.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

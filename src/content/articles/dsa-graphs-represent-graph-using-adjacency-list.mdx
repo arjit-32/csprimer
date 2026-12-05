@@ -1,0 +1,71 @@
+---
+title: "Represent graph using adjacency list"
+description: "Build an adjacency list representation for directed and undirected graphs from vertex counts and edge pairs."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 556
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given `V` vertices (numbered `0` to `V - 1`) and a list of `E` edges `edges`, construct and return the adjacency list representation of the graph.
+
+Implement both the undirected variant (where an edge `[u, v]` adds `v` to `u`'s list and `u` to `v`'s list) and the directed variant (where `[u, v]` adds `v` only to `u`'s list).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 4, edges = [[0,1],[0,2],[1,2],[2,3]], directed = false
+Output:
+0 -> [1, 2]
+1 -> [0, 2]
+2 -> [0, 1, 3]
+3 -> [2]
+```
+
+### Example 2
+
+```text
+Input:  V = 3, edges = [[0,1],[1,2]], directed = true
+Output:
+0 -> [1]
+1 -> [2]
+2 -> []
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 2 * 10^5`
+- `0 <= u, v < V`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Initialize V empty lists upfront">
+Create a `List<List<Integer>>` (or array of lists) of size `V`, ensuring every vertex from `0` to `V - 1` gets an initialized empty list even if it is isolated.
+</Accordion>
+
+<Accordion title="Hint 2: Add neighbors based on graph direction">
+For each edge `[u, v]`, append `v` to `adj.get(u)`. If the graph is undirected (and `u != v`), also append `u` to `adj.get(v)`.
+</Accordion>
+
+<Accordion title="Hint 3: Analyze space efficiency">
+An adjacency list uses `O(V + E)` space, making it far more memory-efficient than an adjacency matrix for sparse graphs where `E << V^2`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

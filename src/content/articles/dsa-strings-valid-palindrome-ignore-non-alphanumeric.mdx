@@ -1,0 +1,66 @@
+---
+title: "Valid palindrome — ignore non-alphanumeric"
+description: "Check whether a string reads the same forward and backward after converting letters to lowercase and ignoring non-alphanumeric characters."
+series: dsa-strings
+categories:
+  - DSA
+
+problem_code: 367
+leetcode_url: https://leetcode.com/problems/valid-palindrome/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A phrase is a **palindrome** if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+
+Given a string `s`, return `true` if it is a palindrome, or `false` otherwise.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "A man, a plan, a canal: Panama"
+Output: true
+Explanation: "amanaplanacanalpanama" is a palindrome.
+```
+
+### Example 2
+
+```text
+Input:  s = "race a car"
+Output: false
+Explanation: "raceacar" is not a palindrome.
+```
+
+**Constraints:**
+- `1 <= s.length() <= 2 * 10^5`
+- `s` consists only of printable ASCII characters.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use two pointers from opposite ends">
+Place `left = 0` and `right = s.length() - 1` so you can validate the string in-place without allocating a filtered copy.
+</Accordion>
+
+<Accordion title="Hint 2: Skip non-alphanumeric characters">
+Inside a `while (left < right)` loop, advance `left` while `!Character.isLetterOrDigit(s.charAt(left))`, and decrement `right` while `!Character.isLetterOrDigit(s.charAt(right))`.
+</Accordion>
+
+<Accordion title="Hint 3: Compare lowercase characters">
+Compare `Character.toLowerCase(s.charAt(left))` with `Character.toLowerCase(s.charAt(right))`. If they differ, return `false` immediately; otherwise move both pointers inward. Time complexity is `O(n)` and space complexity is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

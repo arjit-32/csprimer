@@ -1,0 +1,68 @@
+---
+title: "Coin Change — minimum coins"
+description: "Find the fewest number of coins of given denominations needed to make up a target amount."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 660
+leetcode_url: https://leetcode.com/problems/coin-change/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money.
+
+Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return `-1`.
+
+You may assume that you have an infinite number of each kind of coin.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  coins = [1, 2, 5], amount = 11
+Output: 3
+Explanation: 11 = 5 + 5 + 1.
+```
+
+### Example 2
+
+```text
+Input:  coins = [2], amount = 3
+Output: -1
+```
+
+**Constraints:**
+- `1 <= coins.length <= 12`
+- `1 <= coins[i] <= 2^31 - 1`
+- `0 <= amount <= 10^4`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Greedy Fails">
+Taking the largest coin first does not always work (for example, `coins = [1, 3, 4]` and `amount = 6` gives `4 + 1 + 1` = 3 coins greedily, whereas `3 + 3` = 2 coins). Use DP to explore all optimal subproblems.
+</Accordion>
+
+<Accordion title="Hint 2: Unbounded Knapsack State">
+Let `dp[a]` be the minimum number of coins required to form amount `a`. Initialize `dp[0] = 0` and all other `dp[a] = amount + 1` (acting as infinity).
+</Accordion>
+
+<Accordion title="Hint 3: Forward Loop for Unlimited Supply">
+For each amount `a` from `1` to `amount`, and for each `coin` in `coins`, if `a >= coin`, update `dp[a] = min(dp[a], 1 + dp[a - coin])`. If `dp[amount] > amount`, return `-1`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

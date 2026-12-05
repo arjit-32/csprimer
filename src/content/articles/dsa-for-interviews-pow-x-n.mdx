@@ -4,7 +4,8 @@ description: "Implement floating-point exponentiation pow(x, n) efficiently usin
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 56
 leetcode_url: https://leetcode.com/problems/powx-n/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Explanation: 2^-2 = 1 / 2^2 = 1 / 4 = 0.25.
 
 ## Hints
 
-<Accordion title="Hint 1 — Repeated Squaring (Binary Exponentiation)">
+<Accordion title="Hint 1: Repeated Squaring (Binary Exponentiation)">
 Multiplying `x` by itself `n` times takes `O(n)` time and will time out when `n` is up to `2^31 - 1`. Notice that `x^n = (x^2)^(n/2)` when `n` is even, and `x * (x^2)^((n-1)/2)` when `n` is odd.
 </Accordion>
 
-<Accordion title="Hint 2 — Watch Out for Integer Overflow on Negative n">
+<Accordion title="Hint 2: Watch Out for Integer Overflow on Negative n">
 If `n < 0`, we want `(1 / x)^(-n)`. However, negating `n = -2^31` in a 32-bit signed `int` overflows! Cast `n` to a 64-bit `long` before taking `-n`.
 </Accordion>
 
-<Accordion title="Hint 3 — Iterative Loop in O(log |n|) Time and O(1) Space">
+<Accordion title="Hint 3: Iterative Loop in O(log |n|) Time and O(1) Space">
 Convert `exp = (long) n`; if `exp < 0`, set `x = 1 / x` and `exp = -exp`. Initialize `ans = 1.0`. While `exp > 0`: if `(exp & 1) == 1`, multiply `ans *= x`; then square `x *= x` and shift `exp >>= 1`.
 </Accordion>
 

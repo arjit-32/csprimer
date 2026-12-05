@@ -4,7 +4,8 @@ description: "Find the unique starting gas station index from which you can comp
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 179
 leetcode_url: https://leetcode.com/problems/gas-station/
 draft: false
 featured: false
@@ -60,15 +61,15 @@ Therefore, you can't travel around the circuit once no matter where you start.
 
 ## Hints
 
-<Accordion title="Hint 1 — Global Feasibility Condition">
+<Accordion title="Hint 1: Global Feasibility Condition">
 A full loop is impossible whenever `sum(gas) < sum(cost)`. Conversely, if `sum(gas) >= sum(cost)`, a valid starting station is mathematically guaranteed to exist.
 </Accordion>
 
-<Accordion title="Hint 2 — Why Failed Intermediate Stations Can Be Skipped">
+<Accordion title="Hint 2: Why Failed Intermediate Stations Can Be Skipped">
 Suppose you start at `start` and first run out of gas (`tank < 0`) trying to reach `i + 1`. Could any station `k` between `start` and `i` be a valid start? No, because you arrived at `k` with a non-negative tank (`>= 0`), so starting fresh at `k` with `0` gas would leave you with even less gas at `i + 1`.
 </Accordion>
 
-<Accordion title="Hint 3 — One-Pass Greedy Reset">
+<Accordion title="Hint 3: One-Pass Greedy Reset">
 Track `totalSurplus` and `currentTank`. At each `i`, add `gas[i] - cost[i]` to both. Whenever `currentTank < 0`, reset `start = i + 1` and `currentTank = 0`. At the end, return `totalSurplus >= 0 ? start : -1`.
 </Accordion>
 

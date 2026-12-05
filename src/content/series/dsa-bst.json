@@ -1,22 +1,187 @@
 {
-  "ongoing": "false",
-  "status": "planned",
-  "weight": 14,
-  "title": "#13 Binary Search Tree (BST)",
-  "image": "../../assets/images/thumbnails/dsa-bst.webp",
-  "subtitle": "Master Binary Search Trees for efficient searching and sorting.",
-  "description": "This series delves into the concepts and applications of Binary Search Trees (BST), covering their properties, operations, and advanced problem-solving techniques for efficient data management.",
+  "weight": 16,
+  "title": "Binary Search Trees",
+  "subtitle": "Ordered trees and inorder tricks",
+  "description": "Practice BST operations, validation, order statistics and transformations.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-bst.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Binary Search Trees",
+      "subheading": "Core Operations (Must Implement)",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-bst-introduction",
-          "title": "What is a Binary Search Tree?"
+          "url": "dsa-bst-search-in-a-bst",
+          "title": "Search in a BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-insert-a-node-in-bst",
+          "title": "Insert a node in BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-delete-a-node-in-bst-no-child",
+          "title": "Delete a node in BST — no child",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-delete-a-node-in-bst-one-child",
+          "title": "Delete a node in BST — one child",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-delete-a-node-in-bst-two-children-inorder-successor",
+          "title": "Delete a node in BST — two children / inorder successor",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "BST Validation & Properties",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bst-validate-if-a-binary-tree-is-bst",
+          "title": "Validate if a binary tree is BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-find-minimum-and-maximum-in-bst",
+          "title": "Find minimum and maximum in BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-find-inorder-predecessor-and-successor",
+          "title": "Find inorder predecessor and successor",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-check-if-two-bsts-are-identical",
+          "title": "Check if two BSTs are identical",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Order-Based Problems (Very Important)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bst-kth-smallest-element-in-bst",
+          "title": "Kth smallest element in BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-kth-largest-element-in-bst",
+          "title": "Kth largest element in BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-find-floor-and-ceil-in-bst",
+          "title": "Find floor and ceil in BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-convert-bst-to-sorted-array-inorder",
+          "title": "Convert BST to sorted array — inorder",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "LCA & Search Optimization",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bst-lowest-common-ancestor-in-bst",
+          "title": "Lowest Common Ancestor in BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-find-pair-with-given-sum-in-bst",
+          "title": "Find pair with given sum in BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-search-in-bst-recursive-vs-iterative",
+          "title": "Search in BST — recursive vs iterative",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Transformations",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bst-convert-sorted-array-to-bst",
+          "title": "Convert sorted array to BST",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-convert-bst-to-greater-sum-tree",
+          "title": "Convert BST to greater sum tree",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-trim-a-bst-within-a-range",
+          "title": "Trim a BST within a range",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-recover-bst-where-two-nodes-are-swapped",
+          "title": "Recover BST where two nodes are swapped",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bst-bst-iterator",
+          "title": "BST Iterator",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-merge-two-bsts",
+          "title": "Merge two BSTs",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-count-nodes-in-given-range",
+          "title": "Count nodes in given range",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bst-construct-bst-from-preorder-traversal",
+          "title": "Construct BST from preorder traversal",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

@@ -1,0 +1,67 @@
+---
+title: "Column with maximum sum"
+description: "Find the column index that yields the largest sum of elements in a 2D integer matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 279
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, find the `0`-based index of the column whose elements have the maximum sum.
+
+If multiple columns share the maximum sum, return the smallest column index.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1,10,2],[3,20,4],[5,30,6]]
+Output: 1
+Explanation:
+Col 0 sum = 9, Col 1 sum = 60, Col 2 sum = 12. Column 1 has the maximum sum.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[-3,-1],[-2,-4]]
+Output: 0
+Explanation:
+Col 0 sum = -5, Col 1 sum = -5. Tie goes to the smallest index 0.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Outer Loop Over Columns">
+Loop column index `j` from `0` to `n - 1` in the outer loop, and row index `i` from `0` to `m - 1` in the inner loop to compute `colSum`.
+</Accordion>
+
+<Accordion title="Hint 2: Handle Negative Values and Ties">
+Initialize `bestCol = 0` and `maxSum` from column `0` (or `Long.MIN_VALUE`). Only update when `colSum > maxSum` so ties keep the smallest column index.
+</Accordion>
+
+<Accordion title="Hint 3: Cache-Friendly Alternative">
+If `m` and `n` are large, iterating row-by-row and accumulating into a `colSums[n]` array gives better CPU cache locality in `O(m * n)` time and `O(n)` space, compared to `O(1)` space column-major traversal.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

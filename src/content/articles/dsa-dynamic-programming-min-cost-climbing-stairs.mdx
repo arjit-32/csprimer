@@ -1,0 +1,68 @@
+---
+title: "Min Cost Climbing Stairs"
+description: "Find the minimum cost to reach the top of a staircase where each step has an associated cost."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 643
+leetcode_url: https://leetcode.com/problems/min-cost-climbing-stairs/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given an integer array `cost` where `cost[i]` is the cost of the `i`-th step on a staircase. Once you pay the cost, you can either climb one or two steps.
+
+You can either start from the step with index `0`, or the step with index `1`.
+
+Return the minimum cost to reach the top of the floor (just beyond the last index `cost.length`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  cost = [10, 15, 20]
+Output: 15
+Explanation: You start at index 1, pay 15, and climb two steps to reach the top.
+```
+
+### Example 2
+
+```text
+Input:  cost = [1, 100, 1, 1, 1, 100, 1, 1, 100, 1]
+Output: 6
+Explanation: Optimal steps are indices 0 -> 2 -> 4 -> 6 -> 7 -> 9 -> top, totaling 6.
+```
+
+**Constraints:**
+- `2 <= cost.length <= 1000`
+- `0 <= cost[i] <= 999`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Clarify what 'top of the floor' means">
+The top is index `n = cost.length`, where you do not pay any step cost upon arriving.
+</Accordion>
+
+<Accordion title="Hint 2: Recurrence relation">
+Let `dp[i]` be the minimum cost to reach step `i` (before paying `cost[i]` to leave it). With `dp[0] = 0` and `dp[1] = 0`, for `i >= 2` we have `dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])`.
+</Accordion>
+
+<Accordion title="Hint 3: Rolling variables">
+Since `dp[i]` only depends on `dp[i - 1]` and `dp[i - 2]`, compute the answer iteratively in `O(n)` time and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

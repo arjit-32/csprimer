@@ -1,0 +1,93 @@
+---
+title: "Boundary traversal"
+description: "Return the anti-clockwise boundary nodes of a binary tree starting from the root."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 507
+leetcode_url: https://leetcode.com/problems/boundary-of-binary-tree/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return a list of node values representing its **boundary** in anti-clockwise order starting from the `root`.
+
+The boundary of a binary tree is defined as the concatenation of:
+1. **The root**: `root.val` (if `root` is not `null`).
+2. **The left boundary** (top-down, excluding `root` and all leaf nodes): starting from `root.left`, follow the `left` child whenever it exists, otherwise follow the `right` child, stopping before reaching a leaf node. If `root.left` is `null`, the left boundary is empty.
+3. **All leaf nodes** (left-to-right): every node with no children (`left == null` and `right == null`), except `root` if `root` itself is the only node in the tree.
+4. **The right boundary** (bottom-up, excluding `root` and all leaf nodes): starting from `root.right`, follow the `right` child whenever it exists, otherwise follow the `left` child, stopping before reaching a leaf node, then reverse the collected values. If `root.right` is `null`, the right boundary is empty.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, 2, 3, 4, 5, 6, null, null, null, 7, 8, 9, 10]
+              1
+            /   \
+           2     3
+          / \   /
+         4   5 6
+            / \ / \
+           7  8 9 10
+
+Output: [1, 2, 4, 7, 8, 9, 10, 6, 3]
+Explanation:
+- Root: [1]
+- Left boundary: [2] (4 is a leaf, so excluded from left boundary)
+- Leaves (left to right): [4, 7, 8, 9, 10]
+- Right boundary (bottom-up): [6, 3]
+```
+
+### Example 2
+
+```text
+Input:  root = [1, null, 2, 3, 4]
+        1
+         \
+          2
+         / \
+        3   4
+
+Output: [1, 3, 4, 2]
+Explanation:
+- Root: [1]
+- Left boundary: [] (root.left is null)
+- Leaves: [3, 4]
+- Right boundary (bottom-up): [2]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 10^4`
+- `-1000 <= Node.val <= 1000`
+- No node should appear more than once in the output.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Split the problem into four clean parts">
+Avoid trying to collect all boundary nodes in a single messy traversal. Instead, handle the root, the left boundary, the leaves, and the right boundary as separate helper steps so you never double-count corner leaves or the root.
+</Accordion>
+
+<Accordion title="Hint 2: Exclude leaves from left and right boundaries">
+In both the left-boundary walk and the right-boundary walk, stop as soon as you hit a leaf node (or skip adding a node if `isLeaf(node)` is true). That guarantees leaves are collected exactly once during the left-to-right DFS leaf pass.
+</Accordion>
+
+<Accordion title="Hint 3: Handle single-node trees and right-boundary order">
+If `root` is a leaf, add `root.val` once and return immediately (otherwise the leaf pass would add it a second time). For the right boundary, collect nodes top-down into a temporary list or stack and append them in reverse order.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

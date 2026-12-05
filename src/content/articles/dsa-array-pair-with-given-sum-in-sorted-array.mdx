@@ -1,0 +1,67 @@
+---
+title: "Pair with given sum in sorted array"
+description: "Determine whether two elements in a sorted array add up to a target sum using two pointers."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 235
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a **sorted** integer array `nums` (in non-decreasing order) and an integer `target`, determine whether there exist two distinct indices `i` and `j` (`i != j`) such that `nums[i] + nums[j] == target`.
+
+Return `true` if such a pair exists, or `false` otherwise. Solve the problem in `O(n)` time and `O(1)` extra space.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 4, 6, 10], target = 8
+Output: true
+Explanation: nums[1] + nums[3] = 2 + 6 = 8.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 3, 5, 8], target = 12
+Output: false
+Explanation: No two distinct elements sum to 12.
+```
+
+**Constraints:**
+- `2 <= nums.length <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+- `-10^9 <= target <= 10^9`
+- `nums` is sorted in non-decreasing order.
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Exploit Sorted Order">
+Using a hash set takes `O(n)` extra space, and binary search for each element takes `O(n log n)` time. Because the array is sorted, two pointers from opposite ends can do it in `O(n)` time and `O(1)` space.
+</Accordion>
+
+<Accordion title="Hint 2: Start at Both Extremes">
+Initialize `left = 0` and `right = n - 1`, and examine `sum = nums[left] + nums[right]`.
+</Accordion>
+
+<Accordion title="Hint 3: Eliminate One Pointer Per Step">
+If `sum == target`, return `true`. If `sum < target`, increment `left` to increase the sum; if `sum > target`, decrement `right` to decrease the sum. Repeat while `left < right`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

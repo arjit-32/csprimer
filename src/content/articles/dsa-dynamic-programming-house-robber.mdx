@@ -1,0 +1,68 @@
+---
+title: "House Robber"
+description: "Maximize the total money robbed from a row of houses without robbing any two adjacent houses."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 644
+leetcode_url: https://leetcode.com/problems/house-robber/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, represented by a non-negative integer array `nums`.
+
+Adjacent houses have security systems connected, and it will automatically contact the police if two adjacent houses were broken into on the same night.
+
+Return the maximum amount of money you can rob tonight without alerting the police.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3, 1]
+Output: 4
+Explanation: Rob house 0 (money = 1) and house 2 (money = 3) for a total of 1 + 3 = 4.
+```
+
+### Example 2
+
+```text
+Input:  nums = [2, 7, 9, 3, 1]
+Output: 12
+Explanation: Rob house 0 (2), house 2 (9), and house 4 (1) for a total of 2 + 9 + 1 = 12.
+```
+
+**Constraints:**
+- `1 <= nums.length <= 100`
+- `0 <= nums[i] <= 400`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Include or exclude decision at each house">
+At house `i`, you have two choices: skip house `i` (keeping the best total up to `i - 1`) or rob house `i` (adding `nums[i]` to the best total up to `i - 2`).
+</Accordion>
+
+<Accordion title="Hint 2: State transition">
+Let `dp[i]` be the maximum money robbed from houses `0..i`. Then `dp[i] = max(dp[i - 1], nums[i] + dp[i - 2])`.
+</Accordion>
+
+<Accordion title="Hint 3: O(1) space optimization">
+Maintain only `prev2` (`dp[i - 2]`) and `prev1` (`dp[i - 1]`). At each element `x`, compute `curr = Math.max(prev1, prev2 + x)`, shift `prev2 = prev1`, `prev1 = curr`. Time is `O(n)` and space is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

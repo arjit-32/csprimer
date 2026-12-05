@@ -4,7 +4,8 @@ description: "Find the length of the longest substring containing the same lette
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 39
 leetcode_url: https://leetcode.com/problems/longest-repeating-character-replacement/
 draft: false
 featured: false
@@ -47,15 +48,15 @@ There may exists other ways to achieve this answer too.
 
 ## Hints
 
-<Accordion title="Hint 1 — When Is a Window Valid?">
+<Accordion title="Hint 1: When Is a Window Valid?">
 For a window `[left, right]` of length `len = right - left + 1`, the minimum number of replacements needed to make all characters identical is `len - maxFreq`, where `maxFreq` is the count of the most frequent character in the window.
 </Accordion>
 
-<Accordion title="Hint 2 — Sliding Window Shrink Condition">
+<Accordion title="Hint 2: Sliding Window Shrink Condition">
 Whenever `(right - left + 1) - maxFreq > k`, the current window is invalid, so increment `left` and decrement `freq[s.charAt(left) - 'A']`.
 </Accordion>
 
-<Accordion title="Hint 3 — No Need to Recompute maxFreq on Shrink">
+<Accordion title="Hint 3: No Need to Recompute maxFreq on Shrink">
 Interestingly, you do not need to decrease `maxFreq` when shrinking `left`. A larger answer can only happen when a window achieves a strictly larger `maxFreq` later, so keeping the historical `maxFreq` still gives the exact optimal length in `O(n)` time.
 </Accordion>
 

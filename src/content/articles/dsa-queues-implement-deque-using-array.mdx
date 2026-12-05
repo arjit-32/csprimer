@@ -1,0 +1,77 @@
+---
+title: "Implement deque using array"
+description: "Implement a double-ended queue (deque) backed by a circular array supporting O(1) insertion and deletion at both ends."
+series: dsa-queues
+categories:
+  - DSA
+
+problem_code: 437
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Implement a fixed-capacity **Double-Ended Queue (Deque)** using a circular array of size `capacity`.
+
+Your deque should support the following operations in `O(1)` time:
+- `insertFront(x)`: Insert `x` at the front. Return `true` if successful, `false` if full.
+- `insertRear(x)`: Insert `x` at the rear. Return `true` if successful, `false` if full.
+- `deleteFront()`: Remove and return the front element, or `-1` if empty.
+- `deleteRear()`: Remove and return the rear element, or `-1` if empty.
+- `getFront()`: Return the front element without removing it, or `-1` if empty.
+- `getRear()`: Return the rear element without removing it, or `-1` if empty.
+- `isEmpty()` and `isFull()`: Return boolean status of the deque.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  capacity = 3
+        insertRear(10), insertRear(20), insertFront(5), getFront(), getRear(), deleteRear()
+Output: [true, true, true, 5, 20, 20]
+Explanation: Deque becomes [5, 10, 20], so front is 5 and rear is 20; deleteRear() removes 20.
+```
+
+### Example 2
+
+```text
+Input:  capacity = 2
+        insertFront(1), insertRear(2), insertFront(3), deleteFront(), getFront()
+Output: [true, true, false, 1, 2]
+```
+
+**Constraints:**
+- `1 <= capacity <= 10^4`
+- `-10^5 <= x <= 10^5`
+- At most `10^4` operations will be performed
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Circular Index Wrapping">
+Maintain `front`, `rear`, and `size` (with `front = 0`, `rear = capacity - 1`, `size = 0`, or `front = 0, rear = 0` with `size`). To move an index backward circularly without negative modulo bugs in Java, use `(idx - 1 + capacity) % capacity`.
+</Accordion>
+
+<Accordion title="Hint 2: Moving Front and Rear">
+When `front` points to the current front element:
+- `insertFront`: move `front = (front - 1 + capacity) % capacity`, write `arr[front] = x`, increment `size`.
+- `deleteFront`: read `arr[front]`, move `front = (front + 1) % capacity`, decrement `size`.
+- `insertRear` / `deleteRear`: similarly advance or retreat `rear` modulo `capacity`.
+</Accordion>
+
+<Accordion title="Hint 3: Handle First Element Consistently">
+If you initialize `front = 0`, `rear = 0`, and `size = 0` (where `rear` points to the last occupied element only when `size > 0`), handle `size == 0` carefully or store `rear = (front + size - 1) % capacity` dynamically so you only ever maintain `front` and `size`! All operations take `O(1)` time and `O(capacity)` space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

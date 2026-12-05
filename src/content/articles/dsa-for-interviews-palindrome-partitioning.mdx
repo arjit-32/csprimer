@@ -4,7 +4,8 @@ description: "Partition a string into all possible lists of substrings such that
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 123
 leetcode_url: https://leetcode.com/problems/palindrome-partitioning/
 draft: false
 featured: false
@@ -41,15 +42,15 @@ Output: [["a"]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Choose Prefix Cuts Recursively">
+<Accordion title="Hint 1: Choose Prefix Cuts Recursively">
 At a starting index `start`, try every ending index `end` from `start` to `s.length() - 1`. If `s[start..end]` is a palindrome, add it to the current list and recurse from `end + 1`.
 </Accordion>
 
-<Accordion title="Hint 2 — Base Case">
+<Accordion title="Hint 2: Base Case">
 When `start == s.length()`, the entire string has been validly partitioned, so append a copy of the current list to the answer.
 </Accordion>
 
-<Accordion title="Hint 3 — Precompute Palindromes with DP">
+<Accordion title="Hint 3: Precompute Palindromes with DP">
 You can check `isPalindrome(start, end)` with two pointers in `O(n)`, or precompute a boolean table `dp[l][r]` in `O(n^2)` so every substring palindrome query during backtracking takes `O(1)` time. Overall worst-case complexity is `O(n * 2^n)`.
 </Accordion>
 

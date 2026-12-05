@@ -1,0 +1,73 @@
+---
+title: "Word Ladder"
+description: "Find the length of the shortest transformation sequence from a start word to an end word changing one letter at a time."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 582
+leetcode_url: https://leetcode.com/problems/word-ladder/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A transformation sequence from word `beginWord` to word `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that:
+- Every adjacent pair of words differs by a single letter.
+- Every `si` for `1 <= i <= k` is in `wordList`. Note that `beginWord` does not need to be in `wordList`.
+- `sk == endWord`.
+
+Given two words, `beginWord` and `endWord`, and a dictionary `wordList`, return the number of words in the shortest transformation sequence from `beginWord` to `endWord`, or `0` if no such sequence exists.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
+Output: 5
+Explanation: Shortest sequence is "hit" -> "hot" -> "dot" -> "dog" -> "cog", which is 5 words long.
+```
+
+### Example 2
+
+```text
+Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log"]
+Output: 0
+Explanation: "cog" is not in wordList, so no valid transformation exists.
+```
+
+**Constraints:**
+- `1 <= beginWord.length <= 10`
+- `endWord.length == beginWord.length`
+- `1 <= wordList.length <= 5000`
+- `wordList[i].length == beginWord.length`
+- `beginWord`, `endWord`, and `wordList[i]` consist of lowercase English letters
+- All words in `wordList` are unique
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Unweighted shortest path problem">
+Treat each word as a node, with an undirected edge between two words if they differ by exactly one character. Finding the shortest sequence is a BFS problem starting from `beginWord`.
+</Accordion>
+
+<Accordion title="Hint 2: Avoid O(N^2 * L) edge building">
+For a word of length `L`, rather than comparing it against all `N` words in `wordList`, try replacing each of its `L` positions with `'a'` through `'z'` (`26 * L` candidates) and check membership in a `HashSet`.
+</Accordion>
+
+<Accordion title="Hint 3: Mark visited by removing from the dictionary set">
+Start BFS with `(beginWord, length = 1)`. Whenever a candidate transformation exists in the `HashSet`, enqueue it with `length + 1` and remove it from the set so it is not revisited.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

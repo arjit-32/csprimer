@@ -1,0 +1,75 @@
+---
+title: "Inorder traversal — recursive"
+description: "Return the inorder traversal (left, root, right) of a binary tree's node values using recursion."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 474
+leetcode_url: https://leetcode.com/problems/binary-tree-inorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **inorder traversal** of its nodes' values using a recursive approach.
+
+In an **inorder traversal**, each subtree is visited in the order:
+1. Traverse the **left** subtree recursively.
+2. Visit the **root** (record `root.val`).
+3. Traverse the **right** subtree recursively.
+
+If `root` is `null`, return an empty list `[]`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, null, 2, 3]
+        1
+         \
+          2
+         /
+        3
+
+Output: [1, 3, 2]
+```
+
+### Example 2
+
+```text
+Input:  root = []
+Output: []
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Define the base case first">
+In your recursive helper `inorder(TreeNode node, List<Integer> res)`, return immediately when `node == null` to stop descending past leaf children.
+</Accordion>
+
+<Accordion title="Hint 2: Follow the Left-Root-Right order">
+Call `inorder(node.left, res)`, then `res.add(node.val)`, then `inorder(node.right, res)`. Note that for a Binary Search Tree, inorder traversal produces values in non-decreasing sorted order.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity analysis">
+Every node is visited once, so time complexity is `O(n)`. Auxiliary space is `O(h)` for the recursion call stack, where `h` is the tree height (`O(log n)` balanced, `O(n)` skewed).
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

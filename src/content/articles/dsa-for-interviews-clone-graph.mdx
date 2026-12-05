@@ -4,7 +4,8 @@ description: "Return a deep copy of a connected undirected graph given a referen
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 127
 leetcode_url: https://leetcode.com/problems/clone-graph/
 draft: false
 featured: false
@@ -55,15 +56,15 @@ Output: [[]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Handle Cycles with a Map">
+<Accordion title="Hint 1: Handle Cycles with a Map">
 Because the graph is undirected and may contain cycles, naively cloning neighbors recursively causes infinite loops. Use a `Map<Node, Node>` mapping each original node to its cloned counterpart.
 </Accordion>
 
-<Accordion title="Hint 2 — DFS or BFS Traversal">
+<Accordion title="Hint 2: DFS or BFS Traversal">
 Don't forget the null input edge case (`node == null` returns `null`). In DFS: if `map.containsKey(node)`, return `map.get(node)` immediately. Otherwise, create `clone = new Node(node.val)`, put `(node, clone)` into the map BEFORE recursing on neighbors, and add `dfs(neighbor)` to `clone.neighbors`.
 </Accordion>
 
-<Accordion title="Hint 3 — Why Put Into Map Before Recursing">
+<Accordion title="Hint 3: Why Put Into Map Before Recursing">
 Inserting `(node, clone)` into the map before visiting neighbors ensures that if a cycle leads back to `node`, the recursive call finds `clone` already in the map and wires the edge without creating a duplicate node or looping forever. Time and space are `O(V + E)`.
 </Accordion>
 

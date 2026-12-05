@@ -1,0 +1,64 @@
+---
+title: "Reverse an array"
+description: "Reverse the elements of an array in-place using two pointers."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 223
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, reverse the order of its elements **in-place** so that the first element becomes the last, the second becomes the second-to-last, and so on.
+
+Do not allocate another array; modify `nums` directly using `O(1)` extra memory.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3, 4, 5]
+Output: [5, 4, 3, 2, 1]
+Explanation: Elements at symmetric positions from the ends are swapped.
+```
+
+### Example 2
+
+```text
+Input:  nums = [10, 20, 30, 40]
+Output: [40, 30, 20, 10]
+```
+
+**Constraints:**
+- `0 <= nums.length <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Symmetric Positions">
+In a reversed array of length `n`, the element at index `i` moves to index `n - 1 - i` and vice versa.
+</Accordion>
+
+<Accordion title="Hint 2: Two Pointers">
+Place one pointer `left = 0` at the start and another pointer `right = n - 1` at the end.
+</Accordion>
+
+<Accordion title="Hint 3: Swap and Converge">
+While `left < right`, swap `nums[left]` and `nums[right]`, then increment `left` and decrement `right`. This runs in `O(n)` time and `O(1)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

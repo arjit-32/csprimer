@@ -1,0 +1,68 @@
+---
+title: "Binary Tree Maximum Path Sum"
+description: "Find the maximum sum of node values along any non-empty path in a binary tree."
+series: dsa-dynamic-programming
+categories:
+  - DSA
+
+problem_code: 675
+leetcode_url: https://leetcode.com/problems/binary-tree-maximum-path-sum/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+A path in a binary tree is a sequence of nodes where each pair of adjacent nodes in the sequence has an edge connecting them. A node can only appear in the sequence at most once. Note that the path does not need to pass through the root.
+
+The path sum of a path is the sum of the node's values in the path.
+
+Given the `root` of a binary tree, return the maximum path sum of any non-empty path.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1,2,3]
+Output: 6
+Explanation: The optimal path is 2 -> 1 -> 3 with a path sum of 2 + 1 + 3 = 6.
+```
+
+### Example 2
+
+```text
+Input:  root = [-10,9,20,null,null,15,7]
+Output: 42
+Explanation: The optimal path is 15 -> 20 -> 7 with a path sum of 15 + 20 + 7 = 42.
+```
+
+**Constraints:**
+- The number of nodes in the tree is in the range `[1, 3 * 10^4]`
+- `-1000 <= Node.val <= 1000`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Distinguish what you return vs. what you update">
+A path passing through `node` as its turning point can use both its left and right subtrees, whereas a path extending upward to `node`'s parent can only pick at most one branch.
+</Accordion>
+
+<Accordion title="Hint 2: Ignore negative subtree contributions">
+If the best downward path from the left or right child has a negative sum, clamp it with `Math.max(0, childGain)` so you do not drag down the path sum.
+</Accordion>
+
+<Accordion title="Hint 3: Track the global maximum during postorder DFS">
+At each node, update the global answer with `node.val + leftGain + rightGain`, and return `node.val + Math.max(leftGain, rightGain)` to the parent.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

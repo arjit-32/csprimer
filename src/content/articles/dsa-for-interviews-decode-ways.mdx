@@ -4,7 +4,8 @@ description: "Count the number of ways to decode a digit string into uppercase l
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 152
 leetcode_url: https://leetcode.com/problems/decode-ways/
 draft: false
 featured: false
@@ -40,21 +41,21 @@ Explanation: "226" can be decoded as "BZ" (2, 26), "VF" (22, 6), or "BBF" (2, 2,
 
 **Constraints:**
 - `1 <= s.length <= 100`
-- `s` contains only digit characters (`'0'`–`'9'`) and may contain leading zeros.
+- `s` contains only digit characters (`'0'` - `'9'`) and may contain leading zeros.
 
 ---
 
 ## Hints
 
-<Accordion title="Hint 1 — Prefix Subproblems">
+<Accordion title="Hint 1: Prefix Subproblems">
 Let `dp[i]` represent the number of ways to decode the prefix `s[0..i - 1]`, with `dp[0] = 1` (empty prefix).
 </Accordion>
 
-<Accordion title="Hint 2 — Single-Digit vs. Two-Digit Transitions">
+<Accordion title="Hint 2: Single-Digit vs. Two-Digit Transitions">
 At position `i`: if `s[i - 1] != '0'`, you can take a single digit (`dp[i] += dp[i - 1]`). If the two-character substring `s[i - 2..i - 1]` forms an integer between `10` and `26`, you can also take two digits (`dp[i] += dp[i - 2]`).
 </Accordion>
 
-<Accordion title="Hint 3 — Handling Zeroes">
+<Accordion title="Hint 3: Handling Zeroes">
 If `'0'` appears where it cannot pair with a preceding `'1'` or `'2'`, both transitions fail and `dp[i]` naturally becomes `0`, returning `0` overall. Space can be compressed to `O(1)` using two rolling variables.
 </Accordion>
 

@@ -1,0 +1,63 @@
+---
+title: "Sum of elements in matrix"
+description: "Compute the total sum of all integers contained in a 2D matrix."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 249
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `m x n` integer matrix `matrix`, calculate and return the sum of all elements in the matrix.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Output: 45
+Explanation: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45.
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[-5, 10], [3, -2]]
+Output: 6
+Explanation: -5 + 10 + 3 + (-2) = 6.
+```
+
+**Constraints:**
+- `1 <= m, n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Accumulator Variable">
+Initialize an accumulator variable `sum = 0` before traversing the matrix. Use a `long` accumulator in Java if the product `m * n * maxVal` can exceed `2^31 - 1`.
+</Accordion>
+
+<Accordion title="Hint 2: Full Traversal">
+Traverse every row `r` from `0` to `m - 1` and every column `c` from `0` to `n - 1`, adding `matrix[r][c]` to `sum`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity">
+Each cell is added once, giving `O(m * n)` time complexity and `O(1)` extra space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

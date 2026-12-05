@@ -4,7 +4,8 @@ description: "Find all unique combinations of candidates where the chosen number
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 117
 leetcode_url: https://leetcode.com/problems/combination-sum/
 draft: false
 featured: false
@@ -47,15 +48,15 @@ Output: [[2, 2, 2, 2], [2, 3, 3], [3, 5]]
 
 ## Hints
 
-<Accordion title="Hint 1 — Avoiding Duplicate Combinations">
+<Accordion title="Hint 1: Avoiding Duplicate Combinations">
 If you allow picking any candidate at every step, `[2, 2, 3]` and `[2, 3, 2]` will both be generated. Enforce a non-decreasing index order by passing a `start` index into your recursive function.
 </Accordion>
 
-<Accordion title="Hint 2 — Reusing the Same Element">
+<Accordion title="Hint 2: Reusing the Same Element">
 When you choose `candidates[i]`, recurse with the same index `i` (not `i + 1`) and subtract `candidates[i]` from `remaining`. When you skip `candidates[i]`, move forward to `i + 1` so you never revisit earlier elements.
 </Accordion>
 
-<Accordion title="Hint 3 — Pruning with Sorting">
+<Accordion title="Hint 3: Pruning with Sorting">
 Sort `candidates` first. During the loop from `start`, if `candidates[i]` exceeds `remaining`, you can `break` out of the loop immediately since all subsequent candidates will also be too large.
 </Accordion>
 

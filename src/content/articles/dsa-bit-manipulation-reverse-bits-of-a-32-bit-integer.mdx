@@ -1,0 +1,63 @@
+---
+title: "Reverse bits of a 32-bit integer"
+description: "Reverse the 32 bits of an unsigned 32-bit integer and return the resulting 32-bit integer."
+series: dsa-bit-manipulation
+categories:
+  - DSA
+
+problem_code: 217
+leetcode_url: https://leetcode.com/problems/reverse-bits/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Reverse the bits of a given 32-bit unsigned integer `n`.
+
+Note that in languages like Java, there is no unsigned integer type; the input and output are represented as signed 32-bit `int` values whose 32 raw bits are interpreted as an unsigned integer.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 00000010100101000001111010011100 (43261596)
+Output: 00111001011110000010100101000000 (964176192)
+```
+
+### Example 2
+
+```text
+Input:  n = 11111111111111111111111111111101 (4294967293)
+Output: 10111111111111111111111111111111 (3221225471)
+```
+
+**Constraints:**
+- The input must be a 32-bit binary integer
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Process all 32 bits iteratively">
+Initialize `res = 0`. Repeat `32` times (not `while (n != 0)`, because leading zeros in `n` become trailing zeros in the reversed integer!).
+</Accordion>
+
+<Accordion title="Hint 2: Shift result left and append LSB of n">
+In each of the 32 iterations: shift `res` left by 1 (`res <<= 1`), copy the least significant bit of `n` via `res |= (n & 1)`, and shift `n` right unsigned (`n >>>= 1`).
+</Accordion>
+
+<Accordion title="Hint 3: O(1) time and space">
+Since the loop always runs exactly 32 iterations regardless of the value of `n`, both time and space complexities are `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,61 @@
+---
+title: "Reverse a number"
+description: "Reverse the digits of a given integer without using string conversion."
+series: dsa-math
+categories:
+  - DSA
+
+problem_code: 187
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a non-negative integer `n`, return the integer formed by reversing its base-10 digits. Any leading zeros in the reversed result are naturally dropped in the integer representation (for example, reversing `1200` yields `21`).
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 12345
+Output: 54321
+Explanation: Reversing the digits 1, 2, 3, 4, 5 produces 54321.
+```
+
+### Example 2
+
+```text
+Input:  n = 1200
+Output: 21
+```
+
+**Constraints:**
+- `0 <= n <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Extract the Last Digit">
+Use the modulo operator `n % 10` to obtain the rightmost digit of `n`, and `n /= 10` to remove it.
+</Accordion>
+
+<Accordion title="Hint 2: Build the Reversed Number">
+Maintain `rev = 0`. In each step, update `rev = rev * 10 + (n % 10)` to shift existing digits left and append the newly extracted digit.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity and Overflow">
+The loop executes once per digit, taking `O(log10(n))` time and `O(1)` space. If inputs can approach `Integer.MAX_VALUE`, use `long` or check for overflow before multiplying by `10`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

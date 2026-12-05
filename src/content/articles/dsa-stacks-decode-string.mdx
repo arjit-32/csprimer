@@ -1,0 +1,67 @@
+---
+title: "Decode String"
+description: "Decode an encoded string containing nested k[encoded_string] repetition patterns."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 428
+leetcode_url: https://leetcode.com/problems/decode-string/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an encoded string `s`, return its decoded string.
+
+The encoding rule is `k[encoded_string]`, where the `encoded_string` inside the square brackets is repeated exactly `k` times. Note that `k` is guaranteed to be a positive integer and patterns may be nested.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  s = "3[a]2[bc]"
+Output: "aaabcbc"
+Explanation: "a" is repeated 3 times and "bc" is repeated 2 times.
+```
+
+### Example 2
+
+```text
+Input:  s = "3[a2[c]]"
+Output: "accaccacc"
+```
+
+**Constraints:**
+- `1 <= s.length <= 30`
+- `s` consists of lowercase English letters, digits, and square brackets `'['` and `']'`
+- All integers `k` are in the range `[1, 300]`
+- The output length will not exceed `10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Nesting Calls for a Stack">
+Because brackets can be nested like `3[a2[c]]`, you must finish decoding the inner bracket before expanding the outer one. Two stacks - one for repeat counts and one for partial strings - capture this state cleanly.
+</Accordion>
+
+<Accordion title="Hint 2: What to Push on '['">
+Maintain `currStr` and `currNum`. Parse multi-digit numbers into `currNum`. When you encounter `'['`, push `currNum` onto `countStack` and `currStr` onto `strStack`, then reset both `currNum = 0` and `currStr = ""`.
+</Accordion>
+
+<Accordion title="Hint 3: Combine on ']'">
+When you encounter `']'`, pop `repeat = countStack.pop()` and `prevStr = strStack.pop()`, then set `currStr = prevStr + currStr.repeat(repeat)`. Time and space complexity are `O(outputLength)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

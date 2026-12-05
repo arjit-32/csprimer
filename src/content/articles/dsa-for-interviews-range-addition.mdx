@@ -4,7 +4,8 @@ description: "Apply k range increment operations to an initially zero-filled arr
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 20
 leetcode_url: https://leetcode.com/problems/range-addition/
 draft: false
 featured: false
@@ -51,15 +52,15 @@ Output: [0,-4,2,2,2,4,4,-4,-4,-4]
 
 ## Hints
 
-<Accordion title="Hint 1 — Why Direct Simulation Is Too Slow">
+<Accordion title="Hint 1: Why Direct Simulation Is Too Slow">
 Updating every element in `[startIdx, endIdx]` takes `O(length * updates.length)` in the worst case.
 </Accordion>
 
-<Accordion title="Hint 2 — Difference Array Trick">
+<Accordion title="Hint 2: Difference Array Trick">
 For each `[start, end, inc]`, add `inc` at `res[start]` and subtract `inc` at `res[end + 1]` (if `end + 1 < length`). Each update takes `O(1)` time.
 </Accordion>
 
-<Accordion title="Hint 3 — Single Prefix Sum Pass">
+<Accordion title="Hint 3: Single Prefix Sum Pass">
 After processing all updates, run a single left-to-right pass setting `res[i] += res[i - 1]` for `i >= 1` to reconstruct the final array in `O(length + updates.length)` total time.
 </Accordion>
 

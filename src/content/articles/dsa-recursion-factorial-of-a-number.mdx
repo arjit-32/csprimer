@@ -1,0 +1,63 @@
+---
+title: "Factorial of a number"
+description: "Compute n! (the factorial of a non-negative integer n) recursively."
+series: dsa-recursion
+categories:
+  - DSA
+
+problem_code: 455
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a non-negative integer `n`, return its factorial `n!`, defined as `n * (n - 1) * ... * 1`, using recursion.
+
+By definition, `0! = 1`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  n = 5
+Output: 120
+Explanation: 5! = 5 * 4 * 3 * 2 * 1 = 120.
+```
+
+### Example 2
+
+```text
+Input:  n = 0
+Output: 1
+```
+
+**Constraints:**
+- `0 <= n <= 20` (fits within a 64-bit signed `long`)
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Base Case">
+Both `0!` and `1!` equal `1`. Returning `1` when `n <= 1` prevents infinite recursion.
+</Accordion>
+
+<Accordion title="Hint 2: Recursive Step">
+For `n > 1`, return `n * factorial(n - 1)`.
+</Accordion>
+
+<Accordion title="Hint 3: Watch Data Types">
+`13!` exceeds a 32-bit `int` (`2^31 - 1`), so use `long` as the return type when `n` can be up to `20`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

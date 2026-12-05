@@ -1,0 +1,64 @@
+---
+title: "Search in linked list"
+description: "Determine whether a target value exists in a singly linked list using linear traversal."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 384
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `head` of a singly linked list and an integer `target`, return `true` if there is a node in the list whose value equals `target`, and `false` otherwise.
+
+Because a singly linked list does not support `O(1)` random indexing, you must inspect nodes sequentially starting from `head`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  head = [4, 15, 8, 23, 42], target = 23
+Output: true
+Explanation: Traversing from head reaches the node with value 23 at index 3.
+```
+
+### Example 2
+
+```text
+Input:  head = [1, 2, 3], target = 7
+Output: false
+```
+
+**Constraints:**
+- `0 <= length of list <= 10^4`
+- `-10^5 <= Node.val, target <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Linear Traversal">
+Start a pointer `curr = head` and move forward step by step using `curr = curr.next` while `curr != null`.
+</Accordion>
+
+<Accordion title="Hint 2: Early Exit on Match">
+At each node, compare `curr.val == target`. Return `true` immediately as soon as you find a match.
+</Accordion>
+
+<Accordion title="Hint 3: End of List">
+If the loop finishes (`curr == null`) without finding `target`, return `false`. Time complexity is `O(n)` and space complexity is `O(1)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

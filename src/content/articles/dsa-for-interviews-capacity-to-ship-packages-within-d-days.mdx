@@ -4,7 +4,8 @@ description: "Determine the minimum ship weight capacity needed to ship all pack
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 68
 leetcode_url: https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/
 draft: false
 featured: false
@@ -45,15 +46,15 @@ Output: 6
 
 ## Hints
 
-<Accordion title="Hint 1 — Feasibility Check">
+<Accordion title="Hint 1: Feasibility Check">
 Given a fixed ship capacity `C`, you can greedily load as many consecutive packages as possible each day without exceeding `C`, counting how many days are required.
 </Accordion>
 
-<Accordion title="Hint 2 — Search Range">
+<Accordion title="Hint 2: Search Range">
 The capacity must be at least `max(weights)` so the heaviest single package fits, and at most `sum(weights)` when everything ships in one day.
 </Accordion>
 
-<Accordion title="Hint 3 — Binary Search">
+<Accordion title="Hint 3: Binary Search">
 Since feasibility is monotonic with capacity, run binary search on `[max(weights), sum(weights)]` to find the smallest capacity that requires at most `days` days.
 </Accordion>
 

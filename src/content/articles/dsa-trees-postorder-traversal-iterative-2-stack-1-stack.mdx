@@ -1,0 +1,78 @@
+---
+title: "Postorder traversal — iterative — 2 stack / 1 stack"
+description: "Return the postorder traversal of a binary tree iteratively using either two stacks or a single stack."
+series: dsa-trees
+categories:
+  - DSA
+
+problem_code: 479
+leetcode_url: https://leetcode.com/problems/binary-tree-postorder-traversal/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the `root` of a binary tree, return the **postorder traversal** (`left -> right -> root`) of its nodes' values **iteratively** without recursion.
+
+Explore both standard iterative approaches:
+- **Two-stack method**: Use one stack to traverse in `root -> right -> left` order and push popped nodes onto a second stack (or reverse the output).
+- **One-stack method**: Track the previously visited node so you know whether you are returning from the right subtree or still need to descend into it.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  root = [1, null, 2, 3]
+        1
+         \
+          2
+         /
+        3
+
+Output: [3, 2, 1]
+```
+
+### Example 2
+
+```text
+Input:  root = [1, 2, 3, 4, 5]
+          1
+         / \
+        2   3
+       / \
+      4   5
+
+Output: [4, 5, 2, 3, 1]
+```
+
+**Constraints:**
+- `0 <= Number of nodes <= 100`
+- `-100 <= Node.val <= 100`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Two-stack insight: reverse of root-right-left">
+Postorder is `left -> right -> root`, which is the exact reverse of `root -> right -> left`. Using two stacks, run a modified preorder on `stack1` (pushing `left` before `right`) and push every popped node onto `stack2`. Popping `stack2` yields postorder.
+</Accordion>
+
+<Accordion title="Hint 2: One-stack method using lastVisited">
+Maintain `curr = root`, `lastVisited = null`, and one stack. Descend left (`curr = curr.left`) pushing nodes. When `curr == null`, peek at `top = stack.peek()`: if `top.right != null && top.right != lastVisited`, move `curr = top.right`; otherwise pop `top`, record `top.val`, and set `lastVisited = top`.
+</Accordion>
+
+<Accordion title="Hint 3: Complexity comparison">
+Both methods run in `O(n)` time. The two-stack approach uses `O(n)` space (since `stack2` holds all `n` nodes), whereas the one-stack approach uses `O(h)` space where `h` is the tree height.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,64 @@
+---
+title: "Minimum platforms"
+description: "Calculate the minimum number of railway platforms needed so no train waits given arrival and departure times."
+series: dsa-greedy
+categories:
+  - DSA
+
+problem_code: 598
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given the arrival times `arr` and departure times `dep` of `n` trains at a railway station on the same day, find the minimum number of platforms required so that no train has to wait for a platform.
+
+If a train arrives at the exact same time another train departs (`arr[i] <= dep[j]`), they cannot share a platform, so two separate platforms are needed at that moment.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [900, 940, 950, 1100, 1500, 1800], dep = [910, 1200, 1120, 1130, 1900, 2000]
+Output: 3
+Explanation: Between 1100 and 1120, three trains (arriving at 940, 950, and 1100) are at the station simultaneously.
+```
+
+### Example 2
+
+```text
+Input:  arr = [900, 1100, 1235], dep = [1000, 1200, 1240]
+Output: 1
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `0 <= arr[i] <= dep[i] <= 2359`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Individual Train Pairing Does Not Matter">
+Only the total number of trains currently at the station matters, not which specific arrival belongs to which departure.
+</Accordion>
+
+<Accordion title="Hint 2: Sort Arrivals and Departures Independently">
+Sort both `arr` and `dep` arrays in ascending order.
+</Accordion>
+
+<Accordion title="Hint 3: Two-Pointer Sweep">
+Use pointers `i` on `arr` and `j` on `dep`. If `arr[i] <= dep[j]`, increment `platformsNeeded` and advance `i`; otherwise decrement `platformsNeeded` and advance `j`. Track the maximum value seen.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

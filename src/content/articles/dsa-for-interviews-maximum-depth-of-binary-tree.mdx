@@ -4,7 +4,8 @@ description: "Given the root of a binary tree, return its maximum depth, defined
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Easy
+
+problem_code: 92
 leetcode_url: https://leetcode.com/problems/maximum-depth-of-binary-tree/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Output: 2
 
 ## Hints
 
-<Accordion title="Hint 1 — Base Case and Subproblem">
+<Accordion title="Hint 1: Base Case and Subproblem">
 An empty tree (`root == null`) has depth `0`. For a non-empty node, how does its depth relate to the depths of its `left` and `right` subtrees?
 </Accordion>
 
-<Accordion title="Hint 2 — Recursive Relation">
+<Accordion title="Hint 2: Recursive Relation">
 The maximum depth at any node is `1 + max(maxDepth(node.left), maxDepth(node.right))`. This naturally computes the height bottom-up in `O(n)` time.
 </Accordion>
 
-<Accordion title="Hint 3 — Iterative BFS Level Counting">
+<Accordion title="Hint 3: Iterative BFS Level Counting">
 Alternatively, perform a level-order traversal using a queue. Increment a `depth` counter once for each level processed until the queue becomes empty.
 </Accordion>
 

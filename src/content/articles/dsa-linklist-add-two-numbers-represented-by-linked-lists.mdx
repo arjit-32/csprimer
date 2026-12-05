@@ -1,0 +1,66 @@
+---
+title: "Add two numbers represented by linked lists"
+description: "Add two non-negative integers stored in reverse digit order in linked lists and return the sum as a linked list."
+series: dsa-linklist
+categories:
+  - DSA
+
+problem_code: 400
+leetcode_url: https://leetcode.com/problems/add-two-numbers/
+draft: false
+featured: false
+---
+
+## Problem Description
+
+You are given two non-empty linked lists representing two non-negative integers. The digits are stored in **reverse order**, and each node contains a single digit.
+
+Add the two numbers and return the sum as a linked list in the same reverse-digit format. You may assume the two numbers do not contain any leading zero, except the number `0` itself.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  l1 = [2, 4, 3], l2 = [5, 6, 4]
+Output: [7, 0, 8]
+Explanation: 342 + 465 = 807, which in reverse order is [7, 0, 8].
+```
+
+### Example 2
+
+```text
+Input:  l1 = [9, 9, 9], l2 = [9, 9]
+Output: [8, 9, 0, 1]
+```
+
+**Constraints:**
+- `1 <= number of nodes in each list <= 100`
+- `0 <= Node.val <= 9`
+- Numbers have no leading zeros except `0` itself
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Process Digit by Digit with Carry">
+Because the least significant digits appear at the heads of both lists, you can add them directly from left to right just like elementary column addition.
+</Accordion>
+
+<Accordion title="Hint 2: Loop While Any Input or Carry Remains">
+Use a `dummy` node and a `carry = 0` variable. Continue looping while `l1 != null || l2 != null || carry != 0` so a final leftover carry (e.g., `999 + 99 = 1098`) automatically creates a new node.
+</Accordion>
+
+<Accordion title="Hint 3: Compute Sum and Next Carry">
+In each iteration, compute `sum = carry + (l1 != null ? l1.val : 0) + (l2 != null ? l2.val : 0)`, append a node with value `sum % 10`, and update `carry = sum / 10`. Time: `O(max(n, m))`, Space: `O(max(n, m))` for the output list.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -4,7 +4,8 @@ description: "Count the total number of distinct paths from the top-left to the 
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Medium
+
+problem_code: 158
 leetcode_url: https://leetcode.com/problems/unique-paths/
 draft: false
 featured: false
@@ -43,15 +44,15 @@ Explanation: From top-left to bottom-right in a 3 x 2 grid, the 3 paths are Righ
 
 ## Hints
 
-<Accordion title="Hint 1 — Grid DP Recurrence">
+<Accordion title="Hint 1: Grid DP Recurrence">
 A cell `(r, c)` can only be entered from `(r - 1, c)` (above) or `(r, c - 1)` (left), so `dp[r][c] = dp[r - 1][c] + dp[r][c - 1]`.
 </Accordion>
 
-<Accordion title="Hint 2 — 1D Space Optimization">
+<Accordion title="Hint 2: 1D Space Optimization">
 Since computing row `r` only depends on row `r - 1` and the current row's previous column, you can maintain a single 1D array `dp` of length `n` initialized to `1`, updating `dp[c] += dp[c - 1]` across `m - 1` rows.
 </Accordion>
 
-<Accordion title="Hint 3 — Combinatorics Formula">
+<Accordion title="Hint 3: Combinatorics Formula">
 Every path consists of exactly `m - 1` down moves and `n - 1` right moves, so the answer also equals the binomial coefficient `(m + n - 2)` choose `(m - 1)`.
 </Accordion>
 

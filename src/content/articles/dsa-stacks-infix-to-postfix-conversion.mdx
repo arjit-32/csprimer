@@ -1,0 +1,68 @@
+---
+title: "Infix to Postfix conversion"
+description: "Convert an arithmetic expression from infix notation to postfix (Reverse Polish) notation."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 417
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a valid arithmetic expression `expr` in infix notation containing operands (single lowercase or uppercase letters/digits), binary operators (`+`, `-`, `*`, `/`, `^`), and parentheses `(` and `)`, convert it into its equivalent postfix (Reverse Polish) expression.
+
+Operator precedence from highest to lowest is:
+1. `^` (right-associative)
+2. `*`, `/` (left-associative)
+3. `+`, `-` (left-associative)
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  expr = "a+b*(c^d-e)^(f+g*h)-i"
+Output: "abcd^e-fgh*+^*+i-"
+Explanation: Operators are emitted in order of evaluation while parentheses are removed.
+```
+
+### Example 2
+
+```text
+Input:  expr = "(a+b)*c"
+Output: "ab+c*"
+```
+
+**Constraints:**
+- `1 <= expr.length <= 10^5`
+- `expr` is a syntactically valid infix expression without spaces
+- Operands are alphanumeric characters
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Shunting Yard Idea">
+Operands appear in the exact same relative order in both infix and postfix. Only operators and parentheses change order, so use a stack to temporarily hold operators until higher-or-equal precedence operators are output.
+</Accordion>
+
+<Accordion title="Hint 2: Handling Parentheses and Precedence">
+When you see `'('`, push it onto the operator stack. When you see `')'`, pop and append operators to the result until `'('` is popped. When you see an operator `op`, pop while the stack top is an operator with higher precedence (or equal precedence if `op` is left-associative), then push `op`.
+</Accordion>
+
+<Accordion title="Hint 3: Right Associativity of ^">
+Be careful with `^`: because `^` is right-associative, only pop a stack-top operator if its precedence is strictly greater than `^`, not equal. At the end, pop any remaining operators from the stack in `O(n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

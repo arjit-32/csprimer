@@ -1,22 +1,140 @@
 {
-  "ongoing": "false",
-  "status": "planned",
   "weight": 5,
-  "title": "#2 Bit Manipulation",
-  "image": "../../assets/images/thumbnails/dsa-bit-manipulation.webp",
-  "subtitle": "Master the art of solving problems using bitwise operations.",
-  "description": "This series dives deep into bit manipulation techniques, providing a solid understanding of how to use bitwise operations to solve complex problems efficiently.",
+  "title": "Bit Manipulation",
+  "subtitle": "Bitwise tricks and patterns",
+  "description": "Practice bitwise operators and the common bit manipulation interview patterns.",
   "category": "DSA",
+  "status": "planned",
+  "time": "",
+  "image": "../../assets/images/thumbnails/dsa-bit-manipulation.webp",
   "navbar": [
     {
-      "subheading": "Introduction to Bit Manipulation",
+      "subheading": "Basics & Representation",
       "link": [
         {
           "type": "articles",
-          "url": "dsa-bit-manipulation-introduction",
-          "title": "What is Bit Manipulation?"
+          "url": "dsa-bit-manipulation-check-if-a-number-is-odd-or-even",
+          "title": "Check if a number is odd or even",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-get-the-i-th-bit-of-a-number",
+          "title": "Get the i-th bit of a number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-set-the-i-th-bit-of-a-number",
+          "title": "Set the i-th bit of a number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-clear-the-i-th-bit-of-a-number",
+          "title": "Clear the i-th bit of a number",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-toggle-the-i-th-bit-of-a-number",
+          "title": "Toggle the i-th bit of a number",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Core Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-check-if-a-number-is-a-power-of-2",
+          "title": "Check if a number is a power of 2",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-count-number-of-set-bits",
+          "title": "Count number of set bits",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-find-the-only-non-repeating-element-in-an-array",
+          "title": "Find the only non-repeating element in an array",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-find-two-non-repeating-elements-in-an-array",
+          "title": "Find two non-repeating elements in an array",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Shifts & Masks",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-multiply-a-number-by-2-using-bitwise-operator",
+          "title": "Multiply a number by 2 using bitwise operator",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-divide-a-number-by-2-using-bitwise-operator",
+          "title": "Divide a number by 2 using bitwise operator",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-check-if-the-i-th-bit-is-set-or-not-using-bitmask",
+          "title": "Check if the i-th bit is set or not using bitmask",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Advanced but Common Interview Patterns",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-find-the-missing-number-in-an-array-0-to-n",
+          "title": "Find the missing number in an array (0 to n)",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-reverse-bits-of-a-32-bit-integer",
+          "title": "Reverse bits of a 32-bit integer",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-swap-two-numbers-without-using-extra-space",
+          "title": "Swap two numbers without using extra space",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "subheading": "Practice Stretch (Optional but Valuable)",
+      "link": [
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-generate-all-subsets-of-a-set-using-bit-masking",
+          "title": "Generate all subsets of a set using bit masking",
+          "status": "planned"
+        },
+        {
+          "type": "articles",
+          "url": "dsa-bit-manipulation-find-xor-of-numbers-from-1-to-n",
+          "title": "Find XOR of numbers from 1 to n",
+          "status": "planned"
         }
       ]
     }
-  ]
+  ],
+  "resources": []
 }

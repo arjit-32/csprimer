@@ -1,0 +1,65 @@
+---
+title: "Check symmetric matrix"
+description: "Determine whether a given square matrix equals its own transpose."
+series: dsa-array
+categories:
+  - DSA
+
+problem_code: 253
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an `n x n` square integer matrix `matrix`, determine whether it is **symmetric**.
+
+A square matrix is symmetric if it is equal to its transpose, meaning `matrix[i][j] == matrix[j][i]` for all valid indices `0 <= i, j < n`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  matrix = [[1, 2, 3], [2, 4, 5], [3, 5, 6]]
+Output: true
+Explanation: Every pair (i, j) satisfies matrix[i][j] == matrix[j][i].
+```
+
+### Example 2
+
+```text
+Input:  matrix = [[1, 2], [3, 1]]
+Output: false
+Explanation: matrix[0][1] is 2 while matrix[1][0] is 3.
+```
+
+**Constraints:**
+- `1 <= n <= 1000`
+- `-10^5 <= matrix[i][j] <= 10^5`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Avoid Extra Space">
+You do not need to construct a separate transposed matrix; you can compare mirrored elements directly in place.
+</Accordion>
+
+<Accordion title="Hint 2: Check Upper Triangle Only">
+Diagonal elements (`i == j`) always equal themselves, and checking `(i, j)` covers `(j, i)`. Iterate `i` from `0` to `n - 1` and `j` from `i + 1` to `n - 1`.
+</Accordion>
+
+<Accordion title="Hint 3: Early Exit">
+As soon as `matrix[i][j] != matrix[j][i]`, return `false`. If all upper-triangle pairs match, return `true`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

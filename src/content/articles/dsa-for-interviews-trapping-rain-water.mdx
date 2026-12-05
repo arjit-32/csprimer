@@ -4,7 +4,8 @@ description: "Compute how much rainwater can be trapped between elevation bars a
 series: dsa-for-interviews
 categories:
   - DSA
-difficulty: Hard
+
+problem_code: 36
 leetcode_url: https://leetcode.com/problems/trapping-rain-water/
 draft: false
 featured: false
@@ -42,15 +43,15 @@ Output: 9
 
 ## Hints
 
-<Accordion title="Hint 1 — Water Above Each Bar">
+<Accordion title="Hint 1: Water Above Each Bar">
 The amount of water trapped directly above index `i` is `Math.max(0, Math.min(maxLeft[i], maxRight[i]) - height[i])`, where `maxLeft[i]` is the tallest bar to the left of `i` and `maxRight[i]` is the tallest bar to the right of `i`.
 </Accordion>
 
-<Accordion title="Hint 2 — Prefix and Suffix Maximums">
+<Accordion title="Hint 2: Prefix and Suffix Maximums">
 Precomputing `maxLeft` and `maxRight` arrays gives an `O(n)` time and `O(n)` space solution. Can you optimize space to `O(1)`?
 </Accordion>
 
-<Accordion title="Hint 3 — Two Pointers with Running Maximums">
+<Accordion title="Hint 3: Two Pointers with Running Maximums">
 Use `left = 0`, `right = n - 1`, `leftMax = 0`, and `rightMax = 0`. Whenever `height[left] <= height[right]`, we know the right side has a wall at least as tall as `height[left]`, so the water at `left` depends solely on `leftMax` (`leftMax - height[left]`). Update `leftMax` and advance `left`; otherwise handle `right` symmetrically.
 </Accordion>
 

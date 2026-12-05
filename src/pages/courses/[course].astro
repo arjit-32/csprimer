@@ -40,12 +40,15 @@ if (!images[imagePath]) {
 const courseStatusCfg = seriesData.status ? STATUS_CONFIG[seriesData.status] : null;
 const isDsaCourse = seriesData.category === 'DSA';
 
-const articleDifficultyMap = new Map<string, string>();
+const articleMetaMap = new Map<string, { difficulty?: string; problemCode?: number | string }>();
 if (isDsaCourse) {
   const allArticles = await getCollection("articles");
   for (const art of allArticles) {
-    if (art.data.series === course && art.data.difficulty) {
-      articleDifficultyMap.set(art.slug, art.data.difficulty);
+    if (art.data.series === course) {
+      articleMetaMap.set(art.slug, {
+        difficulty: art.data.difficulty,
+        problemCode: art.data.problem_code,
+      });
     }
   }
 }
@@ -201,9 +204,11 @@ function getCourseLinkHref(link: any): string {
                   const articleStatusCfg = effectiveStatus ? STATUS_CONFIG[effectiveStatus] : null;
                   const locked = isCourseLocked || isLocked(link.status);
                   const isArticle = link.type === 'articles';
+                  const articleMeta = isDsaCourse && isArticle ? articleMetaMap.get(link.url) : undefined;
                   const difficultyCfg = isDsaCourse
-                    ? getDsaDifficultyConfig(link.difficulty || (isArticle ? articleDifficultyMap.get(link.url) : undefined))
+                    ? getDsaDifficultyConfig(link.difficulty || articleMeta?.difficulty)
                     : null;
+                  const problemCode = isDsaCourse ? articleMeta?.problemCode : undefined;
                   const href = getCourseLinkHref(link);
                   const target = isArticle ? '_self' : '_blank';
                   const rel = isArticle ? undefined : 'noopener noreferrer';
@@ -221,7 +226,7 @@ function getCourseLinkHref(link: any): string {
                         </svg>
                       )}
                       <span class={`flex-1 lesson-title transition-colors ${locked ? 'text-gray-400 italic' : 'text-gray-700 group-hover:text-[#fb7299]'}`}>
-                        {link.title}
+                        {problemCode ? <span class="font-mono text-xs text-gray-400 mr-1.5">{problemCode}.</span> : null}{link.title}
                       </span>
                       <div class="flex items-center gap-2 ml-auto pr-2">
                         {difficultyCfg && (

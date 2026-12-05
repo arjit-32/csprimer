@@ -1,0 +1,64 @@
+---
+title: "Next Greater Element"
+description: "Find the first strictly greater element to the right for every element in an array."
+series: dsa-stacks
+categories:
+  - DSA
+
+problem_code: 420
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `nums` of length `n`, find the Next Greater Element (NGE) for each element in the array. The Next Greater Element of `nums[i]` is the first element `nums[j]` such that `j > i` and `nums[j] > nums[i]`.
+
+If no such element exists to the right of `nums[i]`, its next greater element is `-1`. Return an array `ans` of length `n` containing these values.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [4, 5, 2, 25]
+Output: [5, 25, 25, -1]
+Explanation: After 4 comes 5; after 5 comes 25; after 2 comes 25; 25 has no greater element to its right.
+```
+
+### Example 2
+
+```text
+Input:  nums = [13, 7, 6, 12]
+Output: [-1, 12, 12, -1]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^9 <= nums[i] <= 10^9`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Why Brute Force Is Slow">
+Checking all elements to the right of each index takes `O(n^2)` time. Notice that once a large element appears, smaller elements before it can never be the next greater element for anything earlier.
+</Accordion>
+
+<Accordion title="Hint 2: Monotonic Decreasing Stack">
+Traverse the array from right to left while maintaining a stack of candidate elements in strictly decreasing order from bottom to top. Pop elements from the stack while `stack.peek() <= nums[i]`.
+</Accordion>
+
+<Accordion title="Hint 3: Record Answer and Push">
+After popping smaller or equal elements, if the stack is empty the answer for `i` is `-1`; otherwise it is `stack.peek()`. Then push `nums[i]` onto the stack. Each element is pushed and popped at most once, taking `O(n)` time.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

@@ -1,0 +1,69 @@
+---
+title: "Running median of array"
+description: "Compute the median after each element of an integer array is processed sequentially using a max-heap and min-heap."
+series: dsa-heaps
+categories:
+  - DSA
+
+problem_code: 548
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given an integer array `arr` of length `n`, return an array `medians` of length `n` where `medians[i]` is the median of the prefix `arr[0..i]`.
+
+- If `i + 1` is odd, the median is the middle element of the sorted prefix `arr[0..i]`.
+- If `i + 1` is even, the median is the average `(a + b) / 2.0` of the two middle elements.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  arr = [5, 15, 1, 3]
+Output: [5.0, 10.0, 5.0, 4.0]
+Explanation:
+Prefix [5] -> 5.0
+Prefix [5, 15] -> (5 + 15) / 2 = 10.0
+Prefix [1, 5, 15] -> 5.0
+Prefix [1, 3, 5, 15] -> (3 + 5) / 2 = 4.0
+```
+
+### Example 2
+
+```text
+Input:  arr = [2, 1, 5, 7, 2, 0, 5]
+Output: [2.0, 1.5, 2.0, 3.5, 2.0, 2.0, 2.0]
+```
+
+**Constraints:**
+- `1 <= n <= 10^5`
+- `-10^6 <= arr[i] <= 10^6`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Reuse the Two-Heap Partition">
+Avoid re-sorting the prefix on every step (`O(n^2 log n)`). Instead, partition the seen elements into a max-heap `left` (lower half) and a min-heap `right` (upper half).
+</Accordion>
+
+<Accordion title="Hint 2: Rebalance After Each Element">
+Keep `0 <= left.size() - right.size() <= 1`. When a new value arrives, push to `left`, transfer `left.poll()` to `right` so ordering holds, and if `right.size() > left.size()`, transfer `right.poll()` back to `left`.
+</Accordion>
+
+<Accordion title="Hint 3: Compute Step Median in O(1)">
+At step `i`, if `left.size() > right.size()`, `medians[i] = left.peek()`; otherwise `medians[i] = (left.peek() + right.peek()) / 2.0`. Total time is `O(n log n)` and space is `O(n)`.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```

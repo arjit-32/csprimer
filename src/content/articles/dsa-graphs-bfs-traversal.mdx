@@ -1,0 +1,65 @@
+---
+title: "BFS traversal"
+description: "Traverse a graph level by level from a starting vertex using Breadth-First Search and a queue."
+series: dsa-graphs
+categories:
+  - DSA
+
+problem_code: 561
+draft: false
+featured: false
+---
+
+## Problem Description
+
+Given a graph with `V` vertices (`0` to `V - 1`) represented as an adjacency list `adj` and a source vertex `start`, return the Breadth-First Search (BFS) traversal order of all vertices reachable from `start`.
+
+In BFS, vertices are visited in increasing order of their shortest-path distance (number of edges) from `start`.
+
+---
+
+## Examples
+
+### Example 1
+
+```text
+Input:  V = 5, adj = [[1,2],[0,3],[0,4],[1],[2]], start = 0
+Output: [0, 1, 2, 3, 4]
+Explanation: Level 0 is [0], level 1 is [1, 2], and level 2 is [3, 4].
+```
+
+### Example 2
+
+```text
+Input:  V = 4, adj = [[1,2,3],[0],[0],[0]], start = 0
+Output: [0, 1, 2, 3]
+```
+
+**Constraints:**
+- `1 <= V <= 10^5`
+- `0 <= E <= 2 * 10^5`
+- `0 <= start < V`
+
+---
+
+## Hints
+
+<Accordion title="Hint 1: Use a FIFO queue">
+Initialize a `Queue<Integer>` (such as `ArrayDeque`), enqueue `start`, and immediately mark `visited[start] = true`.
+</Accordion>
+
+<Accordion title="Hint 2: Mark neighbors visited when enqueueing">
+When polling `u` from the queue, iterate over each neighbor `v` in `adj.get(u)`. If `!visited[v]`, set `visited[v] = true` right before `queue.offer(v)` so the same vertex is never queued twice.
+</Accordion>
+
+<Accordion title="Hint 3: Analyze complexity">
+Each vertex enters the queue at most once and each edge is inspected at most twice (for undirected graphs), yielding `O(V + E)` time and `O(V)` auxiliary space.
+</Accordion>
+
+---
+
+## Solution
+
+```java
+// Paste your solution here
+```
