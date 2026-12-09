@@ -1,5 +1,5 @@
 ---
-title: Introduction to Express.js 
+title: Introduction to Express.js
 meta_title: Introduction to Express.js | CS Primer
 description: Learn what Express.js is, why it is popular for Node.js development, and how it simplifies backend web application development.
 series: express
@@ -9,6 +9,9 @@ year: 2025
 ---
 
 Express.js is a lightweight web framework for Node.js, designed to simplify building REST APIs, web applications and microservices.
+
+![Express.js logo](https://upload.wikimedia.org/wikipedia/commons/6/64/Expressjs.png)
+*The Express.js logo. Image: expressjs developers, Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Expressjs.png).*
 
 ## A Brief History
 

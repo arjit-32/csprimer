@@ -12,7 +12,7 @@ Partitioning splits a large table into smaller physical sections called partitio
 
 Even though the table appears as a single table to applications, MySQL internally stores the data across multiple partitions.
 
-Partitioning is mainly used for very large datasets. time-series data, logs and archival workload.
+Partitioning is mainly used for very large datasets, time-series data, logs and archival workload.
 
 ---
 
@@ -23,7 +23,7 @@ As tables grow into millions or billions of rows, operations become slower:
 - maintenance becomes harder,
 - and deleting old data becomes expensive.
 
-Partitioning helps by allowing MySQL to work with smaller subsets of data instead of the entire table.
+Partitioning helps by allowing MySQL to work with smaller subsets of data instead of the entire table. Note that it is not a automatic speed-up, a well-indexed unpartitioned table is often just as fast. Its biggest win is maintenance, for example dropping an old partition (`ALTER TABLE measurements DROP PARTITION p2024;`) is instant compared to deleting millions of rows.
 
 ---
 
@@ -59,7 +59,7 @@ PARTITION BY RANGE (YEAR(recorded_at)) (
 | 1  | 2024-05-10  | p2024     |
 | 2  | 2025-03-12  | p2025     |
 
-MySQL automatically places rows into the correct partition.
+MySQL automatically places rows into the correct partition. An insert with a year that fits no partition (like 2027 here) fails, so real tables usually add a catch-all `PARTITION pmax VALUES LESS THAN MAXVALUE`.
 
 ---
 
@@ -73,13 +73,20 @@ FROM measurements
 WHERE recorded_at >= '2025-01-01';
 ```
 
-MySQL can skip unrelated partitions and scan only **p2025** instead of the entire table.
+MySQL can skip unrelated partitions and scan only **p2025** instead of the entire table. You can confirm this with `EXPLAIN`, which has a `partitions` column.
 
 ---
 
 ## Common Partitioning Strategies
 
-- RANGE: Splits rows by value ranges. Good for dates, timestamps and numeric rnages.
+- RANGE: Splits rows by value ranges. Good for dates, timestamps and numeric ranges.
 - LIST: Partitions based on explicit values. Example are countries, regions and categories.
-- HASH: Distributed rows evenly using a hash function., useful for balancing large datasets.
+- HASH: Distributes rows evenly using a hash function., useful for balancing large datasets.
 - KEY: Similar to HASH but uses MySQL’s internal hashing.
+
+---
+
+## Restrictions to Know
+
+- Every `PRIMARY KEY` and `UNIQUE` key must include the partitioning column(s). For example, `PRIMARY KEY (id)` is not allowed when partitioning by `recorded_at`, it would need to be `PRIMARY KEY (id, recorded_at)`.
+- Partitioned InnoDB tables do **not** support foreign keys, neither as parent nor child. This is a big trade-off if you rely on them for integrity.

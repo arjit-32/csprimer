@@ -29,7 +29,7 @@ FROM users
 WHERE is_active = TRUE;
 ```
 
-This creates a view named *active_users* ., the view behaves similarly to a table even though it is backend of a query.
+This creates a view named *active_users* ., the view behaves similarly to a table even though it is backed by a query.
 
 ---
 
@@ -61,6 +61,8 @@ Applications can query the view directly without knowing the underlying query de
 
 *Performance Consideration -*
 A view simply wraps a query, MySQL still executes the underlying SQL.
+
+*Note - MySQL has no materialized views (views that store their results). If you need cached results, you have to maintain a summary table yourself.*
 
 ---
 

@@ -8,13 +8,16 @@ draft: false
 year: 2025
 ---
 
-Joins combine data from multiple tables using related columns. You do remember we learned about Foreign Key in previous article right ? 
+Joins combine data from multiple tables using related columns. You do remember we learned about Foreign Keys earlier right ? 
+
+![Venn diagrams of SQL join types](https://upload.wikimedia.org/wikipedia/commons/9/9d/SQL_Joins.svg)
+*Visual summary of SQL join types. Image: Arbeck, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SQL_Joins.svg).*
 
 ---
 
 ## What are Joins ?
 
-Joins help us combine information from many tables while fetching data., this is a very powerful feature. 
+Joins help us combine information from many tables while fetching data, this is a very powerful feature. 
 
 **Example:**
 
@@ -92,7 +95,7 @@ Bob appears even though he has no orders.
 
 ---
 
-## Right Join
+## RIGHT JOIN
 
 A RIGHT JOIN is the opposite of a LEFT JOIN.
 - It returns all rows from the right table, 
@@ -146,4 +149,24 @@ SELECT
 FROM employees e
 JOIN employees m
   ON e.manager_id = m.id;
+```
+
+Employees without a manager (like the CEO) are dropped by `JOIN`. Use `LEFT JOIN` if you want them in the result too.
+
+---
+
+## FULL OUTER JOIN (not in MySQL)
+
+A FULL OUTER JOIN returns all rows from both tables, matched where possible. MySQL does **not** support it. The usual workaround is a `LEFT JOIN` combined with a `RIGHT JOIN` using `UNION`:
+
+```sql
+SELECT u.full_name, o.id AS order_id
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+
+UNION
+
+SELECT u.full_name, o.id AS order_id
+FROM users u
+RIGHT JOIN orders o ON o.user_id = u.id;
 ```

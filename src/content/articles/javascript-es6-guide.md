@@ -1,7 +1,7 @@
 ---
 title: Javascript ES6 Essentials
 meta_title: JavaScript ES6 Guide | CS Primer
-description: Learn modern JavaScript ES6 features including let, const, arrow functions, promises, modules, and destructuring.
+description: Learn modern JavaScript ES6 features including let, const, arrow functions, spread and rest, destructuring, template literals, and modules.
 series: javascript
 categories: ["Development"]
 draft: false
@@ -77,7 +77,7 @@ console.log(add(2, 3)); // 5
 
 ---
 
-## Template & Default Literals
+## Template Literals & Default Parameters
 
 ```jsx
 // Template Literals
@@ -118,7 +118,7 @@ let count = null ?? 0; // 0
 
 ## JavaScript Modules (import/export)
 
-Modules let you split code into separate files and reuse them, keeping projects clean and organized. ES Modules work natively in browsers using `<script type="module">` and are the default module system in modern JavaScript.
+Modules let you split code into separate files and reuse them, keeping projects clean and organized. ES Modules work natively in browsers using `<script type="module">` and are the standard module system in modern JavaScript (in Node.js, a file is treated as an ES module when it uses the `.mjs` extension or `"type": "module"` is set in `package.json`).
 
 - Named Exports - You can export multiple values from a file
     

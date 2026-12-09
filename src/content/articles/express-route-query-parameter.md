@@ -1,5 +1,5 @@
 ---
-title: Route & Query parameters in Express.js
+title: Route & Query Parameters in Express.js
 meta_title: Express.js Route & Query Parameters | CS Primer
 description: Understand route parameters, query strings, and how to handle dynamic user input in Express.js applications.
 series: express
@@ -40,7 +40,7 @@ const userId = Number(req.params.id);
 
 ## Query Parameters
 
-Key-value pairs in a URL’s query string, starting with ?. Example - *csprimer.in?name=Arjit&age=22*
+Key-value pairs in a URL’s query string, starting with ?. Example - *csprimer.in/search?name=Arjit&age=22*
 
 Query parameters are commonly used for filtering, searching, sorting, and pagination.
 
@@ -53,7 +53,19 @@ app.get("/search", (req, res) => {
 
 *On visiting http://localhost:3000/search?name=Arjit&age=25 , req.query would capture name and age*
 
+Query values are strings, and a repeated key (`?name=a&name=b`) arrives as an array, so validate them before use (see the input validation article). In Express 5, `req.query` is parsed with the simple parser by default, so nested syntax like `?filter[age]=25` is not turned into an object unless you set the `query parser` app setting to `"extended"`.
+
 **Note - Query parameters are URL-encoded automatically by browsers.**
+
+---
+
+## Route Path Syntax in Express 5
+
+Express 5 (the current version) uses a newer version of path-to-regexp, so a few older route patterns no longer work:
+
+- Optional parameters use braces: `/user{/:id}` instead of `/user/:id?`
+- Wildcards must be named: `/files/*splat` instead of `/files/*` (the match is available as an array in `req.params.splat`)
+- Regex characters like `?`, `*` and `+` in the path string are no longer supported
 
 ---
 

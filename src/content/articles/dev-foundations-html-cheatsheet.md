@@ -18,6 +18,9 @@ Tags - Define elements like headings, paragraphs, or links.
 
 Attributes - Provide additional information about tags.
 
+![HTML5 logo](https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg)
+*The HTML5 logo. Image: W3C, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HTML5_logo_and_wordmark.svg).*
+
 ## Basic Structure
 
 ```html

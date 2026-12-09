@@ -18,6 +18,9 @@ It is used to:
 
 Most real-world database operations involve reading data efficiently.
 
+![Anatomy of a SQL SELECT statement](https://upload.wikimedia.org/wikipedia/commons/a/aa/SQL_ANATOMY_wiki.svg)
+*The clauses of a SELECT statement. Image: User:SqlPac, modified by Ferdna, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SQL_ANATOMY_wiki.svg).*
+
 ---
 
 
@@ -46,6 +49,7 @@ SELECT * FROM users WHERE age>25;
 
 -- Pattern Matching with LIKE
 SELECT * FROM users WHERE email LIKE '%gmail.com';
+-- (a leading % means a normal index cannot be used, see the Query Performance article)
 
 -- Range Queries with BETWEEN
 SELECT * FROM users WHERE age BETWEEN 20 AND 30;
@@ -60,10 +64,10 @@ SELECT * FROM users WHERE age IS NULL;
 
 ```sql
 -- Sort by 1 column
-SELECT * FROM users ORDERBY created_at DESC;
+SELECT * FROM users ORDER BY created_at DESC;
 
 -- Sort by multiple columns
-SELECT * FROM users ORDERBY country ASC, age DESC;
+SELECT * FROM users ORDER BY country ASC, age DESC;
 ```
 
 ---
@@ -98,7 +102,9 @@ ORDER BY id
 LIMIT 10;
 ```
 
-**Why Kyset Pagination is Faster ?**
+Here `100` is the last `id` the client received on the previous page.
+
+**Why Keyset Pagination is Faster ?**
 Keyset pagination works efficiently with indexes because:
 - the database can jump directly to matching rows,
 - instead of scanning and discarding previous rows.

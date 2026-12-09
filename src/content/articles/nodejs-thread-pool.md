@@ -31,7 +31,7 @@ JavaScript execution in Node.js is single-threaded, but Node.js itself is multi-
 Many built-in asynchronous operations that could block the main thread are automatically offloaded to libuv’s thread pool:
 
 - File System operations (fs module)
-- Cyptography (crypto module)
+- Cryptography (crypto module)
 - Compression (zlib module)
 - DNS lookup (dns.lookup)
 
@@ -47,12 +47,15 @@ const crypto = require("node:crypto");
 
 const start = Date.now();
 
-crypto.pbkdf2("pass", "salt", 100000, 64, "sha512", () => {
-  console.log(`Hash 1 complete: ${Date.now() - start}ms`);
-});
+// Launch 5 calls at once; the pool has 4 threads by default
+for (let i = 1; i <= 5; i++) {
+  crypto.pbkdf2("pass", "salt", 100000, 64, "sha512", () => {
+    console.log(`Hash ${i} complete: ${Date.now() - start}ms`);
+  });
+}
 ```
 
-This computation runs on a worker thread in the libuv thread pool rather than blocking the main event loop. If you launch more concurrent operations than available threads (e.g., 5 calls with the default pool size of 4), the fifth operation will wait in queue until one of the initial four threads finishes.
+This computation runs on a worker thread in the libuv thread pool rather than blocking the main event loop. If you launch more concurrent operations than available threads (e.g., 5 calls with the default pool size of 4), the fifth operation will wait in queue until one of the initial four threads finishes, so in the example above hashes 1-4 finish at roughly the same time and hash 5 finishes noticeably later (given at least 4 free CPU cores).
 
 ---
 
@@ -66,7 +69,7 @@ The thread pool only helps with specific built-in operations. Pure JavaScript CP
 - Run JavaScript code in parallel on separate threads.
 - Each worker has its own V8 instance and event loop.
 - Threads share the same process memory space, enabling direct memory sharing via SharedArrayBuffer.
-- Ideal for CPU-intensive tasks like image processing, cryptography, or large-scale data parsing
+- Ideal for CPU-intensive JavaScript tasks like image processing or large-scale data parsing (built-in crypto and zlib already use the thread pool).
 
 ### Example: Using Worker Threads
 

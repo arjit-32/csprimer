@@ -1,7 +1,7 @@
 ---
 title: Modules and Dependencies in Node.js
 meta_title: Node.js Modules and Dependencies | CS Primer
-description: Learn Node.js 2 types of moduling systems and npm dependencies.
+description: Learn Node.js's two module systems (CommonJS and ES Modules) and how to manage npm dependencies.
 series: nodejs
 categories: ["Development"]
 draft: false
@@ -9,6 +9,9 @@ year: 2025
 ---
 
 As Node.js applications grow, everything can’t live in a single file. You need *modular code*, *third-party libraries*, and *environment-based configuration* to scale your project effectively.
+
+![npm logo](https://upload.wikimedia.org/wikipedia/commons/d/db/Npm-logo.svg)
+*The npm package manager logo. Image: Boboss74, Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Npm-logo.svg).*
 
 ## Modules in Node.js
 
@@ -69,6 +72,8 @@ console.log(add(5, 3));      // Output: 8
 console.log(multiply(4, 5)); // Output: 20
 ```
 
+*Note: `__dirname` and `__filename` do not exist in ES Modules; use `import.meta.dirname` and `import.meta.filename` (Node 20.11+) instead. Also, relative imports in ESM need the full file extension (`./math.js`).*
+
 ---
 
 ## Managing Dependencies with NPM
@@ -95,9 +100,11 @@ axios.get("https://api.github.com")
   .catch(err => console.error(err));
 ```
 
+Use `npm install --save-dev <package>` for tools needed only during development (test runners, linters). npm also writes a `package-lock.json`, which pins exact versions, so commit it; do not commit `node_modules`.
+
 **Local vs. Global Packages**
 
 - Local Packages: Installed specifically for a single project and stored locally inside the project's node_modules directory (tracked in package.json).
-- Global Packages: Installed system-wide, typically used for developer command-line tools (e.g., installing nodemon globally using npm install -g nodemon).
+- Global Packages: Installed system-wide, typically used for developer command-line tools (e.g., `npm install -g nodemon`). Prefer local installs (run via `npx` or npm scripts) so every developer uses the same version; for auto-restart on change, modern Node also has the built-in `node --watch index.js`.
 
 ---

@@ -1,16 +1,19 @@
 ---
 title: Event-Driven Protocols for Asynchronous Updates
-meta_title: Event-Driven APIs- CS Guide | CS Primer
-description: Understand event-driven protocols. Learn asynchronous updates for scalable API design in web development.
+meta_title: Event-Driven APIs - Webhooks, SSE, WebSub | CS Primer
+description: How servers deliver events without polling - webhooks (with signatures, retries and dedupe), Server-Sent Events, WebSub and WebSockets - and how to choose between them.
 series: api
 categories: ["System-Design"]
 draft: false
 year: 2025
 ---
 
-Event-driven architecture communicate through events such as “payment succeeded”, “order shipped”, or “user created” for data and applications. When an event occurs, producers publish or send an event, and interested consumers receive it asynchronously through a delivery mechanism such as a webhook, WebSocket, Server-Sent Events (SSE), a message broker, or a push-notification service. The key idea is that consumers do not repeatedly poll for changes; instead, updates are delivered when events occur.
+Event-driven architecture communicates through events such as “payment succeeded”, “order shipped”, or “user created”. When an event occurs, producers publish or send an event, and interested consumers receive it asynchronously through a delivery mechanism such as a webhook, WebSocket, Server-Sent Events (SSE), a message broker, or a push-notification service. The key idea is that consumers do not repeatedly poll for changes; instead, updates are delivered when events occur.
 
-In this article lets discuss types of event-driven techniques. 
+In this article let's discuss the main event-driven techniques for APIs.
+
+![Publish-subscribe diagram with publishers and subscribers](https://upload.wikimedia.org/wikipedia/commons/e/ee/DDS_pub_sub.svg)
+*Publishers emit events and subscribers receive them. Image: Mathieu.clabaut, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DDS_pub_sub.svg).*
 
 ## Webhooks
 
@@ -27,18 +30,24 @@ This is primarily server-to-server communication. The HTTP request is short-live
 **Important Note:**
 A webhook does not push directly into a user’s browser or phone. It pushes into a server endpoint you control (or a provider-controlled endpoint). If a user interface updates instantly afterward, that usually happens through a separate real-time delivery mechanism such as WebSockets, SSE, or a mobile push-notification service.
 
+### Making webhooks reliable
 
+The sender is a different system, on a different network, so plan for the failures -
 
+- **Verify the sender** - Anyone can POST to your URL. Providers sign each payload (usually an HMAC of the raw body with a shared secret, sent in a header, e.g. Stripe-Signature, X-Hub-Signature-256). Recompute it over the *raw* body and compare in constant time. Also check a timestamp to reject replays.
+- **Respond fast** - Return `2xx` as soon as the event is stored (e.g., put it on a queue) and process it afterwards. Senders time out after a few seconds and treat a slow or non-2xx response as a failure.
+- **Expect retries and duplicates** - Providers retry failed deliveries (usually with backoff for hours or days), so delivery is *at-least-once*. Dedupe using the event id so a retry doesn't charge or ship twice. See [Idempotency and Retries](/articles/api-idempotency-and-retries).
+- **Don't rely on order** - Events can arrive out of order. Use timestamps/version numbers, or re-fetch the resource from the provider's API when it matters.
 
 ### How the UI updates after a webhook
 
-```jsx
-[Step 1: Webhook]     Your Website Server ───(HTTP POST)───► Teams Server
-                                                                 │
-[Step 2: WebSocket]   Your Phone/Laptop   ◄───(Active Pipe)──────┘
+```text
+[Step 1: Webhook]    Provider (e.g. Stripe) ───(HTTP POST)───► Your backend server
+                                                                      │
+[Step 2: WebSocket]  Your user's browser/phone ◄───(open connection)──┘
 ```
 
-Step 1: The webhook notifies the backend that an event occurred.
+Step 1: The webhook notifies your backend that an event occurred.
 
 Step 2: The backend then forwards the update to connected clients through a persistent channel (WebSocket or SSE) or through a mobile push-notification service.
 
@@ -62,12 +71,32 @@ A web standard that allows a server to continuously push text-based updates to a
 
 SSE provides **one-way communication** from the server to the client. If the client needs to send data back, it must use a separate HTTP request.
 
+On the wire it is just a long HTTP response with `Content-Type: text/event-stream`, where each event is a few `field: value` lines ended by a blank line -
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/event-stream
+Cache-Control: no-cache
+
+id: 41
+event: price
+data: {"symbol":"INFY","price":1520.5}
+
+id: 42
+event: price
+data: {"symbol":"INFY","price":1521.0}
+```
+
+The browser's `EventSource` API parses this, reconnects automatically and sends the last `id` it saw in a `Last-Event-ID` header so the server can resume where it left off.
+
+Things to know: `EventSource` only does GET and can't set custom headers (use cookies, or a fetch-based client for bearer tokens); on HTTP/1.1 browsers allow only ~6 connections per host, which HTTP/2 removes; and proxies that buffer responses can delay events.
+
 
 ---
 
 ## WebSub (PubSub)
 
-An open publish-subscribe protocol built on HTTP that enables real-time content distribution between publishers and subscribers through an intermediary called a Hub. Instead of repeatedly polling for updates, subscribers receive notifications whenever new content is published. WebSub is useful when a single publisher must distribute updates efficiently to many subscribers.
+An open publish-subscribe protocol (a W3C Recommendation, formerly PubSubHubbub) built on HTTP that enables content distribution between publishers and subscribers through an intermediary called a Hub. Instead of repeatedly polling for updates, subscribers receive notifications whenever new content is published. It works like a webhook with a broker: the Hub POSTs the new content to a callback URL the subscriber registered, after verifying that the subscriber really wants it. WebSub is useful when a single publisher must distribute updates efficiently to many subscribers.
 
 
 *Use cases - Blog update notifications, RSS feed subscriptions, news distribution, podcast publishing platforms.*
@@ -100,14 +129,19 @@ This creates a loosely coupled architecture where publishers and subscribers do 
 
 ## WebSockets
 
-A communication protocol that provides a persistent, full-duplex connection between a client and a server. Unlike traditional HTTP, where each request requires a separate response, WebSockets allow both the client and server to send messages independently at any time over the same connection.
+A persistent, full-duplex connection between client and server, started with an HTTP upgrade request. Both sides can send messages at any time, which makes it the right tool for chat, multiplayer games, collaborative editing and live trading dashboards.
 
-*Use cases - Chat applications, multiplayer games, collaborative editing, live dashboards, trading platforms.*
+We cover the handshake, comparison with HTTP and production concerns (heartbeats, reconnects, auth, scaling) in [WebSockets - For Real-Time APIs](/articles/api-websockets-realtime).
 
-### How it works ?
-- The client initiates a WebSocket handshake: The client sends an HTTP request asking to upgrade the connection to the WebSocket protocol. (e.g., A chat application opens a connection to the messaging server.)
-- The server accepts the upgrade: If supported, the server responds with a protocol upgrade confirmation and the connection switches from HTTP to WebSocket. (e.g., The chat server accepts the connection and establishes a dedicated communication channel.)
-- A persistent connection is established: The connection remains open until either side explicitly closes it. (e.g., The user keeps the chat application open throughout the day.)
-- Messages flow in both directions: Both client and server can send messages at any time without waiting for a request. (e.g., Users send messages while simultaneously receiving messages from others.)
+---
 
-This creates a bidirectional communication channel where data can flow freely in either direction.
+## Which One Should I Use?
+
+| Need | Use | Direction | Notes |
+| --- | --- | --- | --- |
+| Tell another system (server) that something happened | Webhook | Server → server | Needs a public URL, signatures, retries, dedupe |
+| Live updates to a browser, server → client only | SSE | Server → client | Plain HTTP, auto-reconnect, text only |
+| Two-way low-latency messaging | WebSocket | Both | Stateful connections, harder to scale |
+| Rare updates, simplest thing that works | Polling / long polling | Client → server | Works everywhere, wasteful at scale |
+| One publisher, many independent subscribers across organizations | WebSub | Hub → subscribers | Mostly feeds and content syndication |
+| Many internal services reacting to events | Message broker (Kafka, RabbitMQ, cloud pub/sub) | Broker → consumers | Durable, replayable, not an HTTP API for clients |

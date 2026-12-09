@@ -10,9 +10,12 @@ year: 2025
 
 MongoDB is a powerful NoSQL database designed for high-speed, scalable applications. It stores data as BSON (binary JSON), which makes it perfect for modern stacks like MERN (MongoDB, Express, React, Node).
 
+![MongoDB leaf icon](https://upload.wikimedia.org/wikipedia/commons/f/f9/Antu_mongodb.svg)
+*MongoDB icon. Image: Fabián Alexis, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Antu_mongodb.svg).*
+
 ---
 
-## Database Operation
+## Database Operations
 
 ```jsx
 // Switch to or create a database
@@ -261,8 +264,8 @@ db.users.aggregate([
 ```jsx
 db.users.aggregate([
   { $sort: { age: -1 } },
-  { $limit: 5 },
-  { $skip: 2 }
+  { $skip: 2 },
+  { $limit: 5 }
 ])
 ```
 
@@ -297,8 +300,8 @@ db.users.getIndexes()
 // Count all documents
 db.users.countDocuments()
 
-// Pretty print output
-db.users.find().pretty()
+// Note: .pretty() is only needed in the legacy mongo shell.
+// mongosh already pretty-prints results.
 
 // Check query execution plan
 db.users.find({

@@ -39,7 +39,7 @@ import helmet from "helmet";
 app.use(helmet());
 ```
 
-Helmet helps protect against:
+Helmet helps mitigate:
 
 - Cross-site scripting (XSS)
 - Clickjacking
@@ -89,7 +89,7 @@ import rateLimit from "express-rate-limit";
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
 
-    max: 100, // limit each IP
+    limit: 100, // limit each IP (called `max` in older versions)
 
     standardHeaders: true,
 
@@ -105,13 +105,17 @@ This example limits each IP address to:
 
 Rate limiting helps protect APIs from abuse and denial-of-service attacks.
 
+*Note - If the app is behind a reverse proxy or load balancer, set `app.set("trust proxy", 1)`. Otherwise every request appears to come from the proxy's IP, so all users share one limit. The default store is in memory per process, so use a shared store (such as Redis) when running several instances.*
+
 ---
 
 ## Additional Security Best Practices
 
 Security is not limited to middleware alone. Production applications should also:
 
-- Validate and sanitize user input
+- Validate and sanitize user input, and use parameterized queries (or an ORM) to avoid SQL/NoSQL injection
+- Limit request body size (e.g. `express.json({ limit: "100kb" })`)
+- Protect cookie-based sessions against CSRF
 - Store secrets in environment variables
 - Use HTTPS in production
 - Hash passwords using bcrypt or Argon2

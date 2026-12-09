@@ -1,7 +1,7 @@
 ---
-title: RBAC vs ABAC Authorization
-meta_title: js
-description: js
+title: Role-Based vs Attribute-Based Access Control
+meta_title: Role-Based vs Attribute-Based Access Control | CS Primer
+description: Compare RBAC and ABAC, implement both as Express middleware, and learn when roles are enough and when you need attribute and ownership checks.
 series: auth
 categories: ["Development"]
 draft: false
@@ -19,6 +19,9 @@ Two common models dominate modern systems:
 - **ABAC (Attribute-Based Access Control)**
 
 Both aim to restrict access, but they take very different approaches.
+
+![Role-based access control diagram linking users, roles and permissions](https://upload.wikimedia.org/wikipedia/commons/c/c2/Role-based_access_control.svg)
+*Users get permissions through roles in RBAC. Image: Babbage, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Role-based_access_control.svg).*
 
 ---
 
@@ -71,6 +74,10 @@ app.delete("/users/:id", auth, requireRole("admin"), async (req, res) => {
 
 Only admins can delete users.
 
+The role must come from a trusted source: the server-side session, a verified token, or the database. Never read it from a request body, query string, or any header the client can set.
+
+RBAC's weakness is **role explosion**: as rules get specific ("editor, but only for the marketing section, only on weekdays"), you end up inventing more and more roles.
+
 ---
 
 
@@ -104,7 +111,34 @@ function canEditDocument(req, res, next) {
 }
 ```
 
-Here, access depends on user ID vs document owner ID, not role
+Here, access depends on user ID vs document owner ID, not role. (`req.document` is assumed to have been loaded by an earlier middleware, for example from the database using `req.params.id`.)
 
+An ABAC rule can combine several attributes:
+
+```javascript
+function canEditDocument(user, document, context) {
+  return (
+    document.ownerId === user.id ||
+    (user.department === document.department &&
+      user.role === "editor" &&
+      context.hour >= 9 && context.hour < 18)
+  );
+}
+```
+
+This kind of per-resource ownership check is also what prevents **IDOR / BOLA** bugs (Broken Object Level Authorization): a user changing `/documents/42` to `/documents/43` and reading someone else's data. Checking only "is the user logged in?" or "is the user an editor?" is not enough; the check must involve the specific resource.
+
+---
+
+## RBAC vs ABAC at a Glance
+
+| | RBAC | ABAC |
+| --- | --- | --- |
+| Decision based on | The user's role | Attributes of user, resource, request, and environment |
+| Simplicity | Simple to build and audit | More flexible, more complex to write and test |
+| Weakness | Role explosion, cannot express ownership | Rules are harder to reason about and audit |
+| Good fit | Admin / editor / viewer style apps | Ownership, multi-tenant data, time or location rules |
+
+In practice most applications **combine them**: RBAC for broad capabilities ("editors may edit articles") plus an attribute or ownership check for the specific resource ("...but only their own"). Whichever you use, deny by default.
 
 

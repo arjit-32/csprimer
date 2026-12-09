@@ -45,6 +45,8 @@ If key is NULL, no index was used.
 
 - rows: Estimated number of rows MySQL expects to scan.
 
+*Other `type` values you will see: `const` (at most one row, e.g. lookup by primary key or unique index, the best case) and `index` (full scan of an index).*
+
 ---
 
 ## Example Interpretation
@@ -85,7 +87,7 @@ This means:
 
 ## Common Reasons Indexes are Ignored
 
-Indexes are not always used automatically. Common reasons include querying unindexed columns (obvio), low-selectivity filters, inefficient query patterns.
+Indexes are not always used automatically. Common reasons include querying unindexed columns, low-selectivity filters, inefficient query patterns.
 
 **Example**
 ```sql
@@ -100,9 +102,32 @@ Better Query Pattern
 WHERE email LIKE 'alice%'
 ```
 
+Wrapping an indexed column in a function also stops the index from being used:
+
+```sql
+-- Cannot use an index on created_at
+WHERE YEAR(created_at) = 2026
+
+-- Can use it
+WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01'
+```
+
 ---
 
-## Important Perofrmance Tips
+## EXPLAIN ANALYZE
+
+`EXPLAIN` only shows the plan and estimates. `EXPLAIN ANALYZE` (MySQL 8.0.18+) actually **runs** the query and shows real row counts and timings next to the estimates.
+
+```sql
+EXPLAIN ANALYZE
+SELECT * FROM users WHERE email = 'alice@example.com';
+```
+
+Be careful using it on slow or write queries, since the query really executes.
+
+---
+
+## Important Performance Tips
 
 - Select Only Required Columns. ( Avoid unnecessary SELECT *)
 - Add Indexes Carefully. Indexes improve read performance but: increase storage usage and slow down inserts, updates, and deletes.

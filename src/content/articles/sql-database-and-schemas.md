@@ -16,6 +16,9 @@ For example:
 
 Inside a database, you typically store tables related to that application.
 
+![Database icon](https://upload.wikimedia.org/wikipedia/commons/1/18/Database.svg)
+*Generic database icon. Image: RRZEicons, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Database.svg).*
+
 ---
 
 ## Database vs Schema in MySQL
@@ -75,14 +78,20 @@ When working in production environments, you’ll often see:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS shop;
+```
 
+Or, with an explicit character set and collation:
+
+```sql
 CREATE DATABASE shop
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 ```
 - IF NOT EXISTS prevents errors if the database already exists.
 - CHARACTER SET utf8mb4 ensures proper support for modern Unicode (including emojis).
-- COLLATE utf8mb4_unicode_ci defines how string comparisons and sorting are handled.
+- COLLATE utf8mb4_unicode_ci defines how string comparisons and sorting are handled. (`_ci` means case-insensitive, so `'Alice' = 'alice'`.)
+
+In MySQL 8.0 the default is already `utf8mb4` with the `utf8mb4_0900_ai_ci` collation, so setting it explicitly mainly matters when you want to be sure, or when you are on older versions. Avoid the old `utf8` alias, it is only 3-byte and cannot store emojis.
 
 ---
 

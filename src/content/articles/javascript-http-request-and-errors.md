@@ -12,6 +12,9 @@ Historical Context - In the late 1990s, web apps became more interactive, and de
 
 JavaScript provides several methods to make HTTP requests to fetch or send data to servers.
 
+![HTTP logo](https://upload.wikimedia.org/wikipedia/commons/5/5b/HTTP_logo.svg)
+*The HTTP logo. Image: IETF HTTP Working Group (HTTPbis), Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HTTP_logo.svg).*
+
 ## XMLHttpRequest (XHR)
 
 Legacy API for making HTTP requests. Handles responses via event listeners. While it offers fine-grained control over the request lifecycle, it does not have native promise support.
@@ -21,7 +24,7 @@ function fetchData() {
     const xhr = new XMLHttpRequest();
     xhr.open("GET", "https://jsonplaceholder.typicode.com/users", true); // true for async
     xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) { // readyState === 4 means the request is complete.
+        if (xhr.readyState === 4 && xhr.status >= 200 && xhr.status < 300) { // readyState === 4 means the request is complete.
             const data = JSON.parse(xhr.responseText);
             console.log(data.map(user => user.name));
         } else if (xhr.readyState === 4) {

@@ -1,5 +1,5 @@
 ---
-title: Introduction to SQL
+title: Introduction to MySQL
 meta_title: Introduction to MySQL | CS Primer
 description: Learn MySQL fundamentals, relational database concepts, and how SQL databases store, organize, and manage data efficiently.
 series: sql
@@ -18,6 +18,9 @@ Relational databases store data in structured tables made up of:
 One of the most popular relational database systems is MySQL.
 
 *Other examples include Oracle DB, PostgreSQL, Microsoft SQL Server*
+
+![Relational model concepts: tables, rows and columns](https://upload.wikimedia.org/wikipedia/commons/8/8d/Relational_model_concepts.png)
+*Core concepts of the relational model. Image: User:AutumnSnow, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Relational_model_concepts.png).*
 
 ---
 

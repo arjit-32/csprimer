@@ -14,7 +14,7 @@ An Object-Relational Mapper (ORM) is a programming technique (or library) that l
 
 ---
 
-## Why ORMs exists
+## Why ORMs exist
 
 Applications are usually written using objects, classes, and programming language data structures.
 
@@ -59,6 +59,7 @@ User.find({ active: true })
 | Python                  | SQLAlchemy       |
 | JavaScript / TypeScript | Prisma           |
 | JavaScript / TypeScript | Sequelize        |
+| JavaScript / TypeScript | Drizzle          |
 | Ruby                    | Active Record    |
 | PHP                     | Laravel Eloquent |
 | C#                      | Entity Framework |
@@ -67,4 +68,6 @@ User.find({ active: true })
 Each ORM has its own philosophy:
 - Hibernate (Java): Very feature-rich, supports lazy loading, caching, complex mappings.
 - SQLAlchemy (Python): Flexible, lets you mix ORM with raw SQL.
-- Prisma (JS/TS): Type-safe, modern, schema-first approach
+- Prisma (JS/TS): Type-safe, modern, schema-first approach.
+
+ORMs also have a classic pitfall, the **N+1 query problem**: loading a list of users and then lazily loading each user's orders runs 1 query for the list plus N queries for the orders. Most ORMs let you fetch the relation up front (eager loading) to avoid it.

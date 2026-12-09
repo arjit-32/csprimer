@@ -10,6 +10,9 @@ year: 2025
 
 In this lesson, we explore how JavaScript handles asynchronous operations. Despite running on a single main thread, JavaScript achieves non-blocking concurrency through its event loop and host environment APIs.
 
+![Diagram of the JavaScript event loop](https://upload.wikimedia.org/wikipedia/commons/8/83/JavaScript_Event_Loop.png)
+*The JavaScript event loop. Image: Byteslovesbits, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JavaScript_Event_Loop.png).*
+
 ## The Event Loop: JavaScript's Concurrency Engine
 
 The JavaScript engine (e.g., V8) is single-threaded, it executes one operation at a time on its **Call Stack**. It has no built-in timers or networking capabilities.
@@ -61,7 +64,7 @@ The runtime divides asynchronous callbacks into two distinct queues with strict 
 
 Microtasks execute immediately after the current synchronous script finishes and before control yields to rendering or macrotasks.
 
-*Examples- Promise resolution (then() / catch() / finally()) , queueMicrotask() , MutationObserver callbacks, async/await*
+*Examples- Promise resolution (then() / catch() / finally()) , queueMicrotask() , MutationObserver callbacks, code after an `await` in async/await*
 
 ### Macrotask Queue (Lower Priority)
 

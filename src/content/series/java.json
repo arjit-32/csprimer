@@ -3,8 +3,8 @@
   "weight": 1,
   "title": "Java for DSA",
   "image": "../../assets/images/thumbnails/java.webp",
-  "subtitle": "Master the essentials of Java Programming Language",
-  "description": "A complete beginner-to-intermediate series that builds your Java fundamentals and dives deep into object-oriented programming and the Collections Framework.",
+  "subtitle": "Only the Java you need to crack DSA interviews",
+  "description": "A focused Java series for big-tech DSA interviews: just the syntax, Collections Framework, templates and pitfalls you need to solve problems in Java.",
   "category": "DSA",
   "navbar": [
     {
@@ -17,8 +17,8 @@
         },
         {
           "type": "articles",
-          "url": "java-platform-explained",
-          "title": "The Java Platform Explained"
+          "url": "java-writing-dsa-solutions",
+          "title": "Writing and Testing DSA Solutions"
         }
       ]
     },
@@ -28,7 +28,7 @@
         {
           "type": "articles",
           "url": "java-basics",
-          "title": "Basic of Java"
+          "title": "Basics of Java"
         },
         {
           "type": "articles",
@@ -63,27 +63,12 @@
       ]
     },
     {
-      "subheading": "Object-Oriented Programming",
+      "subheading": "Classes and Objects",
       "link": [
         {
           "type": "articles",
           "url": "java-oops-intro",
           "title": "Introduction to OOPs"
-        },
-        {
-          "type": "articles",
-          "url": "java-inheritance-this-super",
-          "title": "Inheritance, this and super"
-        },
-        {
-          "type": "articles",
-          "url": "java-abstract-interfaces",
-          "title": "Abstract Classes & Interfaces"
-        },
-        {
-          "type": "articles",
-          "url": "java-polymorphism-binding",
-          "title": "Polymorphism & Dynamic Binding"
         },
         {
           "type": "articles",
@@ -93,12 +78,12 @@
         {
           "type": "articles",
           "url": "java-nested-local-anonymous",
-          "title": "Nested, Local and Anonymous Classes"
+          "title": "Nested Classes for DSA"
         },
         {
           "type": "articles",
           "url": "java-final-finalize-wrapper",
-          "title": "Final, Finalize and Wrapper Class"
+          "title": "Final and Wrapper Classes"
         }
       ]
     },
@@ -144,6 +129,41 @@
           "type": "articles",
           "url": "java-map-interface",
           "title": "Map Interface"
+        }
+      ]
+    },
+    {
+      "subheading": "DSA Toolkit",
+      "link": [
+        {
+          "type": "articles",
+          "url": "java-numbers-math-bits",
+          "title": "Numbers, Math & Bit Tricks"
+        },
+        {
+          "type": "articles",
+          "url": "java-lambdas-streams-essentials",
+          "title": "Lambdas and Streams Essentials"
+        },
+        {
+          "type": "articles",
+          "url": "java-collections-cheatsheet",
+          "title": "Collections Cheat Sheet"
+        },
+        {
+          "type": "articles",
+          "url": "java-recursion-memoization",
+          "title": "Recursion & Memoization"
+        },
+        {
+          "type": "articles",
+          "url": "java-dsa-templates",
+          "title": "DSA Code Templates"
+        },
+        {
+          "type": "articles",
+          "url": "java-dsa-pitfalls",
+          "title": "Java Pitfalls in DSA"
         }
       ]
     }

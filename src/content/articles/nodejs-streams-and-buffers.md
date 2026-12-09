@@ -43,7 +43,7 @@ console.log(buf5.toString('hex'));      // "48656c6c6f"
 console.log(buf5.toString('base64'));   // "SGVsbG8="
 
 buf5.write('World', 1);                  // Overwrite from index 1
-console.log(buf5.toString());           // "HWoorldlo"
+console.log(buf5.toString());           // "HWorl" (a buffer cannot grow; the write is truncated at its 5-byte length)
 ```
 
 Buffers are the foundation for handling binary data efficiently in Node.js.
@@ -81,9 +81,11 @@ fs.createReadStream('big-file.mp4')
 
 ## Backpressure: Keeping Streams Balanced
 
-Backpressure occurs when a producer (e.g., file read) is faster than a consumer (e.g., file write). Node.js streams automatically manage this:
+Backpressure occurs when a producer (e.g., file read) is faster than a consumer (e.g., file write). `.pipe()` and `pipeline()` manage this automatically:
 - Pausing the producer when the consumer is overwhelmed.
 - Resuming once the consumer is ready.
+
+If you write to a stream manually, you must do it yourself: `writable.write(chunk)` returns `false` when the internal buffer is full, and you should stop writing until the `'drain'` event fires.
 
 This ensures smooth flow without memory overload, making streams perfect for real-time pipelines.
 
@@ -100,7 +102,7 @@ const fs = require("fs");
 
 class UpperCaseTransform extends Transform {
   _transform(chunk, encoding, callback) {
-    this.push(chunk.toString().toUpperCase());
+    this.push(chunk.toString().toUpperCase()); // fine for a demo; a multi-byte UTF-8 character split across two chunks would be corrupted
     callback();
   }
 }
@@ -117,10 +119,12 @@ fs.createReadStream('input.txt')
 
 ## Pipeline API: Safer Stream Handling
 
-The pipeline() utility is safer than .pipe() because it automatically handles errors
+The pipeline() utility is safer than .pipe() because it forwards errors from any stream to one callback and destroys all the streams on failure (`.pipe()` does neither, which can leak file handles)
 
 ```javascript
-const { pipeline } = require("stream");
+const fs = require("node:fs");
+const zlib = require("node:zlib");
+const { pipeline } = require("node:stream");
 
 pipeline(
   fs.createReadStream("input.txt"),

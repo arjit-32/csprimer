@@ -1,5 +1,5 @@
 ---
-title: Input Validation in ExpressJS
+title: Input Validation in Express.js
 meta_title: Input Validation with Zod in Express.js | CS Primer
 description: Learn request validation using Zod in Express.js to build secure, type-safe, and reliable backend APIs.
 series: express
@@ -58,18 +58,19 @@ Instead of validating data inside every route, we can create reusable middleware
 ```javascript
 const validate = (schema) => {
     return (req, res, next) => {
-        try {
-            // Validate request body
-            req.body = schema.parse(req.body);
+        // safeParse returns a result instead of throwing
+        const result = schema.safeParse(req.body);
 
-            next();
-
-        } catch (error) {
+        if (!result.success) {
             return res.status(400).json({
                 success: false,
-                errors: error.errors,
+                errors: result.error.issues,
             });
         }
+
+        // Use the parsed data (unknown keys are stripped by default)
+        req.body = result.data;
+        next();
     };
 };
 ```
@@ -110,6 +111,10 @@ app.post(
 ```
 
 If the request body does not match the schema, the request never reaches the route handler.
+
+*Note - `safeParse` is used so that only validation failures return 400. With `parse` inside a try/catch, any unrelated error would also be reported as a 400. The list of problems is in `error.issues` (the older `error.errors` alias was removed in Zod 4).*
+
+The same idea applies to `req.params` and `req.query`, but those values are always strings, so use `z.coerce.number()` there instead of `z.number()`.
 
 
 

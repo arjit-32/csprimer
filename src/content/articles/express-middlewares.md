@@ -1,5 +1,5 @@
 ---
-title: Middleware in Express.Js
+title: Middleware in Express.js
 meta_title: Express.js Middleware Explained | CS Primer
 description: Understand Express.js middleware, request-response lifecycle, middleware chaining, and building reusable application logic.
 series: express
@@ -14,7 +14,8 @@ Middleware in Express.js is essentially a **function that runs between the reque
 
 Middleware functions have access to the request (req), response (res), and the next() function.
 - Calling next() passes control to the next middleware or route handler.
-- If you don’t call next(), the request–response cycle ends there
+- If you don’t call next(), the chain stops there, so the middleware must send a response itself, otherwise the request hangs
+- Middleware runs in the order it is registered, so register body parsers and logging before the routes that need them
 
 ---
 

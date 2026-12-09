@@ -38,7 +38,7 @@ let hoistedLet = "world";
 
 ## Data Types
 
-JavaScript has 7 primitive types and 1 non-primitive type (object). JavaScript is dynamically typed.`typeof` keyword is used to know data type of variable.
+JavaScript has 7 primitive types and 1 non-primitive type (object). JavaScript is dynamically typed. `typeof` keyword is used to know data type of variable.
 
 
 - Primitive: *string, number, boolean, null, undefined, symbol, bigint.*
@@ -64,7 +64,7 @@ JavaScript has 7 primitive types and 1 non-primitive type (object). JavaScript i
     
     // Special built-in objects
     const today = new Date(); // Dates
-    const regex = /hello/gi,
+    const regex = /hello/gi;
     const map = new Map([["name", "Arjit"], ["age", 19]]); // key value pairs, key can be of any type
     const set = new Set([1, 2, 3]);
     const weakmap = new WeakMap(); // Similar to Map, but keys must be objects and are weakly held
@@ -111,7 +111,7 @@ const status = loggedIn ? "Active" : "Inactive";
 
 JavaScript evaluates expressions in conditional contexts as either Truthy or Falsy.
 
-Apart from the following Falsy Values, everything else in javascript is truthsy values: 
+Apart from the following Falsy Values, everything else in javascript is truthy values: 
 - false
 - 0 , -0 and 0n (BigInt)
 - "" (empty string)
@@ -244,14 +244,14 @@ let c = `Hello, ${a}`;
 let name = new String("Arjit Sharma");//Strings can be objects 
 
 //Concatenation
-let c= 'Arjit' + 'Sharma';
-let c= `My name is ${name} and I am ${age}`;//template string concatenation
+c = 'Arjit' + 'Sharma';
+c = `My name is ${name} and I am ${age}`;//template string concatenation
 
 //Finding Length
 let len = name.length;
 
 //Comparing Strings
-let a="Arjit"
+a = "Arjit"
 console.log(a == "Arjit"); // true 
 console.log(a.localeCompare("Arjit"));//returns 0 if both are equal
 
@@ -266,10 +266,10 @@ let posLast = name.lastIndexOf("a");//last occurence of 'a'
 
 // Slicing
 let str = "Arjit Sharma is my name.";
-let name = str.slice(0,5);//1st parameter inclusive,2nd exclusive
+let sliced = str.slice(0,5);//1st parameter inclusive,2nd exclusive
 
 // Replacing
-let name = str.replace("Arjit","Astitva");
+let replaced = str.replace("Arjit","Astitva");
 
 //To uppercase 
 let text1 = "Hello World!";     
@@ -277,7 +277,7 @@ let text2 = text1.toUpperCase();
 
 //Accessing characthers in a string
 str.charAt(0);
-str.charCodeAt(0);//returns unicode charachter at specified position
+str.charCodeAt(0);//returns UTF-16 code unit (a number) at specified position
 str[0];
 
 //Converting String to Arrays
@@ -290,7 +290,7 @@ text.split("");// Splits in Charachters
 
 ## Arrays
 
-Some array methods mutate the original array (push, pop, splice), while others return a new array (map, filter, slice).
+Some array methods mutate the original array (push, pop, shift, unshift, splice, sort, reverse), while others return a new array (map, filter, slice, concat).
 
 
 ```javascript
@@ -300,7 +300,7 @@ let names = [
   "Samay"
 ];
 
-let names = new Array("Arjit", "Ananay", "Samay");
+names = new Array("Arjit", "Ananay", "Samay");
 
 // Spread Syntax (...) to copy or combine arrays
 const arr1 = [1, 2];
@@ -310,7 +310,7 @@ const arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]
 let x = names.length; 
 
 // Sorting Array
-let y = names.sort();
+let y = names.sort(); // sorts `names` in place and returns the same array
 
 // Loop through arrays
 for(let i=0;i<names.length;++i){
@@ -370,7 +370,7 @@ const indexOfSamay = names.indexOf("Samay"); // Finds the index of "Samay"
 const includesSamay = names.includes("Samay"); // Checks if "Samay" exists in the array
 
 // Reversing Array
-const reversedNames = names.reverse(); // Reverses the array order
+const reversedNames = names.reverse(); // Reverses the array in place (mutates `names`); reversedNames is the same array
 
 // Copying Array
 const copiedNames = names.slice(); // Creates a shallow copy of the array
@@ -460,7 +460,8 @@ a = (90).toString();
 // String to Number
 a = Number('5');
 a = Number("Hello");//NaN = Not a Number
-a = parseInt('100.30');//100
+a = parseInt('100.30');//100 (parseInt drops the decimal part)
+a = parseFloat('100.30');//100.3
 
 // Explicit Conversion to Boolean
 let truthyNum = Boolean(1); // true
@@ -473,7 +474,7 @@ let isTrue = !!("hello"); // true
 a = String(new Date());
 
 //toFixed specifies decimal places
-console.log(a.toFixed(2));//100.30
+console.log((100.3).toFixed(2));//"100.30" (returns a string)
 
 ```
 
@@ -531,7 +532,7 @@ Turns sloppy JavaScript into safer code. It helps catch silent errors and preven
 
 Effects:
 
-- No using undefined variables
+- Assigning to undeclared variables throws a ReferenceError
 - In regular functions, `this` becomes `undefined` (instead of the global object)
 - No duplicate function parameters
 

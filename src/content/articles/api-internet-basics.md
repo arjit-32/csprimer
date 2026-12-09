@@ -1,14 +1,17 @@
 ---
 title: Crash course on Internet Basics
-meta_title: Internet Basics- Crash Course | CS Primer
-description: Learn internet basics in this crash course. Understand networks and protocols for API design and web development.
+meta_title: Internet Basics for API Developers | CS Primer
+description: A quick recap of how the Internet and the Web differ, what HTTP, TCP, IP, DNS and TLS do, and why that matters when you design and debug APIs.
 series: api
 categories: ["System-Design"]
 draft: false
 year: 2025
 ---
 
-Whether you’re building APIs or just consuming them, understanding how the Internet works is like knowing the roads before you start driving. In this post we will go through a brief overview of Computer Networks.
+Whether you’re building APIs or just consuming them, understanding how the Internet works is like knowing the roads before you start driving. In this post we will go through a brief overview of Computer Networks. *(This is only a recap, the Computer Networks series covers each layer in depth.)*
+
+![Map of the internet drawn as a network of nodes](https://upload.wikimedia.org/wikipedia/commons/d/d2/Internet_map_1024.jpg)
+*A visualization of the internet as a network. Image: The Opte Project, CC BY 2.5, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Internet_map_1024.jpg).*
 
 ## What *Is* the Internet?
 
@@ -26,7 +29,7 @@ The **World Wide Web (WWW)** is a service that *uses* the Internet. It’s the c
 
 Web protocols are rules that help different parts of the Internet talk to each other. When you use a web browser, it shows you information from a server in form of a web page. This information travels between your browser and the server using a protocol called *HTTP*.
 
-Other examples of protocols are - FTP, SMTP that send information over the internet and use lower level protocol TCP, UDP, IP.
+Other examples of protocols are - FTP and SMTP (file transfer and email), which, like HTTP, sit on top of lower-level transport protocols (TCP or UDP) and IP.
 
 ---
 
@@ -41,12 +44,12 @@ GET /hello HTTP/1.1
 Host: csprimer.in
 ```
 
-*GET* is the HTTP method (retrieve data), */hello* is the API *endpoint.* Headers often include things like *Authorization: Bearer <token> ( Used in JWT Auth )* and *Content-Type: application/json (which kind of data is being sent)*
+*GET* is the HTTP method (retrieve data), */hello* is the API *endpoint.* Headers carry metadata, for example *Authorization: Bearer <token> (credentials for the request, often a JWT)* and *Content-Type: application/json (which kind of data is being sent)*. We cover methods, headers and status codes in [HTTP - The Backbone of API Communication](/articles/api-http-backbone).
 
 The server replies with something like:
 
 ```sh
-200 OK
+HTTP/1.1 200 OK
 Content-Type: text/html
 
 <html><body>Hello world!</body></html>
@@ -58,12 +61,15 @@ Content-Type: text/html
 
 HTTP relies on lower-level protocols for correct communication between you and websites.
 
-- **TCP (Transmission Control Protocol) -** Think of this like sending a set of numbered envelopes, it guarantees that all your data arrives and in the correct order.
-- **IP (Internet Protocol) -** This handles *where* the data goes *(its like the mailing address)*.
+- **DNS (Domain Name System) -** Turns a name like `csprimer.in` into an IP address, like a phone book.
+- **TCP (Transmission Control Protocol) -** Think of this like sending a set of numbered envelopes, it guarantees that all your data arrives and in the correct order. Before any data flows, client and server do a handshake, which costs one round trip.
+- **TLS (Transport Layer Security) -** Encrypts the connection and proves the server's identity. This is the "S" in HTTPS, and it adds its own handshake (one extra round trip with TLS 1.3).
+- **IP (Internet Protocol) -** This handles *where* the data goes *(its like the mailing address)*, but does not guarantee delivery.
+- **UDP (User Datagram Protocol) -** A lighter alternative to TCP with no delivery guarantees. HTTP/3 runs over QUIC, which is built on UDP and adds its own reliability and encryption.
 
 ---
 
 ## Conclusion
 
-Understanding this stack helps you write faster, more reliable APIs, and debug tricky issues like latency, dropped packets, or CORS errors which we will discuss later in the series
+Understanding this stack helps you write faster, more reliable APIs, and debug tricky issues like latency, dropped packets, DNS failures or TLS certificate errors. Next, in [What Happens During an API Call?](/articles/api-call-process) we follow a single request through these layers.
 

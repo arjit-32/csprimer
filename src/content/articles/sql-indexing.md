@@ -16,6 +16,9 @@ Without indexes, MySQL may need to scan every row in a table to locate matching 
 Indexes act like a book index instead of reading every page, the database can jump directly to relevant rows.
 
 
+![B-tree structure](https://upload.wikimedia.org/wikipedia/commons/6/65/B-tree.svg)
+*Most database indexes are B-trees. Image: CyHawk, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:B-tree.svg).*
+
 ## Basic Index
 
 ```sql
@@ -24,6 +27,8 @@ ON users(email);
 ```
 
 This creates an index on the email column.
+
+*Note - if the column is already `UNIQUE` (like `users.email` earlier), MySQL has already created an index for it, so this one would be a duplicate. Primary keys and foreign keys are indexed automatically too.*
 
 Queries like following can execute much faster now. 
 
@@ -38,7 +43,8 @@ SELECT * FROM users WHERE email = 'alice@example.com';
 A composite index includes multiple columns.
 
 ```sql
-CREATE INDEX idx_users_country_ageON users(country, age);
+CREATE INDEX idx_users_country_age
+ON users(country, age);
 ```
 
 **Left-Most Prefix Rule**

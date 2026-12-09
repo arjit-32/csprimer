@@ -1,6 +1,6 @@
 ---
 title: MongoDB Data Modelling and Performance
-meta_title: MongoDB Data Modelling and Performance
+meta_title: MongoDB Data Modelling and Performance | CS Primer
 description: Learn how MongoDB data modelling, indexing, query planning, and aggregation affect performance and scalability.
 series: mongo
 categories: ["Development"]
@@ -51,13 +51,13 @@ One of the most important design decisions in MongoDB is whether related data sh
 | What is it? | Store related data inside the same document | Store related data in separate collections and connect them using `ObjectId` references |
 | Best for | Tightly coupled data | Independent or large datasets |
 | Benefits | Faster reads, fewer queries | Better scalability and independent updates |
-| Drawbacks | Documents can grow large | Requires additional queries or `$lookup` |
+| Drawbacks | Documents can grow large (hard limit of 16 MB per document) | Requires additional queries or `$lookup` |
 | Example | Blog post with embedded comments | Orders referencing users |
 
 
 ### Example: Embedding
 
-```json id="y8i6pp"
+```json
 {
   "title": "MongoDB Basics",
   "comments": [
@@ -69,18 +69,18 @@ One of the most important design decisions in MongoDB is whether related data sh
 }
 ```
 
-This works well because comments are closely related to the blog post. MongoDB can fetch everything in a single read.
+This works well because comments are closely related to the blog post. MongoDB can fetch everything in a single read. Embed only data that stays small and bounded; arrays that can grow without limit (for example, millions of comments) should be referenced instead, or the document will eventually hit the 16 MB limit and slow down every read and write.
 
 ### Example: Referencing
 
-```json
+```javascript
 {
   "title": "MongoDB Basics",
   "authorId": ObjectId("...")
 }
 ```
 
-The author information lives in another collection. This is useful when related data is large, reused in multiple places or updated indpendently.
+The author information lives in another collection. This is useful when related data is large, reused in multiple places or updated independently.
 
 ---
 
@@ -125,7 +125,7 @@ Compound indexes contain multiple fields.
 
 Example:
 
-```json
+```javascript
 { age: 1, name: 1 }
 ```
 

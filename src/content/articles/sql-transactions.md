@@ -57,6 +57,8 @@ This transaction:
 - adds 100 to another,
 - and commits both changes together.
 
+*Note - transactions need an engine that supports them (InnoDB, the default). By default MySQL runs with `autocommit = 1`, which means every single statement outside `START TRANSACTION` is committed immediately on its own.*
+
 ---
 
 ## COMMIT vs ROLLBACK
@@ -110,6 +112,8 @@ This:
 
 Other transactions attempting to modify the same rows may wait or fail depending on lock behavior.
 
+The locks are held only until the transaction ends, so `FOR UPDATE` must be used inside `START TRANSACTION ... COMMIT`. In autocommit mode the lock is released as soon as the statement finishes.
+
 
 ### Why Row Locking Matters ?
 
@@ -135,6 +139,8 @@ Setting Isolation Level -
 SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 ```
 
+Without `SESSION` or `GLOBAL`, this applies only to the *next* transaction. Use `SET SESSION TRANSACTION ISOLATION LEVEL ...` to change it for the whole connection.
+
 ### Isolation Levels in MySQL: 
 
 - **READ UNCOMMITTED** - The weakest isolation level. Transactions can see uncommitted changes from other transactions. Rarely used in production systems.
@@ -147,3 +153,12 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 - Dirty Read - A transaction reads uncommitted data from another transaction.
 - Non-Repeatable Read - A transaction reads the same row twice and gets different values because another transaction modified the row in between.
 - Phantom Read - A transaction reruns a query and sees new rows added by another transaction.
+
+| Level | Dirty read | Non-repeatable read | Phantom read |
+| ----- | ---------- | ------------------- | ------------ |
+| READ UNCOMMITTED | Possible | Possible | Possible |
+| READ COMMITTED | No | Possible | Possible |
+| REPEATABLE READ | No | No | Possible (per the SQL standard) |
+| SERIALIZABLE | No | No | No |
+
+*InnoDB's REPEATABLE READ is stricter than the standard requires: plain `SELECT`s read from a fixed snapshot, and locking reads use next-key locks, so phantoms are mostly prevented in practice.*

@@ -57,12 +57,19 @@ const userSchema = new mongoose.Schema({
 
   age: Number,
 
+  isActive: {
+    type: Boolean,
+    default: true,
+  },
+
   createdAt: {
     type: Date,
     default: Date.now,
   },
 });
 ```
+
+*Note - `unique: true` is not a validator. It creates a unique index in MongoDB, so duplicates fail with a duplicate key error (code 11000), not a Mongoose ValidationError. Mongoose also ignores fields that are not in the schema (`strict` mode), so every field you set or update should be declared.*
 
 ### Creating a Model
 
@@ -90,13 +97,13 @@ const newUser = await User.create({
 console.log(newUser);
 
 // Alternatively, create a user instance and save it using .save()
-const newUser = new User({
+const anotherUser = new User({
   name: "Alice",
   email: "alice@example.com",
   age: 25,
 });
-await newUser.save();
-console.log(newUser);
+await anotherUser.save();
+console.log(anotherUser);
 
 // Create multiple users
 await User.insertMany([
@@ -207,6 +214,8 @@ userSchema.path("age").validate(
 );
 ```
 
+*Note - Validators run on `save()` and `create()`, but not on update queries like `updateOne()` or `findOneAndUpdate()` unless you pass `{ runValidators: true }`.*
+
 ---
 
 ## Aggregations
@@ -232,15 +241,16 @@ const limited = await User.aggregate([{ $limit: 5 }]);
 const skipped = await User.aggregate([{ $skip: 10 }]);
 ```
 
+*Note - Unlike `find()`, `aggregate()` does not cast values to the schema types. To match an `_id` or a reference field you must pass a real `new mongoose.Types.ObjectId(id)`, not a string.*
+
 ---
 
 ## Middleware
 
 ```jsx
 // Pre-save middleware
-userSchema.pre("save", function (next) {
+userSchema.pre("save", async function () {
   console.log("Before saving:", this);
-  next();
 });
 
 // Post-save middleware
@@ -297,4 +307,4 @@ const populatedPost = await Post.findOne({
 );
 ```
 
-This replaces the author ObjectId with actual user data.
+This replaces the author ObjectId with actual user data. Note that population is not a database join. Mongoose runs a second query to fetch the referenced documents.

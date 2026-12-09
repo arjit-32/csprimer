@@ -22,13 +22,13 @@
         },
         {
           "type": "articles",
-          "url": "nodejs-core-modules",
-          "title": "Essential Core Modules"
+          "url": "nodejs-modules-dependencies",
+          "title": "Modules & Dependencies"
         },
         {
           "type": "articles",
-          "url": "nodejs-modules-dependencies",
-          "title": "Modules & Dependencies"
+          "url": "nodejs-core-modules",
+          "title": "Essential Core Modules"
         }
       ]
     },
@@ -43,18 +43,13 @@
         {
           "type": "articles",
           "url": "nodejs-thread-pool",
-          "title": "Thread Pool"
+          "title": "Thread Pool & Worker Threads"
         }
       ]
     },
     {
-      "subheading": "Building Nodejs Apps",
+      "subheading": "Building Node.js Apps",
       "link": [
-        {
-          "type": "articles",
-          "url": "nodejs-middleware",
-          "title": "Middleware Pattern"
-        },
         {
           "type": "articles",
           "url": "nodejs-events-and-errors",
@@ -62,13 +57,18 @@
         },
         {
           "type": "articles",
-          "url": "nodejs-clustering",
-          "title": "Node.js Clustering"
+          "url": "nodejs-streams-and-buffers",
+          "title": "Streams & Buffers"
         },
         {
           "type": "articles",
-          "url": "nodejs-streams-and-buffers",
-          "title": "Streams & Buffers"
+          "url": "nodejs-clustering",
+          "title": "Clustering"
+        },
+        {
+          "type": "articles",
+          "url": "nodejs-middleware",
+          "title": "Middleware Pattern"
         }
       ]
     }

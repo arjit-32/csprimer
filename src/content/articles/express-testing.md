@@ -21,8 +21,8 @@ Backend testing commonly verifies:
 
 In Express.js applications, a popular testing setup is:
 
-- [Jest](https://jestjs.io?utm_source=chatgpt.com) → Test runner and assertion library
-- [Supertest](https://github.com/ladjs/supertest?utm_source=chatgpt.com) → HTTP testing for Express APIs
+- [Jest](https://jestjs.io) → Test runner and assertion library
+- [Supertest](https://github.com/ladjs/supertest) → HTTP testing for Express APIs
 
 ---
 
@@ -43,6 +43,8 @@ Update package.json:
   "test":"jest"
 }
 ```
+
+*Note - The examples below use ES module syntax (`import`/`export`). Jest runs CommonJS by default, so with `"type": "module"` in package.json use `"test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"` instead. If you prefer to avoid this setup, Vitest or Node's built-in test runner (`node --test`) work with ES modules out of the box.*
 
 Now tests can be executed using:
 ```bash

@@ -1,7 +1,7 @@
 ---
-title: Closures 
+title: Closures
 meta_title: JavaScript Closures Explained | CS Primer
-description: Understand JavaScript closures, lexical scoping, private variables, and real-world closure use cases in depth.
+description: Understand JavaScript closures, lexical scoping, private variables, and common closure use cases.
 series: javascript
 categories: ["Development"]
 draft: false
@@ -52,7 +52,7 @@ const myAccount = createBankAccount(100);
 myAccount.deposit(50);     // Deposited: $50. New balance: $150
 myAccount.withdraw(30);    // Withdrew: $30. Remaining balance: $120
 myAccount.checkBalance();  // Current balance: $120
-console.log(myAccount.balance); // Undefined! because balance is private, balance is not a property of myAccount, it exists only inside the closure.
+console.log(myAccount.balance); // undefined! because balance is private, balance is not a property of myAccount, it exists only inside the closure.
 ```
 
 Even after createBankAccount finishes execution, the returned methods still have access to balance because they form a closure over that variable.
@@ -81,4 +81,6 @@ console.log(double(5)); // 10
 
 
 _Note - Closures can retain variables in memory longer than expected, which can lead to increased memory usage if not handled carefully._
+
+_Note - A closure captures the variable itself, not a copy of its value. With `var` in a loop, e.g. `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i))`, all callbacks share one `i` and print `3, 3, 3`; declaring it with `let` gives each iteration its own `i` (`0, 1, 2`)._
 

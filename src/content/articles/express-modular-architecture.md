@@ -66,8 +66,10 @@ model User {
 
 **Run migrations**
 
-```jsx
-npx prisma migrate dev --name init
+Prisma looks for `prisma/schema.prisma` by default, so point it at the custom location:
+
+```bash
+npx prisma migrate dev --name init --schema=models/schema.prisma
 ```
 
 **Database Client**
@@ -122,7 +124,9 @@ export const getUsers = async (req, res, next) => {
 
 export const createUser = async (req, res, next) => {
     try {
-        const newUser = await userService.addUser(req.body);
+        // Pick only the fields you allow; never pass req.body straight to the database
+        const { name, email, age } = req.body;
+        const newUser = await userService.addUser({ name, email, age });
 
         res.status(201).json(newUser);
 

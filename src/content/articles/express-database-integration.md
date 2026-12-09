@@ -15,9 +15,12 @@ This guide walks through setting up production-ready database connections for tw
 - MongoDB with Mongoose
 - MySQL with Prisma ORM
 
+![MongoDB logo](https://upload.wikimedia.org/wikipedia/commons/9/93/MongoDB_Logo.svg)
+*The MongoDB logo. Image: MongoDB, Inc., Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MongoDB_Logo.svg).*
+
 ---
 
-# MongoDB with Mongoose
+## MongoDB with Mongoose
 
 MongoDB is a NoSQL document database that stores data in flexible JSON-like documents.
 
@@ -84,7 +87,7 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/myapp');
+    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/myapp');
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (err) {
     console.error(`MongoDB Connection Error: ${err.message}`);
@@ -172,7 +175,7 @@ MySQL is a relational database that stores data in structured tables.
 
 Prisma is a modern ORM that simplifies working with relational databases using a type-safe API.
 
-[Prisma](https://www.prisma.io/?utm_source=chatgpt.com)
+[Prisma](https://www.prisma.io/)
 
 Prisma supports:
 
@@ -202,7 +205,9 @@ DATABASE_URL="mysql://username:password@localhost:3306/myapp"
 
 ### Define the Schema
 
-```javascript
+*Note - The Prisma examples here and in the modularity article use the `prisma-client-js` generator and a `url` in the datasource block (Prisma 6 style). Prisma 7 moved the datasource URL into `prisma.config.ts`, uses the new `prisma-client` generator and requires a driver adapter, so check the Prisma docs for the version you install.*
+
+```prisma
 // prisma/schema.prisma
 datasource db {
   provider = "mysql"
@@ -288,7 +293,7 @@ router.post('/', async (req, res) => {
       data: {
         name,
         email,
-        age: age ? Number(age) : null
+        age: age != null ? Number(age) : null
       }
     });
 

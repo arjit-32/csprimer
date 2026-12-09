@@ -10,13 +10,17 @@ year: 2025
 
 Prisma is a modern, type-safe ORM for Node.js/TypeScript. It provides a clean query API, excellent developer experience, and auto-generated types from your database schema.
 
+![Prisma icon](https://upload.wikimedia.org/wikipedia/commons/d/dc/Prisma.svg)
+*Prisma ORM icon. Image: Likipedia, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Prisma.svg).*
+
 ---
 
 ## Installation
 
 ```bash
 # Install Prisma
-npm install prisma @prisma/client
+npm install @prisma/client
+npm install -D prisma
 
 # Initialize Prisma
 npx prisma init
@@ -26,8 +30,10 @@ npx prisma init
 
 ```bash
 # .env
-DATABASE_URL="postgresql://postgres:password@localhost:5432/mydb?schema=public"
+DATABASE_URL="mysql://root:password@localhost:3306/mydb"
 ```
+
+*Note - this cheatsheet is written in the Prisma 6 style (`prisma-client-js`, `url` inside the datasource block). Prisma 7 changed several setup details: the new `prisma-client` generator with an explicit `output` path, a `prisma.config.ts` file for the connection URL, and a driver adapter (for MySQL, `@prisma/adapter-mariadb`). Check the Prisma 7 upgrade guide if you are starting a new project.*
 
 ---
 
@@ -42,7 +48,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -64,7 +70,6 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([email])
 }
 
 model Post {
@@ -93,7 +98,7 @@ npx prisma migrate dev --name init
 # Generate client
 npx prisma generate
 
-# Reset DB
+# Reset DB (drops all data, development only)
 npx prisma migrate reset
 
 # Open Prisma Studio
@@ -128,7 +133,7 @@ Connect in Express (singleton pattern recommended):
 ```js
 // app.js or server.js
 import express from 'express'
-import prisma from './prisma.js'
+import { prisma } from './prisma.js'
 
 const app = express()
 app.use(express.json())
@@ -276,7 +281,7 @@ await prisma.user.findMany({
   }
 })
 
-// Comparisor Operators
+// Comparison Operators
 gt   // greater than
 gte  // greater than or equal
 lt   // less than
@@ -492,8 +497,9 @@ await prisma.user.findMany({
   cursor: {
     id: 10
   },
-
-  take: 10
+  skip: 1, // skip the cursor row itself
+  take: 10,
+  orderBy: { id: 'asc' }
 })
 ```
 
@@ -581,7 +587,8 @@ await prisma.$transaction([
 
   prisma.post.create({
     data: {
-      title: "Post"
+      title: "Post",
+      authorId: 1
     }
   })
 ])
@@ -620,7 +627,9 @@ await prisma.$executeRaw`DELETE FROM User WHERE id = 1`
 
 ---
 
-## Prisma Middleware
+## Prisma Middleware (Deprecated)
+
+*Note - `$use` middleware has been deprecated for a long time in favour of Client Extensions (`prisma.$extends`), and is removed in recent Prisma versions. Prefer extensions for new code.*
 
 ```js
 prisma.$use(async (params, next) => {
@@ -649,7 +658,12 @@ try {
 
 } catch (error) {
 
-  console.log(error)
+  // P2002 = unique constraint violation
+  if (error.code === 'P2002') {
+    console.log('Email already exists')
+  } else {
+    console.log(error)
+  }
 
 }
 ```
@@ -679,7 +693,10 @@ npx prisma generate
 # Create migration
 npx prisma migrate dev
 
-# Reset DB
+# Apply existing migrations (production / CI)
+npx prisma migrate deploy
+
+# Reset DB (drops all data, development only)
 npx prisma migrate reset
 
 # Open DB GUI
@@ -722,7 +739,7 @@ npx prisma db seed
 | -------- | -------- |
 | where    | WHERE    |
 | select   | SELECT   |
-| include  | JOIN     |
+| include  | JOIN (or an extra query, depending on `relationLoadStrategy`) |
 | orderBy  | ORDER BY |
 | take     | LIMIT    |
 | skip     | OFFSET   |

@@ -18,7 +18,7 @@
         {
           "type": "articles",
           "url": "sql-setup",
-          "title": "SQL Setup"
+          "title": "MySQL Setup & CLI Basics"
         }
       ]
     },
@@ -27,13 +27,13 @@
       "link": [
         {
           "type": "articles",
-          "url": "sql-data-types",
-          "title": "Data Types"
+          "url": "sql-database-and-schemas",
+          "title": "Databases & Schemas"
         },
         {
           "type": "articles",
-          "url": "sql-database-and-schemas",
-          "title": "Databases & Schemas"
+          "url": "sql-data-types",
+          "title": "Data Types"
         },
         {
           "type": "articles",
@@ -62,11 +62,6 @@
         },
         {
           "type": "articles",
-          "url": "sql-7",
-          "title": "Subqueries"
-        },
-        {
-          "type": "articles",
           "url": "sql-joins",
           "title": "Joins"
         },
@@ -74,6 +69,11 @@
           "type": "articles",
           "url": "sql-aggregations",
           "title": "Aggregations"
+        },
+        {
+          "type": "articles",
+          "url": "sql-subqueries",
+          "title": "Subqueries"
         },
         {
           "type": "articles",

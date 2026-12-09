@@ -1,18 +1,21 @@
 ---
-title: Introduction to APIs 
-meta_title: Introduction to APIs- CS Basics | CS Primer
-description: Start with APIs. Learn what APIs are, their role in software, and how they power modern applications in CS.
+title: Introduction to APIs
+meta_title: Introduction to APIs - What They Are and Why They Matter | CS Primer
+description: What an API is, what an endpoint is (URI vs URL vs URN), the main types of APIs, and the SLI/SLO/SLA terms you will meet when APIs are treated as products.
 series: api
 categories: ["System-Design"]
 draft: false
 year: 2025
 ---
 
+![Diagram showing the structure of an API](https://upload.wikimedia.org/wikipedia/commons/a/a9/API_structure.png)
+*The basic structure of an API. Image: Oliviameza3, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:API_structure.png).*
+
 ## What is an API ?
 
-API ( Application Programming Interface ) is an intermediatory that lets software components talk to each other. 
+An API (Application Programming Interface) is a contract that lets one piece of software use the functionality of another without knowing how it is built. The contract says what you can ask for (operations), what you must send (inputs) and what you get back (outputs and errors).
 
-It started with IBM’s release of [CICS](https://en.wikipedia.org/wiki/CICS) , which allowed different programs to communicate with each other and then later with UNIX’s system calls*(api)* became more mainstream.
+The idea is old: an operating system's system calls and a language's standard library are APIs too. What changed in the 2000s is that APIs moved onto the network (web APIs over HTTP), so software running on different machines, owned by different companies, could talk to each other. This series is about those *web APIs*.
 
 ---
 
@@ -31,36 +34,41 @@ An API endpoint is simply a specific location on a server where your app sends a
     
     Example - **urn:isbn:0451450523**
     
+> In everyday API work almost everything you call is a URL, and people use "URI" and "URL" interchangeably. The URL/URN split is informal in modern specs (RFC 3986).
 
 ---
 
 ## Benefits of APIs
 
-1. Hiding complexity - You dont need to learn how Google Maps work, just ask what you want.
-2. Improved Modularity - Teams can build parts of system independently.
-3. Efficient development - Use API’s instead of re-inventing the wheel. *Example - just use Stripe for payment*
+1. Hiding complexity - You don't need to know how Google Maps works internally, just ask what you want.
+2. Improved modularity - Teams can build parts of a system independently, as long as they agree on the contract.
+3. Efficient development - Use existing APIs instead of re-inventing the wheel. *Example - just use Stripe for payments*
 
 ---
 
 ## Types of APIs
 
-1. **Public APIs** - Free to access by consumers. *Example: Google Maps API lets apps show locations or directions.*
-2. **Private APIs** - Used within the organization.  *Example: A bank’s internal API for checking customer balances between systems.*
-3. **Partner APIs** - Used between two strategic business partners. *Example: Amazon shares APIs with delivery partners to track packages.*
-4. **Composite APIs** - Bundle multiple requests into one. *Example:  Purchasing an item on Amazon involves adding product to cart, then checkout and then make payment. Combine all in one.*
+1. **Public APIs** - Open to any external developer, usually after signing up for a key. They can be free or paid. *Example: Google Maps API lets apps show locations or directions.*
+2. **Private APIs** - Used only within the organization. *Example: A bank's internal API for checking customer balances between systems.*
+3. **Partner APIs** - Shared with specific business partners under an agreement. *Example: Amazon shares APIs with delivery partners to track packages.*
+4. **Composite APIs** - Bundle several calls into one, so the client makes a single request instead of a chain of them. *Example: instead of separate calls to add an item to the cart, apply a coupon and fetch the total, the client makes one call that does all three.*
 
 ---
 
 ## Business-Side of APIs
 
-At the end of the day, APIs are products, and are sold by companies. So lets look at some business terms - 
+Many APIs are products: customers pay for them and expect them to be reliable. So let's look at some business terms -
 
-- *SLI* (Service Level Indicator) is quantitative measure of service being provided.
+- *SLI* (Service Level Indicator) is a quantitative measure of the service being provided.
     
     👉 “How fast does the API respond?”
     
-- *SLO* (Service Level Objective) is target set for one or more SLI.
+- *SLO* (Service Level Objective) is a target set for one or more SLIs.
     
-    👉 “We aim for 99.9% uptime and 200ms response time.”
+    👉 “99.9% of requests succeed, and 95% of requests complete in under 200ms.”
     
-- *SLA* (Service Level Agreement) is contract between customer and provider.
+- *SLA* (Service Level Agreement) is a contract between customer and provider, usually with consequences (like service credits) if the targets are missed.
+
+*Quick math: 99.9% availability allows about 43 minutes of downtime in a 30-day month (30 × 24 × 60 × 0.001 = 43.2). 99.99% allows about 4.3 minutes.*
+
+Latency targets are usually written as percentiles (p95, p99) rather than averages, because averages hide slow outliers.

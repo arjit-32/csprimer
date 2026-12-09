@@ -40,6 +40,8 @@ SELECT COUNT(*) FROM users;
 
 This returns the total number of rows in the users table.
 
+*Note - `COUNT(*)` counts all rows, while `COUNT(column)` skips rows where that column is `NULL`. `SUM`, `AVG`, `MIN` and `MAX` also ignore `NULL`s.*
+
 ---
 
 ## Grouping Data with GROUP BY
@@ -102,6 +104,8 @@ HAVING COUNT(*) > 100;
 ```
 
 Returns only countries with more than 100 users.
+
+*Note - MySQL 8 runs with `ONLY_FULL_GROUP_BY` by default, so every column in `SELECT` must either be in `GROUP BY` or be wrapped in an aggregate function. Otherwise you get an error.*
 
 
 ### Where vs Having

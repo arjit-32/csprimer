@@ -33,7 +33,7 @@ Numeric types are used for storing numbers.
 | `DOUBLE` | Double-precision floating-point numbers |
 
 
-*Example os using Numeric Type*
+*Example of using Numeric Type*
 
 ```sql
 price DECIMAL(10,2)
@@ -69,7 +69,7 @@ Text types store strings and textual content.
 | `YEAR`      | Stores a year value                      |
 
 
-*Example of using Dat & Time type -*
+*Example of using Date & Time type -*
 
 ```sql
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -78,6 +78,8 @@ updated_at TIMESTAMP
   DEFAULT CURRENT_TIMESTAMP
   ON UPDATE CURRENT_TIMESTAMP
 ```
+
+*Note - `TIMESTAMP` is stored in UTC and only supports dates from 1970 to 2038-01-19. For dates outside that range (birthdays, far-future expiry dates) use `DATETIME`.*
 
 ---
 
@@ -121,9 +123,7 @@ CREATE TABLE products (
 ## UUID
 
 MySQL supports UUIDs but does not provide a dedicated `UUID` column type.  
-Instead, UUIDs are generated using the `UUID()` function and stored in either:
-
-Common approaches:
+Instead, UUIDs are generated using the `UUID()` function and stored in either of these two ways:
 
 | Type         | Notes                                   |
 | ------------ | --------------------------------------- |
@@ -137,6 +137,8 @@ Common approaches:
 SELECT UUID();
 ```
 Example output: 550e8400-e29b-41d4-a716-446655440000
+
+If you store UUIDs as `BINARY(16)`, MySQL 8.0 provides `UUID_TO_BIN()` and `BIN_TO_UUID()` to convert between the readable and compact forms.
 
 **Primary Keys in MySQL**
 - Most schemas use *INT AUTO_INCREMENT* for primary keys (efficient and simple).

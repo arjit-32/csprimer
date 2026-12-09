@@ -1,7 +1,7 @@
 ---
 title: HTTP - The Backbone of API Communication
-meta_title: HTTP for APIs- CS Essentials | CS Primer
-description: Learn HTTP, the backbone of API communication. Understand methods and status codes for web development.
+meta_title: HTTP for APIs - Methods, Status Codes, Versions | CS Primer
+description: HTTP essentials for API developers - request and response flow, methods with their safe and idempotent properties, headers, status codes, and what changed in HTTP/1.1, HTTP/2 and HTTP/3.
 series: api
 categories: ["System-Design"]
 draft: false
@@ -16,8 +16,11 @@ HTTP is:
 
 **Stateless but Extendable**
 
-> Although HTTP is stateless, meaning the server doesn't remember previous requests, we use tools like **Cookies, Sessions, Tokens (JWTs)** to maintain context across multiple interactions.
+> Although HTTP is stateless, meaning each request must carry everything the server needs to understand it, we use tools like **Cookies, Sessions, Tokens (JWTs)** to maintain context across multiple interactions. The state lives in the client (cookie or token sent with every request) or in a server-side store that the cookie points to.
 
+
+![HTTP logo](https://upload.wikimedia.org/wikipedia/commons/5/5b/HTTP_logo.svg)
+*HTTP is the protocol most web APIs are built on. Image: IETF HTTP Working Group (HTTPbis), Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HTTP_logo.svg).*
 
 ---
 
@@ -33,8 +36,8 @@ HTTP is:
     
 3. The server responds:
     
-    ```bash
-    200 OK
+    ```http
+    HTTP/1.1 200 OK
     Content-Type: application/json
     
     {
@@ -43,22 +46,59 @@ HTTP is:
     }
     ```
     
-4. Connection is either closed or reused, depending on HTTP version.
+4. The connection is closed or reused. HTTP/1.0 closed it after every response; HTTP/1.1 keeps it open by default (keep-alive); HTTP/2 and HTTP/3 multiplex many requests over one connection.
 
 ---
 
 ## Common HTTP Methods
 
-| Method | Use |
-| --- | --- |
-| **GET** | Fetch data (e.g., get user profile) |
-| **POST** | Create a resource (e.g., add new user) |
-| **PUT** | Replace a resource (e.g., update user info) |
-| **PATCH** | Modify part of a resource |
-| **DELETE** | Remove a resource |
-| **OPTIONS** | Discover supported methods for a resource |
-| **TRACE** | Diagnostic method for debugging |
-| **CONNECT** | Establish a tunnel (e.g., HTTPS) |
+Two properties from [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) matter a lot for API design -
+
+- **Safe** - the request doesn't change server state (read-only semantics). Caches and crawlers rely on this.
+- **Idempotent** - sending the same request once or many times leaves the server in the same state. This is what makes automatic retries safe.
+
+| Method | Use | Safe | Idempotent |
+| --- | --- | --- | --- |
+| **GET** | Fetch data (e.g., get user profile) | Yes | Yes |
+| **HEAD** | Same as GET but headers only, no body (e.g., check if a resource exists or its size) | Yes | Yes |
+| **POST** | Process a request; commonly creates a resource (e.g., add new user) | No | No |
+| **PUT** | Replace a resource with the given representation, or create it at a known URL | No | Yes |
+| **PATCH** | Modify part of a resource | No | Not guaranteed (`{"views": "+1"}` is not idempotent, setting a field is) |
+| **DELETE** | Remove a resource | No | Yes (a second DELETE may return 404, but the state is the same) |
+| **OPTIONS** | Discover supported methods for a resource (also used by browsers for CORS preflight) | Yes | Yes |
+| **TRACE** | Diagnostic loop-back of the request, usually disabled on servers | Yes | Yes |
+| **CONNECT** | Ask a proxy to open a tunnel to a server (how HTTPS passes through an HTTP proxy) | No | No |
+
+*Note - "safe" is a promise about semantics, the server must not do things like delete data on a GET. Idempotent means the server state is the same, not that the response is identical. Retrying POST safely needs extra help, see [Idempotency and Retries](/articles/api-idempotency-and-retries).*
+
+---
+
+## Status Codes
+
+The first digit tells the class of the response -
+
+| Code | Meaning | Typical API use |
+| --- | --- | --- |
+| **1xx** Informational | Interim response | `101 Switching Protocols` (WebSocket upgrade) |
+| **200 OK** | Success with a body | GET, PUT, PATCH |
+| **201 Created** | New resource created | POST, with a `Location` header pointing to it |
+| **202 Accepted** | Accepted, processing not finished | Async/long-running work |
+| **204 No Content** | Success, no body | DELETE, PUT |
+| **301 / 308** | Permanent redirect | 308 keeps the method and body, 301 may turn POST into GET |
+| **302 / 303 / 307** | Temporary redirect | 307 keeps the method, 303 tells the client to GET another URL |
+| **304 Not Modified** | Cached copy is still valid | Conditional GET (`ETag`) |
+| **400 Bad Request** | Malformed or invalid request | Validation errors |
+| **401 Unauthorized** | Not authenticated (missing/invalid credentials), despite the name | Missing or expired token |
+| **403 Forbidden** | Authenticated but not allowed | Wrong role |
+| **404 Not Found** | Resource doesn't exist | Also used to hide that a resource exists |
+| **405 Method Not Allowed** | Method not supported on this URL | |
+| **409 Conflict** | Conflicts with current state | Duplicate, version conflict |
+| **422 Unprocessable Content** | Well-formed but semantically invalid | Business-rule validation |
+| **429 Too Many Requests** | Rate limited | Send `Retry-After` |
+| **500 Internal Server Error** | Unexpected server failure | |
+| **502 / 503 / 504** | Bad gateway / unavailable / gateway timeout | Upstream down, overloaded, or too slow |
+
+How to use these well in REST responses is covered in [REST - Representational State Transfer](/articles/api-rest-architecture) and [API Error Handling](/articles/api-error-handling).
 
 ---
 
@@ -68,21 +108,26 @@ HTTP headers are name-value pairs that carry metadata with requests and response
 
 *Examples:*
 
-- `Content-Type: application/json` - tells the server what kind of data you’re sending
+- `Content-Type: application/json` - the format of the body being sent (request or response)
+- `Accept: application/json` - the formats the client is willing to receive
 - `Authorization: Bearer <token>` - used for authentication
 - `Cookie: session_id=xyz` - Maintains session info
-- `User-Agent: Chrome/120.0` - info about the client
+- `User-Agent: Mozilla/5.0 ... Chrome/120.0` - info about the client
+- `Cache-Control: max-age=60` - how long a response may be cached
+- `Location: /users/42` - where a newly created resource (201) or a redirect target lives
 
 ---
 
 ## HTTP Versions in Brief
 
+HTTP's semantics (methods, status codes, headers) stay the same across versions, what changes is how messages are carried on the wire.
+
 | **Version** | **Key Characteristics** |
 | --- | --- |
 | **HTTP/0.9** | <ul><li>Single-line protocol with only GET method and HTML-only responses. Responses are strictly raw HTML without headers or status codes.</li></ul> |
 | **HTTP/1.0** | <ul><li>Added HEAD/POST methods, headers</li>  <li>Multiple content types using MIME types</li> <li>Opened a new TCP connection for every single request-response pair.</li></ul> |
-| **HTTP/1.1** | <ul><li>Introduced persistent connections (keep alive)</li>  <li>Request pipelining *(sending multiple-inflight requests before the arrival of the responses of earlier request*)</li>  <li>Mandatory Host header *(helped in virtual hosting on a single IP)*</li><li>Introduced chunked transfer encoding for data streaming.</li></ul> |
-| **HTTP/2.0** | <ul><li>Prioritized resposes *(If 2 images requested, sends small image before bigger image*). </li> <li>Introduced multiplexing *(splitting data into frames to interleave multiple requests/responses concurrently over a single connection)*</li> <li>Server push *(send resources to the client without it requesting)*. Server push is laregely deprecated.</li><li>Replaced text with a binary protocol and introduced HPACK header compression</li></ul> |
-| **HTTP/3.0** | <ul><li>Switched from TCP to the QUIC transport protocol running over UDP with built-in TLS 1.3 </li> <li>Solved Transport-Layer HoL blocking; a dropped packet on one stream no longer stalls the rest of the connection.</li> </ul> |
+| **HTTP/1.1** | <ul><li>Persistent connections (keep-alive) by default</li>  <li>Request pipelining *(sending multiple in-flight requests before the responses to earlier ones arrive)*, but responses must come back in order and it was rarely enabled in practice. Browsers instead open several parallel connections per host.</li>  <li>Mandatory Host header *(helped in virtual hosting on a single IP)*</li><li>Chunked transfer encoding for streaming bodies of unknown length.</li></ul> |
+| **HTTP/2** | <ul><li>Multiplexing *(splitting data into binary frames so many requests/responses interleave concurrently over a single connection)*</li> <li>Binary framing instead of text, and HPACK header compression</li> <li>Stream priorities as hints from the client</li> <li>Server push *(send resources without the client asking)*. It was rarely useful and has been removed from major browsers.</li><li>Still runs on TCP, so one lost packet stalls all streams (TCP head-of-line blocking).</li></ul> |
+| **HTTP/3** | <ul><li>Runs over QUIC, a transport built on UDP with TLS 1.3 built in, and QPACK header compression</li> <li>Streams are independent, so a lost packet only stalls the stream it belongs to.</li> <li>Faster connection setup (1 round trip, or 0 with resumption) and connections survive network changes (Wi-Fi to mobile).</li> </ul> |
 
-*Note - Most HTTP connection should use HTTPS over HTTP/2 and if that doesn't work should use HTTP 1.1*
+*Note - Always use HTTPS. The version is negotiated for you: browsers and clients pick HTTP/2 via TLS (ALPN), and learn about HTTP/3 from the server's `Alt-Svc` header, falling back to HTTP/2 or 1.1 when needed. As an API designer you rarely choose a version per endpoint, just make sure your server, gateway or CDN supports the newer ones.*

@@ -55,7 +55,7 @@ const app = express();
 
 app.use(
     session({
-        secret: "supersecretkey", // Used to sign the session ID cookie (keep this secret!)
+        secret: process.env.SESSION_SECRET, // Used to sign the session ID cookie (keep this secret, load it from an environment variable)
 
         resave: false,
         saveUninitialized: false,  // Avoids creating empty sessions for unauthenticated users
@@ -97,6 +97,8 @@ app.get("/login", (req, res) => {
 
 Now the session persists across future requests.
 
+*Note - In a real login route, verify the credentials first and call `req.session.regenerate()` before storing the user, so a session ID that existed before login cannot be reused by an attacker (session fixation). Also use POST for login and logout, not GET, so they cannot be triggered by a link or image tag.*
+
 ### Accessing Session Data
 
 ```javascript
@@ -117,6 +119,7 @@ app.get("/profile", (req, res) => {
 app.get("/logout", (req, res) => {
     // Destroy the session data on the server
     req.session.destroy(() => {
+        res.clearCookie("connect.sid"); // Remove the session cookie from the browser
         res.send("Logged out");
     });
 });
@@ -162,7 +165,7 @@ npm install connect-redis redis
 import express from "express";
 import session from "express-session";
 
-import RedisStore from "connect-redis";  // Redis session store adapter
+import { RedisStore } from "connect-redis";  // Redis session store adapter (named export in connect-redis v8+)
 import { createClient } from "redis"; // Redis client
 
 const app = express();
@@ -178,7 +181,7 @@ app.use(
             client: redisClient, // Store sessions in Redis
         }),
 
-        secret: "supersecretkey", // Secret key for signing cookies
+        secret: process.env.SESSION_SECRET, // Secret key for signing cookies
 
         resave: false,
         saveUninitialized: false,
@@ -212,6 +215,8 @@ cookie: {
 | `httpOnly` | Prevents JavaScript access to cookies |
 | `secure`   | Sends cookies only over HTTPS         |
 | `sameSite` | Helps prevent CSRF attacks            |
+
+If the app runs behind a reverse proxy (Nginx, a load balancer, most hosting platforms), also add `app.set("trust proxy", 1)`. Without it Express thinks the connection is plain HTTP and will refuse to set a `secure` cookie.
 
 
 ---

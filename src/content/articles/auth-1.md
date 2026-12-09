@@ -1,7 +1,7 @@
 ---
 title: Introduction to AuthN and AuthZ
-meta_title: js
-description: js
+meta_title: Introduction to AuthN and AuthZ | CS Primer
+description: Learn the difference between authentication (who you are) and authorization (what you can do), and why every secure application needs both.
 series: auth
 categories: ["Development"]
 draft: false
@@ -9,6 +9,9 @@ year: 2025
 ---
 
 In modern application development, two concepts often appear side by side: **Authentication (AuthN)** and **Authorization (AuthZ)**. While they are closely related, they serve different purposes in securing systems and applications.
+
+![Padlock icon](https://upload.wikimedia.org/wikipedia/commons/5/59/Padlock.svg)
+*A padlock, the classic symbol of access control. Image: AJ Ashton, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Padlock.svg).*
 
 ## 🔑 Authentication (AuthN)
 

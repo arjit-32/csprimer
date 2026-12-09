@@ -18,7 +18,7 @@ In MySQL, different storage engines provide different features and performance c
 
 Historically, MySQL supported multiple storage engines for different workloads.
 
-Today, most modern applications primarily use:
+Today, almost every modern application uses InnoDB.
 
 ---
 
@@ -37,12 +37,15 @@ It is designed for reliability, concurrency, transactions and production workloa
 
 ## MyISAM (Legacy Storage Engine)
 
-It was historically popular because was simpler, lightweight and fast for certain read-heavy workloads. However, it lacks many modern database features.
+It was historically popular because it was simpler, lightweight and fast for certain read-heavy workloads. However, it lacks many modern database features.
 
 ### Limitation of MyISAM
 - Table-level locking - MyISAM locks entire tables during writes. This reduces concurrency significantly under heavy workloads.
 - No foreign key support - Referential integrity must be handled manually by the application.
-- No Transactions - MyISAM does not support transactions, rollbacks or ACID gurantees.
+- No Transactions - MyISAM does not support transactions, rollbacks or ACID guarantees.
+- Not crash-safe - after a crash, tables may need repair and can lose data.
+
+MyISAM was the default engine before MySQL 5.5. MySQL also ships special-purpose engines like `MEMORY` (data in RAM only, lost on restart) and `ARCHIVE`, but you will rarely need them.
 
 ---
 

@@ -8,7 +8,7 @@ draft: false
 year: 2025
 ---
 
-Node.js ships with a powerful collection of core modules built directly into the runtime. Because they are compiled natively, you never need to install them via npm, you simply import them using the node: prefix.
+Node.js ships with a powerful collection of core modules built directly into the runtime. Because they are compiled natively, you never need to install them via npm, you simply import them (the `node:` prefix is recommended, as it makes clear the module is built in).
 
 This guide covers the most critical core modules every Node.js developer must know.
 
@@ -105,6 +105,8 @@ writableStream.on("error", (err) => {
 });
 ```
 
+*Note: `.pipe()` does not forward errors or clean up the other stream if one side fails, which is why every stream needs its own error handler above. The `pipeline()` helper (covered in Streams & Buffers) handles this for you.*
+
 ---
 
 
@@ -117,7 +119,7 @@ const EventEmitter = require("node:events");
 
 // Create a custom emitter class
 class ChatRoom extends EventEmitter {}
-const room = cationic = new ChatRoom();
+const room = new ChatRoom();
 
 // 1. Listen for an event
 room.on("join", (username) => {

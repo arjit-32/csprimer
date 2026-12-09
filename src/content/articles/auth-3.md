@@ -1,7 +1,7 @@
 ---
 title: Identity Lifecycle in a System
-meta_title: js
-description: js
+meta_title: Identity Lifecycle in a System | CS Primer
+description: Follow the typical identity flow from registration to login to authorized requests, and compare session-based and token-based ways of remembering users.
 series: auth
 categories: ["Development"]
 draft: false

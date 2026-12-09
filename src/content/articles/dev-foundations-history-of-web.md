@@ -10,6 +10,9 @@ year: 2025
 
 The internet and the World Wide Web have transformed how we communicate, work, and access information.
 
+![Screenshot of WorldWideWeb, the first web browser](https://upload.wikimedia.org/wikipedia/commons/8/8c/WorldWideWeb.png)
+*WorldWideWeb, the first web browser. Image: FedericoMP, Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WorldWideWeb.png).*
+
 ## The Birth of the Internet
 
 - *1960s* : U.S. Department of Defense funded *ARPANET*, which devised a revolutionary method of breaking a message into packets and send independently across network called **packet switching** (unlike circuit switching which used to take the whole line - early telephone calls)

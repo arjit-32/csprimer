@@ -58,13 +58,13 @@ __Types of Cookies -__
 ```jsx
 HTTP/1.1 200 OK
 Content-Type: text/html
-Set-Cookie: userId=42; Expires=Wed, 01 Jun 2026 12:00:00 GMT; Path=/; Secure; HttpOnly; SameSite=Strict
+Set-Cookie: userId=42; Expires=Tue, 01 Jun 2027 12:00:00 GMT; Path=/; Secure; HttpOnly; SameSite=Strict
 ```
 
 Manipulating Cookie in Client-side using Javascript.
 
 ```jsx
-document.cookie = "userId=42; expires=Wed, 01 Jun 2026 12:00:00 GMT; path=/";
+document.cookie = "userId=42; expires=Tue, 01 Jun 2027 12:00:00 GMT; path=/";
 ```
 
 _Note - Cookies are sent with every HTTP request, which can impact performance if overused._

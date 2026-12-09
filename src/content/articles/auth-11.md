@@ -1,7 +1,7 @@
 ---
-title: Principles of Least Privelage
-meta_title: js
-description: js
+title: Principle of Least Privilege
+meta_title: Principle of Least Privilege | CS Primer
+description: Learn why every user, service, and token should get only the minimum permissions it needs, and how to apply least privilege in Express, databases, and JWT claims.
 series: auth
 categories: ["Development"]
 draft: false
@@ -14,7 +14,7 @@ That is exactly what the Principle of Least Privilege (PoLP) tries to solve.
 
 ---
 
-## What is Principle of Least Privelage ?
+## What is the Principle of Least Privilege?
 
 The Principle of Least Privilege (PoLP) is one of the most important security principles in software systems.
 
@@ -32,7 +32,7 @@ If something gets compromised, limited permissions reduce the amount of damage a
 
 Imagine a blog application.
 
-A regular user only needs permission to read posts, create comments and edit their own profile. They should not be able to delete databases, manage all users, modify server settings If every user had admin-level access, a single compromised account could destroy the entire system. Least privilege reduces the blast radius of mistakes, bugs, and attacks.
+A regular user only needs permission to read posts, create comments and edit their own profile. They should not be able to delete databases, manage all users, modify server settings. If every user had admin-level access, a single compromised account could destroy the entire system. Least privilege reduces the blast radius of mistakes, bugs, and attacks.
 
 ---
 
@@ -52,7 +52,7 @@ Least privilege exists at many levels in a system.
 
 ---
 
-## Least Privilege in Authentication Systems
+## Least Privilege in Authorization
 
 Authentication answers:
 
@@ -74,11 +74,11 @@ Editor → edit articles
 User → read content
 ```
 
-Not every authenticated user should automatically receive full access.
+Not every authenticated user should automatically receive full access. Start from **deny by default**: a route or resource is closed unless a rule explicitly allows it.
 
---- 
+---
 
-## Express Authentication Example
+## Express Authorization Example
 
 Suppose only admins should delete users.
 
@@ -117,7 +117,7 @@ This is least privilege in practice.
 
 After learning JWTs, many beginners make this mistake:
 
-```javascript
+```json
 {
   "userId": "123",
   "admin": true
@@ -128,7 +128,7 @@ Now every service trusts this token as full admin access. Instead, modern system
 
 Example:
 
-```javascript
+```json
 {
   "sub": "123",
   "role": "editor",
@@ -140,7 +140,7 @@ Example:
 
 This token only allows article-writing access. Not full system control.
 
----
+One caveat: permissions inside a JWT are frozen until it expires. If an editor is demoted, their old token still says `editor` until it runs out. Keep access tokens short-lived, and for sensitive actions re-check the user's current role in the database instead of trusting the token alone.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
-title: OAuth 2.0 & OpenID Connect 
-meta_title: js
-description: js
+title: OAuth 2.0 & OpenID Connect
+meta_title: OAuth 2.0 & OpenID Connect | CS Primer
+description: Understand what OAuth 2.0 does (delegated authorization), what it does not do (authentication), and how OpenID Connect adds an ID token for "Login with Google" style sign-in.
 series: auth
 categories: ["Development"]
 draft: false
@@ -14,6 +14,9 @@ OAuth is everywhere - “Login with Google”, “Login with GitHub”, mobile a
 But many developers misunderstand what OAuth actually does.
 
 This article explains **exactly what OAuth does**, **what it does *not*** do, and **how OpenID Connect adds authentication**.
+
+![OAuth logo](https://upload.wikimedia.org/wikipedia/commons/d/d2/Oauth_logo.svg)
+*The OAuth logo. Image: Chris Messina, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oauth_logo.svg).*
 
 ---
 
@@ -38,6 +41,8 @@ OAuth allows:
 - secure third-party integrations
 
 _Note - OAuth is authorization, not authentication._
+
+*OAuth 2.0 defines several "grant types" (flows). Today the Authorization Code flow (with PKCE) is the recommended one for browser, mobile and server apps; the older Implicit flow, which returned tokens directly in the redirect URL, is deprecated and removed in the upcoming OAuth 2.1, as is the Resource Owner Password flow. Other grants still in use are Client Credentials (machine-to-machine) and Device Code (TVs, CLIs).*
 
 ---
 
@@ -160,6 +165,10 @@ https://accounts.google.com/o/oauth2/v2/auth
 &redirect_uri=...
 &response_type=code
 &scope=openid email profile
+&state=RANDOM_VALUE
+&nonce=RANDOM_VALUE
+&code_challenge=...
+&code_challenge_method=S256
 ```
 
 Important:
@@ -167,6 +176,9 @@ Important:
 - `response_type=code` → Authorization Code Flow
 - Scope **must include `openid`** (that triggers OIDC)
 - Add `email profile` to get user info
+- `state` → random value you store (e.g. in the user's session) and check on the callback; it stops attackers from feeding your callback a code of their own (login CSRF)
+- `nonce` → random value echoed inside the ID token, binds the token to this login attempt
+- `code_challenge` (PKCE) → see the next article
 
 ---
 
@@ -193,13 +205,9 @@ Your backend sends the `code` to Google:
 
 ```
 POST https://oauth2.googleapis.com/token
-{
-  code: "...",
-  client_id: "...",
-  client_secret: "...",
-  redirect_uri: "...",
-  grant_type: "authorization_code"
-}
+Content-Type: application/x-www-form-urlencoded
+
+code=...&client_id=...&client_secret=...&redirect_uri=...&grant_type=authorization_code&code_verifier=...
 ```
 
 Google returns:
@@ -226,11 +234,12 @@ Important:
 Your backend must:
 
 1. Decode ID token (it's a JWT)
-2. Verify signature using Google public keys
+2. Verify signature using Google public keys (published as a JWKS)
 3. Check:
     - issuer (iss)
-    - audience (aud)
+    - audience (aud), which must be **your** client ID
     - expiry (exp)
+    - nonce, which must match the one you sent
 
 If valid → user is authenticated.
 
@@ -248,7 +257,7 @@ So your backend still needs to:
 
 This is critical:
 
-> OAuth authenticates the user.
+> OIDC (on top of OAuth) authenticates the user.
 > 
 > 
 > Your app controls authorization and sessions.
@@ -261,14 +270,30 @@ This is critical:
 **Redirect Route**
 
 ```jsx
-app.get("/auth/google", (req, res) => {
-  const redirectUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
-    `client_id=${GOOGLE_CLIENT_ID}` +
-    `&redirect_uri=${REDIRECT_URI}` +
-    `&response_type=code` +
-    `&scope=openid%20email%20profile`;
+import crypto from "node:crypto";
 
-  res.redirect(redirectUrl);
+app.get("/auth/google", (req, res) => {
+  // remember these in the session so the callback can check them
+  req.session.oauthState = crypto.randomBytes(16).toString("hex");
+  req.session.oauthNonce = crypto.randomBytes(16).toString("hex");
+  req.session.codeVerifier = crypto.randomBytes(32).toString("base64url");
+  const codeChallenge = crypto
+    .createHash("sha256")
+    .update(req.session.codeVerifier)
+    .digest("base64url");
+
+  const params = new URLSearchParams({
+    client_id: GOOGLE_CLIENT_ID,
+    redirect_uri: REDIRECT_URI,
+    response_type: "code",
+    scope: "openid email profile",
+    state: req.session.oauthState,
+    nonce: req.session.oauthNonce,
+    code_challenge: codeChallenge,
+    code_challenge_method: "S256"
+  });
+
+  res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`);
 });
 
 ```
@@ -278,39 +303,57 @@ app.get("/auth/google", (req, res) => {
 **Callback Route**
 
 ```jsx
-import axios from "axios";
-import jwt from "jsonwebtoken";
+import { OAuth2Client } from "google-auth-library";
+
+const client = new OAuth2Client(GOOGLE_CLIENT_ID);
 
 app.get("/auth/google/callback", async (req, res) => {
-  const { code } = req.query;
+  const { code, state } = req.query;
 
-  const body = {
-    code,
-    client_id: GOOGLE_CLIENT_ID,
-    client_secret: GOOGLE_CLIENT_SECRET,
-    redirect_uri: REDIRECT_URI,
-    grant_type: "authorization_code"
-  };
+  // 1. check state to make sure this callback belongs to a login we started
+  if (!state || state !== req.session.oauthState) {
+    return res.status(400).send("Invalid state");
+  }
 
-  const tokenRes = await axios.post("https://oauth2.googleapis.com/token", body);
+  // 2. exchange the code for tokens (form-encoded body, as the spec requires)
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    body: new URLSearchParams({
+      code,
+      client_id: GOOGLE_CLIENT_ID,
+      client_secret: GOOGLE_CLIENT_SECRET,
+      redirect_uri: REDIRECT_URI,
+      grant_type: "authorization_code",
+      code_verifier: req.session.codeVerifier
+    })
+  });
+  const tokens = await tokenRes.json();
 
-  const idToken = tokenRes.data.id_token;
-  const userInfo = jwt.decode(idToken); // decode first
+  // 3. VERIFY the ID token: signature, iss, aud, exp
+  const ticket = await client.verifyIdToken({
+    idToken: tokens.id_token,
+    audience: GOOGLE_CLIENT_ID
+  });
+  const userInfo = ticket.getPayload();
+  if (userInfo.nonce !== req.session.oauthNonce) {
+    return res.status(400).send("Invalid nonce");
+  }
 
-  // normally you verify signature here (recommended)
-
-  // use userInfo.sub as unique Google user ID
+  // use userInfo.sub as the unique Google user ID (not the email)
   const user = await findOrCreateUser(userInfo);
 
-  // create your own session/JWT
-  const appToken = jwt.sign({ userId: user.id }, APP_SECRET, { expiresIn: "1h" });
-
-  res.json({ token: appToken });
+  // 4. start YOUR OWN session (regenerate the session ID to prevent fixation)
+  req.session.regenerate(() => {
+    req.session.userId = user.id;
+    res.redirect("/");
+  });
 });
 
 ```
 
-This completes the authentication.
+Never use `jwt.decode()` on an ID token and trust the result: decoding does not check the signature, issuer, audience or expiry. (The sketch uses Google's official library, which fetches Google's public keys and does these checks for you.)
+
+This completes the login. The next article walks through each step of the flow in more detail.
 
 ---
 

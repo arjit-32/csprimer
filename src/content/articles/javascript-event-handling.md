@@ -50,12 +50,12 @@ document.querySelector(".clear-task").addEventListener("click", function(e) {
 ## Keyboard Events
 
 ```jsx
-document.getElementById("task").addEventListener("keydown", function(e) {
+document.getElementById("task").addEventListener("keyup", function(e) {
     console.log(e.target.value);
 });
 ```
 
-`e.target.value` gives the current value of the input field during typing.
+`e.target.value` gives the current value of the input field. Note that on `keydown` the value does not yet include the character being typed, so use `keyup` (or the `input` event) to read the updated value.
 
 ---
 
@@ -104,6 +104,8 @@ document.querySelector("ul").addEventListener("click", (e)=>{
     }
 });
 ```
+
+_Note - If the `<li>` contains child elements (e.g. `<span>`), `e.target` can be that child and the `tagName` check fails. Use `e.target.closest("li")` in that case._
 
 - `e.target` → actual element that triggered the event.
 - `e.currentTarget` → element the listener is attached to.

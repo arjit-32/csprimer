@@ -19,7 +19,7 @@ Middleware functions are pieces of code that run during the request–response c
 
 - Execution order matters: The sequence in which middleware is defined determines how requests flow through them.
 - Control flow: A middleware must either:
-    - Send a response (res.end, res.send, etc.), or
+    - Send a response (res.end in plain Node, or res.send / res.json in Express), or
     - Call next() to pass control to the next middleware.
   If neither happens, the request will hang indefinitely
 
@@ -81,9 +81,9 @@ Middleware can serve many purposes. Some of the most common include:
 - Logging: Track requests for debugging or analytics.
 - Authentication/Authorization: Verify user identity and permissions.
 - Body Parsing: Convert incoming request bodies (e.g., JSON, form data) into usable objects.
-- Error Handling: Catch and process errors. Error-handling middleware typically has four arguments: **(err, req, res, next)**.
+- Error Handling: Catch and process errors. In Express, error-handling middleware has four arguments: **(err, req, res, next)**.
 
-Middleware can also be asynchronous. When using async functions, errors should be handled properly with try/catch or by passing them to next(err).
+Middleware can also be asynchronous. When using async functions, errors should be handled properly with try/catch or by passing them to next(err) (an Express convention; the hand-rolled chain above has no equivalent, so an uncaught throw would crash the process; Express 5 also forwards errors from async handlers automatically).
 
 ---
 

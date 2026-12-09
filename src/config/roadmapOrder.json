@@ -185,76 +185,23 @@
   },
   "Development": {
     "layout": "branching",
-    "paths": [
-      {
-        "id": "dev-foundations",
-        "title": "Foundations",
-        "courses": [
-          "html-css",
-          "javascript"
-        ]
-      },
-      {
-        "id": "dev-backend",
-        "title": "Backend",
-        "courses": [
-          "nodejs",
-          "express",
-          "auth",
-          "production-grade"
-        ]
-      },
-      {
-        "id": "dev-databases",
-        "title": "Databases",
-        "courses": [
-          "sql",
-          "mongo"
-        ]
-      },
-      {
-        "id": "dev-frontend",
-        "title": "Frontend",
-        "courses": [
-          "react"
-        ]
-      },
-      {
-        "id": "dev-tools",
-        "title": "Extras",
-        "courses": [
-          "git",
-          "ui",
-          "typescript"
-        ]
-      }
-    ],
-    "edges": [
-      {
-        "from": "html-css",
-        "to": "javascript"
-      },
-      {
-        "from": "javascript",
-        "to": "nodejs"
-      },
-      {
-        "from": "nodejs",
-        "to": "express"
-      },
-      {
-        "from": "express",
-        "to": "auth"
-      },
-      {
-        "from": "express",
-        "to": "sql"
-      },
-      {
-        "from": "sql",
-        "to": "mongo"
-      }
-    ]
+     "paths": [
+    { "id": "dev-foundations", "title": "Foundations", "courses": ["html-css", "javascript"] },
+    { "id": "dev-backend", "title": "Backend", "courses": ["nodejs", "express"] },
+    { "id": "dev-databases", "title": "Databases", "courses": ["sql", "mongo"] },
+    { "id": "dev-secure-production", "title": "Security & Production", "courses": ["auth", "production-grade"] },
+    { "id": "dev-frontend", "title": "Frontend", "courses": ["react"] },
+    { "id": "dev-tools", "title": "Extras", "courses": ["git", "ui", "typescript"] }
+  ],
+  "edges": [
+    { "from": "html-css", "to": "javascript" },
+    { "from": "javascript", "to": "nodejs" },
+    { "from": "nodejs", "to": "express" },
+    { "from": "express", "to": "sql" },
+    { "from": "sql", "to": "mongo" },
+    { "from": "mongo", "to": "auth" },
+    { "from": "auth", "to": "production-grade" }
+  ]
   },
   "System-Design": {
     "layout": "branching",

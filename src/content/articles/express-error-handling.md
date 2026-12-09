@@ -1,5 +1,5 @@
 ---
-title: Error Handling in Express.jS
+title: Error Handling in Express.js
 meta_title: Express.js Error Handling Guide | CS Primer
 description: Learn Express.js error handling patterns, custom error middleware, exception management, and API reliability practices.
 series: express
@@ -52,7 +52,7 @@ app.get("/sync-error", (req, res) => {
 
 ### Handling Errors in Async Routes
 
-Asynchronous code behaves differently because errors inside promises are not automatically caught by Express 4.
+Asynchronous code needs extra care in Express 4: a rejected promise or an error thrown inside an `async` handler is not caught by Express 4, so it must be passed to `next(err)` manually. **Express 5 (the current version) does this for you**: if an async handler or middleware throws or returns a rejected promise, the error is forwarded to the error handler automatically. The patterns below are still the way to handle errors you want to customise, and the wrappers are only needed on Express 4.
 
 **Using try/catch**
 
@@ -75,9 +75,9 @@ app.get("/api/users/:id", async (req, res, next) => {
 
 ---
 
-## Simplifying Async Error Handling
+## Simplifying Async Error Handling (Express 4)
 
-Writing try/catch in every route can become repetitive. Two common approaches simplify this process
+On Express 4, writing try/catch in every route can become repetitive. Two common approaches simplify this process. On Express 5 you do not need either of them.
 
 ### Option A - express-async-errors (simplest)
 
@@ -95,7 +95,7 @@ router.get('/', async(req, res)=>{
 });
 ```
 
-**Note: Express 5 introduces built-in async error handling, reducing the need for external wrappers**
+**Note: Express 5 handles rejected promises natively, so express-async-errors is not needed there.**
 
 
 
@@ -105,20 +105,18 @@ Another common approach is creating a reusable wrapper for async routes
 
 ```javascript
 // asyncHandler.js
-function asyncHandler(fn) {
+export default function asyncHandler(fn) {
   return function (req, res, next) {
     Promise.resolve(fn(req, res, next)).catch(next);
   };
 }
-
-export default asyncHandler;
 ```
 
 Usage:
 
 ```javascript
 // routes/users.js
-const asyncHandler = require("./asyncHandler");
+import asyncHandler from "./asyncHandler.js";
 
 router.get(
     "/",
@@ -164,7 +162,9 @@ app.use((err, req, res, next) => {
 });
 ```
 
-Production applications often use logging libraries instead of console.error and avoid exposing sensitive stack traces to clients
+Production applications often use logging libraries instead of console.error and avoid exposing sensitive stack traces to clients. For unexpected errors (status 500), also avoid sending `err.message` to the client, because it can leak database or internal details; send a generic message and log the real one.
+
+If a response has already started streaming (`res.headersSent` is true), the handler should call `next(err)` instead of trying to send another response, so Express closes the connection.
 
 ---
 
@@ -172,7 +172,7 @@ Production applications often use logging libraries instead of console.error and
 
 - Express handles errors using middleware with four parameters: (err, req, res, next).
 - Use next(error) to forward errors to the global handler.
-- Async routes require special handling in Express 4.
+- Async routes need manual forwarding (or a wrapper) in Express 4; Express 5 forwards rejected promises automatically.
 - express-async-errors or wrapper functions help avoid repetitive try/catch blocks.
 - Always place the global error handler at the end of the middleware stack.
 - Centralized error handling improves maintainability and API consistency.

@@ -1,7 +1,7 @@
 ---
-title: Advanced Routing in Express.JS
+title: Advanced Routing in Express.js
 meta_title: Advanced Express.js Routing | CS Primer
-description: Explore advanced Express.js routing techniques including route grouping, routers, nested routes, and modular APIs.
+description: Learn how to organize Express.js routes with express.Router, mount routers on paths, and build modular APIs.
 series: express
 categories: ["Development"]
 draft: false

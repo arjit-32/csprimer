@@ -1,7 +1,7 @@
 ---
 title: Functional Programming Concepts
 meta_title: Functional Programming in JavaScript | CS Primer
-description: Explore functional programming concepts in JavaScript including pure functions, immutability, higher-order functions, and composition.
+description: Explore functional programming concepts in JavaScript including currying, higher-order functions, pure functions, immutability, and composition.
 series: javascript
 categories: ["Development"]
 draft: false
@@ -115,11 +115,11 @@ Functional programming avoids modifying existing data. Instead, it creates new d
 ```javascript
 const list = [1, 2, 3];
 
-// Modifies list directly
-list.push(4);  
+// Mutating: modifies list directly
+list.push(4);   // list is now [1, 2, 3, 4]
 
-// list remains unchanged
-const newList = [...list, 4];              
+// Immutable: list stays [1, 2, 3, 4], newList is a new array
+const newList = [...list, 5];
 ```
 
 ---

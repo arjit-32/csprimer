@@ -1,7 +1,7 @@
 ---
 title: Authentication vs Authorization
-meta_title: js
-description: js
+meta_title: Authentication vs Authorization | CS Primer
+description: Build the mental model for who is making a request and what they may do, covering authentication factors, common implementations, and authorization models.
 series: auth
 categories: ["Development"]
 draft: false
@@ -18,7 +18,7 @@ Authentication answers: *“Who are you?”.* It verifies identity.
 
 Examples - Entering username + password or Logging in with Google /  OTP
 
-If you think about Authenticating a person, the common ways are Knowledge based ( like used in phone pins, passwords), Possesion based( like OTP, authenticator apps), Biometric like fingerprints. To know more deeply about different methods available lets look a bit deeper.
+If you think about authenticating a person, the common ways are knowledge based (like phone PINs, passwords), possession based (like OTP, authenticator apps) and biometric (like fingerprints). Let's look at these a bit deeper.
 
 ### Factors of Authentication
 
@@ -28,18 +28,19 @@ At a conceptual level, authentication methods fall into three categories:
 - **Possession-based** → Something you have (OTP, authenticator apps, smart cards)
 - **Biometric-based** → Something you are (fingerprints, facial recognition)
 
+Combining factors from *different* categories is called **multi-factor authentication (MFA)**, for example a password plus an authenticator-app code. Two passwords are not MFA, because both are "something you know". Passkeys (WebAuthn) are the modern phishing-resistant option: a device-held private key unlocked by a biometric or PIN.
 
 ### Common Technical Implementations
 
-Here’s how those factors translate into real-world developer tools:
+Here’s how those factors translate into real-world developer tools. Note that sessions and JWTs are not factors themselves: they are how a system *remembers* a user after one of the factors has been checked.
 
  
 | Method | How It Works | Pros | Cons | Use Cases | Type |
 |-----------------|--------------|------|------|----------------| --------------- |
-| Session + Cookies | Server stores session ID; client gets cookie. | Simple, mature, widely supported. | Server must manage state; scaling harder. | Traditional web apps | Knowledge |
-| JWT (JSON Web Tokens) | Server issues signed token; client stores it. | Stateless, easy to scale, API-friendly. | Token revocation is tricky; storage must be secure. | SPAs, mobile apps, microservices | Knowledge |
-| OAuth2 / OpenID Connect | Delegates authentication to providers (Google, GitHub). | No password handling; trusted providers. | More complex setup; dependency on third-party. | Social login, enterprise SSO | Posession |
-| API Keys | Client sends a static key with requests. | Simple for service-to-service auth. | Not secure for user auth; rotation is hard. | Internal APIs | Posession |
+| Session + Cookies | Server stores session ID; client gets cookie. | Simple, mature, widely supported. | Server must manage state; scaling harder. | Traditional web apps | Login persistence (not a factor) |
+| JWT (JSON Web Tokens) | Server issues signed token; client stores it. | Stateless, easy to scale, API-friendly. | Token revocation is tricky; storage must be secure. | SPAs, mobile apps, microservices | Login persistence (not a factor) |
+| OAuth2 / OpenID Connect | Delegates authentication to providers (Google, GitHub). | No password handling; trusted providers. | More complex setup; dependency on third-party. | Social login, enterprise SSO | Delegated (the provider checks the factors) |
+| API Keys | Client sends a static key with requests. | Simple for service-to-service auth. | Not secure for user auth; rotation is hard. | Internal APIs | Possession |
 | Device-level biometrics | Fingerprint, FaceID, Windows Hello. | Strong identity assurance. | Requires hardware support; privacy concerns. | Mobile apps, secure enterprise systems | Biometric |
 
 ---

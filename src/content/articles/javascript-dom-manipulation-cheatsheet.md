@@ -10,6 +10,9 @@ year: 2025
 
 The Document Object Model (DOM) is the heart of web interactivity, enabling developers to dynamically manipulate HTML elements and the document structure. It acts as a bridge between HTML and JavaScript.
 
+![Diagram of the Document Object Model](https://upload.wikimedia.org/wikipedia/commons/5/5a/DOM-model.svg)
+*The Document Object Model structure. Image: Birger Eriksson, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DOM-model.svg).*
+
 ## Accessing Document Properties
 
 The document object is the entry point to a webpage’s content, providing access to its elements and metadata.
@@ -187,7 +190,7 @@ const oldHeading = document.getElementById("task-title");
 document.querySelector(".card-action").replaceChild(newHeading, oldHeading);
 ```
 
-### Removing a element
+### Removing an element
 
 `.remove()` is simpler and preferred, while `removeChild()` requires a reference to the parent.
 

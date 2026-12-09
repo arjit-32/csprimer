@@ -105,3 +105,7 @@ WITH RECURSIVE org_chart AS (
 
 SELECT * FROM org_chart;
 ```
+
+A recursive CTE stops when the recursive part returns no new rows. As a safety net, MySQL aborts it after `cte_max_recursion_depth` iterations (default 1000), so bad data with a cycle will not run forever.
+
+CTEs need MySQL 8.0 or later.

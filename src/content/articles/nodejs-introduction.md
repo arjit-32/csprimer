@@ -12,6 +12,9 @@ JavaScript was originally designed to run inside browsers, primarily for client-
 
 *Node.js changed that.*
 
+![Node.js logo](https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg)
+*The Node.js logo. Image: Ryan Dahl, MIT, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Node.js_logo.svg).*
+
 ## What is Node.js ?
 
 Node.js is a powerful, open-source runtime built on Chrome’s V8 JavaScript engine. It allows JavaScript to run outside the browser.
@@ -55,7 +58,7 @@ Originally built by Google for Chrome, V8 is responsible for executing JS code d
 
 Its job is to:
 
-- Just-In-Time (JIT) Compilation: Compiles JavaScript source code straight into native machine code at runtime, bypassing bytecode interpreters for hot code paths.
+- Just-In-Time (JIT) Compilation: Parses JavaScript into bytecode that an interpreter (Ignition) starts executing right away, and compiles frequently-run ("hot") code into optimized native machine code at runtime.
 - Single Main Thread: Allocates the Memory Heap (object storage) and manages the Call Stack (synchronous execution context).
 
 This is one of the reasons Node.js performs so well compared to older JavaScript runtimes.
@@ -82,8 +85,8 @@ Node.js does not create a new thread for every request. Instead, it follows this
 
 1. Request Intake: A request arrives, and synchronous JavaScript executes on the V8 Call Stack. If the task is non-blocking, it is delegated to the OS (for Network I/O) or the libuv thread pool (for File I/O and heavy tasks).
 2. Non-Blocking Continuity: The single main thread immediately returns to handle other incoming requests instead of idling.
-4. Queueing Callbacks: When background work completes, its callback is placed into the appropriate queue (Microtask or Phase Task Queue).
-5. Execution: Once the Call Stack is completely clear, the Event Loop picks up queued callbacks and pushes them onto the stack for execution.
+3. Queueing Callbacks: When background work completes, its callback is placed into the appropriate queue (Microtask or Phase Task Queue).
+4. Execution: Once the Call Stack is completely clear, the Event Loop picks up queued callbacks and pushes them onto the stack for execution.
 
 This single-threaded model allows Node.js to handle **thousands of concurrent connections** efficiently.
 

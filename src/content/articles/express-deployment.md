@@ -18,7 +18,7 @@ Deployment typically involves:
 - Configuring domains and HTTPS
 - Scaling the application
 
-Obviously there are many deployment approaches but in this article covers two common ones: **PM2 → Simple process management** and **Docker → Containerized deployments**
+There are many deployment approaches, but this article covers two common ones: **PM2 → Simple process management** and **Docker → Containerized deployments**
 
 ---
 
@@ -55,7 +55,7 @@ This runs the Express.js application in the background.
 ### Enabling Auto-Start on Reboot
 
 ```bash
-pm2 startup # Generates startup scripts
+pm2 startup # Prints a command; copy and run it to register PM2 with the system startup
 pm2 save # Saves the current PM2 process list
 ```
 
@@ -87,37 +87,45 @@ Containerization is widely used in modern backend infrastructure and cloud deplo
 
 ```dockerfile
 # Base image
-FROM node:20-alpine
+FROM node:24-alpine
 
 # Working directory inside container
 WORKDIR /app
+
+# Makes Express and other libraries run in production mode
+ENV NODE_ENV=production
 
 # Copies files into container
 COPY package*.json ./
 
 # Executes commands during build
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 COPY . .
 
 # Documents application port
 EXPOSE 3000
 
+# Do not run as root
+USER node
+
 # Starts the application
 CMD ["node", "app.js"]
 ```
 
+Also add a `.dockerignore` file containing at least `node_modules` and `.env`. Otherwise `COPY . .` copies your local node_modules and secrets into the image.
+
 ### Building the Docker Image
 
 ```bash
-docker build -t my-api.
+docker build -t my-api .
 ```
 This creates a Docker image named: *my-api*.
 
 ### Running the Container
 
 ```bash
-docker run -d \ 
+docker run -d \
   -p 3000:3000 \
   --env-file .env \
   --name my-api \
@@ -134,7 +142,8 @@ This:
 
 ## Other Key Considerations
 
-- Reverse Proxy & SSL: In production, Express.js applications are usually placed behind a reverse proxy such as [Nginx](https://nginx.org/) for HTTPS, domain routing, load balancing, and traffic management.
+- Reverse Proxy & SSL: In production, Express.js applications are usually placed behind a reverse proxy such as [Nginx](https://nginx.org/) for HTTPS, domain routing, load balancing, and traffic management. Set `app.set("trust proxy", 1)` in Express so `req.ip`, `req.protocol` and secure cookies work correctly behind it.
+- Graceful shutdown: Handle `SIGTERM` by calling `server.close()` so in-flight requests finish before the process exits (Docker, PM2 and orchestrators send this signal on deploys).
 - Hosting Options: Express.js applications can be deployed on managed platforms like Render or Vercel, cloud providers such as AWS, or traditional VPS providers like Hetzner
 - Scaling & Architecture: As traffic grows, applications often scale horizontally by running multiple application instances behind a load balancer or container orchestration platform.
 - CI/CD pipelines: Automate testing, building, and deployment for faster iteration and reliability.

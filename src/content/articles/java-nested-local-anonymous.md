@@ -1,75 +1,75 @@
 ---
-title: Nested, Local and Anonymous Classes
-meta_title: Java Nested & Anonymous Classes | CS Primer
-description: Master Java nested and anonymous classes. Learn their use for advanced programming in CS.
+title: Nested Classes for DSA
+meta_title: Java Nested Classes for DSA | CS Primer
+description: Learn static nested classes, how data structures declare their Node, and why lambdas replace anonymous classes.
 series: java
 categories: ["DSA"]
 featured: false
 draft: false
 ---
 
-## Nested Class
+A class can be declared inside another class. This keeps a helper next to the only code that uses it, and it is how most data structures declare their `Node`.
 
-In Java, defining a class within another class is allowed. Nested classes can be either static or non-static. Primary purpose of nested classes is logically grouping related classes in one place and improving encapsulation.
+| Kind | Declared | Holds outer instance? | Typical DSA use |
+|------|----------|:--------------------:|-----------------|
+| Static nested | `static class` in a class | no | `Node` of a linked list, trie, LRU cache |
+| Inner (member) | `class` in a class | yes | iterators that read the outer's fields |
+| Anonymous | `new Type() { ... }` | yes | one-off comparator or iterator (lambda is usually better) |
+
+## Static Nested Class (use this by default)
 
 ```java
-public class OuterClass {
-
-    String myName = "outerClass";
-
-    private class InnerClass {
-
-        String myName = "innerClass";
-
-        void printName() {
-            System.out.println("I am " + myName);
-        }
+public class MyLinkedList {
+    private static class Node {        // private: only MyLinkedList can see it
+        int val;
+        Node next;
+        Node(int val) { this.val = val; }
     }
 
-    void sayName() {
-        InnerClass ic = new InnerClass();
-        ic.printName();
-        System.out.println("I am " + myName);
+    private Node head;
+    private int size;
+
+    public void addFirst(int val) {
+        Node n = new Node(val);
+        n.next = head;
+        head = n;
+        size++;
     }
+
+    public int peekFirst() { return head.val; }
 }
+
+MyLinkedList list = new MyLinkedList();
+list.addFirst(7);
+System.out.println(list.peekFirst()); // 7
 ```
 
-Note - Top level class cannot be declared static and also can only be marked public or package private
+Why `static`: a node does not need the list object, so it should not carry a hidden reference to it. Why `private`: callers never see or depend on `Node`. Outside code can name a non-private one as `Outer.Node`.
 
----
-## Local Classes
+Library example: `Map.Entry<K, V>` is a nested interface of `Map`.
 
-Class that is defined in a block ( statements between balanced curly braces ) 
+## Anonymous Class vs Lambda
 
-```java
-class Test {
-	public void method(){
-			// local class
-			class local{
-				String name="arjit";
-				
-				public void print(){
-					System.out.println("my name is " + name);
-				}
-			}
-			
-	}
-}
-```
-
----
-## Anonymous Class
-
-An anonymous class is like a local class except they don't have a name. Intended for one time use.
-
-*Ex - Anonymous class implementing comparator interface*
+An anonymous class creates a nameless subclass or implementation inline.
 
 ```java
-Comparator myCustomComparator = new Comparator<Integer>() {
-    public int compare(Integer i1, Integer i2) {
-        return (int)Math.pow(-1, i1) * (i1 - i2);
+import java.util.*;
+
+// Anonymous class
+PriorityQueue<int[]> pq1 = new PriorityQueue<>(new Comparator<int[]>() {
+    @Override
+    public int compare(int[] a, int[] b) {
+        return Integer.compare(a[1], b[1]);   // order by second element
     }
-};
+});
 
-PriorityQueue<Integer> q = new PriorityQueue<Integer>(myCustomComparator);
+// Same thing as a lambda (preferred for interfaces with one method)
+PriorityQueue<int[]> pq2 = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
 ```
+
+Use an anonymous class only when you need to implement an interface with several methods (such as `Iterator`) or override methods of a class. Otherwise write a lambda (see java-lambdas-streams-essentials).
+
+**In DSA problems:**
+- Declare helper nodes as `private static class Node` (or a top-level class, as LeetCode does for `ListNode`).
+- Forgetting `static` on a nested class used from `main` is a very common compile error.
+- A top-level class can only be `public` or package-private; `private` and `static` apply to nested classes only.

@@ -15,7 +15,7 @@ Unlike `GROUP BY`:
 - window functions preserve individual rows,
 - while still allowing analytical calculations.
 
-There are commonly used for - ranking, leaderboards, running totals etc.
+They are commonly used for - ranking, leaderboards, running totals etc.
 
 ---
 
@@ -40,7 +40,7 @@ SELECT
   RANK() OVER (
     PARTITION BY department
     ORDER BY salary DESC
-  ) AS rank
+  ) AS salary_rank
 
 FROM employees;
 ```
@@ -48,7 +48,7 @@ FROM employees;
 **Understanding the Query**
 
 - PARTITION BY department : Splits rows into groups based on department.
-Example partitions Engineering, Sales, HR. T
+Example partitions Engineering, Sales, HR.
 
 - ORDER BY salary DESC : Sorts employees within each department by salary. Highest salary receives the best rank.
 
@@ -56,13 +56,15 @@ Example partitions Engineering, Sales, HR. T
 
 *Example -*
 
-| name    | department  | salary | rank |
-| ------- | ----------- | ------ | ---- |
-| Alice   | Engineering | 120000 | 1    |
-| Bob     | Engineering | 100000 | 2    |
-| Charlie | Engineering | 100000 | 2    |
+| name    | department  | salary | salary_rank |
+| ------- | ----------- | ------ | ----------- |
+| Alice   | Engineering | 120000 | 1           |
+| Bob     | Engineering | 100000 | 2           |
+| Charlie | Engineering | 100000 | 2           |
 
 *tied salaries receive the same rank.*
+
+*Note - `rank` is a reserved word in MySQL 8.0, so it cannot be used as an alias without backticks. That is why the column is called `salary_rank`.*
 
 ---
 
@@ -92,7 +94,7 @@ Result -
 | 3  | 150    | 450           |
 
 
-Each row shows the payment amount plus the cumulative total up to that row.
+Each row shows the payment amount plus the cumulative total up to that row. (If two rows have the same `created_at`, the default frame treats them as peers and they get the same running total. Add a unique tie-breaker like `ORDER BY created_at, id` if that matters.)
 
 ---
 
@@ -107,3 +109,5 @@ Each row shows the payment amount plus the cumulative total up to that row.
 | `AVG()`        | Moving averages      |
 | `LAG()`        | Access previous row  |
 | `LEAD()`       | Access next row      |
+
+Window functions are only allowed in `SELECT` and `ORDER BY`, not in `WHERE`. To filter on a window result (for example, top 3 per department), put the query in a subquery or a CTE and filter outside.

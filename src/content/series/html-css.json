@@ -36,27 +36,8 @@
           "title": "CSS Cheatsheet"
         }
       ]
-    },
-    {
-      "subheading": "Assignments",
-      "link": [
-        {
-          "type": "articles",
-          "url": "dev-foundations-assignment-1",
-          "title": "Semantic HTML"
-        },
-        {
-          "type": "articles",
-          "url": "dev-foundations-assignment-2",
-          "title": "Core HTML"
-        },
-        {
-          "type": "articles",
-          "url": "dev-foundations-assignment-3",
-          "title": "HTML Forms"
-        }
-      ]
     }
   ],
-  "status": "in-progress"
+  "status": "in-progress",
+  "resources": []
 }

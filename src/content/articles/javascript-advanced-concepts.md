@@ -1,7 +1,7 @@
 ---
 title: Advanced JS Concepts
 meta_title: Advanced JavaScript Concepts | CS Primer
-description: Master advanced JavaScript concepts including hoisting, currying, memoization, deep cloning, and design patterns.
+description: Explore advanced JavaScript features including symbols, custom iterators, generators, Map/WeakMap, Set/WeakSet, and garbage collection.
 series: javascript
 categories: ["Development"]
 draft: false
@@ -58,15 +58,15 @@ const iterObj = {
   [Symbol.iterator]() {
     let i = 0;
     return {
-      next: () => ({
-          if (i < this.nums.length) {
-            return { value: this.nums[i++], done: false };
-          } else {
-            return { done: true };
-          }
-        })
-      };
-    }
+      next: () => {
+        if (i < this.nums.length) {
+          return { value: this.nums[i++], done: false };
+        } else {
+          return { value: undefined, done: true };
+        }
+      }
+    };
+  }
 };
 
 for (const n of iterObj) console.log(n);
@@ -110,7 +110,7 @@ weakMap.set(obj, "data");
 obj = null; // key becomes unreachable → GC can reclaim
 ```
 
-_Note - WeakMaps are often used for private data storage tied to object lifetimes._
+_Note - WeakMaps are often used for private data storage tied to object lifetimes. Because entries can disappear at any time, WeakMaps and WeakSets cannot be iterated and have no `size`._
 
 ---
 
@@ -144,7 +144,7 @@ let obj = {a:1};
 obj = null; // eligible for GC
 ```
 
-- Maps/Sets hold strong references → values stay in memory until explicitly removed.
+- Maps/Sets hold strong references → entries stay in memory until explicitly removed (or until the Map/Set itself becomes unreachable).
 - WeakMaps/WeakSets hold weak references → values are automatically cleared when objects are unreachable.
 
 This makes WeakMaps/WeakSets useful for memory-sensitive scenarios like caching or tracking metadata without preventing garbage collection.

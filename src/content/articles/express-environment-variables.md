@@ -1,5 +1,5 @@
 ---
-title: Managing Environment Variables 
+title: Managing Environment Variables
 meta_title: Environment Variables in Express.js | CS Primer
 description: Learn how to manage configuration, secrets, and environment variables securely in Express.js applications.
 series: express
@@ -18,7 +18,7 @@ Environment variables allow applications to store configuration and sensitive in
 
 Keeping such values outside your codebase improves security and makes it easier to configure applications across different environments like development, staging, and production.
 
-# What is a `.env` File?
+## What is a `.env` File?
 
 A `.env` file is a plain text file containing key-value pairs used for configuration.
 
@@ -59,20 +59,20 @@ app.listen(port, () => {
 
 ---
 
-## Native Node.js Support\
+## Native Node.js Support
 
 Modern Node.js versions support loading .env files without installing dotenv.
 
 Since Node.js v20.6.0, you can use the --env-file flag:
 
-```jsx
-**"scripts": {
-  "start": "node index.js", // Production: set vars via hosting platform
+```json
+"scripts": {
+  "start": "node index.js",
   "dev": "node --env-file=.env.development index.js",
-  "test": "node --env-file=.env.test index.js"
-}**
+  "test": "node --env-file=.env.test ./node_modules/jest/bin/jest.js"
+}
 ```
-This allows different environment files for development, testing, and production.
+This allows different environment files for development and testing. In production, `start` does not load a file: set the variables through your hosting platform instead.
 
 
 ---
@@ -81,8 +81,8 @@ This allows different environment files for development, testing, and production
 
 While .env files are excellent for local development, large-scale production systems typically use dedicated secret management tools such as:
 
-AWS Secrets Manager
-Google Secret Manager
-HashiCorp Vault
+- AWS Secrets Manager
+- Google Secret Manager
+- HashiCorp Vault
 
 These systems provide centralized, secure, and scalable secret management.

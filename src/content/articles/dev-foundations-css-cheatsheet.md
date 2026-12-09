@@ -10,6 +10,9 @@ year: 2025
 
 CSS (Cascading Style Sheets) is the language used to style web pages, controlling their layout, colors, fonts, and overall appearance.
 
+![CSS3 logo](https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg)
+*The CSS3 logo. Image: Rudloff, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CSS3_logo_and_wordmark.svg).*
+
 ## Including CSS
 
 CSS can be applied to HTML in three ways: *Internal, External and Inline*

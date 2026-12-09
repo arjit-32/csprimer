@@ -1,7 +1,7 @@
 ---
 title: Performance Optimization Techniques
 meta_title: JavaScript Performance Optimization | CS Primer
-description: Learn JavaScript performance optimization techniques including debouncing, throttling, lazy loading, and efficient rendering.
+description: Learn JavaScript performance optimization techniques including debouncing, throttling, and memoization.
 series: javascript
 categories: ["Development"]
 draft: false
@@ -81,11 +81,12 @@ Improves performance for expensive functions. Memoization can increase memory us
 
 ```jsx
 function memoize(fn) {
-  const cache = {};
+  const cache = new Map();
   return (x) => {
-    if (x in cache) return cache[x];
-    cache[x] = fn(x);
-    return cache[x];
+    if (cache.has(x)) return cache.get(x);
+    const result = fn(x);
+    cache.set(x, result);
+    return result;
   };
 }
 

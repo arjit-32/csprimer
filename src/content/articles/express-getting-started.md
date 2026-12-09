@@ -10,6 +10,9 @@ year: 2025
 
 In this article, we will learn how to set up a basic Express.js server step by step.
 
+![Node.js logo](https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg)
+*The Node.js logo. Image: Ryan Dahl, MIT, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Node.js_logo.svg).*
+
 ## Step 1 - Setting up Project
 
 ```bash

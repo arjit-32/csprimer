@@ -1,7 +1,7 @@
 ---
 title: Token-Based Authentication (Stateless)
-meta_title: js
-description: js
+meta_title: Token-Based Authentication in Express | CS Primer
+description: Learn how stateless token authentication works, how to issue and verify JWTs in Express, where to store tokens, and why logout and revocation are harder than with sessions.
 series: auth
 categories: ["Development"]
 draft: false
@@ -25,7 +25,7 @@ A common token format is a **JWT (JSON Web Token)**.
 
 ## Basic Flow
 
-```text id="yb4kmj"
+```text
 User logs in
   → Server verifies credentials
   → Server generates signed token
@@ -50,6 +50,10 @@ npm install jsonwebtoken
 
 ```jsx
 import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
+
+// Read from the environment (long, random, e.g. 32+ random bytes). Never hard-code or commit it.
+const JWT_SECRET = process.env.JWT_SECRET;
 
 app.post("/login", async (req, res) => {
   const user = await User.findOne({
@@ -69,8 +73,8 @@ app.post("/login", async (req, res) => {
 
   const token = jwt.sign(
     { userId: user._id }, // payload
-    "jwt-secret-key",     // signing secret
-    { expiresIn: "1h" }   // token expiration
+    JWT_SECRET,           // signing secret
+    { expiresIn: "15m" }  // token expiration (keep access tokens short-lived)
   );
 
   res.json({ token });
@@ -110,6 +114,14 @@ Authorization: Bearer <token>
 
 The Bearer format simply means: _"Whoever possesses this token is treated as authenticated."_
 
+**Where should the client store the token?** This is a real trade-off:
+
+- **`localStorage` / `sessionStorage`**: easy, but readable by any JavaScript on the page, so a single XSS bug lets an attacker steal the token.
+- **HttpOnly, Secure, SameSite cookie**: JavaScript cannot read it, so it is safer against token theft. Because the browser then sends it automatically, you must also think about CSRF (SameSite and CSRF tokens).
+- **In-memory only (a JS variable)**: safest against persistent theft, but lost on page refresh, so it is usually paired with a refresh token in an HttpOnly cookie (see the JWT Deep Dive).
+
+For browser apps, an HttpOnly cookie is generally the better default. Mobile apps use the platform's secure storage (Keychain / Keystore).
+
 
 ### Verifying Tokens in the Backend
 
@@ -127,7 +139,8 @@ function auth(req, res, next) {
   try {
     const data = jwt.verify(
       token,
-      "jwt-secret-key"
+      JWT_SECRET,
+      { algorithms: ["HS256"] } // always pin the allowed algorithm(s)
     );
 
     req.userId = data.userId;
@@ -160,7 +173,7 @@ app.get("/dashboard", auth, (req, res) => {
 });
 ```
 
-The middleware runs before the route handler and ensures the request is authenticated
+The middleware runs before the route handler and ensures the request is authenticated.
 
 
 ### Logout in Token Systems
@@ -173,6 +186,7 @@ Typically:
 
 - the client deletes the stored token
 - OR the server maintains a token blocklist for revoked tokens
+
 Example:
 
 ```javascript
@@ -181,3 +195,5 @@ app.post("/logout", (req, res) => {
   res.send("Logged out");
 });
 ```
+
+Note that deleting the token on the client does **not** invalidate it: a copy that was already stolen keeps working until it expires. That is why access tokens must be short-lived, and why a blocklist (which brings back a server-side lookup) is needed when you require instant revocation.

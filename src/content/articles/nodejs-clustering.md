@@ -29,9 +29,9 @@ Unlike worker threads, clustering is process-based. Each worker is a separate No
 The cluster module has two roles:
 
 - **Primary process (formerly called master)** → Responsible for spawning and managing workers.
-- **Worker processes** → Handle incoming requests. Each runs on its own CPU core.
+- **Worker processes** → Handle incoming requests. Each is a separate process, and the OS scheduler spreads them across the available CPU cores.
 
-On most platforms (Linux, macOS), Node.js uses a round-robin load balancing strategy to distribute connections. Workers communicate with the primary process via IPC (Inter-Process Communication).
+On every platform except Windows, Node.js uses a round-robin load balancing strategy to distribute connections. Workers communicate with the primary process via IPC (Inter-Process Communication).
 
 ---
 
@@ -45,7 +45,7 @@ Worker threads run multiple threads inside one Node.js process sharing memory, w
 | High I/O throughput (web server) | Clustering |
 | CPU-intensive tasks in JS | Worker Threads (per process) |
 | Both high I/O + CPU work | Clustering + Worker Threads |
-| Simple scaling with restarts | Clustering + PM2/Nest |
+| Simple scaling with restarts | Clustering via PM2 (cluster mode) |
 
 ---
 
@@ -53,8 +53,8 @@ Worker threads run multiple threads inside one Node.js process sharing memory, w
 
 ```jsx
 const cluster = require("node:cluster");
-const http = require("http");
-const os = require("os");
+const http = require("node:http");
+const os = require("node:os");
 
 if (cluster.isPrimary) {
   // Master process: forks workers
@@ -99,7 +99,7 @@ When working with clusters, three important aspects come into play: communicatio
 Example: a worker can notify the primary process when it finishes a job, and the primary can assign new work
 
 ```javascript
-// In primary
+// In primary (worker is an object returned by cluster.fork())
 worker.send({ task: "processData" });
 
 // In worker
@@ -119,9 +119,9 @@ This isolation improves stability (a memory leak in one worker won’t affect ot
 
 ### Sticky Session
 
-In clustered environments, requests are distributed across workers. For stateful connections (like WebSockets or session-based authentication), requests from the same client must consistently go to the same worker. Without sticky sessions, a client may connect to different workers, losing session continuity
+In clustered environments, requests are distributed across workers. For connections that keep state inside one worker's memory (like WebSockets, or long-polling fallbacks such as Socket.IO's), requests from the same client must consistently go to the same worker. Without sticky sessions, a client may connect to different workers, losing that state. (Session-based authentication does not need stickiness if sessions live in a shared store.)
 
-Solution for this might be - sticky sessions at load balancer(Nginx, HAProxy) or session stores(Redies).
+Solution for this might be - sticky sessions at load balancer(Nginx, HAProxy) or a shared session store (Redis).
 
 ---
 

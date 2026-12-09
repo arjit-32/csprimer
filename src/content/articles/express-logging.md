@@ -56,6 +56,8 @@ const logger = pino({
         process.env.NODE_ENV === "production"
             ? "info"
             : "debug",
+    // Never log secrets: pino-http logs request headers by default
+    redact: ["req.headers.authorization", "req.headers.cookie"],
 });
 ```
 
@@ -121,27 +123,33 @@ This automatically includes useful request metadata such as request IDs and HTTP
 
 ## Production Logging
 
-- **Use Log Streams**
-Instead of printing logs directly to the console, pipe them to a file or external service
+- **Write JSON to stdout**
+In production, let the app write plain JSON logs to stdout and let the platform (Docker, PM2, systemd, your cloud provider) collect and ship them. Avoid managing log files inside the app.
 
 ```bash
-node app.js | pino-pretty >> logs/app.log
+# Development only: make logs human readable
+node app.js | pino-pretty
 ```
-*Note - pino-pretty → formats logs for readability in development*
+*Note - pino-pretty formats logs for readability in development. In production keep the raw JSON so tools can parse it.*
 
 
 - **Request IDs / Correlation IDs**
 Attach a unique ID to each request so you can trace a single user’s journey across multiple logs.
 
 ```javascript
-import { v4 as uuid } from "uuid";
+import { randomUUID } from "node:crypto";
 
-app.use((req, res, next) => {
-  req.id = uuid(); // Generate a UUID per request
-  req.log = logger.child({ reqId: req.id }); // Attach it to req.log so every log line carries the ID
-  res.setHeader("X-Request-ID", req.id); // propagate to client
-  next();
-});
+app.use(
+  pinoHttp({
+    logger,
+    // Reuse the incoming ID (e.g. from a proxy) or generate one; pino-http puts it on every log line
+    genReqId: (req, res) => {
+      const id = req.headers["x-request-id"] || randomUUID();
+      res.setHeader("X-Request-ID", id); // propagate to client
+      return id;
+    },
+  })
+);
 ```
 
 - **Centralized Log Management** 

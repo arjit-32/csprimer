@@ -1,5 +1,5 @@
 ---
-title: Events & Error Handling in Nodejs
+title: Events & Error Handling in Node.js
 meta_title: Node.js Events & Error Handling | CS Primer
 description: Understand Node.js events, EventEmitter, error handling strategies, and building reliable backend applications.
 series: nodejs
@@ -57,9 +57,11 @@ Common Error Handling Patterns are:
 In traditional Node.js callbacks, the first argument is reserved for errors.
 
 ```javascript
+const fs = require("node:fs");
+
 fs.readFile("missing.txt", (err, data) => {
   if (err) {
-    console.error("File not found");
+    console.error("Failed to read file:", err.message);
     return;
   }
   console.log(data);
@@ -71,6 +73,8 @@ fs.readFile("missing.txt", (err, data) => {
 Promises allow chaining and error handling via .catch().
 
 ```javascript
+const fs = require("node:fs");
+
 fs.promises.readFile("missing.txt", "utf8")
   .then(data => console.log(data))
   .catch(err => console.error(err.message));
@@ -106,6 +110,19 @@ emitter.on("error", (err) => {
 ```
 
 This makes it essential to always register error listeners when working with event emitters or other asynchronous objects
+
+---
+
+## Errors That Escape
+
+A `try/catch` only catches errors thrown synchronously inside it (or rejections you `await`). An error thrown later inside a callback, or a rejected promise nobody handles, escapes it. Since Node 15, an unhandled promise rejection crashes the process, just like an uncaught exception.
+
+```javascript
+process.on("unhandledRejection", (reason) => { console.error("Unhandled rejection:", reason); });
+process.on("uncaughtException", (err) => { console.error("Uncaught exception:", err); process.exit(1); });
+```
+
+These handlers are a last resort for logging, not for recovery: after an uncaught exception the process may be in an inconsistent state, so log it and exit, and let a process manager restart the app.
 
 ---
 

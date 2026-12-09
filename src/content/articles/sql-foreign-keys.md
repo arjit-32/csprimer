@@ -17,6 +17,9 @@ For example:
 
 Relationships allow tables to connect with each other while keeping data organized and consistent.
 
+![Entity-relationship diagram with linked tables](https://upload.wikimedia.org/wikipedia/commons/7/72/ER_Diagram_MMORPG.png)
+*An ER diagram showing relationships between entities. Image: TheMattrix at English Wikipedia, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ER_Diagram_MMORPG.png).*
+
 ---
 
 
@@ -72,6 +75,8 @@ Breaking Down the Query -
 - FOREIGN KEY (user_id) - Defines the foreign key column in the current table.
 - REFERENCES users(id) - Specifies the referenced table and the referenced primary key column.
 - ON DELETE CASCADE - Automatically deletes related rows when the parent row is deleted.
+
+Foreign keys only work on InnoDB tables, and the child column must have the same type as the parent column (here both are `BIGINT`). MySQL also creates an index on the foreign key column automatically.
 
 ---
 
@@ -136,4 +141,4 @@ REFERENCES users(id)
 ON DELETE SET NULL
 ```
 
-If a user is deleted - related orders remain, but user_id becomes NULL.
+If a user is deleted - related orders remain, but user_id becomes NULL. (The column must allow `NULL` for this to work.)

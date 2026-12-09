@@ -1,5 +1,5 @@
 {
-  "ongoing": "false",
+  "ongoing": false,
   "weight": 2,
   "title": "API Design",
   "image": "../../assets/images/thumbnails/api-design.webp",
@@ -8,12 +8,22 @@
   "category": "System-Design",
   "navbar": [
     {
-      "subheading": "Network Foundations",
+      "subheading": "Getting Started",
       "link": [
+        {
+          "type": "articles",
+          "url": "api-introduction",
+          "title": "Introduction to APIs"
+        },
         {
           "type": "articles",
           "url": "api-internet-basics",
           "title": "Internet Basics"
+        },
+        {
+          "type": "articles",
+          "url": "api-call-process",
+          "title": "What Happens During an API Call?"
         },
         {
           "type": "articles",
@@ -23,22 +33,7 @@
       ]
     },
     {
-      "subheading": "API Fundamentals",
-      "link": [
-        {
-          "type": "articles",
-          "url": "api-introduction",
-          "title": "Introduction to APIs"
-        },
-        {
-          "type": "articles",
-          "url": "api-call-process",
-          "title": "What Happens During an API Call?"
-        }
-      ]
-    },
-    {
-      "subheading": "Communication Protocols",
+      "subheading": "Protocols & Data",
       "link": [
         {
           "type": "articles",
@@ -52,23 +47,13 @@
         },
         {
           "type": "articles",
-          "url": "api-websockets-realtime",
-          "title": "WebSockets"
-        },
-        {
-          "type": "articles",
-          "url": "api-event-driven-updates",
-          "title": "Event-Driven Protocols"
-        },
-        {
-          "type": "articles",
           "url": "api-data-formats",
           "title": "Common Data Formats"
         }
       ]
     },
     {
-      "subheading": "API Architectures",
+      "subheading": "API Styles",
       "link": [
         {
           "type": "articles",
@@ -88,7 +73,22 @@
       ]
     },
     {
-      "subheading": "API Design",
+      "subheading": "Real-Time & Event-Driven",
+      "link": [
+        {
+          "type": "articles",
+          "url": "api-websockets-realtime",
+          "title": "WebSockets"
+        },
+        {
+          "type": "articles",
+          "url": "api-event-driven-updates",
+          "title": "Event-Driven Protocols"
+        }
+      ]
+    },
+    {
+      "subheading": "Designing the API",
       "link": [
         {
           "type": "articles",
@@ -97,15 +97,76 @@
         },
         {
           "type": "articles",
-          "url": "api-coffee-shop-blueprint",
-          "title": "Designing Coffee Shop API"
+          "url": "api-rest-resource-design",
+          "title": "REST Resources & Endpoints"
+        },
+        {
+          "type": "articles",
+          "url": "api-pagination-filtering-sorting",
+          "title": "Pagination, Filtering & Sorting"
+        },
+        {
+          "type": "articles",
+          "url": "api-error-handling",
+          "title": "Error Handling"
+        },
+        {
+          "type": "articles",
+          "url": "api-idempotency-and-retries",
+          "title": "Idempotency & Retries"
+        },
+        {
+          "type": "articles",
+          "url": "api-versioning-and-deprecation",
+          "title": "Versioning & Deprecation"
+        },
+        {
+          "type": "articles",
+          "url": "api-openapi-documentation",
+          "title": "Documentation with OpenAPI"
+        }
+      ]
+    },
+    {
+      "subheading": "Security",
+      "link": [
+        {
+          "type": "articles",
+          "url": "api-authentication-authorization",
+          "title": "Authentication & Authorization"
+        },
+        {
+          "type": "articles",
+          "url": "api-security-owasp",
+          "title": "API Security (OWASP Top 10)"
+        }
+      ]
+    },
+    {
+      "subheading": "Performance",
+      "link": [
+        {
+          "type": "articles",
+          "url": "api-http-caching",
+          "title": "HTTP Caching"
         },
         {
           "type": "articles",
           "url": "api-performance-patterns",
-          "title": "API Optimization & Performance Patterns"
+          "title": "Optimization & Performance Patterns"
+        }
+      ]
+    },
+    {
+      "subheading": "Putting It Together",
+      "link": [
+        {
+          "type": "articles",
+          "url": "api-coffee-shop-blueprint",
+          "title": "Designing a Coffee Shop API"
         }
       ]
     }
-  ]
+  ],
+  "status": "in-progress"
 }

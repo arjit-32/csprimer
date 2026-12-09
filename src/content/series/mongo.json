@@ -18,7 +18,7 @@
         {
           "type": "articles",
           "url": "mongo-data-modelling",
-          "title": "Data Modeling in MongoDB"
+          "title": "MongoDB Data Modelling and Performance"
         }
       ]
     },

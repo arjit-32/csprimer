@@ -24,12 +24,12 @@ In SQL to do this is -
 ```sql
 
 -- Insert single row
-INSERT INTO users (full_name, age)
-VALUES ('Arjit',25);
+INSERT INTO users (email, full_name, age)
+VALUES ('arjit@example.com', 'Arjit', 25);
 
 -- Insert multiple rows
-INSERT INTO users (full_name, age)
-VALUES ('Bob',30), ('Charlie',22);
+INSERT INTO users (email, full_name, age)
+VALUES ('bob@example.com', 'Bob', 30), ('charlie@example.com', 'Charlie', 22);
 ```
 
 **Get last inserted ID:**
@@ -38,7 +38,7 @@ VALUES ('Bob',30), ('Charlie',22);
 SELECT LAST_INSERT_ID();
 ```
 
-This returns the last auto-generated AUTO_INCREMENT value for the current connection.
+This returns the last auto-generated AUTO_INCREMENT value for the current connection. After a multi-row insert it returns the id of the *first* inserted row.
 
 ---
 
@@ -52,7 +52,7 @@ FROM users;
 -- Select with condition
 SELECT full_name, age
 FROM users
-WHERE is_deleted = false;
+WHERE is_active = TRUE;
 ```
 
 ---
@@ -73,12 +73,14 @@ VALUES (
   'alice@example.com',
   'Alice',
   31
-)
+) AS new
 
 ON DUPLICATE KEY UPDATE
-  full_name = VALUES(full_name),
-  age = VALUES(age);
+  full_name = new.full_name,
+  age = new.age;
 ```
+
+`AS new` is a row alias (MySQL 8.0.19+). Older tutorials use `VALUES(full_name)` instead, which still works but is deprecated.
 
 This works when a *PRIMARY KEY* or *UNIQUE constraint* would otherwise cause a duplicate key error.
 
@@ -114,7 +116,7 @@ WHERE created_at<'2023-01-01'
 LIMIT 10000;
 ```
 
-This deletes old rows in smaller batches instead of removing everything at once.
+This deletes old rows in smaller batches instead of removing everything at once. Run it repeatedly (from a script or an event) until it affects 0 rows.
 
 ---
 
@@ -137,4 +139,6 @@ In production systems it is very common to use soft delete instead of deleting t
 ```sql
 is_deleted = true
 ```
+
+This needs an `is_deleted BOOLEAN DEFAULT FALSE` column on the table, and every read query must remember to filter on it.
 

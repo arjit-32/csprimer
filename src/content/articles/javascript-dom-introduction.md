@@ -12,6 +12,9 @@ The DOM acts as a bridge between HTML and JavaScript.
 
 When you build a webpage, you're not just writing HTML. You're creating a document structure that the browser parses and transforms into a dynamic tree structure. The DOM(Document Object Model) is a programming interface (API) that allows JavaScript to interact with the document.
 
+![Example DOM tree of an HTML document](https://upload.wikimedia.org/wikipedia/commons/5/58/Dom_tree.png)
+*An HTML document represented as a DOM tree. Image: L. David Baron, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dom_tree.png).*
+
 ## What Is the DOM?
 
 The DOM (Document Object Model) is a tree-like representation of your web page. It is a structured version of the HTML that JavaScript can interact with.
@@ -66,7 +69,7 @@ Each tag is a node, and these nodes form a hierarchy. Once the DOM is loaded, J
 
 JavaScript can block DOM construction if executed synchronously during parsing.
 
-*Note: Scripts in the `<head>` or early `<body>` can block rendering unless they use `defer` or `async` attributes.*
+*Note: Scripts in the `<head>` or early `<body>` block HTML parsing (and therefore DOM construction and first render) unless they use `defer` or `async` attributes.*
 
 Key Events during DOM construction -
 - **DOMContentLoaded**: fires when HTML is parsed and DOM is ready (does not wait for images/styles)
@@ -121,7 +124,7 @@ The DOM event system allows web pages to respond to user interactions like click
 
 **Event Delegation**
 
-Event Delegation is a technique that leverages event bubbling to handle events more efficiently. You can use `event.target` or `event.currentTarget` to determine where the event originated.
+Event Delegation is a technique that leverages event bubbling to handle events more efficiently. You can use `event.target` to determine where the event originated (`event.currentTarget` is the element the listener is attached to).
 
 - Instead of attaching listeners to many child elements, you attach one listener to a parent element.
 - When an event bubbles up, you check the event’s target to see which child triggered it.

@@ -17,6 +17,9 @@ This makes MongoDB easier to work with when:
 - objects contain nested data,
 - or applications need to scale quickly.
 
+![MongoDB logo](https://upload.wikimedia.org/wikipedia/commons/9/93/MongoDB_Logo.svg)
+*The MongoDB logo. Image: MongoDB, Inc., Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MongoDB_Logo.svg).*
+
 ## What is MongoDB?
 
 MongoDB is a **NoSQL document database** designed for flexibility and scalability.
@@ -59,7 +62,7 @@ Example: ecommerce, blog, school
 
 A collection is similar to a table in SQL databases. It stores multiple related documents.
 
-Example: users, products, order
+Example: users, products, orders
 
 Unlike SQL tables, collections do not require a fixed schema.
 
@@ -91,9 +94,9 @@ MongoDB internally stores documents using BSON (Binary JSON). BSON extends JSON 
 Every MongoDB document contains a unique _id field.
 
 Example:
-```json
+```javascript
 {
-  "_id": "507f1f77bcf86cd799439011",
+  "_id": ObjectId("507f1f77bcf86cd799439011"),
   "name": "Alice"
 }
 ```
@@ -205,7 +208,7 @@ You can modify cursor results using methods like:
 .sort()
 .limit()
 .skip()
-.project()
+.projection()
 ```
 
 Example:
@@ -260,4 +263,4 @@ Even if a document contains multiple nested fields or arrays, MongoDB ensures th
 
 Sometimes applications need to update multiple documents together - for example, transferring money between two accounts. To handle these cases, MongoDB introduced multi-document transactions in version 4.0.
 
-Transactions provide stronger consistency guarantees across documents, but they come with a trade-off: they are slower than single-document operations. That’s why MongoDB encourages data models where related information is stored inside the same document whenever possible. This design reduces the need for transactions and keeps operations fast.
+Transactions provide stronger consistency guarantees across documents (they require a replica set or sharded cluster, not a standalone server), but they come with a trade-off: they are slower than single-document operations. That’s why MongoDB encourages data models where related information is stored inside the same document whenever possible. This design reduces the need for transactions and keeps operations fast.

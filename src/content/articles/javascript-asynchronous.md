@@ -10,6 +10,9 @@ year: 2025
 
 Built on top of the event loop, JavaScript handles asynchronous operations using callbacks, promises, and async/await.
 
+![Comparison of classic and Ajax web application models](https://upload.wikimedia.org/wikipedia/commons/d/d8/Ajax-vergleich.svg)
+*Classic versus asynchronous (Ajax) web request models. Image: DanielSHaischt, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ajax-vergleich.svg).*
+
 ## Callbacks
 
 Callbacks are functions passed as arguments to execute after a task or event. 
@@ -52,7 +55,7 @@ A promise represents the **eventual result of an asynchronous operation**. Promi
 
 **A promise has three states:** 
 - pending - initial state, it doesn’t have a value yet.
-- resolved - Operation completes successfully and then passes data to *.then()* where resolved value is handled
+- fulfilled - Operation completes successfully and then passes data to *.then()* where the fulfilled value is handled
 - rejected - Operation fails and we handle the error
 
 *Note - Promise callbacks (.then, .catch) run in the microtask queue, giving them higher priority than timers.*
@@ -165,6 +168,7 @@ fetchUserData(1)
     console.log("Processed:", user3.name);
   })
   .catch(err => console.error(err));
+*/
 ```
 
 For independent tasks, run them in parallel with Promise.all:

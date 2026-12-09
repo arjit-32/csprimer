@@ -10,6 +10,9 @@ year: 2025
 
 Most of the time you spend on your table, getting data from a table, inserting or deleting from it. In this article lets learn about tables.
 
+![Table with labelled row, column, tuple and attribute](https://upload.wikimedia.org/wikipedia/commons/7/7c/Relational_database_terms.svg)
+*Relational database terminology. Image: User:Booyabazooka, Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Relational_database_terms.svg).*
+
 ## What is a Table ?
 
 Tables are the core building blocks of relational databases.
@@ -68,11 +71,11 @@ CREATE TABLE users (
 
 **Understanding the Constraints**
 
-- PRIMARY_KEY - uniquely identifies each row, cannot contain NULL, automatically creates an index.
+- PRIMARY KEY - uniquely identifies each row, cannot contain NULL, automatically creates an index.
 - AUTO_INCREMENT - Automatically generates increasing numeric IDs.
 - NOT NULL - Prevents empty values.
 - UNIQUE - Prevents duplicate values.
-- CHECK - Restricts values based on conditions.
+- CHECK - Restricts values based on conditions. (Enforced from MySQL 8.0.16 onwards. Older versions parse it but silently ignore it.)
 - DEFAULT - Provides a default value if none is specified during insertion.
 - DEFAULT CURRENT_TIMESTAMP - Automatic Timestamps when the row was created.
 - ON UPDATE CURRENT_TIMESTAMP - Automatically updates Timestamp whenever the row changes.

@@ -12,6 +12,9 @@ year: 2025
 Ever wondered What happens when you type a URL like *https://csprimer.in* on Google/Mozilla etc ?
 
 
+![Diagram of clients sending requests to a server](https://upload.wikimedia.org/wikipedia/commons/6/69/Client-server_model.svg)
+*The client-server model behind serving websites. Image: Lubaochuan, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Client-server_model.svg).*
+
 ## From URL to Screen
 
 A series of steps take place starting right at the browser.

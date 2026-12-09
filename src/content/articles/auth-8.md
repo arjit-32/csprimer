@@ -1,7 +1,7 @@
 ---
-title: JSON Web Tokens(JWT) Deep Dive
-meta_title: js
-description: js
+title: JSON Web Tokens (JWT) Deep Dive
+meta_title: JSON Web Tokens (JWT) Deep Dive | CS Primer
+description: Understand the structure of a JWT, why signing is not encryption, how to verify tokens safely, and how short-lived access tokens with rotating refresh tokens work.
 series: auth
 categories: ["Development"]
 draft: false
@@ -59,11 +59,12 @@ The header describes:
 Example - 
 ```json
 {
-  "alg": "HS256", // HMAC SHA256 signing algorithm
-  "typ": "JWT" // token type
+  "alg": "HS256",
+  "typ": "JWT"
 }
-
 ```
+
+Here `alg` is the signing algorithm (HMAC SHA-256) and `typ` is the token type.
 
 ### 2. Payload
 
@@ -83,7 +84,7 @@ Example:
 Claims may include:
 
 - custom data (userId, role)
-- standard JWT fields (exp, iat, iss, sub)
+- standard JWT fields (`exp` expiry, `iat` issued-at, `iss` issuer, `aud` audience, `sub` subject, i.e. the user ID)
 
 
 ### 3. Signature
@@ -92,17 +93,19 @@ The signature is generated using:
 
 ```
 HMACSHA256(
-  base64(header) + "." + base64(payload),
+  base64url(header) + "." + base64url(payload),
   secret
 )
 ```
 
 The signature allows the server to verify:
 
-> "Was this token created by my backend, and has it remained unchanged?"
+> "Was this token created by someone holding the key, and has it remained unchanged?"
 >
 
 If someone modifies the payload, the signature becomes invalid.
+
+`HS256` is a **symmetric** algorithm: the same secret signs and verifies, so every service that can verify a token can also forge one. With **asymmetric** algorithms (`RS256`, `ES256`, `EdDSA`) a private key signs and a public key verifies, which is the better fit when many services (or third parties, as with OIDC ID tokens) only need to verify.
  
 
 ---
@@ -117,6 +120,8 @@ Anyone can see the payload, but that’s fine because:
 
 - No sensitive data should be placed inside (passwords, etc.)
 - What matters is that the Data **cannot be tampered with**
+
+(If you genuinely need a confidential token, there is a separate standard, JWE, which encrypts the payload. Most apps simply keep secrets out of the token.)
 
 **Why Signatures Matter?**
 
@@ -136,7 +141,7 @@ An attacker modifies it to:
 }
 ```
 
-They can edit the payload because JWTs are readable. However, they cannot generate a valid signature without the server's secret key.
+They can edit the payload because JWTs are readable. However, they cannot generate a valid signature without the signing key.
 
 **Result:**
 
@@ -161,11 +166,11 @@ Analogy: reading the text on an ID card.
 
 **Verify**
 
-- Server checks the signature using the secret key.
+- Server checks the signature using the key.
 - Confirms:
     - Token hasn’t been altered
-    - Token is from your backend
-    - Token is not expired
+    - Token was signed with your key (so it came from your backend)
+    - Token is not expired (and, if you check them, `iss` and `aud` match)
 
 Analogy: checking the hologram + barcode on an ID card.
 
@@ -207,7 +212,9 @@ function auth(req, res, next) {
   if (!token) return res.status(401).send("Missing token");
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ["HS256"], // pin the algorithm, never trust the token's own header
+    });
     req.user = decoded;  // { userId, iat, exp }
     next();
   } catch {
@@ -227,9 +234,20 @@ app.get("/profile", auth, (req, res) => {
 
 ---
 
+## Common JWT Pitfalls
+
+- **Trusting the `alg` header.** The header is attacker-controlled. Old or misconfigured libraries accepted `"alg": "none"` (an unsigned token) as valid. Also, if a server expects RS256 but the library lets the token choose, an attacker can sign a token with `HS256` using the server's *public* key as the HMAC secret (algorithm confusion). Always pass an explicit allow-list, e.g. `algorithms: ["HS256"]` or `["RS256"]`, to `jwt.verify`.
+- **Weak secrets.** An HS256 secret must be long and random (at least 32 random bytes). Short or guessable secrets can be brute-forced offline from any token.
+- **Using `jwt.decode()` for authentication.** `decode` does not check the signature. Only `verify` does.
+- **Not validating claims.** Check `exp`, and `iss` / `aud` when tokens come from or are meant for specific parties.
+- **Stuffing too much into the token.** Roles and permissions in a token are frozen until it expires, so a demoted user keeps old powers for the token's lifetime.
+- **Storing tokens where scripts can read them** (`localStorage`), which turns any XSS bug into account takeover. Prefer HttpOnly cookies for browser apps.
+
+---
+
 ## Why Access Tokens Expire
 
-Access tokens should usually be short-lived. Common expiry: *15 minutes to 1 hour*
+Access tokens should usually be short-lived. Common expiry: *5 to 15 minutes* (up to an hour in low-risk systems)
 
 **Why?**
 
@@ -240,8 +258,6 @@ Access tokens should usually be short-lived. Common expiry: *15 minutes to 1 hou
 ---
 
 ## Refresh Tokens
-
-Refresh Tokens
 
 A refresh token is a separate long-lived credential used to obtain new access tokens.
 
@@ -260,8 +276,10 @@ Refresh tokens are usually:
 
 Often stored in:
 
-- HttpOnly cookies
-- secure storage
+- HttpOnly, Secure, SameSite cookies (browsers)
+- platform secure storage (mobile apps)
+
+Avoid `localStorage` for refresh tokens: a stolen refresh token is a long-lived session.
 
 ### Basic Refresh Flow
 
@@ -274,7 +292,8 @@ User logs in
 Access token expires
   → Client sends refresh token
   → Server verifies refresh token
-  → Server issues new access token
+  → Server issues new access token AND a new refresh token
+  → Old refresh token is invalidated (rotation)
 ```
 
 This allows users to remain logged in without constantly re-entering credentials.
@@ -301,24 +320,46 @@ const refreshToken = jwt.sign(
 **Refresh Endpoint**
 
 ```javascript
-app.post("/refresh", (req, res) => {
-  const token = req.body.refreshToken;
+app.post("/refresh", async (req, res) => {
+  // refresh token travels in an HttpOnly cookie (requires cookie-parser)
+  const token = req.cookies.refreshToken;
 
   try {
     const data = jwt.verify(
       token,
-      REFRESH_SECRET
+      REFRESH_SECRET,
+      { algorithms: ["HS256"] }
     );
+
+    // The server must also remember refresh tokens (store a hash of each one,
+    // with its user and a "used" flag) so they can be revoked and rotated.
+    const ok = await refreshTokenStore.consume(token); // false if unknown or already used
+    if (!ok) {
+      // Reuse of an already-used token suggests theft: revoke the whole token family
+      await refreshTokenStore.revokeAllForUser(data.userId);
+      return res.status(401).send("Invalid refresh token");
+    }
 
     const newAccess = jwt.sign(
       { userId: data.userId },
       ACCESS_SECRET,
       { expiresIn: "15m" }
     );
+    const newRefresh = jwt.sign(
+      { userId: data.userId },
+      REFRESH_SECRET,
+      { expiresIn: "7d" }
+    );
+    await refreshTokenStore.save(data.userId, newRefresh);
 
-    res.json({
-      accessToken: newAccess
+    res.cookie("refreshToken", newRefresh, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "strict",
+      path: "/refresh",
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
+    res.json({ accessToken: newAccess });
 
   } catch {
     res
@@ -328,6 +369,8 @@ app.post("/refresh", (req, res) => {
 });
 ```
 
+`refreshTokenStore` stands for a small table or Redis set that you maintain. A refresh endpoint that only checks the JWT signature, with no server-side record, cannot rotate or revoke anything: a stolen refresh token would stay valid for its full 7 days. Keeping a server-side record for refresh tokens (but not for every access token) is the usual compromise: you pay one lookup per refresh instead of one per request, and you regain the ability to log a user out.
+
 ---
 
 ## Pros & Cons of using JWT
@@ -336,7 +379,7 @@ app.post("/refresh", (req, res) => {
 |-----------------|----------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | Architecture    | Stateless authentication – no server-side session storage required         | Harder to revoke tokens once issued (server can’t easily “kill” them)             |
 | Scalability     | Works well across APIs and microservices; ideal for distributed systems    | Requires careful design for token refresh and invalidation                        |
-| Verification    | Easy to verify with public/private keys; no DB lookup needed               | Payload is readable (unless encrypted), so sensitive data must never be stored    |
+| Verification    | Can be verified with just a public key (asymmetric algorithms); no DB lookup needed | Payload is readable (unless encrypted), so sensitive data must never be stored    |
 | Performance     | Reduces server overhead since no session store is needed                   | Large payloads increase token size, impacting performance over slow networks      |
 | Flexibility     | Portable across domains, services, and platforms                           | Easy to misuse if stored insecurely (e.g., in localStorage vulnerable to XSS)     |
 

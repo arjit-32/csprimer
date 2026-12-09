@@ -84,6 +84,8 @@ FOR EACH ROW
 SET NEW.updated_at = CURRENT_TIMESTAMP;
 ```
 
+*Note - this is only an example. If the column is already defined with `ON UPDATE CURRENT_TIMESTAMP` (as in the Table Design article), the trigger is redundant. Also, MySQL does not fire triggers for changes made by cascading foreign key actions.*
+
 ---
 
 ## Events (Scheduler)
@@ -98,6 +100,8 @@ This behaves similarly to cron jobs or scheduled background tasks.
 ```sql
 SET GLOBAL event_scheduler = ON;
 ```
+
+In MySQL 8.0 the scheduler is already `ON` by default, so this is only needed if it was turned off. `SET GLOBAL` is lost on restart, use `SET PERSIST event_scheduler = ON;` to keep it.
 
 ### Creating a Scheduled Event
 

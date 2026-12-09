@@ -26,6 +26,7 @@ console.log(x);
 x = 5;
 ```
 This is why accessing *x* before the assignment doesn’t throw an error - it's declared but initialized with undefined.
+*Note* - Only function *declarations* are hoisted with their body. Function expressions and arrow functions assigned with `var` are hoisted as `undefined` (calling them early gives *TypeError*), and with `let`/`const` they stay in the TDZ.
 *Note* - let and const are also hoisted, but they remain in *“temporal dead zone”,* and accessing them before leads to *ReferenceError*
 
 
@@ -36,7 +37,7 @@ _"Hoisting is JavaScript's behavior where variable and function declarations are
 
 ## Execution Context
 
-Every piece of JavaScript code runs inside an Execution Context. An Execution Context is an environment where JavaScript code is evaluated and executed. Think of it as a workspace where code is executed.
+Every piece of JavaScript code runs inside an Execution Context. An Execution Context is an environment where JavaScript code is evaluated and executed. Think of it as a workspace where code is executed. It holds:
 
 - Variable and functions defined in that scope
 - Scope chain (access to variables in outer scopes)
@@ -57,8 +58,8 @@ __Two Phases inside every context →__
     - Memory allocated for variables and functions
     - *var :* hoisted and initialized to `undefined`
     - *let*/*const  :* hoisted but placed in the *Temporal Dead Zone (TDZ)* until assigned
-    - *Functions* : the entire function definition is stored in memory (not just a reference)
-    - *this :* value of this is determined based on how the function is called (global object in non-strict mode, `undefined` in strict mode, or bound explicitly).
+    - *Function declarations* : the entire function definition is stored in memory (not just a reference)
+    - *this :* value of this is determined based on how the function is called (global object in non-strict mode, `undefined` in strict mode, or bound explicitly). Arrow functions have no `this` of their own and use the outer one.
 
 2. Execution Phase: Once setup is done, the engine executes the code line by line:
 
@@ -85,7 +86,7 @@ demo("Hi");
     - a → parameter allocated
     - x → hoisted, set to undefined
     - y → hoisted, but in TDZ
-    - demo function stored in memory
+    - demo function stored in memory (this happens earlier, in the global context's creation phase)
 
 2. Execution Phase (running line by line):
 
