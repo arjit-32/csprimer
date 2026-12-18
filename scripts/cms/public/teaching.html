@@ -7,14 +7,14 @@
   
   <!-- Excalidraw Production CSS -->
   <link rel="stylesheet" href="https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/prod/index.css">
-  <link rel="stylesheet" href="/teaching.css?v=7">
+  <link rel="stylesheet" href="/teaching.css?v=12">
 
   <!-- React 18 & Excalidraw UMD Dependencies -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw.production.min.js"></script>
 </head>
-<body class="teaching-body theme-dark">
+<body class="teaching-body theme-light">
 
   <!-- EXCALIDRAW MOUNT CONTAINER -->
   <div id="excalidraw-root" class="excalidraw-container"></div>
@@ -24,102 +24,86 @@
     <div class="bar-group left">
       <div class="brand">
         <span class="brand-icon">🎨</span>
-        <span class="brand-name">CS Primer <span class="brand-sub">Teaching Studio</span></span>
+        <span class="brand-name">CS Primer <span class="brand-sub">Studio</span></span>
       </div>
       <div class="studio-switcher">
-        <a href="/" class="switcher-btn">📚 Content Studio</a>
-        <a href="/teaching" class="switcher-btn active">🎨 Teaching Canvas</a>
+        <a href="/" class="switcher-btn">📚 Content</a>
+        <a href="/teaching" class="switcher-btn active">🎨 Canvas</a>
       </div>
     </div>
 
     <!-- Framing Guides for OBS Studio & Shorts -->
     <div class="bar-group center">
       <div class="framing-group">
-        <button id="btn-frame-shorts" class="btn-toggle active" onclick="toggleFramingGuide('shorts')" title="Toggle 9:16 Shorts Framing Guide (1080×1920) for OBS vertical capture">
-          <span>📱 9:16 Shorts</span>
+        <button id="btn-frame-shorts" class="btn-toggle active" onclick="toggleFramingGuide('shorts')" title="Toggle 9:16 Shorts Framing Guide">
+          <span>9:16</span>
         </button>
-        <button id="btn-frame-wide" class="btn-toggle" onclick="toggleFramingGuide('wide')" title="Toggle 16:9 OBS Widescreen Guide">
-          <span>🖥️ 16:9 OBS</span>
-        </button>
-        <button id="btn-toggle-webcam" class="btn-toggle active" onclick="toggleWebcamZone()" title="Toggle Webcam Safe Zone overlay">
-          <span>🎥 Webcam Safe Zone</span>
-        </button>
-        <button id="btn-toggle-dim" class="btn-toggle" onclick="toggleDimMask()" title="Toggle surrounding area dimming on/off (keep off for bright open canvas)">
-          <span>🕶️ Mask Dim</span>
+        <button id="btn-frame-wide" class="btn-toggle" onclick="toggleFramingGuide('wide')" title="Toggle 16:9 Widescreen Framing Guide">
+          <span>16:9</span>
         </button>
       </div>
     </div>
 
     <div class="bar-group right">
-      <!-- Single Clean Light / Dark Mode Switch -->
-      <div class="theme-segmented" role="group" aria-label="Canvas Theme">
-        <button id="btn-theme-light" class="theme-seg-btn" onclick="setThemeMode('light')" title="Warm Paper Light Mode (Easy on eyes)">
-          <span>☀️ Light</span>
-        </button>
-        <button id="btn-theme-dark" class="theme-seg-btn active" onclick="setThemeMode('dark')" title="Soft Charcoal Dark Mode (Easy on eyes)">
-          <span>🌙 Dark</span>
-        </button>
-      </div>
-
-      <div class="dock-sep"></div>
-
-      <!-- Markdown to Slides Importer -->
-      <button class="btn-top btn-accent" onclick="openMarkdownSlidesModal()" title="Import or paste Markdown to generate slides on the canvas (M)">
+      <!-- Markdown to Slides Generator -->
+      <button class="btn-top btn-accent" onclick="openMarkdownSlidesModal()" title="Write or paste Markdown to generate slides (M)">
         <span>📝 MD → Slides</span>
       </button>
 
+      <!-- Prev / Next Slide Jump (shown when slides exist) -->
+      <div id="slide-nav-pill" class="slide-nav-pill" style="display: none;">
+        <button class="slide-nav-btn" onclick="jumpToSlide(-1)" title="Previous Slide (PageUp)">◀</button>
+        <span id="slide-nav-counter" class="slide-nav-counter">1 / 1</span>
+        <button class="slide-nav-btn" onclick="jumpToSlide(1)" title="Next Slide (PageDown)">▶</button>
+      </div>
+
       <!-- Dedicated Dynamic Data Structures Generator -->
-      <button class="btn-top btn-dynamic" onclick="openDynamicModal()" title="Dynamic Data Structure Generator (Arrays, Grids, Trees, Graphs, Lists, Stacks)">
+      <button class="btn-top btn-dynamic" onclick="openDynamicModal()" title="Dynamic Data Structure Generator (D)">
         <span>⚡ Dynamic DSA</span>
       </button>
-      
-      <!-- General & Architectural Stencils Library -->
-      <button class="btn-top btn-secondary" onclick="toggleDrawer('stencils')" title="Open Stencils Library (General Figures, System Design, Core CS, AI)">
+
+      <!-- Duplicate Selected Diagram 1 Step Down -->
+      <button class="btn-top btn-secondary" onclick="duplicateStepDown()" title="Duplicate selected diagram 1 step down for dry-run traces (Shift+D)">
+        <span>⬇ Step</span>
+      </button>
+
+      <!-- Curated Stencils Library -->
+      <button class="btn-top btn-secondary" onclick="toggleDrawer('stencils')" title="Open Stencils Library (S)">
         <span>📦 Stencils</span>
       </button>
 
-      <div class="dock-sep"></div>
-
-      <button class="btn-top btn-secondary" onclick="exportBoardWebP()" title="Export Canvas as WebP image">
-        <span>🖼️ WebP</span>
+      <!-- Magnifying Glass Focus Tool -->
+      <button id="btn-magnifier" class="btn-top btn-secondary" onclick="toggleMagnifier()" title="Toggle Magnifying Glass on Canvas (Z)">
+        <span>🔍 Magnify</span>
       </button>
+
       <button class="btn-top btn-secondary" onclick="toggleFullscreen()" title="Fullscreen (F)">
-        <span>🖥️ Fullscreen</span>
+        <span>⛶</span>
       </button>
     </div>
   </header>
 
-  <!-- FLOATING FRAMING & WEBCAM OVERLAYS (POINTER-EVENTS: NONE FOR DRAWING) -->
+  <!-- FLOATING FRAMING OVERLAY (POINTER-EVENTS: NONE FOR DRAWING) -->
   <div class="framing-overlay-layer" id="framing-overlay-layer">
-    <!-- 9:16 Shorts Guide (Clean Viewfinder with pure borders, zero text clutter) -->
+    <!-- 9:16 Shorts Guide -->
     <div class="shorts-guide-box" id="shorts-guide-box">
-      <!-- Viewfinder corner markers -->
       <div class="corner-marker tl"></div>
       <div class="corner-marker tr"></div>
       <div class="corner-marker bl"></div>
       <div class="corner-marker br"></div>
-
-      <!-- Pure dashed section borders without text clutter -->
-      <div class="guide-border-top"></div>
-      <div class="guide-border-bottom"></div>
+      <!-- Minimal YouTube Shorts Safe-Zone Corner Ticks -->
+      <div class="safe-tick st-tl" title="Shorts safe top-left"></div>
+      <div class="safe-tick st-tr" title="Shorts safe top-right"></div>
+      <div class="safe-tick st-bl" title="Shorts safe bottom-left (above caption)"></div>
+      <div class="safe-tick st-br" title="Shorts safe bottom-right (left of action buttons)"></div>
     </div>
 
     <!-- 16:9 Widescreen Guide -->
     <div class="wide-guide-box" id="wide-guide-box" style="display: none;">
-      <!-- Viewfinder corner markers -->
       <div class="corner-marker tl"></div>
       <div class="corner-marker tr"></div>
       <div class="corner-marker bl"></div>
       <div class="corner-marker br"></div>
-    </div>
-
-    <!-- Webcam Safe Zone (Draggable) -->
-    <div class="webcam-safe-zone" id="webcam-safe-zone">
-      <div class="webcam-circle">
-        <span style="font-size: 1.4rem;">🎥</span>
-        <span class="webcam-title">WEBCAM SAFE ZONE</span>
-        <span class="webcam-sub">(Drag to OBS camera position)</span>
-      </div>
     </div>
   </div>
 
@@ -140,9 +124,13 @@
       <!-- Generator Tabs -->
       <div class="dyn-tabs">
         <button class="dyn-tab-btn active" onclick="switchDynTab('array')">📊 Array</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('slidingwindow')">🪟 Sliding Window</button>
         <button class="dyn-tab-btn" onclick="switchDynTab('matrix')">🔲 2D Matrix</button>
         <button class="dyn-tab-btn" onclick="switchDynTab('linkedlist')">🔗 Linked List</button>
         <button class="dyn-tab-btn" onclick="switchDynTab('tree')">🌲 Tree / BST</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('recursion')">🔀 Recursion Tree</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('heap')">⛰️ Heap</button>
+        <button class="dyn-tab-btn" onclick="switchDynTab('trie')">🔤 Trie</button>
         <button class="dyn-tab-btn" onclick="switchDynTab('stackqueue')">🥞 Stack & Queue</button>
         <button class="dyn-tab-btn" onclick="switchDynTab('hashmap')">🗝️ Hash Map</button>
         <button class="dyn-tab-btn" onclick="switchDynTab('graph')">🕸️ Graph</button>
@@ -324,6 +312,106 @@
           </button>
         </div>
       </div>
+
+      <!-- Tab Content: Sliding Window -->
+      <div id="dyn-panel-slidingwindow" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Array Elements (Comma-separated)</label>
+          <input type="text" id="sw-values-input" class="text-input" value="2, 1, 5, 1, 3, 2" placeholder="e.g. 2, 1, 5, 1, 3, 2">
+        </div>
+        <div style="display: flex; gap: 1rem;" class="form-row">
+          <div style="flex: 1;">
+            <label class="form-label">Window Start (L index)</label>
+            <input type="number" id="sw-left" class="text-input" min="0" value="1">
+          </div>
+          <div style="flex: 1;">
+            <label class="form-label">Window End (R index)</label>
+            <input type="number" id="sw-right" class="text-input" min="0" value="3">
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Window Label (Optional)</label>
+          <input type="text" id="sw-label" class="text-input" value="sum = 7 (k=3)" placeholder="e.g. window sum = 7">
+        </div>
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicSlidingWindow()">
+            <span>🚀 Insert Sliding Window</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Recursion Tree -->
+      <div id="dyn-panel-recursion" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Preset</label>
+          <div class="quick-presets">
+            <button class="btn-preset" onclick="setRecPreset('fib')">Fibonacci fib(4)</button>
+            <button class="btn-preset" onclick="setRecPreset('subsets')">Subsets [1,2]</button>
+            <button class="btn-preset" onclick="setRecPreset('mergesort')">MergeSort [4,2,1,3]</button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 1rem;" class="form-row">
+          <div style="flex: 2;">
+            <label class="form-label">Function Name</label>
+            <input type="text" id="rec-fn-name" class="text-input" value="fib" placeholder="e.g. fib, dfs, solve">
+          </div>
+          <div style="flex: 1;">
+            <label class="form-label">Root Arg</label>
+            <input type="number" id="rec-root-n" class="text-input" min="2" max="6" value="4">
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Mode</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="radio" name="rec-mode" id="rec-mode-fib" checked> Fibonacci / Decreasing <code>f(n-1), f(n-2)</code></label>
+            <label class="check-label"><input type="radio" name="rec-mode" id="rec-mode-subsets"> Decision Tree (Include / Exclude)</label>
+            <label class="check-label"><input type="radio" name="rec-mode" id="rec-mode-div"> Divide &amp; Conquer Split</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicRecursionTree()">
+            <span>🚀 Insert Recursion Tree</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Heap (Tree + Array) -->
+      <div id="dyn-panel-heap" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Heap Values (Level-order, comma-separated)</label>
+          <input type="text" id="heap-values-input" class="text-input" value="1, 3, 5, 7, 9, 8, 12" placeholder="e.g. 1, 3, 5, 7, 9">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Heap Type &amp; View</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="radio" name="heap-type" id="heap-min" checked> Min-Heap (Smallest at Root)</label>
+            <label class="check-label"><input type="radio" name="heap-type" id="heap-max"> Max-Heap (Largest at Root)</label>
+            <label class="check-label"><input type="checkbox" id="heap-show-array" checked> Include synchronized backing array <code>[0..N-1]</code></label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicHeap()">
+            <span>🚀 Insert Heap</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Trie (Prefix Tree) -->
+      <div id="dyn-panel-trie" class="dyn-panel" style="display: none;">
+        <div class="form-row">
+          <label class="form-label">Words to Insert (Comma-separated, max ~5 short words)</label>
+          <input type="text" id="trie-words-input" class="text-input" value="cat, car, dog, dot" placeholder="e.g. cat, car, dog, dot">
+        </div>
+        <div class="modal-footer">
+          <button class="btn-top btn-secondary" onclick="closeDynamicModal()">Cancel</button>
+          <button class="btn-top btn-primary" onclick="generateDynamicTrie()">
+            <span>🚀 Insert Prefix Trie</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -334,59 +422,35 @@
         <div style="display: flex; align-items: center; gap: 0.55rem;">
           <span style="font-size: 1.35rem;">📝</span>
           <div>
-            <h3 style="font-size: 1.02rem; font-weight: 800;">Markdown to Slides Generator</h3>
-            <p style="color: var(--text-muted); font-size: 0.74rem;">Import a .md/.mdx file, load an existing article, or paste Markdown to auto-generate editable slides</p>
+            <h3 style="font-size: 1.02rem; font-weight: 800;">Markdown → Slides</h3>
+            <p style="color: var(--text-muted); font-size: 0.74rem;">Write or paste Markdown text — slides are stacked cleanly from top to bottom</p>
           </div>
         </div>
         <button class="btn-icon-xs" onclick="closeMarkdownSlidesModal()">✕</button>
       </div>
 
       <div class="md-modal-body">
-        <div class="md-source-toolbar">
-          <div class="md-source-actions">
-            <input type="file" id="md-file-input" accept=".md,.mdx,.markdown,.txt" style="display: none;" onchange="handleMarkdownFileSelect(event)">
-            <button type="button" class="btn-top btn-secondary" onclick="document.getElementById('md-file-input').click()">
-              <span>📂 Import .md File</span>
-            </button>
-            <button type="button" class="btn-top btn-secondary" onclick="loadSampleMarkdownSlides()">
-              <span>✨ Sample</span>
-            </button>
-            <button type="button" class="btn-top btn-secondary" onclick="clearMarkdownSlidesInput()">
-              <span>🗑️ Clear</span>
-            </button>
-          </div>
-          <div class="md-article-picker">
-            <select id="md-article-select" class="md-select" title="Load an existing article from src/content/articles">
-              <option value="">Load course article...</option>
-            </select>
-            <button type="button" class="btn-top btn-secondary" onclick="loadSelectedArticleMarkdown()">Load</button>
+        <div class="md-simple-bar">
+          <span id="md-slides-count-label" class="md-count-pill">0 slides</span>
+          <div class="md-simple-actions">
+            <button type="button" class="btn-preset" onclick="loadSampleMarkdownSlides()">✨ Sample</button>
+            <button type="button" class="btn-preset" onclick="clearMarkdownSlidesInput()">Clear</button>
           </div>
         </div>
 
         <textarea
           id="md-slides-input"
           class="md-textarea"
-          placeholder="Paste Markdown here (or drag &amp; drop a .md file)...&#10;&#10;# Lesson Title&#10;Short intro or overview&#10;&#10;## 1. Key Concept&#10;- First bullet point&#10;- Second bullet point&#10;&#10;```js&#10;function solve(n) { return n * 2; }&#10;```&#10;&#10;> 💡 Tip: Use --- or ## headings to split into slides!"
+          placeholder="# Lesson Title&#10;Short intro or overview&#10;&#10;## 1. Key Concept&#10;- First bullet point&#10;- Second bullet point&#10;&#10;```js&#10;function solve(n) { return n * 2; }&#10;```&#10;&#10;> Tip: Use ## headings or --- to split slides"
           oninput="updateMarkdownSlidesPreview()"
-          ondragover="handleMarkdownDragOver(event)"
-          ondragleave="handleMarkdownDragLeave(event)"
-          ondrop="handleMarkdownFileDrop(event)"
         ></textarea>
 
         <div class="md-options-row">
           <div class="md-opt-group">
-            <label for="md-split-mode">Split by:</label>
-            <select id="md-split-mode" class="md-select" onchange="updateMarkdownSlidesPreview()">
-              <option value="auto" selected>Auto (--- or ##)</option>
-              <option value="headings">Headings (## / #)</option>
-              <option value="hr">Horizontal Rule (---)</option>
-            </select>
-          </div>
-          <div class="md-opt-group">
-            <label for="md-layout-mode">Slide Layout:</label>
+            <label for="md-layout-mode">Layout:</label>
             <select id="md-layout-mode" class="md-select" onchange="updateMarkdownSlidesPreview()">
-              <option value="wide">16:9 Widescreen (1120×640)</option>
-              <option value="shorts">9:16 Vertical (480×850)</option>
+              <option value="wide">16:9 Widescreen</option>
+              <option value="shorts">9:16 Vertical</option>
             </select>
           </div>
           <label class="check-label">
@@ -395,20 +459,10 @@
           </label>
         </div>
 
-        <div class="md-preview-box">
-          <div class="md-preview-head">
-            <span>Slide Outline Preview</span>
-            <span id="md-slides-count-label">0 slides detected</span>
-          </div>
-          <div id="md-slides-preview-chips" class="md-preview-chips">
-            <span style="font-size: 0.74rem; color: var(--text-dim);">Paste or import Markdown above to preview slides...</span>
-          </div>
-        </div>
-
         <div class="modal-footer" style="margin-top: 0;">
           <button class="btn-top btn-secondary" onclick="closeMarkdownSlidesModal()">Cancel</button>
           <button class="btn-top btn-primary" onclick="generateMarkdownSlidesOnCanvas()">
-            <span>🚀 Generate Slides on Canvas</span>
+            <span>🚀 Generate Slides</span>
           </button>
         </div>
       </div>
@@ -419,35 +473,49 @@
   <aside class="slideout-drawer drawer-right" id="drawer-stencils">
     <div class="drawer-header">
       <div>
-        <h3 class="drawer-title">📦 Vector Stencils Library</h3>
-        <p class="drawer-sub">Instant vector graphics for figures, architecture, and CS fundamentals</p>
+        <h3 class="drawer-title">📦 Stencils</h3>
+        <p class="drawer-sub">Clean, reusable blocks for CS &amp; System Design</p>
       </div>
       <button class="btn-icon-xs" onclick="toggleDrawer('stencils')">✕</button>
     </div>
 
-    <!-- Stencil Categories (General, System Design, Core CS, AI, Callouts) -->
+    <div class="stencil-search-wrap">
+      <input
+        type="text"
+        id="stencil-search-input"
+        class="text-input"
+        placeholder="Search stencils (e.g. database, cache, note)..."
+        oninput="onStencilSearch(this.value)"
+      >
+    </div>
+
+    <!-- Focused Stencil Categories -->
     <div class="stencil-category-tabs">
-      <button class="cat-tab active" onclick="switchCategory('general')">👤 General</button>
-      <button class="cat-tab" onclick="switchCategory('system')">⚡ Sys Des</button>
-      <button class="cat-tab" onclick="switchCategory('corecs')">💻 Core CS</button>
-      <button class="cat-tab" onclick="switchCategory('ai')">🤖 AI</button>
-      <button class="cat-tab" onclick="switchCategory('callouts')">📣 Callouts</button>
+      <button class="cat-tab active" onclick="switchCategory('all')">All</button>
+      <button class="cat-tab" onclick="switchCategory('system')">System Design</button>
+      <button class="cat-tab" onclick="switchCategory('cs')">CS &amp; Flow</button>
+      <button class="cat-tab" onclick="switchCategory('callouts')">Callouts</button>
     </div>
 
     <!-- Quick action inside drawer -->
-    <div style="padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); background: rgba(56, 189, 248, 0.06);">
-      <button class="btn-top btn-dynamic" style="width: 100%; justify-content: center; font-size: 0.78rem;" onclick="openDynamicModal()">
-        <span>⚡ Open Dynamic DSA Generator (Arrays, Grids, Trees)</span>
+    <div class="stencil-dsa-banner">
+      <button class="btn-top btn-dynamic" style="width: 100%; justify-content: center; font-size: 0.76rem;" onclick="openDynamicModal()">
+        <span>⚡ Dynamic DSA (Arrays, Trees, Graphs, Matrices)</span>
       </button>
     </div>
 
     <div class="stencils-list" id="stencils-list"></div>
   </aside>
 
+  <!-- FLOATING MAGNIFYING GLASS LENS (POINTER-EVENTS: NONE) -->
+  <div id="magnifier-lens" class="magnifier-lens" style="display: none;">
+    <canvas id="magnifier-canvas"></canvas>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Excalidraw Bootstrapper & Stencils Logic -->
-  <script src="/teaching.js?v=7"></script>
+  <script src="/teaching.js?v=12"></script>
 </body>
 </html>
